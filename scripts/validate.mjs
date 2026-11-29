@@ -160,10 +160,10 @@ for (const dy of DYNASTIES) {
     }
   }
 
-  // 未登记文件检查
+  // 未登记文件检查（bundle.json 是前端派生的合并包，不是帝王档案，不要求登记）
   try {
     for (const f of readdirSync(join(root, empDir))) {
-      if (f.endsWith('.json') && f !== 'index.json' && !indexFiles.has(f)) {
+      if (f.endsWith('.json') && f !== 'index.json' && f !== 'bundle.json' && !indexFiles.has(f)) {
         errors.push(`${empDir}/${f}: 未在 index.json 中登记`);
       }
     }
