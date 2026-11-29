@@ -599,7 +599,7 @@ async function openBook(b) {
   const el = $("#book-detail");
   if (b.src && !b.__loaded) {
     el.classList.remove("hidden");
-    el.innerHTML = `<div class="lazy-loading">《${b.name}》详情加载中…</div>`;
+    el.innerHTML = `<div class="lazy-loading">《${b.collectionName || b.name}》详情加载中…</div>`;
     try {
       await ensureBookDetail(b);
     } catch (e) {
@@ -616,8 +616,10 @@ function renderBookDetail(b) {
   const portraitHtml = b.portrait
     ? `<img class="detail-portrait" src="../../data/portraits/${b.portrait}" alt="${b.person || b.name}">`
     : `<div class="detail-icon">${b.icon || ""}</div>`;
+  // 诗词类：书名号里应是作品集（《李太白集》），不是诗人姓名（《李白》）
+  const tagTitle = b.collectionName || b.name;
   const bookTagHtml = b.person
-    ? `<span class="book-tag">《${b.name}》</span> · `
+    ? `<span class="book-tag">《${tagTitle}》</span> · `
     : "";
   let html = `<div class="detail-head">${portraitHtml}<div class="detail-info">
     <h2>${b.person || b.name}</h2>
