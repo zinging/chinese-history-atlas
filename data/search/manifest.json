@@ -1,7 +1,7 @@
 {
  "v": "1.6.0",
- "sig": "b537f50f7c85660e6ba4773362f53fc737dc4463",
- "builtAt": "2026-11-29T16:40:00.915Z",
+ "sig": "b4bccb5eb77f344967a2ff7cac10d127e0e33726",
+ "builtAt": "2026-11-29T16:44:54.080Z",
  "docs": 1172,
  "title": 272160,
  "shards": [
@@ -9,7 +9,7 @@
    "m": "emperors",
    "f": "body-emperors.json",
    "n": 483,
-   "bytes": 651787
+   "bytes": 653751
   },
   {
    "m": "myth",
