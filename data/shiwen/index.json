@@ -1,6 +1,60 @@
 {
   "books": [
     {
+      "id": "shijing",
+      "icon": "📜",
+      "name": "诗经",
+      "meta": "西周至春秋 · 诗歌总集 · 305篇",
+      "era": "先秦",
+      "cardMeta": "西周-春秋·305篇",
+      "src": "books/shijing.json"
+    },
+    {
+      "id": "yuefu",
+      "icon": "🎶",
+      "name": "乐府诗集",
+      "meta": "北宋郭茂倩编 · 十二类",
+      "era": "汉魏",
+      "cardMeta": "汉-唐·乐府歌词",
+      "src": "books/yuefu.json"
+    },
+    {
+      "id": "gushi19",
+      "icon": "📖",
+      "name": "古诗十九首",
+      "meta": "东汉末 · 文人五言 · 19首",
+      "era": "汉魏",
+      "cardMeta": "东汉末·五言19首",
+      "src": "books/gushi19.json"
+    },
+    {
+      "id": "huajian",
+      "icon": "🌸",
+      "name": "花间集",
+      "meta": "后蜀赵崇祚编 · 18家500首",
+      "era": "五代两宋",
+      "cardMeta": "五代·词总集",
+      "src": "books/huajian.json"
+    },
+    {
+      "id": "tang300",
+      "icon": "📕",
+      "name": "唐诗三百首",
+      "meta": "清孙洙编 · 1763 · 310首",
+      "era": "唐",
+      "cardMeta": "清编·唐诗选本",
+      "src": "books/tang300.json"
+    },
+    {
+      "id": "song300",
+      "icon": "🎐",
+      "name": "宋词三百首",
+      "meta": "清朱孝臧编 · 1924 · 300首",
+      "era": "五代两宋",
+      "cardMeta": "清编·宋词选本",
+      "src": "books/song300.json"
+    },
+    {
       "id": "libai",
       "icon": "🍶",
       "name": "李白",
@@ -275,6 +329,72 @@
       "cardMeta": "约1715-约1763·清",
       "collectionName": "红楼梦",
       "src": "books/caoxueqin.json"
+    },
+    {
+      "id": "menghaoran",
+      "icon": "🌿",
+      "name": "孟浩然",
+      "meta": "689-740 · 山水田园 · 盛唐",
+      "era": "唐",
+      "cardMeta": "689-740·盛唐",
+      "person": "孟浩然",
+      "collectionName": "孟浩然集",
+      "src": "books/menghaoran.json"
+    },
+    {
+      "id": "lihe",
+      "icon": "👻",
+      "name": "李贺",
+      "meta": "790-816 · 诗鬼 · 中唐",
+      "era": "唐",
+      "cardMeta": "790-816·中唐",
+      "person": "李贺",
+      "collectionName": "李长吉歌诗",
+      "src": "books/lihe.json"
+    },
+    {
+      "id": "liuyuxi",
+      "icon": "⛵",
+      "name": "刘禹锡",
+      "meta": "772-842 · 诗豪 · 中唐",
+      "era": "唐",
+      "cardMeta": "772-842·中唐",
+      "person": "刘禹锡",
+      "collectionName": "刘宾客文集",
+      "src": "books/liuyuxi.json"
+    },
+    {
+      "id": "yanshu",
+      "icon": "🍷",
+      "name": "晏殊",
+      "meta": "991-1055 · 太平宰相 · 北宋",
+      "era": "五代两宋",
+      "cardMeta": "991-1055·北宋",
+      "person": "晏殊",
+      "collectionName": "珠玉词",
+      "src": "books/yanshu.json"
+    },
+    {
+      "id": "qinguan",
+      "icon": "🌉",
+      "name": "秦观",
+      "meta": "1049-1100 · 婉约正宗 · 北宋",
+      "era": "五代两宋",
+      "cardMeta": "1049-1100·北宋",
+      "person": "秦观",
+      "collectionName": "淮海居士长短句",
+      "src": "books/qinguan.json"
+    },
+    {
+      "id": "jiangkuai",
+      "icon": "🎼",
+      "name": "姜夔",
+      "meta": "1155-1221 · 白石道人 · 南宋",
+      "era": "五代两宋",
+      "cardMeta": "1155-1221·南宋",
+      "person": "姜夔",
+      "collectionName": "白石道人歌曲",
+      "src": "books/jiangkuai.json"
     }
   ],
   "cases": [
