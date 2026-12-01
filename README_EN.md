@@ -127,13 +127,13 @@ Send this to your AI client — DSH, Doubao, Cursor, Claude Desktop all work —
 
 `Poets Gallery` · `Poetry Cases` · `Poetry Routes` · `Inquiry`
 
-From Qu Yuan to Nalan Xingde, **23 poets** on one rail. No rote memorization — **first see where a life actually went, then read what stood behind a single poem**:
+From Qu Yuan to Cao Xueqin, **51 writers** on one rail, plus **6 collections** on their own shelf — the *Classic of Poetry*, *Yuefu Poems*, *Nineteen Old Poems*, *Three Hundred Tang Poems*, *Among the Flowers*, and *Three Hundred Song Ci*. Each collection opens with a **chapter guide** that walks its structure volume by volume, then a **transmission timeline** tracking compilation, printing and commentary, and only then the selected poems. No rote memorization — **first see where a life actually went, then read what stood behind a single poem**:
 
-- **74 close readings**, four layers each — original, plain translation, writing context, later commentary; proper nouns annotated inline; Zhuge Liang’s card carries the full text of the *Memorial on Sending Out the Troops*, its sequel (flagged as absent from the *Records of the Three Kingdoms* and first cited in the *Han Jin Chunqiu*), and the *Admonition to My Son*;
-- **98 golden lines**, each with the poet's state of mind and what it means for a real life. Why did Li Bai write "a light skiff has sailed past ten thousand mountains" at Jiangling? He had just received the amnesty order — spared and heading home, the boat felt that fast;
+- **197 close readings**, four layers each — original, plain translation, writing context, later commentary; proper nouns annotated inline; Zhuge Liang’s card carries the full text of the *Memorial on Sending Out the Troops*, its sequel (flagged as absent from the *Records of the Three Kingdoms* and first cited in the *Han Jin Chunqiu*), and the *Admonition to My Son*;
+- **244 golden lines**, each with the poet's state of mind and what it means for a real life. Why did Li Bai write "a light skiff has sailed past ten thousand mountains" at Jiangling? He had just received the amnesty order — spared and heading home, the boat felt that fast;
 - **Poetry Routes**: **13 animated routes** — Su Shi's exiles, Li Bai's wanderings, Du Fu's drift, Cen Shen's frontier — where they went and where the famous lines were written, in one view;
-- **Life events**: **44 key events** in the poets' lives (two for each of 22 of the 23 poets), covering background, key figures, place, course and outcome, plus the poem's original text and translation; clicking an event pins its location on the map and opens an illustrated card;
-- plus **116 chronology entries, 54 trivia, 13 poetry cases, 23 inquiry prompts** (e.g. Li Yu's *Yu Mei Ren* and the qianji-poison mystery).
+- **Life events**: **72 key events** in the poets' lives, covering background, key figures, place, course and outcome, plus the poem's original text and translation; clicking an event pins its location on the map and opens an illustrated card;
+- plus **438 life and transmission milestones, 177 trivia, 13 poetry cases, 3 inquiry prompts** (e.g. Li Yu's *Yu Mei Ren* and the qianji-poison mystery).
 
 ![Poetry Appreciation](docs/demo/module-poetry.gif)
 
@@ -236,7 +236,7 @@ A built-in zero-dependency MCP server (v1.6.0, 15 read-only tools) plugs into Do
 | :--- | :--- |
 | 🏮 Emperor Lineage | 13 dynasties · 133 emperors · 930 timeline entries · 263 major events · 213 map events · 172 figures · 52 cases · 77 critical-choice questions · 57 campaign/voyage routes · 114 ancient places |
 | 📚 Thought Origins | 5 schools · 27 classics · 63 close readings · 15 cases · 13 inquiry prompts · 24 sage routes (82 waypoints, each with original line / translation / source / significance) · 38 Hundred Schools chronicles · 51 ancient places |
-| 🎋 Poetry Appreciation | 23 poets · 74 close readings · 98 golden lines · 116 chronology entries · 13 poetry cases · 13 routes · 44 life events · 23 inquiry prompts |
+| 🎋 Poetry Appreciation | 51 writers + 6 collections · 197 close readings · 244 golden lines · 438 milestones · 13 poetry cases · 13 routes · 72 life events · 3 inquiry prompts |
 | 🧭 Natural Sciences | 17 classics (6 categories) · 59 artifacts · 12 craft cases · 14 inquiry prompts |
 | 🐉 Myth & Legend | 9 classics (4 categories) · 113 beasts · 5 ancient maps with 69 hotspots · 8 inquiry prompts |
 | **Site total** | **84 eight-section case files · 58 inquiry questions · 77 critical-choice questions · 1019 original gongbi artworks (1260 image files including thumbnails)** |
@@ -282,7 +282,7 @@ chinese-history-atlas/
 │   ├── emperors/          # Ming emperor cards
 │   ├── cases/ events/ places/ routes/ people/ quiz/  # Ming datasets
 │   ├── rujia/ daojia/ foxue/ zhuzi/ lixue/   # Five schools of thought
-│   ├── shiwen/            # 23 poets (index + sharded books/)
+│   ├── shiwen/            # 51 writers + 6 collections (index + sharded books/)
 │   ├── gewu/              # 17 classics · artifacts · craft cases · inquiry
 │   ├── myth/              # 9 classics · bestiary · map routes · inquiry
 │   ├── boundaries/        # Dynasty territory GeoJSON

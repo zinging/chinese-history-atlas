@@ -65,7 +65,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v151";
+const DATA_VER = "v152";
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -800,9 +800,9 @@ function renderBookDetail(b) {
   if (b.core) {
     html += `<h4>核心思想</h4><div class="core-box"><p>${b.core}</p></div>`;
   }
-  // 人生时间线（诗文卡片）；格物致知与神话异志改用"章节介绍"自上而下列篇目
-  if ((currentSect === "gewu" || currentSect === "myth") && b.outline && b.outline.length) {
-    // 格物致知：以章节顺序介绍书籍结构（不按时间，按篇目先后）
+  // 书籍结构：格物致知、神话异志，以及诗词板块里的作品集，都按篇目先后列「章节介绍」
+  if ((currentSect === "gewu" || currentSect === "myth" || currentSect === "shiwen") && b.outline && b.outline.length) {
+    // 以章节顺序介绍全书结构（不按时间，按篇目/卷次先后）
     html += `<h4>章节介绍</h4><ul class="timeline">`;
     html += b.outline.map((c, i) => `
       <li class="tl-item">
@@ -813,8 +813,11 @@ function renderBookDetail(b) {
         </div>
       </li>`).join("");
     html += `</ul>`;
-  } else if (b.timeline && b.timeline.length) {
-    html += `<h4>人生时间线</h4><ul class="timeline">`;
+  }
+  // 时间线：人物卡是「人生时间线」，作品集记成书、刊刻、注疏的流转，标题作「流传小史」
+  if (currentSect !== "gewu" && currentSect !== "myth" && b.timeline && b.timeline.length) {
+    const tlTitle = isCollection(b) ? "流传小史" : "人生时间线";
+    html += `<h4>${tlTitle}</h4><ul class="timeline">`;
     html += b.timeline.map(t => {
       const isHighlight = /★|转折点|悟道|入幕|亡国|之变/.test(t.event || "");
       return `
