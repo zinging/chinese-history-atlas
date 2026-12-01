@@ -1145,6 +1145,13 @@ div.detail-portrait { font-size: 34px; }
 .evt-summary-chip.on { background: #c0392b; border-color: #c0392b; color: #fff; }
 .evt-summary-chip.on b { color: #ffd9d9; }
 .evt-summary-chip.on .evt-summary-name { color: #ffd9d9; }
+/* 跨朝引用条目：本朝只留索引，正文在另一朝。虚线边框 + 「参见X朝」小标签，点它跳过去 */
+.evt-summary-chip.is-ref { border-style: dashed; }
+.evt-summary-chip .evt-ref-tag {
+  margin-left: 6px; font-size: 11.5px; color: #8a6231;
+  border: 1px dashed #c9a97a; border-radius: 999px; padding: 0 6px; white-space: nowrap;
+}
+.evt-summary-chip.on .evt-ref-tag { color: #ffd9d9; border-color: #ffb3b3; }
 /* 「展示更多 / 收起」：事件多时默认只显示前 12 条，其余折在这里
    （「全部」视图下七朝合计 141 条，全平铺会把地图挤出视口）。
    路线区那个同时带 .route-btn，而 .route-btn 的定义在本文件更靠后、权重相同，

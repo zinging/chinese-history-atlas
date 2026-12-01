@@ -1,7 +1,7 @@
 {
  "v": "1.6.0",
- "sig": "72480475d3db712b60be98c21d7691287f743b35",
- "builtAt": "2026-12-01T06:38:10.109Z",
+ "sig": "18b4d7822f0baedb306e16ba6fdffc405feb57cd",
+ "builtAt": "2026-12-01T07:09:34.922Z",
  "docs": 1252,
  "title": 291271,
  "shards": [
@@ -9,7 +9,7 @@
    "m": "emperors",
    "f": "body-emperors.json",
    "n": 483,
-   "bytes": 653751
+   "bytes": 653819
   },
   {
    "m": "shiwen",

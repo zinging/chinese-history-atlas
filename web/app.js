@@ -5,7 +5,7 @@
 'use strict';
 
 // 数据文件构建号：追加到 fetch URL 末尾，避免浏览器缓存旧的 JSON（尤其是新增文件前的 404）
-const APP_BUILD = '20261130f';
+const APP_BUILD = '20261201a';
 
 // 帝王单文件合并包的回退开关：URL 带 ?nobundle=1 时强制走旧的「index + 逐文件」路径，
 // 用于线上出现问题时一键回退（不必回滚整个发布），也方便对照两种加载方式的耗时。
@@ -2660,7 +2660,7 @@ function buildMapData() {
     provinces: isMing ? MING_PROVINCES : [],
     neighbors: isSong ? SONG_NEIGHBORS : NEIGHBORS,
     places: mergePlaces((DATA.places || []).filter((p) => p.type !== 'overseas')),
-    events: eventsForEra(activeEraId),
+    events: eventsForEra(activeEraId).filter((e) => !e.refDyn),
     routes: (DATA.routes || []).filter((r) => r.id !== 'zhenghe-west'),
     zhenghe: (DATA.routes || []).find((r) => r.id === 'zhenghe-west') || null,
     fill,
@@ -3679,7 +3679,10 @@ function showEventsSummary(opts) {
   const curEmp = currentEraEmperor();
   // 跟随年号筛选：有选中皇帝时只取其在位期间的事件
   const list = (curEmp ? eventsForEra(curEmp.id) : (DATA.mapEvents || []))
-    .slice().sort((a, b) => parseInt(a.date, 10) - parseInt(b.date, 10));
+    .slice().sort((a, b) => parseInt(a.date, 10) - parseInt(b.date, 10))
+    // 「全部」是十几个朝代的合并视图：跨朝交界的事件（如鸣条之战）只该算一次，
+    // 另一朝那条带 refDyn 的引用条目在此隐去；单朝视图里它仍然出现，标「参见X朝」。
+    .filter((e) => !(currentDynasty === 'all' && e.refDyn));
   if (!list.length) {
     box.classList.remove('hidden');
     box.innerHTML = curEmp
@@ -3700,9 +3703,13 @@ function showEventsSummary(opts) {
     const modern = place.modern ? `（今${place.modern}）` : '';
     // 事件名为主，地名（今名）跟在后面；若事件名本身就含地名则不重复显示地名
     const placePart = (ev.name && ev.name !== pn) ? `<span class="evt-summary-name">${pn}${modern}</span>` : '';
-    return `<button class="evt-summary-chip" data-evt-id="${ev.eventId}">
-      <b>${fmtYear(ev.date)}</b> ${ev.name}
-      ${placePart}
+    // 引用条目（refDyn）：本朝只留索引，不重复写地名与正文，点它跳到拥有正文的那一朝
+    const isRef = !!ev.refDyn;
+    const refTag = isRef ? `<span class="evt-ref-tag">参见${ev.refDynLabel || ''}朝</span>` : '';
+    const refAttr = isRef ? ` data-ref-dyn="${ev.refDyn}" data-ref-event="${ev.refEvent || ''}"` : '';
+    return `<button class="evt-summary-chip${isRef ? ' is-ref' : ''}" data-evt-id="${ev.eventId}"${refAttr}>
+      <b>${fmtYear(ev.date)}</b> ${ev.name}${refTag}
+      ${isRef ? '' : placePart}
     </button>`;
   }).join('');
   // 超出时给「展示更多 / 收起」，按钮上写明还剩多少条，避免用户不知道被折起了
@@ -3734,6 +3741,8 @@ function showEventsSummary(opts) {
     chip.addEventListener('click', () => {
       const ev = (DATA.mapEvents || []).find((e) => e.eventId === chip.dataset.evtId);
       if (!ev) return;
+      // 引用条目：正文不在本朝，切到那一朝再把那条打开
+      if (ev.refDyn && ev.refEvent) { jumpToCitedEvent(ev.refDyn, ev.refEvent); return; }
       box.querySelectorAll('.evt-summary-chip').forEach((c) => c.classList.remove('on'));
       chip.classList.add('on');
       // 事件胶囊统一弹该事件的卡片正文，不弹地点聚合列表（聚合归地图地点标记）。
@@ -3742,6 +3751,25 @@ function showEventsSummary(opts) {
     });
   });
   if (!opts || !opts.noScroll) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/** 引用事件：切到拥有正文的那一朝，再把那一条的卡片打开。
+ *  用在一朝只留索引、正文归另一朝的跨界事件上（例：商朝的「鸣条之战」正文在夏朝）。
+ *  单朝是全量加载，等的只是这一次请求回来；最多约 3 秒仍没有就放弃，不把页面卡死。 */
+async function jumpToCitedEvent(dyn, evId) {
+  const btn = document.querySelector(`.dynasty-btn[data-d="${dyn}"]`);
+  if (!btn) return;
+  if (currentDynasty !== dyn) btn.click();
+  for (let i = 0; i < 20; i++) {
+    if ((DATA.mapEvents || []).some((e) => e.eventId === evId)) break;
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  document.querySelector('.tab[data-page="map"]')?.click();
+  await new Promise((r) => setTimeout(r, 80));
+  evtSummaryShowAll = true;          // 目标可能被折在「展示更多」后面，先展开
+  showEventsSummary({ noScroll: true });
+  const chip = document.querySelector(`.evt-summary-chip[data-evt-id="${evId}"]`);
+  if (chip) chip.click();
 }
 
 /** 只展示单个事件的地点：清空地图上的其他事件点、城市点、路线，仅保留目标地点标记，飞到并弹窗 */
