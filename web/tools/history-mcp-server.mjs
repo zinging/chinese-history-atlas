@@ -2162,8 +2162,10 @@ async function selftest() {
     'get_route(shiwen, event) 返回生平事件正文/原文译文/意义/配图与 evt 深链');
   const swList = await call({ jsonrpc: '2.0', id: 26, method: 'tools/call', params: { name: 'get_route', arguments: { module: 'shiwen' } } });
   const swlData = JSON.parse(swList.result.content.filter((b) => b.type === 'text').at(-1).text);
-  assert(swlData.event_count === 44 && (swlData.events || []).length === 44,
-    'get_route(shiwen) 清单含 44 件生平事件');
+  // 条数不写死：以 data/shiwen/index.json 的 events 实际条数为准（新增人物卡会继续加）
+  const swIdx = JSON.parse(fs.readFileSync(path.join(DATA, 'shiwen', 'index.json'), 'utf8'));
+  assert(swlData.event_count === swIdx.events.length && (swlData.events || []).length === swIdx.events.length,
+    `get_route(shiwen) 清单事件数（${swIdx.events.length} 件）与数据一致`);
   // 主壳模块 id 与 MCP 模块名不是同一套：深链必须用主壳的 id，否则 iframe 不装载
   const modList = JSON.parse((await call({ jsonrpc: '2.0', id: 23, method: 'tools/call', params: { name: 'list_modules', arguments: {} } })).result.content.filter((b) => b.type === 'text').at(-1).text);
   const allLinks = modList.modules.flatMap((m) => [m.url, m.online_url]).filter(Boolean);

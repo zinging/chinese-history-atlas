@@ -65,7 +65,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v150";
+const DATA_VER = "v151";
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -726,7 +726,7 @@ function renderBooks() {
     const badgeText = bookForms(b).join("·") || bookMainGenre(b);
     const formTag = badgeText ? `<span class="form-tag">${esc(badgeText)}</span>` : "";
     return `
-    <div class="book-card" data-i="${i}" data-id="${b.id}">
+    <div class="book-card" data-i="${i}" data-id="${b.id}"${isCollection(b) ? ` data-cardtype="collection"` : ""}>
       <div class="book-name">${topLabel}</div>
       ${b.portrait ? `<div class="portrait"><img src="../../data/portraits/${b.portrait}" alt="${b.person || b.name}" loading="lazy" decoding="async" width="84" height="84"></div>` : `<div class="icon">${b.icon || ""}</div>`}
       ${b.person ? `<div class="person-name">${b.person}</div>` : ""}
@@ -785,7 +785,7 @@ function renderBookDetail(b) {
   const el = $("#book-detail");
   el.classList.remove("hidden");
   const portraitHtml = b.portrait
-    ? `<img class="detail-portrait" src="../../data/portraits/${b.portrait}" alt="${b.person || b.name}">`
+    ? `<img class="detail-portrait${isCollection(b) ? " collection-cover" : ""}" src="../../data/portraits/${b.portrait}" alt="${b.person || b.name}">`
     : `<div class="detail-icon">${b.icon || ""}</div>`;
   // 诗词类：书名号里应是作品集（《李太白集》），不是诗人姓名（《李白》）
   const tagTitle = b.collectionName || b.name;

@@ -317,6 +317,13 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   overflow: hidden;
 }
 .book-card .portrait img { width: 100%; height: 100%; object-fit: cover; }
+/* 作品集是方形的绢本静物封面，用直角方图，避免圆形蒙版切掉四角器物 */
+.book-card[data-cardtype="collection"] .portrait {
+  border-radius: 2px; box-shadow: 0 0 0 1px rgba(180, 120, 70, .28);
+}
+.book-card.active[data-cardtype="collection"] .portrait {
+  box-shadow: 0 0 0 1px rgba(255, 244, 226, .5);
+}
 .book-card .book-name {
   display: inline-block;
   font-size: 15px; font-weight: 700; color: var(--primary);
@@ -349,6 +356,8 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   flex: 0 0 auto; overflow: hidden;
 }
 .detail-portrait img { width: 100%; height: 100%; object-fit: cover; }
+/* 作品集封面是方形静物画：详情页也走直角，不做圆形裁切 */
+.detail-portrait.collection-cover { border-radius: 2px; box-shadow: 0 0 0 1px rgba(180, 120, 70, .28); }
 .detail-icon { font-size: 46px; flex: 0 0 auto; }
 /* 防溢出：长文本/长词不撑破详情卡 */
 .detail-info { flex: 1 1 auto; min-width: 0; overflow: hidden; }
