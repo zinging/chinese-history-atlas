@@ -11,13 +11,17 @@
       "kind": "coup",
       "lat": 35.05,
       "lng": 114.45,
-      "note": "赵匡胤黄袍加身处",
-      "summary": "后周大将赵匡胤在陈桥驿被部下黄袍加身，回师开封建宋。",
+      "note": "见五代·陈桥兵变（黄袍加身，回师开封）",
+      "summary": "与五代「陈桥兵变」为同一件事，正文见五代条目；宋朝一侧只留这条索引。",
       "place": {
         "name": "陈桥驿",
         "modern": "河南封丘县陈桥镇",
         "note": "赵匡胤在陈桥驿被部下黄袍加身，回师开封建宋。"
-      }
+      },
+      "refDyn": "wudai",
+      "refDynLabel": "五代",
+      "refLabel": "参见五代",
+      "refEvent": "wudai-ev-chenqiao"
     },
     {
       "eventId": "song-event-yongxi",

@@ -207,13 +207,17 @@
       "kind": "battle",
       "lat": 41.87,
       "lng": 124.15,
-      "note": "明金兴亡之战",
-      "summary": "努尔哈赤的后金在萨尔浒以少胜多，大败明朝四路大军，辽东战局从此逆转。",
+      "note": "见清朝·萨尔浒之战（时称后金，努尔哈赤五天破四路）",
+      "summary": "与清朝「萨尔浒之战」为同一役（当时国号仍是后金），正文见清朝条目；明朝一侧只留这条索引。",
       "place": {
         "name": "萨尔浒",
         "modern": "辽宁抚顺东",
         "note": "努尔哈赤在萨尔浒大破明军四路，明金兴亡之战。"
-      }
+      },
+      "refDyn": "qing",
+      "refDynLabel": "清",
+      "refLabel": "参见清朝",
+      "refEvent": "qing-ev-1619"
     },
     {
       "eventId": "ming-event-wei-zhongxian",

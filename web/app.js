@@ -5,7 +5,7 @@
 'use strict';
 
 // 数据文件构建号：追加到 fetch URL 末尾，避免浏览器缓存旧的 JSON（尤其是新增文件前的 404）
-const APP_BUILD = '20261201a';
+const APP_BUILD = '20261201b';
 
 // 帝王单文件合并包的回退开关：URL 带 ?nobundle=1 时强制走旧的「index + 逐文件」路径，
 // 用于线上出现问题时一键回退（不必回滚整个发布），也方便对照两种加载方式的耗时。
@@ -3705,7 +3705,7 @@ function showEventsSummary(opts) {
     const placePart = (ev.name && ev.name !== pn) ? `<span class="evt-summary-name">${pn}${modern}</span>` : '';
     // 引用条目（refDyn）：本朝只留索引，不重复写地名与正文，点它跳到拥有正文的那一朝
     const isRef = !!ev.refDyn;
-    const refTag = isRef ? `<span class="evt-ref-tag">参见${ev.refDynLabel || ''}朝</span>` : '';
+    const refTag = isRef ? `<span class="evt-ref-tag">${ev.refLabel || ("参见" + (ev.refDynLabel || "") + "朝")}</span>` : '';
     const refAttr = isRef ? ` data-ref-dyn="${ev.refDyn}" data-ref-event="${ev.refEvent || ''}"` : '';
     return `<button class="evt-summary-chip${isRef ? ' is-ref' : ''}" data-evt-id="${ev.eventId}"${refAttr}>
       <b>${fmtYear(ev.date)}</b> ${ev.name}${refTag}
