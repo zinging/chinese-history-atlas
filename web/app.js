@@ -3671,6 +3671,11 @@ let evtSummaryShowAll = false;
 function showEventsSummary(opts) {
   const box = $('#route-detail');
   if (!box) return;
+  // 「全部」视图首屏只取帝王，舆图事件是点开舆图页签后才延后补齐的。
+  // 补齐前 DATA.mapEvents 还是空数组，这里若照常渲染就会先写一句「没有标记在地图上的事件」，
+  // 而补完只有登记过的回调会重跑，汇总面板没人重跑——于是面板停在空态，要手动点「该朝事件」才恢复。
+  // 所以先把自己排进补齐队列，补完再渲染一次。
+  if (!REST_FULL[currentDynasty] && !ensureRestThen(() => showEventsSummary(opts))) return;
   const curEmp = currentEraEmperor();
   // 跟随年号筛选：有选中皇帝时只取其在位期间的事件
   const list = (curEmp ? eventsForEra(curEmp.id) : (DATA.mapEvents || []))
