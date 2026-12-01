@@ -117,6 +117,88 @@ body[data-sect="myth"] {
 }
 .sect-btn.active .sect-sub { color: var(--gold); opacity: 1; }
 
+/* ===== 二级「人物 / 作品集」条：比一级体裁条轻一档 =====
+   一级是整块分段条，二级用浅胶囊，视觉上明确低一级；
+   只有当前体裁下确实存在作品集时才展开，不占常驻版面。 */
+.shelf-switch {
+  margin: 9px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  gap: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.shelf-switch::-webkit-scrollbar { display: none; }
+.shelf-switch .sect-btn {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 4px 14px;
+  border: 1px solid #d6c39a;
+  border-radius: 3px;   /* 直角矩形：与左上角体式徽标同一套方角语言，不再用胶囊 */
+  background: #fdfaf1;
+  font-size: 12.5px;
+  box-shadow: none;
+}
+.shelf-switch .sect-btn:hover { background: #f1e5c9; }
+.shelf-switch .sect-main { display: inline; }
+.shelf-switch .sect-sub {
+  display: inline; height: auto; line-height: 1.2;
+  margin-left: 5px; font-size: 10.5px; opacity: .72;
+}
+.shelf-switch .sect-btn.active {
+  background: #2c3e50; color: #f5e6c8; border-color: #2c3e50;
+  box-shadow: none; border-radius: 3px;
+}
+.shelf-switch .sect-btn.active .sect-sub { color: #c9a96a; opacity: 1; }
+
+/* 二级条与下方卡片轨道之间收紧：默认两者相接处为 轨道 padding-top 8px，
+   这里只把「存在二级条」的页面（诗词页）压到 3px，并用负下边距吃掉主区顶距，
+   胶囊底到卡片顶约 6px；其他页面的轨道间距不动。 */
+body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
+/* 负下边距只在桌面生效：窄屏下二级条与卡片之间还夹着一条「诗人长廊…」页签，
+   再往上拉会让页签贴住二级条。 */
+@media (min-width: 769px) {
+  body:has(#shelf-switch) #shelf-switch { margin-bottom: -7px; }
+}
+
+/* 卡片右上角的体式徽标：照帝王谱系卡片左上角「西周」那块小牌（深砖红底、白字），
+   卡内第一行独占，书名号条落在它下面 */
+.form-tag {
+  position: absolute;
+  top: 8px; left: 9px;
+  max-width: calc(100% - 18px);
+  font-size: 11.5px; line-height: 1; letter-spacing: .4px;
+  padding: 4px 7px; border-radius: 4px;
+  color: #fff4e2; background: #8c3b22;
+  pointer-events: none; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.book-card.active .form-tag { color: #fff4e2; background: rgba(0, 0, 0, .26); }
+
+/* 双维筛选后的空态：说清是哪一档、给一个出口 */
+.filter-empty {
+  margin: 0 auto;
+  padding: 34px 18px 30px;
+  text-align: center;
+  color: #6b5432;
+  max-width: 420px;
+}
+.filter-empty .fe-main { font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+.filter-empty .fe-sub { margin-top: 8px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.filter-empty .fe-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.filter-empty .fe-btn {
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  padding: 7px 16px; border-radius: 999px; cursor: pointer;
+  background: #efe6d0; color: #6b5432; border: 1px solid #c9b88a;
+}
+.filter-empty .fe-btn:hover { background: #e5d7b8; color: #3d2f1a; }
+
 /* ===== 右侧竖排模块胶囊：复刻 .tabs（碑刻质感） ===== */
 .tabs-v {
   display: flex; flex-direction: column; gap: 10px;
@@ -220,8 +302,8 @@ body[data-sect="myth"] {
 .books-scroll::-webkit-scrollbar-track { background: #f0e6d2; }
 .book-card {
   flex: 0 0 190px; scroll-snap-align: center;
-  background: var(--card); border: 2px solid var(--border);
-  border-radius: var(--radius); padding: 14px 12px;
+  background: #fdf7f2; border: 2px solid #e6c6b7;
+  border-radius: var(--radius); padding: 34px 12px 14px;   /* 顶部留一条，给左上角的体式徽标 */
   cursor: pointer; text-align: center; position: relative;
   transition: transform .15s, box-shadow .15s;
 }
@@ -1355,6 +1437,14 @@ body[data-sect="myth"] {
   .sect-btn .sect-main { font-size: 13.5px; }
   .sect-btn .sect-sub { font-size: 11px; height: 14px; line-height: 14px; }
 
+  /* 3b) 诗词体裁条例外：体裁档已增至 7 个（诗歌/曲子词/散曲/辞赋/文章/小说），
+        横向滚动会把最后一个挡在屏外，改为整行等分——7 格各约 55px，
+        fitEraFont() 会继续压字号，保证七档同时可见。 */
+  #era-switch { overflow: visible; justify-content: flex-start; }
+  #era-switch .sect-btn { flex: 1 1 0; min-width: 0; padding: 7px 3px; }
+  #era-switch .sect-btn .sect-main { font-size: 12px; }
+  #era-switch .sect-btn .sect-sub { font-size: 10px; }
+
   /* 4) 典籍/人物详情头：120px 头像 + 元数据改上下排布（与主站 .detail-head 同款）。 */
   .detail-head { flex-direction: column; gap: 14px; align-items: center; }
   .detail-portrait { width: 96px; height: 96px; }
@@ -1364,10 +1454,12 @@ body[data-sect="myth"] {
   .book-detail { padding: 16px 14px; }
   .book-detail p, .book-detail li { font-size: 15px; }
 
-  /* 5) 典籍卡片：190px 一张 → 150px，一屏可见 2 张。 */
-  .book-card { flex: 0 0 150px; padding: 12px 10px; }
+  /* 5) 典籍卡片：190px 一张 → 150px，一屏可见 2 张。顶栏留白要跟着收窄的卡宽重算，
+        否则左上角体式徽标会压住书名号条。 */
+  .book-card { flex: 0 0 150px; padding: 30px 9px 12px; }
   .book-card .portrait { width: 72px; height: 72px; }
   .book-card .person-name { font-size: 16px; }
+  .book-card .form-tag { font-size: 9.5px; padding: 3px 5px; max-width: calc(100% - 12px); }
 
   /* 6) 地图与图例：Leaflet 降到 360px；图例浮层全宽铺开。 */
   #map-leaf { height: 360px; }

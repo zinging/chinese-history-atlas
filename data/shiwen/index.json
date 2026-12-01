@@ -6,8 +6,48 @@
       "name": "诗经",
       "meta": "西周至春秋 · 诗歌总集 · 305篇",
       "era": "先秦",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
       "cardMeta": "西周-春秋·305篇",
-      "src": "books/shijing.json"
+      "src": "books/shijing.json",
+      "forms": [
+        "四言"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "四言"
+        ]
+      },
+      "sortYear": -600,
+      "cardType": "collection",
+      "portrait": "shijing.jpg"
+    },
+    {
+      "id": "quyuan",
+      "icon": "🌊",
+      "name": "屈原",
+      "meta": "约前340-前278 · 楚辞之祖 · 战国楚",
+      "portrait": "quyuan.jpg",
+      "person": "屈原",
+      "collectionName": "楚辞",
+      "era": "先秦",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "约前340-前278·战国楚",
+      "src": "books/quyuan.json",
+      "forms": [
+        "骚体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "骚体"
+        ]
+      },
+      "sortYear": -340
     },
     {
       "id": "yuefu",
@@ -15,8 +55,48 @@
       "name": "乐府诗集",
       "meta": "北宋郭茂倩编 · 十二类",
       "era": "汉魏",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
       "cardMeta": "汉-唐·乐府歌词",
-      "src": "books/yuefu.json"
+      "src": "books/yuefu.json",
+      "forms": [
+        "乐府"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "乐府"
+        ]
+      },
+      "sortYear": -200,
+      "cardType": "collection",
+      "portrait": "yuefu.jpg"
+    },
+    {
+      "id": "simaxiangru",
+      "icon": "🎼",
+      "name": "司马相如",
+      "meta": "约前179-前118 · 长卿 · 赋圣",
+      "portrait": "simaxiangru.jpg",
+      "person": "司马相如",
+      "collectionName": "司马文园集",
+      "era": "汉魏",
+      "mainGenre": "赋",
+      "genres": [
+        "赋"
+      ],
+      "cardMeta": "前179-前118·西汉",
+      "src": "books/simaxiangru.json",
+      "forms": [
+        "大赋"
+      ],
+      "formsByGenre": {
+        "赋": [
+          "大赋"
+        ]
+      },
+      "sortYear": -179
     },
     {
       "id": "gushi19",
@@ -24,35 +104,300 @@
       "name": "古诗十九首",
       "meta": "东汉末 · 文人五言 · 19首",
       "era": "汉魏",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
       "cardMeta": "东汉末·五言19首",
-      "src": "books/gushi19.json"
+      "src": "books/gushi19.json",
+      "forms": [
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体"
+        ]
+      },
+      "sortYear": -140,
+      "cardType": "collection",
+      "portrait": "gushi19.jpg"
     },
     {
-      "id": "huajian",
-      "icon": "🌸",
-      "name": "花间集",
-      "meta": "后蜀赵崇祚编 · 18家500首",
-      "era": "五代两宋",
-      "cardMeta": "五代·词总集",
-      "src": "books/huajian.json"
+      "id": "yangxiong",
+      "icon": "📜",
+      "name": "扬雄",
+      "meta": "前53-18 · 子云 · 汉赋四大家",
+      "portrait": "yangxiong.jpg",
+      "person": "扬雄",
+      "collectionName": "扬子云集",
+      "era": "汉魏",
+      "mainGenre": "赋",
+      "genres": [
+        "赋"
+      ],
+      "cardMeta": "前53-18·西汉",
+      "src": "books/yangxiong.json",
+      "forms": [
+        "大赋",
+        "小赋"
+      ],
+      "formsByGenre": {
+        "赋": [
+          "大赋",
+          "小赋"
+        ]
+      },
+      "sortYear": -53
     },
     {
-      "id": "tang300",
-      "icon": "📕",
-      "name": "唐诗三百首",
-      "meta": "清孙洙编 · 1763 · 310首",
+      "id": "bangu",
+      "icon": "🏛",
+      "name": "班固",
+      "meta": "32-92 · 孟坚 · 汉赋四大家",
+      "portrait": "bangu.jpg",
+      "person": "班固",
+      "collectionName": "班兰台集",
+      "era": "汉魏",
+      "mainGenre": "赋",
+      "genres": [
+        "赋"
+      ],
+      "cardMeta": "32-92·东汉",
+      "src": "books/bangu.json",
+      "forms": [
+        "大赋",
+        "骚体赋"
+      ],
+      "formsByGenre": {
+        "赋": [
+          "大赋",
+          "骚体赋"
+        ]
+      },
+      "sortYear": 32
+    },
+    {
+      "id": "zhangheng",
+      "icon": "🌌",
+      "name": "张衡",
+      "meta": "78-139 · 平子 · 汉赋四大家",
+      "portrait": "zhangheng.jpg",
+      "person": "张衡",
+      "collectionName": "张河间集",
+      "era": "汉魏",
+      "mainGenre": "赋",
+      "genres": [
+        "赋"
+      ],
+      "cardMeta": "78-139·东汉",
+      "src": "books/zhangheng.json",
+      "forms": [
+        "小赋",
+        "大赋"
+      ],
+      "formsByGenre": {
+        "赋": [
+          "小赋",
+          "大赋"
+        ]
+      },
+      "sortYear": 78
+    },
+    {
+      "id": "caocao",
+      "icon": "⚔️",
+      "name": "曹操",
+      "meta": "155-220 · 魏武帝 · 建安风骨",
+      "portrait": "caocao.jpg",
+      "person": "曹操",
+      "collectionName": "魏武帝集",
+      "era": "汉魏",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "155-220·建安风骨",
+      "src": "books/caocao.json",
+      "forms": [
+        "乐府"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "乐府"
+        ]
+      },
+      "sortYear": 155
+    },
+    {
+      "id": "zhugeliang",
+      "icon": "🧭",
+      "name": "诸葛亮",
+      "meta": "181-234 · 蜀汉丞相 · 出师表",
+      "portrait": "zhugeliang.jpg",
+      "person": "诸葛亮",
+      "collectionName": "诸葛武侯集",
+      "era": "汉魏",
+      "cardMeta": "181-234·蜀汉丞相",
+      "src": "books/zhugeliang.json",
+      "mainGenre": "文",
+      "genres": [
+        "文"
+      ],
+      "forms": [],
+      "formsByGenre": {},
+      "sortYear": 181
+    },
+    {
+      "id": "caozhi",
+      "icon": "📜",
+      "name": "曹植",
+      "meta": "192-232 · 陈思王 · 建安文学",
+      "portrait": "caozhi.jpg",
+      "person": "曹植",
+      "collectionName": "曹子建集",
+      "era": "汉魏",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "192-232·建安文学",
+      "src": "books/caozhi.json",
+      "forms": [
+        "古体",
+        "乐府"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "乐府"
+        ]
+      },
+      "sortYear": 192
+    },
+    {
+      "id": "taoyuanming",
+      "icon": "🌾",
+      "name": "陶渊明",
+      "meta": "约365-427 · 陶渊明 · 隐逸诗人之宗",
+      "portrait": "taoyuanming.jpg",
+      "person": "陶渊明",
+      "collectionName": "陶渊明集",
+      "era": "汉魏",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "约365-427·田园诗派",
+      "src": "books/taoyuanming.json",
+      "forms": [
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体"
+        ]
+      },
+      "sortYear": 365
+    },
+    {
+      "id": "wangbo",
+      "icon": "🏯",
+      "name": "王勃",
+      "meta": "约650-约676 · 初唐四杰之首",
+      "portrait": "wangbo.jpg",
+      "person": "王勃",
+      "collectionName": "王子安集",
       "era": "唐",
-      "cardMeta": "清编·唐诗选本",
-      "src": "books/tang300.json"
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "约650-约676·初唐四杰",
+      "src": "books/wangbo.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ]
+      },
+      "sortYear": 650
     },
     {
-      "id": "song300",
-      "icon": "🎐",
-      "name": "宋词三百首",
-      "meta": "清朱孝臧编 · 1924 · 300首",
-      "era": "五代两宋",
-      "cardMeta": "清编·宋词选本",
-      "src": "books/song300.json"
+      "id": "zhangruoxu",
+      "icon": "🌕",
+      "name": "张若虚",
+      "meta": "约660-约720 · 吴中四士 · 存诗二首",
+      "portrait": "zhangruoxu.jpg",
+      "person": "张若虚",
+      "collectionName": "春江花月夜",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "660-720·初唐",
+      "src": "books/zhangruoxu.json",
+      "forms": [
+        "乐府"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "乐府"
+        ]
+      },
+      "sortYear": 660
+    },
+    {
+      "id": "menghaoran",
+      "icon": "🌿",
+      "name": "孟浩然",
+      "meta": "689-740 · 山水田园 · 盛唐",
+      "person": "孟浩然",
+      "collectionName": "孟浩然集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "689-740·盛唐",
+      "src": "books/menghaoran.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ]
+      },
+      "sortYear": 689,
+      "portrait": "menghaoran.jpg"
+    },
+    {
+      "id": "wangchangling",
+      "icon": "🏯",
+      "name": "王昌龄",
+      "meta": "698-757 · 七绝圣手 · 盛唐",
+      "portrait": "wangchangling.jpg",
+      "person": "王昌龄",
+      "collectionName": "王江宁集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "698-757·盛唐",
+      "src": "books/wangchangling.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ]
+      },
+      "sortYear": 698
     },
     {
       "id": "libai",
@@ -61,10 +406,75 @@
       "meta": "701-762 · 诗仙 · 盛唐",
       "portrait": "libai.jpg",
       "person": "李白",
-      "era": "唐",
-      "cardMeta": "701-762·盛唐",
       "collectionName": "李太白集",
-      "src": "books/libai.json"
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "701-762·盛唐",
+      "src": "books/libai.json",
+      "forms": [
+        "乐府",
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "乐府",
+          "近体"
+        ]
+      },
+      "sortYear": 701
+    },
+    {
+      "id": "wangwei",
+      "icon": "🏔️",
+      "name": "王维",
+      "meta": "701-761 · 诗佛 · 盛唐",
+      "portrait": "wangwei.jpg",
+      "person": "王维",
+      "collectionName": "王右丞集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "701-761·盛唐山水",
+      "src": "books/wangwei.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ]
+      },
+      "sortYear": 701
+    },
+    {
+      "id": "gaoshi",
+      "icon": "🐎",
+      "name": "高适",
+      "meta": "约704-765 · 高常侍 · 盛唐边塞",
+      "portrait": "gaoshi.jpg",
+      "person": "高适",
+      "collectionName": "高常侍集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "704-765·盛唐",
+      "src": "books/gaoshi.json",
+      "forms": [
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体"
+        ]
+      },
+      "sortYear": 704
     },
     {
       "id": "dufu",
@@ -73,22 +483,302 @@
       "meta": "712-770 · 诗圣 · 盛唐转衰",
       "portrait": "dufu.jpg",
       "person": "杜甫",
-      "era": "唐",
-      "cardMeta": "712-770·盛唐转衰",
       "collectionName": "杜工部集",
-      "src": "books/dufu.json"
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "712-770·盛唐转衰",
+      "src": "books/dufu.json",
+      "forms": [
+        "古体",
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "近体"
+        ]
+      },
+      "sortYear": 712
     },
     {
-      "id": "sushi",
-      "icon": "🍊",
-      "name": "苏轼",
-      "meta": "1037-1101 · 东坡居士 · 北宋",
-      "portrait": "sushi.jpg",
-      "person": "苏轼",
-      "era": "五代两宋",
-      "cardMeta": "1037-1101·北宋",
-      "collectionName": "东坡乐府",
-      "src": "books/sushi.json"
+      "id": "censen",
+      "icon": "🏔️",
+      "name": "岑参",
+      "meta": "约715-770 · 边塞诗人 · 盛唐",
+      "portrait": "censen.jpg",
+      "person": "岑参",
+      "collectionName": "岑嘉州集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "约715-770·盛唐边塞",
+      "src": "books/censen.json",
+      "forms": [
+        "古体",
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "近体"
+        ]
+      },
+      "sortYear": 715
+    },
+    {
+      "id": "weiyinwu",
+      "icon": "🌿",
+      "name": "韦应物",
+      "meta": "约737-约792 · 韦苏州 · 王孟韦柳",
+      "portrait": "weiyinwu.jpg",
+      "person": "韦应物",
+      "collectionName": "韦苏州集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "737-792·中唐",
+      "src": "books/weiyinwu.json",
+      "forms": [
+        "近体",
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体",
+          "古体"
+        ]
+      },
+      "sortYear": 737
+    },
+    {
+      "id": "hanyu",
+      "icon": "📜",
+      "name": "韩愈",
+      "meta": "768-824 · 韩昌黎 · 中唐文坛旗手",
+      "portrait": "hanyu.jpg",
+      "person": "韩愈",
+      "collectionName": "韩昌黎集",
+      "era": "唐",
+      "mainGenre": "文",
+      "genres": [
+        "文",
+        "诗"
+      ],
+      "cardMeta": "768-824·中唐",
+      "src": "books/hanyu.json",
+      "forms": [],
+      "formsByGenre": {},
+      "sortYear": 768
+    },
+    {
+      "id": "baijuyi",
+      "icon": "🍶",
+      "name": "白居易",
+      "meta": "772-846 · 诗魔 · 中唐",
+      "portrait": "baijuyi.jpg",
+      "person": "白居易",
+      "collectionName": "白氏长庆集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "772-846·中唐",
+      "src": "books/baijuyi.json",
+      "forms": [
+        "古体",
+        "乐府"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "乐府"
+        ]
+      },
+      "sortYear": 772
+    },
+    {
+      "id": "liuyuxi",
+      "icon": "⛵",
+      "name": "刘禹锡",
+      "meta": "772-842 · 诗豪 · 中唐",
+      "person": "刘禹锡",
+      "collectionName": "刘宾客文集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "772-842·中唐",
+      "src": "books/liuyuxi.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ]
+      },
+      "sortYear": 772,
+      "portrait": "liuyuxi.jpg"
+    },
+    {
+      "id": "liuzongyuan",
+      "icon": "🏔",
+      "name": "柳宗元",
+      "meta": "773-819 · 柳河东 · 唐宋八大家",
+      "portrait": "liuzongyuan.jpg",
+      "person": "柳宗元",
+      "collectionName": "柳河东集",
+      "era": "唐",
+      "mainGenre": "文",
+      "genres": [
+        "文",
+        "诗"
+      ],
+      "cardMeta": "773-819·中唐",
+      "src": "books/liuzongyuan.json",
+      "forms": [],
+      "formsByGenre": {},
+      "sortYear": 773
+    },
+    {
+      "id": "lihe",
+      "icon": "👻",
+      "name": "李贺",
+      "meta": "790-816 · 诗鬼 · 中唐",
+      "person": "李贺",
+      "collectionName": "李长吉歌诗",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "790-816·中唐",
+      "src": "books/lihe.json",
+      "forms": [
+        "古体",
+        "乐府"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "乐府"
+        ]
+      },
+      "sortYear": 790,
+      "portrait": "lihe.jpg"
+    },
+    {
+      "id": "dumu",
+      "icon": "🏯",
+      "name": "杜牧",
+      "meta": "803-约852 · 小杜 · 晚唐",
+      "portrait": "dumu.jpg",
+      "person": "杜牧",
+      "collectionName": "樊川文集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "803-约852·晚唐",
+      "src": "books/dumu.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ]
+      },
+      "sortYear": 803
+    },
+    {
+      "id": "wentingyun",
+      "icon": "🌸",
+      "name": "温庭筠",
+      "meta": "约812-约866 · 飞卿 · 花间鼻祖",
+      "portrait": "wentingyun.jpg",
+      "person": "温庭筠",
+      "collectionName": "金荃集",
+      "era": "唐",
+      "mainGenre": "词",
+      "genres": [
+        "词",
+        "诗"
+      ],
+      "cardMeta": "约812-866·晚唐",
+      "src": "books/wentingyun.json",
+      "forms": [
+        "小令"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令"
+        ]
+      },
+      "sortYear": 812
+    },
+    {
+      "id": "lishangyin",
+      "icon": "🌫️",
+      "name": "李商隐",
+      "meta": "约813-约858 · 晚唐 · 锦瑟",
+      "portrait": "lishangyin.jpg",
+      "person": "李商隐",
+      "collectionName": "李义山诗集",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "约813-约858·晚唐",
+      "src": "books/lishangyin.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ]
+      },
+      "sortYear": 813
+    },
+    {
+      "id": "tang300",
+      "icon": "📕",
+      "name": "唐诗三百首",
+      "meta": "清孙洙编 · 1763 · 310首",
+      "era": "唐",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "清编·唐诗选本",
+      "src": "books/tang300.json",
+      "forms": [
+        "古体",
+        "乐府",
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "乐府",
+          "近体"
+        ]
+      },
+      "sortYear": 1763,
+      "cardType": "collection",
+      "portrait": "tang300.jpg"
     },
     {
       "id": "liyu",
@@ -97,304 +787,682 @@
       "meta": "937-978 · 南唐后主 · 词帝",
       "portrait": "liyu.jpg",
       "person": "李煜",
-      "era": "五代两宋",
-      "cardMeta": "937-978·南唐",
       "collectionName": "南唐二主词",
-      "src": "books/liyu.json"
-    },
-    {
-      "id": "quyuan",
-      "icon": "🌊",
-      "name": "屈原",
-      "era": "先秦",
-      "meta": "约前340-前278 · 楚辞之祖 · 战国楚",
-      "portrait": "quyuan.jpg",
-      "person": "屈原",
-      "cardMeta": "约前340-前278·战国楚",
-      "collectionName": "楚辞",
-      "src": "books/quyuan.json"
-    },
-    {
-      "id": "caocao",
-      "icon": "⚔️",
-      "name": "曹操",
-      "era": "汉魏",
-      "meta": "155-220 · 魏武帝 · 建安风骨",
-      "portrait": "caocao.jpg",
-      "person": "曹操",
-      "cardMeta": "155-220·建安风骨",
-      "collectionName": "魏武帝集",
-      "src": "books/caocao.json"
-    },
-    {
-      "id": "zhugeliang",
-      "icon": "🧭",
-      "name": "诸葛亮",
-      "era": "汉魏",
-      "meta": "181-234 · 蜀汉丞相 · 出师表",
-      "portrait": "zhugeliang.jpg",
-      "person": "诸葛亮",
-      "cardMeta": "181-234·蜀汉丞相",
-      "collectionName": "诸葛武侯集",
-      "src": "books/zhugeliang.json"
-    },
-    {
-      "id": "taoyuanming",
-      "icon": "🌾",
-      "name": "陶渊明",
-      "era": "汉魏",
-      "meta": "约365-427 · 陶渊明 · 隐逸诗人之宗",
-      "portrait": "taoyuanming.jpg",
-      "person": "陶渊明",
-      "cardMeta": "约365-427·田园诗派",
-      "collectionName": "陶渊明集",
-      "src": "books/taoyuanming.json"
-    },
-    {
-      "id": "wangwei",
-      "icon": "🏔️",
-      "name": "王维",
-      "era": "唐",
-      "meta": "701-761 · 诗佛 · 盛唐",
-      "portrait": "wangwei.jpg",
-      "person": "王维",
-      "cardMeta": "701-761·盛唐山水",
-      "collectionName": "王右丞集",
-      "src": "books/wangwei.json"
-    },
-    {
-      "id": "baijuyi",
-      "icon": "🍶",
-      "name": "白居易",
-      "era": "唐",
-      "meta": "772-846 · 诗魔 · 中唐",
-      "portrait": "baijuyi.jpg",
-      "person": "白居易",
-      "cardMeta": "772-846·中唐",
-      "collectionName": "白氏长庆集",
-      "src": "books/baijuyi.json"
-    },
-    {
-      "id": "lishangyin",
-      "icon": "🌫️",
-      "name": "李商隐",
-      "era": "唐",
-      "meta": "约813-约858 · 晚唐 · 锦瑟",
-      "portrait": "lishangyin.jpg",
-      "person": "李商隐",
-      "cardMeta": "约813-约858·晚唐",
-      "collectionName": "李义山诗集",
-      "src": "books/lishangyin.json"
-    },
-    {
-      "id": "dumu",
-      "icon": "🏯",
-      "name": "杜牧",
-      "era": "唐",
-      "meta": "803-约852 · 小杜 · 晚唐",
-      "portrait": "dumu.jpg",
-      "person": "杜牧",
-      "cardMeta": "803-约852·晚唐",
-      "collectionName": "樊川文集",
-      "src": "books/dumu.json"
-    },
-    {
-      "id": "liqingzhao",
-      "icon": "🍂",
-      "name": "李清照",
       "era": "五代两宋",
-      "meta": "1084-约1155 · 易安居士 · 宋代第一女词人",
-      "portrait": "liqingzhao.jpg",
-      "person": "李清照",
-      "cardMeta": "1084-约1155·两宋",
-      "collectionName": "漱玉词",
-      "src": "books/liqingzhao.json"
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "937-978·南唐",
+      "src": "books/liyu.json",
+      "forms": [
+        "小令"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令"
+        ]
+      },
+      "sortYear": 937
     },
     {
-      "id": "luyou",
-      "icon": "⚔️",
-      "name": "陆游",
+      "id": "huajian",
+      "icon": "🌸",
+      "name": "花间集",
+      "meta": "后蜀赵崇祚编 · 18家500首",
       "era": "五代两宋",
-      "meta": "1125-1210 · 放翁 · 南宋爱国诗人",
-      "portrait": "luyou.jpg",
-      "person": "陆游",
-      "cardMeta": "1125-1210·南宋",
-      "collectionName": "剑南诗稿",
-      "src": "books/luyou.json"
-    },
-    {
-      "id": "xinqiji",
-      "icon": "🏹",
-      "name": "辛弃疾",
-      "era": "五代两宋",
-      "meta": "1140-1207 · 稼轩 · 南宋豪放派",
-      "portrait": "xinqiji.jpg",
-      "person": "辛弃疾",
-      "cardMeta": "1140-1207·南宋豪放",
-      "collectionName": "稼轩长短句",
-      "src": "books/xinqiji.json"
-    },
-    {
-      "id": "ouyangxiu",
-      "icon": "🍷",
-      "name": "欧阳修",
-      "era": "五代两宋",
-      "meta": "1007-1072 · 醉翁 · 北宋文坛盟主",
-      "portrait": "ouyangxiu.jpg",
-      "person": "欧阳修",
-      "cardMeta": "1007-1072·北宋",
-      "collectionName": "欧阳文忠公集",
-      "src": "books/ouyangxiu.json"
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "五代·词总集",
+      "src": "books/huajian.json",
+      "forms": [
+        "小令"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令"
+        ]
+      },
+      "sortYear": 940,
+      "cardType": "collection",
+      "portrait": "huajian.jpg"
     },
     {
       "id": "liuyong",
       "icon": "🎵",
       "name": "柳永",
-      "era": "五代两宋",
       "meta": "约984-约1053 · 柳七 · 北宋流行词人",
       "portrait": "liuyong.jpg",
       "person": "柳永",
-      "cardMeta": "约984-约1053·北宋慢词",
       "collectionName": "乐章集",
-      "src": "books/liuyong.json"
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "约984-约1053·北宋慢词",
+      "src": "books/liuyong.json",
+      "forms": [
+        "中调",
+        "长调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "中调",
+          "长调"
+        ]
+      },
+      "sortYear": 984
     },
     {
       "id": "fanzhongyan",
       "icon": "🏔️",
       "name": "范仲淹",
-      "era": "五代两宋",
       "meta": "989-1052 · 文正 · 北宋",
       "portrait": "fanzhongyan.jpg",
       "person": "范仲淹",
-      "cardMeta": "989-1052·北宋",
       "collectionName": "范文正公集",
-      "src": "books/fanzhongyan.json"
-    },
-    {
-      "id": "nalanxingde",
-      "icon": "🌙",
-      "name": "纳兰性德",
-      "era": "明清",
-      "meta": "1655-1685 · 饮水词人 · 清",
-      "portrait": "nalanxingde.jpg",
-      "person": "纳兰性德",
-      "cardMeta": "1655-1685·清",
-      "collectionName": "饮水词",
-      "src": "books/nalanxingde.json"
-    },
-    {
-      "id": "caozhi",
-      "icon": "📜",
-      "name": "曹植",
-      "era": "汉魏",
-      "meta": "192-232 · 陈思王 · 建安文学",
-      "portrait": "caozhi.jpg",
-      "person": "曹植",
-      "cardMeta": "192-232·建安文学",
-      "collectionName": "曹子建集",
-      "src": "books/caozhi.json"
-    },
-    {
-      "id": "wangbo",
-      "icon": "🏯",
-      "name": "王勃",
-      "era": "唐",
-      "meta": "约650-约676 · 初唐四杰之首",
-      "portrait": "wangbo.jpg",
-      "person": "王勃",
-      "cardMeta": "约650-约676·初唐四杰",
-      "collectionName": "王子安集",
-      "src": "books/wangbo.json"
-    },
-    {
-      "id": "censen",
-      "icon": "🏔️",
-      "name": "岑参",
-      "era": "唐",
-      "meta": "约715-770 · 边塞诗人 · 盛唐",
-      "portrait": "censen.jpg",
-      "person": "岑参",
-      "cardMeta": "约715-770·盛唐边塞",
-      "collectionName": "岑嘉州集",
-      "src": "books/censen.json"
-    },
-    {
-      "id": "caoxueqin",
-      "icon": "📖",
-      "name": "曹雪芹",
-      "era": "明清",
-      "meta": "约1715-约1763 · 雪芹 · 清",
-      "portrait": "caoxueqin.jpg",
-      "person": "曹雪芹",
-      "cardMeta": "约1715-约1763·清",
-      "collectionName": "红楼梦",
-      "src": "books/caoxueqin.json"
-    },
-    {
-      "id": "menghaoran",
-      "icon": "🌿",
-      "name": "孟浩然",
-      "meta": "689-740 · 山水田园 · 盛唐",
-      "era": "唐",
-      "cardMeta": "689-740·盛唐",
-      "person": "孟浩然",
-      "collectionName": "孟浩然集",
-      "src": "books/menghaoran.json"
-    },
-    {
-      "id": "lihe",
-      "icon": "👻",
-      "name": "李贺",
-      "meta": "790-816 · 诗鬼 · 中唐",
-      "era": "唐",
-      "cardMeta": "790-816·中唐",
-      "person": "李贺",
-      "collectionName": "李长吉歌诗",
-      "src": "books/lihe.json"
-    },
-    {
-      "id": "liuyuxi",
-      "icon": "⛵",
-      "name": "刘禹锡",
-      "meta": "772-842 · 诗豪 · 中唐",
-      "era": "唐",
-      "cardMeta": "772-842·中唐",
-      "person": "刘禹锡",
-      "collectionName": "刘宾客文集",
-      "src": "books/liuyuxi.json"
+      "era": "五代两宋",
+      "mainGenre": "文",
+      "genres": [
+        "文",
+        "词"
+      ],
+      "cardMeta": "989-1052·北宋",
+      "src": "books/fanzhongyan.json",
+      "forms": [],
+      "formsByGenre": {
+        "词": [
+          "中调"
+        ]
+      },
+      "sortYear": 989
     },
     {
       "id": "yanshu",
       "icon": "🍷",
       "name": "晏殊",
       "meta": "991-1055 · 太平宰相 · 北宋",
-      "era": "五代两宋",
-      "cardMeta": "991-1055·北宋",
       "person": "晏殊",
       "collectionName": "珠玉词",
-      "src": "books/yanshu.json"
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "991-1055·北宋",
+      "src": "books/yanshu.json",
+      "forms": [
+        "小令",
+        "中调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令",
+          "中调"
+        ]
+      },
+      "sortYear": 991,
+      "portrait": "yanshu.jpg"
+    },
+    {
+      "id": "ouyangxiu",
+      "icon": "🍷",
+      "name": "欧阳修",
+      "meta": "1007-1072 · 醉翁 · 北宋文坛盟主",
+      "portrait": "ouyangxiu.jpg",
+      "person": "欧阳修",
+      "collectionName": "欧阳文忠公集",
+      "era": "五代两宋",
+      "mainGenre": "文",
+      "genres": [
+        "文",
+        "词"
+      ],
+      "cardMeta": "1007-1072·北宋",
+      "src": "books/ouyangxiu.json",
+      "forms": [],
+      "formsByGenre": {
+        "词": [
+          "小令"
+        ]
+      },
+      "sortYear": 1007
+    },
+    {
+      "id": "zenggong",
+      "icon": "🌾",
+      "name": "曾巩",
+      "meta": "1019-1083 · 南丰先生 · 唐宋八大家",
+      "portrait": "zenggong.jpg",
+      "person": "曾巩",
+      "collectionName": "元丰类稿",
+      "era": "五代两宋",
+      "mainGenre": "文",
+      "genres": [
+        "文",
+        "诗"
+      ],
+      "cardMeta": "1019-1083·北宋",
+      "src": "books/zenggong.json",
+      "forms": [],
+      "formsByGenre": {},
+      "sortYear": 1019
+    },
+    {
+      "id": "wanganshi",
+      "icon": "⚖️",
+      "name": "王安石",
+      "meta": "1021-1086 · 半山 · 熙宁变法",
+      "portrait": "wanganshi.jpg",
+      "person": "王安石",
+      "collectionName": "临川先生文集",
+      "era": "五代两宋",
+      "mainGenre": "文",
+      "genres": [
+        "文",
+        "诗"
+      ],
+      "cardMeta": "1021-1086·北宋",
+      "src": "books/wanganshi.json",
+      "forms": [],
+      "formsByGenre": {},
+      "sortYear": 1021
+    },
+    {
+      "id": "sushi",
+      "icon": "🍊",
+      "name": "苏轼",
+      "meta": "1037-1101 · 东坡居士 · 北宋",
+      "portrait": "sushi.jpg",
+      "person": "苏轼",
+      "collectionName": "东坡乐府",
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1037-1101·北宋",
+      "src": "books/sushi.json",
+      "forms": [
+        "中调",
+        "长调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "中调",
+          "长调"
+        ]
+      },
+      "sortYear": 1037
     },
     {
       "id": "qinguan",
       "icon": "🌉",
       "name": "秦观",
       "meta": "1049-1100 · 婉约正宗 · 北宋",
-      "era": "五代两宋",
-      "cardMeta": "1049-1100·北宋",
       "person": "秦观",
       "collectionName": "淮海居士长短句",
-      "src": "books/qinguan.json"
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1049-1100·北宋",
+      "src": "books/qinguan.json",
+      "forms": [
+        "小令"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令"
+        ]
+      },
+      "sortYear": 1049,
+      "portrait": "qinguan.jpg"
+    },
+    {
+      "id": "hezhu",
+      "icon": "☔",
+      "name": "贺铸",
+      "meta": "1052-1125 · 庆湖遗老 · 贺梅子",
+      "portrait": "hezhu.jpg",
+      "person": "贺铸",
+      "collectionName": "东山词",
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1052-1125·北宋",
+      "src": "books/hezhu.json",
+      "forms": [
+        "小令",
+        "中调",
+        "长调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令",
+          "中调",
+          "长调"
+        ]
+      },
+      "sortYear": 1052
+    },
+    {
+      "id": "zhoubangyan",
+      "icon": "🎼",
+      "name": "周邦彦",
+      "meta": "1056-1121 · 清真居士 · 词家之冠",
+      "portrait": "zhoubangyan.jpg",
+      "person": "周邦彦",
+      "collectionName": "清真集",
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1056-1121·北宋",
+      "src": "books/zhoubangyan.json",
+      "forms": [
+        "小令",
+        "中调",
+        "长调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令",
+          "中调",
+          "长调"
+        ]
+      },
+      "sortYear": 1056
+    },
+    {
+      "id": "liqingzhao",
+      "icon": "🍂",
+      "name": "李清照",
+      "meta": "1084-约1155 · 易安居士 · 宋代第一女词人",
+      "portrait": "liqingzhao.jpg",
+      "person": "李清照",
+      "collectionName": "漱玉词",
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词",
+        "诗"
+      ],
+      "cardMeta": "1084-约1155·两宋",
+      "src": "books/liqingzhao.json",
+      "forms": [
+        "小令",
+        "中调",
+        "长调"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ],
+        "词": [
+          "小令",
+          "中调",
+          "长调"
+        ]
+      },
+      "sortYear": 1084
+    },
+    {
+      "id": "luyou",
+      "icon": "⚔️",
+      "name": "陆游",
+      "meta": "1125-1210 · 放翁 · 南宋爱国诗人",
+      "portrait": "luyou.jpg",
+      "person": "陆游",
+      "collectionName": "剑南诗稿",
+      "era": "五代两宋",
+      "mainGenre": "诗",
+      "genres": [
+        "诗",
+        "词"
+      ],
+      "cardMeta": "1125-1210·南宋",
+      "src": "books/luyou.json",
+      "forms": [
+        "近体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "近体"
+        ],
+        "词": [
+          "中调"
+        ]
+      },
+      "sortYear": 1125
+    },
+    {
+      "id": "zhangxiaoxiang",
+      "icon": "🌊",
+      "name": "张孝祥",
+      "meta": "1132-1170 · 于湖居士 · 南渡双璧",
+      "portrait": "zhangxiaoxiang.jpg",
+      "person": "张孝祥",
+      "collectionName": "于湖词",
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1132-1170·南宋",
+      "src": "books/zhangxiaoxiang.json",
+      "forms": [
+        "长调",
+        "小令"
+      ],
+      "formsByGenre": {
+        "词": [
+          "长调",
+          "小令"
+        ]
+      },
+      "sortYear": 1132
+    },
+    {
+      "id": "xinqiji",
+      "icon": "🏹",
+      "name": "辛弃疾",
+      "meta": "1140-1207 · 稼轩 · 南宋豪放派",
+      "portrait": "xinqiji.jpg",
+      "person": "辛弃疾",
+      "collectionName": "稼轩长短句",
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1140-1207·南宋豪放",
+      "src": "books/xinqiji.json",
+      "forms": [
+        "中调",
+        "长调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "中调",
+          "长调"
+        ]
+      },
+      "sortYear": 1140
     },
     {
       "id": "jiangkuai",
       "icon": "🎼",
       "name": "姜夔",
       "meta": "1155-1221 · 白石道人 · 南宋",
-      "era": "五代两宋",
-      "cardMeta": "1155-1221·南宋",
       "person": "姜夔",
       "collectionName": "白石道人歌曲",
-      "src": "books/jiangkuai.json"
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1155-1221·南宋",
+      "src": "books/jiangkuai.json",
+      "forms": [
+        "小令",
+        "长调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令",
+          "长调"
+        ]
+      },
+      "sortYear": 1155,
+      "portrait": "jiangkuai.jpg"
+    },
+    {
+      "id": "song300",
+      "icon": "🎐",
+      "name": "宋词三百首",
+      "meta": "清朱孝臧编 · 1924 · 300首",
+      "era": "五代两宋",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "清编·宋词选本",
+      "src": "books/song300.json",
+      "forms": [
+        "小令",
+        "中调",
+        "长调"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令",
+          "中调",
+          "长调"
+        ]
+      },
+      "sortYear": 1924,
+      "cardType": "collection",
+      "portrait": "song300.jpg"
+    },
+    {
+      "id": "baipu",
+      "icon": "🌧",
+      "name": "白朴",
+      "meta": "1226-约1306 · 太素 · 兰谷 · 元曲四大家",
+      "portrait": "baipu.jpg",
+      "person": "白朴",
+      "collectionName": "天籁集",
+      "era": "元",
+      "mainGenre": "曲",
+      "genres": [
+        "曲"
+      ],
+      "cardMeta": "1226-1306·元",
+      "src": "books/baipu.json",
+      "forms": [
+        "小令",
+        "套数"
+      ],
+      "formsByGenre": {
+        "曲": [
+          "小令",
+          "套数"
+        ]
+      },
+      "sortYear": 1226
+    },
+    {
+      "id": "guanhanqing",
+      "icon": "🎭",
+      "name": "关汉卿",
+      "meta": "约1230-约1300 · 已斋叟 · 元曲四大家之首",
+      "portrait": "guanhanqing.jpg",
+      "person": "关汉卿",
+      "collectionName": "关汉卿集",
+      "era": "元",
+      "mainGenre": "曲",
+      "genres": [
+        "曲"
+      ],
+      "cardMeta": "约1230-1300·元",
+      "src": "books/guanhanqing.json",
+      "forms": [
+        "小令",
+        "套数"
+      ],
+      "formsByGenre": {
+        "曲": [
+          "小令",
+          "套数"
+        ]
+      },
+      "sortYear": 1230
+    },
+    {
+      "id": "mazhiyuan",
+      "icon": "🍂",
+      "name": "马致远",
+      "meta": "约1250-约1321 · 东篱 · 曲状元",
+      "portrait": "mazhiyuan.jpg",
+      "person": "马致远",
+      "collectionName": "东篱乐府",
+      "era": "元",
+      "mainGenre": "曲",
+      "genres": [
+        "曲"
+      ],
+      "cardMeta": "约1250-1321·元",
+      "src": "books/mazhiyuan.json",
+      "forms": [
+        "小令",
+        "套数"
+      ],
+      "formsByGenre": {
+        "曲": [
+          "小令",
+          "套数"
+        ]
+      },
+      "sortYear": 1250
+    },
+    {
+      "id": "zhangkejiu",
+      "icon": "🍵",
+      "name": "张可久",
+      "meta": "约1270-约1350 · 小山 · 曲中李杜",
+      "portrait": "zhangkejiu.jpg",
+      "person": "张可久",
+      "collectionName": "小山乐府",
+      "era": "元",
+      "mainGenre": "曲",
+      "genres": [
+        "曲"
+      ],
+      "cardMeta": "约1270-1350·元",
+      "src": "books/zhangkejiu.json",
+      "forms": [
+        "小令",
+        "套数"
+      ],
+      "formsByGenre": {
+        "曲": [
+          "小令",
+          "套数"
+        ]
+      },
+      "sortYear": 1270
+    },
+    {
+      "id": "shinaian",
+      "icon": "🌊",
+      "name": "施耐庵",
+      "meta": "约1296-约1370 · 耐庵 · 元末明初",
+      "portrait": "shinaian.jpg",
+      "person": "施耐庵",
+      "collectionName": "水浒传",
+      "era": "明清",
+      "mainGenre": "小说",
+      "genres": [
+        "小说"
+      ],
+      "cardMeta": "约1296-约1370·元末明初",
+      "src": "books/shinaian.json",
+      "forms": [
+        "章回体"
+      ],
+      "formsByGenre": {
+        "小说": [
+          "章回体"
+        ]
+      },
+      "sortYear": 1296
+    },
+    {
+      "id": "luoguanzhong",
+      "icon": "🗺️",
+      "name": "罗贯中",
+      "meta": "约1330-约1400 · 贯中 · 湖海散人",
+      "portrait": "luoguanzhong.jpg",
+      "person": "罗贯中",
+      "collectionName": "三国演义",
+      "era": "明清",
+      "mainGenre": "小说",
+      "genres": [
+        "小说"
+      ],
+      "cardMeta": "约1330-约1400·元末明初",
+      "src": "books/luoguanzhong.json",
+      "forms": [
+        "章回体"
+      ],
+      "formsByGenre": {
+        "小说": [
+          "章回体"
+        ]
+      },
+      "sortYear": 1330
+    },
+    {
+      "id": "nalanxingde",
+      "icon": "🌙",
+      "name": "纳兰性德",
+      "meta": "1655-1685 · 饮水词人 · 清",
+      "portrait": "nalanxingde.jpg",
+      "person": "纳兰性德",
+      "collectionName": "饮水词",
+      "era": "明清",
+      "mainGenre": "词",
+      "genres": [
+        "词"
+      ],
+      "cardMeta": "1655-1685·清",
+      "src": "books/nalanxingde.json",
+      "forms": [
+        "小令"
+      ],
+      "formsByGenre": {
+        "词": [
+          "小令"
+        ]
+      },
+      "sortYear": 1655
+    },
+    {
+      "id": "caoxueqin",
+      "icon": "📖",
+      "name": "曹雪芹",
+      "meta": "约1715-约1763 · 雪芹 · 清",
+      "portrait": "caoxueqin.jpg",
+      "person": "曹雪芹",
+      "collectionName": "红楼梦",
+      "era": "明清",
+      "mainGenre": "小说",
+      "genres": [
+        "小说",
+        "诗"
+      ],
+      "cardMeta": "约1715-约1763·清",
+      "src": "books/caoxueqin.json",
+      "forms": [
+        "章回体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体"
+        ],
+        "小说": [
+          "章回体"
+        ]
+      },
+      "sortYear": 1715
     }
   ],
   "cases": [
@@ -2180,6 +3248,492 @@
         ]
       },
       "create": "结合线索，说说为什么一个世俗意义上的「失败者」，反而写出了中国最伟大的小说。"
+    },
+    {
+      "title": "诗坛问典 · 司马相如",
+      "quest": "司马相如靠一篇赋得汉武帝赏识，又靠一曲琴娶了临邛富家女卓文君。后世把他写成风流才子的典范，可这场相遇的每一步都像是安排好的。才子的名声里，有多少是真才，有多少是经营？",
+      "clues": [
+        {
+          "label": "线索一 · 临邛设局",
+          "text": "《史记·司马相如列传》记：相如客居临邛，家贫无业，临邛令王吉对他极恭敬，日日往还。卓王孙设宴请客，王吉在席上请相如鼓琴，相如推辞一番才弹；卓文君「窃从户窥之，心悦而好之」。当夜文君私奔相如，两人回成都，「家徒四壁立」。"
+        },
+        {
+          "label": "线索二 · 当垆卖酒",
+          "text": "卓王孙大怒，不肯分给女儿一钱。文君与相如又回临邛开酒舍，「令文君当垆，相如身自着犊鼻裈，与保庸杂作，涤器于市中」。卓王孙觉得丢脸，闭门不出，后来才分给文君僮仆百人、钱百万。"
+        },
+        {
+          "label": "线索三 · 献赋得官",
+          "text": "武帝读《子虚赋》，叹「朕独不得与此人同时哉」；狗监杨得意说这是同乡司马相如所作，相如因此被召见，又奏《上林赋》，任为郎。晚年因病免官，居茂陵。"
+        }
+      ],
+      "open": {
+        "question": "「琴挑文君」是一场爱情，还是才子与地方豪族之间一次精心安排的相遇？",
+        "viewpoints": [
+          "《史记》写得明白：县令先造势，豪族设宴，琴是席上安排好的节目——这不是偶遇。",
+          "但夜奔是卓文君自己决定的，此后两人同过苦日子，不能全说是算计。"
+        ]
+      },
+      "create": "如果你是卓王孙，看见女儿和一个「家徒四壁」的文人私奔，你会怎么想？这场婚姻里，谁最没有选择权？",
+      "era": "汉魏"
+    },
+    {
+      "title": "诗坛问典 · 扬雄",
+      "quest": "他年轻时靠《甘泉》《羽猎》这些大赋成名，晚年却在《法言》里说「童子雕虫篆刻，壮夫不为」。同一个人，为什么亲手否定自己最拿手的本事？",
+      "clues": [
+        {
+          "label": "线索一 · 四赋献上",
+          "text": "成帝时，扬雄随驾郊祀甘泉、汾阴，又随校猎长杨，先后奏《甘泉赋》《河东赋》《羽猎赋》《长杨赋》，以铺陈壮丽名动一时，是汉大赋的代表作者。"
+        },
+        {
+          "label": "线索二 · 晚年转向",
+          "text": "王莽时他校书天禄阁，转而著《太玄》《法言》。《法言·吾子》记他自述少年好赋，随即说「童子雕虫篆刻」，过了一会儿又补一句「壮夫不为也」。"
+        },
+        {
+          "label": "线索三 · 一条判词",
+          "text": "同篇又说「诗人之赋丽以则，辞人之赋丽以淫」——他并没有把赋全盘否定，而是给赋分了两等：华美而有法度的，与华美而泛滥的。"
+        }
+      ],
+      "open": {
+        "question": "他的自我否定，是真心悔悟，还是一次抬高自己的姿态？",
+        "viewpoints": [
+          "晚年转向经学是真诚的：汉赋「劝百讽一」，他自己最清楚劝不住。",
+          "一个以赋成名的人否定赋，本身就像表演——否定旧我，是为了让新我显得更高。"
+        ]
+      },
+      "create": "如果你写了十年的东西，突然公开说它「不值得」，你会怎么解释？",
+      "era": "汉魏"
+    },
+    {
+      "title": "诗坛问典 · 班固",
+      "quest": "他写《汉书》，把西汉二百三十年装进一部书；又写《两都赋》，替东汉朝廷论证洛阳比长安更适合做都城。史家的笔和赋家的笔，会不会互相打架？",
+      "clues": [
+        {
+          "label": "线索一 · 续父之书",
+          "text": "班固之父班彪作《史记后传》未成而卒，班固续撰，被人告发「私改国史」，下狱。其弟班超上书辩白，明帝读到书稿后反而赏识他，任为兰台令史，命其续成前书。"
+        },
+        {
+          "label": "线索二 · 两都之争",
+          "text": "东汉定都洛阳，关中士人仍念念长安。班固作《西都赋》《东都赋》，设「西都宾」与「东都主人」相互辩难，结论是洛阳的礼制胜于长安的奢华。"
+        },
+        {
+          "label": "线索三 · 死于狱中",
+          "text": "班固曾随大将军窦宪出征匈奴，作《燕然山铭》刻石纪功（该摩崖至 1990 年代在蒙古国杭爱山被发现）。后窦宪被诛，班固受牵连下狱，死于狱中，年六十一；《汉书》八表及《天文志》未竟，由其妹班昭续成。"
+        }
+      ],
+      "open": {
+        "question": "史家写赋，是在论证，还是在替朝廷说话？",
+        "viewpoints": [
+          "《两都赋》本质是一篇政治论文：用赋的排场论证定都的正当性。",
+          "可他写西都繁华时笔力最盛，读者记住的恰恰是被否定的那一边。"
+        ]
+      },
+      "create": "同样是写一座城市，为什么「赞美」有时比「批评」更难写？",
+      "era": "汉魏"
+    },
+    {
+      "title": "诗坛问典 · 张衡",
+      "quest": "他用十年写《二京赋》讽谏奢侈，又造出浑天仪与候风地动仪。到晚年，一篇只有二百多字的《归田赋》，却成了汉赋转向「抒情小赋」的开端。为什么越到晚年，他写得越短？",
+      "clues": [
+        {
+          "label": "线索一 · 十年一赋",
+          "text": "《后汉书·张衡传》记：「时天下承平日久，自王侯以下，莫不逾侈。衡乃拟班固《两都》，作《二京赋》，因以讽谏。精思傅会，十年乃成。」"
+        },
+        {
+          "label": "线索二 · 造器验震",
+          "text": "阳嘉元年（132）造候风地动仪，以精铜铸成，形似酒尊，内设都柱、外列八龙。「尝一龙机发而地不觉动，京师学者咸怪其无征；后数日驿至，果地震陇西」，众乃服。"
+        },
+        {
+          "label": "线索三 · 归田二百字",
+          "text": "他晚年出为河间相，后征拜尚书，作《归田赋》。全文二百余字，从「游都邑以永久，无明略以佐时」写到「苟纵心于物外，安知荣辱之所如」。"
+        }
+      ],
+      "open": {
+        "question": "从十年的大赋到二百字的小赋，是才华衰退，还是文体自觉？",
+        "viewpoints": [
+          "大赋是写给朝廷看的，小赋是写给自己看的——场合变了，篇幅自然变。",
+          "也可能是他看清了：铺得再满，皇帝也未必听得进劝。"
+        ]
+      },
+      "create": "同一件事，用一万字和两百字说，效果差在哪里？",
+      "era": "汉魏"
+    },
+    {
+      "title": "诗坛问典 · 张若虚",
+      "quest": "《春江花月夜》被闻一多称为「诗中的诗，顶峰上的顶峰」，可张若虚存诗只有两首。一首诗撑起一个人——这在文学史上到底意味着什么？",
+      "clues": [
+        {
+          "label": "线索一 · 存诗二首",
+          "text": "《全唐诗》仅录其诗二首：《春江花月夜》与《代答闺梦还》。生平材料极少，只知曾任兖州兵曹，与贺知章、张旭、包融并称「吴中四士」。"
+        },
+        {
+          "label": "线索二 · 孤篇的来历",
+          "text": "此诗在唐代选本中并不显眼，明代《唐诗归》《古诗镜》等开始推重；清末王闿运称它「孤篇横绝，竟为大家」，闻一多的评价在 20 世纪又把它推到顶点。"
+        },
+        {
+          "label": "线索三 · 三十六句的结构",
+          "text": "全诗三十六句，四句一换韵，从月出写到月落；中间插入「江畔何人初见月？江月何年初照人」，把游子思妇的离愁推成宇宙之问。"
+        }
+      ],
+      "open": {
+        "question": "「孤篇压全唐」是文学评价，还是后世选本造出来的神话？",
+        "viewpoints": [
+          "一首诗达到的完成度，确实可以抵很多首平庸之作。",
+          "它的地位很大程度是明清到民国的接受史推上去的，唐人自己并不这么看。"
+        ]
+      },
+      "create": "如果一位诗人一生只留一首诗，你希望别人记住哪一句？",
+      "era": "唐"
+    },
+    {
+      "title": "诗坛问典 · 王昌龄",
+      "quest": "他被称为「七绝圣手」，写「不破楼兰终不还」「一片冰心在玉壶」，一生却屡遭贬谪，最后死在乱军手里。盛唐最会写豪情的诗人，为什么自身处境那么糟？",
+      "clues": [
+        {
+          "label": "线索一 · 两科皆中",
+          "text": "开元十五年（727）进士及第，授秘书省校书郎；后又登博学宏词科，调汜水尉。唐人进士之外再中制科，仕途本该顺，他却从此开始被贬。"
+        },
+        {
+          "label": "线索二 · 一贬再贬",
+          "text": "先因事贬岭南，后又贬为龙标尉（今湖南黔阳），李白作《闻王昌龄左迁龙标遥有此寄》相送。安史之乱中还乡，为亳州刺史闾丘晓所杀。"
+        },
+        {
+          "label": "线索三 · 七绝的分量",
+          "text": "今存诗一百八十余首，其中七绝七十余首，占近四成，是唐人七绝存作最多的诗人之一；边塞、闺怨、送别三类都留下了名篇。"
+        }
+      ],
+      "open": {
+        "question": "写豪情的人，往往自己过得并不豪——这是不是一种补偿？",
+        "viewpoints": [
+          "边塞诗的豪壮，多取自传闻与想象，未必都是亲历。",
+          "但「不破楼兰终不还」更像一种自我要求：越不得志，越要写得硬。"
+        ]
+      },
+      "create": "一个写「必胜」的人，心里可能在怕什么？",
+      "era": "唐"
+    },
+    {
+      "title": "诗坛问典 · 高适",
+      "quest": "他五十岁前落魄，曾靠乞讨度日，与李白、杜甫同游梁宋；五十岁后一路做到节度使、封渤海县侯。《旧唐书》说「有唐以来，诗人之达者，唯适而已」。三个人同游，为什么只有他走到了这一步？",
+      "clues": [
+        {
+          "label": "线索一 · 早年落魄",
+          "text": "《旧唐书》记其「少濩落，不事生业，家贫，客于梁宋，以求丐取给」。开元年间赴长安求仕不遇，北上蓟门，想从军幕找出路。"
+        },
+        {
+          "label": "线索二 · 潼关之后",
+          "text": "天宝十四载安史之乱起，高适以监察御史佐哥舒翰守潼关。潼关失守后他奔赴行在，向玄宗陈说败亡之势，得赏识，迁侍御史。"
+        },
+        {
+          "label": "线索三 · 封侯",
+          "text": "至德以后历任淮南、剑南节度使，封渤海县侯。《旧唐书》因此说「有唐以来，诗人之达者，唯适而已」。"
+        }
+      ],
+      "open": {
+        "question": "「诗人之达者，唯适而已」——是运气好，还是他本来就是个政治人物？",
+        "viewpoints": [
+          "他抓住了安史之乱这次机会，同游的两个人没抓住。",
+          "他的诗里本来就有边略与吏才：写《燕歌行》的人和守潼关的是同一个人。"
+        ]
+      },
+      "create": "同游梁宋的三个人，后来走了完全不同的路。你觉得差别在哪？",
+      "era": "唐"
+    },
+    {
+      "title": "诗坛问典 · 韩愈",
+      "quest": "他写《马说》骂「食马者不知其能千里」，写《师说》骂士大夫耻于从师；因谏迎佛骨被贬潮州，到潮州却又上表谢恩、请求内迁。「硬骨头」和「求官」，怎么会是同一个人？",
+      "clues": [
+        {
+          "label": "线索一 · 谏迎佛骨",
+          "text": "元和十四年（819），宪宗迎凤翔法门寺佛骨入宫供奉，韩愈上《论佛骨表》，斥佛骨为「枯朽之骨，凶秽之余」。宪宗大怒，欲处死，经裴度、崔群等力救，贬为潮州刺史。"
+        },
+        {
+          "label": "线索二 · 潮州谢表",
+          "text": "到任后他上《潮州刺史谢上表》，一面谢恩，一面陈自己在「蛮夷之地、与魑魅为群」，希望得到哀怜召还。宪宗读后有意内移，因皇甫镈阻挠未成。"
+        },
+        {
+          "label": "线索三 · 两篇骂文",
+          "text": "《马说》以千里马不遇伯乐喻贤才不遇，《师说》以「道之所存，师之所存」反抗门第学风。两篇都不是私怨，是公开的批评。"
+        }
+      ],
+      "open": {
+        "question": "写硬文章的人，为什么也会写软表？",
+        "viewpoints": [
+          "求内迁是人之常情，不必把他神化；敢谏已经是他最大的勇气。",
+          "谢上表是官场程序，不写就永远回不去——写软话不等于放弃立场。"
+        ]
+      },
+      "create": "如果一个人公开骂过某件事，后来又对它低头，你会怎么评价？",
+      "era": "唐"
+    },
+    {
+      "title": "诗坛问典 · 温庭筠",
+      "quest": "他被称「花间鼻祖」，词写得极精致；人却相貌丑陋、恃才放浪，一辈子没考上进士，还因替人代笔惹出是非。才气与前途，在他身上为什么成了反比？",
+      "clues": [
+        {
+          "label": "线索一 · 屡试不第",
+          "text": "《旧唐书》记他「士行尘杂，不修边幅」，与公卿子弟狎游；屡试进士不中，晚年才任方城尉、国子助教。"
+        },
+        {
+          "label": "线索二 · 代笔风波",
+          "text": "相传宰相令狐绹曾让他代作《菩萨蛮》进呈皇帝，嘱其勿泄；温庭筠却把此事说出去，令狐绹从此疏远他。此说出自笔记，未必尽实。"
+        },
+        {
+          "label": "线索三 · 考场恩怨",
+          "text": "他曾因「搅扰场屋」被贬；旧说他在考场替人作文、又苛评考生，「持法严格，为时所怨」是较稳妥的记述。"
+        }
+      ],
+      "open": {
+        "question": "花间词那么精致，写它的人为什么活得那么不精致？",
+        "viewpoints": [
+          "词是宴席上的手艺，他的放浪恰恰是取材现场。",
+          "也可能正因为他进不了官场，才把力气全用在词上。"
+        ]
+      },
+      "create": "一个人才华横溢却总被排斥，你会建议他改，还是不改？",
+      "era": "五代两宋"
+    },
+    {
+      "title": "诗坛问典 · 周邦彦",
+      "quest": "他被推为北宋词的「集大成者」，格律精严到被后人当成词谱范本；笔记里他又是出入教坊、与名妓往还的风流人物。清真词的分寸，究竟从哪里来？",
+      "clues": [
+        {
+          "label": "线索一 · 提举大晟府",
+          "text": "徽宗时设大晟府整理宫廷音乐，周邦彦曾任大晟府提举，制撰乐章、审定古调，是宋代少见的「官方词乐专家」。"
+        },
+        {
+          "label": "线索二 · 格律之功",
+          "text": "他精于四声、长于铺叙，长调章法回环；南宋词家以「清真」为宗，清代词学更把他推为「词中老杜」。"
+        },
+        {
+          "label": "线索三 · 笔记传闻",
+          "text": "宋人笔记有他与名妓李师师往还、因词得罪徽宗而被贬的记载。此类轶事多见于笔记小说，可靠性有限，不宜当史实。"
+        }
+      ],
+      "open": {
+        "question": "一个音乐官僚的词，为什么会成为后世文人的最高范本？",
+        "viewpoints": [
+          "因为他把「怎么唱」和「怎么写」都做到了极致——技术本身就是标准。",
+          "也因为南宋以后词乐失传，后人只能靠他的文本反推格律。"
+        ]
+      },
+      "create": "技术极致的作品常常被说成「没有感情」。你同意吗？",
+      "era": "五代两宋"
+    },
+    {
+      "title": "诗坛问典 · 晏殊",
+      "quest": "他十四岁以神童入试，后来做到宰相，一生大体顺遂；词里却尽是「无可奈何花落去」「不如怜取眼前人」。富贵人写闲愁，是真愁还是消遣？",
+      "clues": [
+        {
+          "label": "线索一 · 神童入仕",
+          "text": "景德二年（1005），十四岁的晏殊以神童被荐，与进士同试，赐同进士出身；仁宗朝官至同中书门下平章事兼枢密使，是北宋少有的「太平宰相」。"
+        },
+        {
+          "label": "线索二 · 好贤爱士",
+          "text": "他喜宾客、宴饮不断，范仲淹、欧阳修等人都曾受其提携（欧阳修与他的关系后来并不融洽）。词集名《珠玉词》。"
+        },
+        {
+          "label": "线索三 · 闲愁的写法",
+          "text": "《浣溪沙》「一曲新词酒一杯」写宴饮之乐，收在「无可奈何花落去」；《珠玉词》里大量惜春、伤别之作，题材与他的顺遂生活并不完全对应。"
+        }
+      ],
+      "open": {
+        "question": "太平宰相的愁，能不能算真愁？",
+        "viewpoints": [
+          "愁不必来自苦难：他对时间的敏感是真的，「花落去」就是证据。",
+          "富贵人的闲愁，本质是散场后的空虚，深度有限。"
+        ]
+      },
+      "create": "如果生活没有大挫折，一个人还能写出动人的作品吗？",
+      "era": "五代两宋"
+    },
+    {
+      "title": "诗坛问典 · 秦观",
+      "quest": "苏轼一见他的文章就称其有「屈宋之才」，他成了「苏门四学士」之一；党争一起，他一路被贬到郴州、雷州，最后死在藤州。婉约词里的那种「软」，是不是被贬出来的？",
+      "clues": [
+        {
+          "label": "线索一 · 苏门弟子",
+          "text": "元丰年间以诗文受苏轼赏识，与黄庭坚、晁补之、张耒并称「苏门四学士」；元祐年间任太学博士、秘书省正字。"
+        },
+        {
+          "label": "线索二 · 一贬再贬",
+          "text": "绍圣元年（1094）新党执政，苏轼及门人相继遭贬。秦观先贬处州，再贬郴州，又徙横州、雷州；徽宗即位后放还，途中卒于藤州，年五十二。"
+        },
+        {
+          "label": "线索三 · 词的调子",
+          "text": "代表作《鹊桥仙》《满庭芳》《踏莎行·郴州旅舍》，多写离别与身世。相传苏轼极赏《踏莎行》末二句「可堪孤馆闭春寒，杜鹃声里斜阳暮」。"
+        }
+      ],
+      "open": {
+        "question": "婉约是性格，还是处境？",
+        "viewpoints": [
+          "他的软是天生敏感：早期写春景也软。",
+          "后期的凄厉明显是被贬逼出来的——同一个人不会一直是同一个调子。"
+        ]
+      },
+      "create": "一个人被连续打击之后，作品通常会变硬还是变软？",
+      "era": "五代两宋"
+    },
+    {
+      "title": "诗坛问典 · 关汉卿",
+      "quest": "他被推为「元曲四大家之首」，一生不仕，混迹勾栏瓦舍，能「躬践排场，面傅粉墨」。他把一个被冤杀的寡妇写成主角，让天地在刑场上被当场质问。这样一个人，是文人还是艺人？",
+      "clues": [
+        {
+          "label": "线索一 · 身份两说",
+          "text": "元人笔记称其官「太医院尹」，《录鬼簿》又记他为「太医院户」，两说并存；多数研究者认为他入元不仕，长期在书会与勾栏之间。"
+        },
+        {
+          "label": "线索二 · 书会中人",
+          "text": "元初大都有「玉京书会」，他与杨显之、梁进之等剧家往还，为伶人写本、参与演出。钟嗣成称他「驱梨园领袖，总编修师首，捻杂剧班头」。"
+        },
+        {
+          "label": "线索三 · 存作与题材",
+          "text": "今知所作杂剧六十余种，存十八种；《窦娥冤》《救风尘》《望江亭》《单刀会》等，题材从公案、爱情到历史，几乎无所不包。"
+        }
+      ],
+      "open": {
+        "question": "文人和艺人，哪一个身份更接近他？",
+        "viewpoints": [
+          "他的本子是给台上唱的，不是给案头读的——艺人身份更实。",
+          "但《窦娥冤》里对天地的质问，只有读过书的人才写得出来。"
+        ]
+      },
+      "create": "如果一部戏只为台下叫好而写，它还能留下来吗？",
+      "era": "元"
+    },
+    {
+      "title": "诗坛问典 · 马致远",
+      "quest": "他被称为「曲状元」，一首《天净沙·秋思》只有二十八字，却被后人推为「秋思之祖」；可他一生仕途不显，晚年退隐。为什么元代最好的散曲，多出自不得志的人？",
+      "clues": [
+        {
+          "label": "线索一 · 生平",
+          "text": "大都（今北京）人，早年热衷功名，曾任江浙行省务官一类小职；晚年退隐，寄情山水，具体生卒与宦历皆无确考。"
+        },
+        {
+          "label": "线索二 · 杂剧",
+          "text": "今知作杂剧十五种，存《汉宫秋》《青衫泪》《荐福碑》等；《汉宫秋》写王昭君出塞，是元杂剧名作，把史实改成了汉元帝的离别戏。"
+        },
+        {
+          "label": "线索三 · 秋思",
+          "text": "小令《天净沙·秋思》「枯藤老树昏鸦，小桥流水人家，古道西风瘦马。夕阳西下，断肠人在天涯」，二十八字，被后人推为「秋思之祖」。"
+        }
+      ],
+      "open": {
+        "question": "元曲的繁荣，是因为文人被堵住了仕途吗？",
+        "viewpoints": [
+          "科举久停，文人只能进书会写曲，这是制度性的推力。",
+          "但关汉卿、马致远本来就有这方面的才，不能全归给制度。"
+        ]
+      },
+      "create": "如果一条路被堵死，人会把力气放到哪里？",
+      "era": "元"
+    },
+    {
+      "title": "诗坛问典 · 白朴",
+      "quest": "他七岁那年遇上汴京城破，与母亲失散，被元好问携之北渡；长大后终身不仕元朝，却写出《梧桐雨》——一部写唐明皇失去杨贵妃的戏。亡国的记忆，怎么会变成别人的故事？",
+      "clues": [
+        {
+          "label": "线索一 · 幼遭丧乱",
+          "text": "1232 年蒙古军围汴京，城中大乱，白朴与母亲失散，元好问携其北渡，视如己出；元好问赠诗有「元白通家旧，诸郎独汝贤」之句。"
+        },
+        {
+          "label": "线索二 · 终身不仕",
+          "text": "中统初，朝臣屡荐其才，白朴皆辞不就；晚年移家金陵（今南京），放情山水，以诗酒自娱。"
+        },
+        {
+          "label": "线索三 · 梧桐雨",
+          "text": "杂剧《唐明皇秋夜梧桐雨》写马嵬之后明皇退居西宫，夜雨打梧桐、忆起旧事；王国维《宋元戏曲考》推为「元曲冠冕」，评价极高。"
+        }
+      ],
+      "open": {
+        "question": "写别人的亡国，是不是在写自己的亡国？",
+        "viewpoints": [
+          "《梧桐雨》第四折的雨声，写的是失去之后再无可能的那种空。",
+          "也可能只是题材选择：唐明皇故事在元代极其流行。"
+        ]
+      },
+      "create": "一个人亲身经历的大事，会怎样悄悄进入他的作品？",
+      "era": "元"
+    },
+    {
+      "title": "诗坛问典 · 张可久",
+      "quest": "他是元代散曲存作最多的人，一生只做路吏、典史这类小官，七十岁上下还在为「两字功名」奔波，最后隐居杭州。写「山中何事？松花酿酒，春水煎茶」的人，真的放下了吗？",
+      "clues": [
+        {
+          "label": "线索一 · 存作最多",
+          "text": "据隋树森《全元散曲》，存小令八百五十余首、套数九套，为元散曲作家之冠；元散曲今存总数约三千八百首，他一人占了近四分之一。"
+        },
+        {
+          "label": "线索二 · 小吏一生",
+          "text": "长期在江浙一带做路吏、桐庐典史一类佐杂官，辗转杭州、桐庐、金陵之间，一生未得显达。"
+        },
+        {
+          "label": "线索三 · 两种口气",
+          "text": "《人月圆·山中书事》写归隐之乐：「山中何事？松花酿酒，春水煎茶」；《普天乐·秋怀》却写「两字功名频看镜，不饶人白发星星」。"
+        }
+      ],
+      "open": {
+        "question": "「放下」是真心，还是写给自己看的安慰？",
+        "viewpoints": [
+          "两首词摆在一起就矛盾：一边煮茶，一边照镜数白发。",
+          "矛盾恰恰是真实：隐居是选择，不甘是余温。"
+        ]
+      },
+      "create": "你有没有一边说「算了」，一边还在算？",
+      "era": "元"
+    },
+    {
+      "title": "诗坛问典 · 罗贯中",
+      "quest": "他把史书改成了小说，让桃园结义、草船借箭比史实更有名。可《三国演义》里最动人的段落，多半是虚构的。虚构凭什么比事实更有说服力？",
+      "clues": [
+        {
+          "label": "线索一 · 七实三虚",
+          "text": "小说以陈寿《三国志》及裴松之注为骨架，但桃园结义、草船借箭、空城计、骂死王朗等均为小说增饰，史书无此事。"
+        },
+        {
+          "label": "线索二 · 版本",
+          "text": "现存最早刊本为嘉靖壬午（1522）本，题「后学罗本贯中编次」，二十四卷二百四十则；清初毛宗岗父子评改后，才成今天通行的百二十回本。"
+        },
+        {
+          "label": "线索三 · 卷首词",
+          "text": "通行本卷首《临江仙》「滚滚长江东逝水」是杨慎《廿一史弹词》中的词，由毛宗岗置于书首，并非罗贯中原作。"
+        }
+      ],
+      "open": {
+        "question": "历史的「真」和故事的「真」，哪一个更重要？",
+        "viewpoints": [
+          "小说给的是因果与道德感，史书给的是材料——两者满足不同需求。",
+          "但把虚构当史实传下去，会让人慢慢失去分辨力。"
+        ]
+      },
+      "create": "挑一个你最熟的三国故事，查一查它在史书里原本是什么样子。",
+      "era": "明清"
+    },
+    {
+      "title": "诗坛问典 · 施耐庵",
+      "quest": "《水浒传》让一群「强盗」当主角：前半段写他们如何被逼上梁山，后半段写他们如何接受招安、走向死亡。这本书到底是在赞美造反，还是在警告造反？",
+      "clues": [
+        {
+          "label": "线索一 · 作者存疑",
+          "text": "一说施耐庵作，一说施耐庵、罗贯中合著；施耐庵的名字、籍贯（兴化、钱塘等说）、是否中过进士，皆无确考。"
+        },
+        {
+          "label": "线索二 · 版本三分",
+          "text": "百回本、百二十回本（增田虎、王庆故事）、七十回本（金圣叹删去招安以后，另加卢俊义噩梦作结）。今天读到的「水浒」，很大程度是金圣叹的腰斩本。"
+        },
+        {
+          "label": "线索三 · 结局",
+          "text": "接受招安后征辽、征方腊，一百单八将十去七八；宋江、卢俊义最终被毒死。书里引的谚语「太平本是将军定，不许将军见太平」，正好成了注脚。"
+        }
+      ],
+      "open": {
+        "question": "招安是出路，还是全书最狠的批判？",
+        "viewpoints": [
+          "写招安后的惨死，本身就是对「归顺」的否定。",
+          "但书里反复讲忠义，作者未必否定招安，只是如实写出代价。"
+        ]
+      },
+      "create": "如果一群人的结局注定失败，你还愿意写他们的前半段吗？",
+      "era": "明清"
     }
   ],
   "events": [

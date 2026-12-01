@@ -53,6 +53,11 @@ const initialSect = document.body.dataset.sect || (initialSectBtn && initialSect
 let currentSect = initialSect;
 let currentPage = "books";
 let currentEra = "all";
+// 体裁是主分类轴（诗/词/曲/赋/文/小说）。只在诗词鉴赏启用（卡片带 genres 字段），
+// 典籍长河六派没有这一排。
+let currentGenre = "all";
+// 二级分类：人物 / 作品集。默认看人物——主线是诗人本身，总集与选集另置一条。
+let currentShelf = "person";
 let bookData = {};
 // 各流派数据缓存：切回已看过的流派不再重发请求
 const SECT_CACHE = {};
@@ -60,7 +65,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v131";
+const DATA_VER = "v144";
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -179,6 +184,8 @@ async function loadSect(sect) {
   try {
   currentSect = sect;
   currentEra = "all";
+  currentGenre = "all";
+  currentShelf = "person";
   document.querySelectorAll(".sect-btn").forEach(b => b.classList.toggle("active", b.dataset.s === sect));
 
   // "全部"视图：加载五个流派的数据并合并。
@@ -346,7 +353,8 @@ async function ensureBookDetail(book) {
 /** 数据就绪后的统一渲染入口（缓存命中与首次加载共用，避免两处重复维护渲染顺序） */
 function renderSect() {
   activeCaseCat = null;
-  renderEraSwitch();   // 顶部朝代条：随当前流派的数据重建
+  renderEraSwitch();   // 顶部主分类条：诗词鉴赏按体裁、格物按类别、典籍长廊按流派
+  renderShelfSwitch(); // 二级条：人物 / 作品集（只在诗词鉴赏、且当前体裁下有总集时展开）
   renderBookFilter();
   renderBooks();
   renderCases();
@@ -367,9 +375,86 @@ const ERA_META = {
   "汉魏":     { years: "前206-580", sub: "n" },
   "唐":       { years: "618-907", sub: "n" },
   "五代两宋": { years: "907-1279", sub: "n" },
+  "元":       { years: "1271-1368", sub: "n" },
   "明清":     { years: "1368-1912", sub: "n" },
 };
 const ERAS = Object.keys(ERA_META);
+
+/** 体裁档：诗词鉴赏的主分类轴（与格物按类别、典籍长廊按流派同构）。
+ *  顺序固定；只给「有内容」的体裁出按钮——曲/赋还没有卡片，等散曲、汉赋
+ *  收进数据后自动出现，不用再改这份代码。 */
+const GENRE_ORDER = ["诗", "词", "曲", "赋", "文", "小说"];
+
+/** 体裁档的显示名：数据键仍是单字（诗/词/文/小说），按钮上给成该体裁的准确称谓。
+ *  「词」不写成「词曲」——曲是另一类体裁，混称等于把两个品类并成一个；
+ *  曲、赋将来入库时按「散曲」「辞赋」显示，键名与计数不受影响。 */
+const GENRE_LABEL = {
+  "诗": "诗歌",
+  "词": "曲子词",
+  "曲": "散曲",
+  "赋": "辞赋",
+  "文": "文章",
+  "小说": "小说",
+};
+
+/** 取一张卡的体裁集合：数据用 genres[]，单一体裁兼容旧的 genre 字符串。 */
+function bookGenres(b) {
+  if (!b) return [];
+  if (Array.isArray(b.genres)) return b.genres;
+  if (b.genre) return [b.genre];
+  return [];
+}
+
+/** 取一张卡的主类（唯一）：一级分档与所有计数都以它为准，绝不多算。
+ *  兼收的体裁只放在 genres[] 里作说明，不参与筛选 —— 否则《红楼梦》会被算进诗档。 */
+function bookMainGenre(b) {
+  if (!b) return "";
+  if (b.mainGenre) return b.mainGenre;
+  return bookGenres(b)[0] || "";
+}
+
+/** 这张卡是「人物」还是「作品集」。
+ *  诗人长廊的主线是人物：作者生平、诗风、名篇；总集、选集（诗经、乐府诗集、
+ *  唐诗三百首、宋词三百首这类没有单一作者的）另立一条，不与人物混排。
+ *  数据用 cardType: "collection" 显式标注，其余一律按人物。 */
+function isCollection(b) {
+  return !!b && b.cardType === "collection";
+}
+
+/** 这个流派的卡片是否按体裁分档（诗词鉴赏 true；格物按 category、六派按流派均 false）。 */
+function usesGenreAxis(books) {
+  return Array.isArray(books) && books.length > 0
+    && !books.some((b) => b.category)
+    && books.some((b) => bookMainGenre(b));
+}
+
+/** 取一张卡在某个体裁下的体式：诗卡只出古体/乐府/近体/骚体/四言，词卡只出小令/中调/长调。
+ *  不传体裁时按主类取（卡片徽标用这个口径）。 */
+function bookForms(b, genre) {
+  if (!b) return [];
+  if (b.formsByGenre) {
+    const g = genre || bookMainGenre(b);
+    return b.formsByGenre[g] || [];
+  }
+  if (Array.isArray(b.forms)) return b.forms;
+  if (b.form) return [b.form];
+  return [];
+}
+
+/** 卡片在诗人长廊里的次序：先按朝代（先秦→汉魏→唐→五代两宋→明清），
+ *  同期再按编年位次 sortYear（作者生年；选集取编纂年，因此《唐诗三百首》
+ *  落在唐档末尾）。一条横幅从左到右就是一条时间轴，不再分段。 */
+function sortBooksByEra(list) {
+  const orig = new Map(list.map((b, i) => [b.id, i]));
+  return list.slice().sort((a, b) => {
+    const ea = ERAS.indexOf(a.era), eb = ERAS.indexOf(b.era);
+    if (ea !== eb) return (ea < 0 ? 99 : ea) - (eb < 0 ? 99 : eb);
+    const ya = Number.isFinite(a.sortYear) ? a.sortYear : 0;
+    const yb = Number.isFinite(b.sortYear) ? b.sortYear : 0;
+    if (ya !== yb) return ya - yb;
+    return orig.get(a.id) - orig.get(b.id);
+  });
+}
 
 /** 渲染顶部朝代条：仅诗词鉴赏（页面声明了 data-sect="shiwen"）启用。
  *  样式复用 .sect-switch/.sect-btn——与帝王谱系朝代条同一套类，观感一致。 */
@@ -377,10 +462,15 @@ function renderEraSwitch() {
   const bar = document.querySelector("#era-switch");
   if (!bar) return;                      // 典籍长河六派页面没有这条
   const books = bookData.books || [];
-  // 格物致知用 category（工艺营造/医药本草/...）；诗词鉴赏用 era（先秦/汉魏/...）
+  // 一个容器、三条分档轴，按模块与页面决定：
+  //   格物致知 → category（工艺营造/医药本草/…）
+  //   诗词鉴赏·诗人长廊 → genre（诗/词/曲/赋/文/小说）
+  //   诗词鉴赏·其它 tab（品诗问典的论述按朝代分代）→ era
   const isCategory = books.some((b) => b.category);
-  if (!isCategory && !books.some((b) => b.era)) { bar.classList.add("hidden"); return; }
+  const isGenre = currentPage === "books" && usesGenreAxis(books);
+  if (!isCategory && !isGenre && !books.some((b) => b.era)) { bar.classList.add("hidden"); return; }
   bar.classList.remove("hidden");
+  bar.setAttribute("aria-label", isGenre ? "体裁切换" : isCategory ? "类别切换" : "朝代切换");
 
   const counts = {};
   const rawItems = currentPage === "quiz"
@@ -396,20 +486,24 @@ function renderEraSwitch() {
   } else {
     const items = Array.isArray(rawItems) ? rawItems : [];
     for (const b of items) {
+      // 体裁按唯一主类计数，各档之和恒等于卡片总数（兼收体裁只作说明，不重复计）
+      if (isGenre) { const g = bookMainGenre(b); if (g) counts[g] = (counts[g] || 0) + 1; continue; }
       const k = isCategory ? (b.category || b.cat) : b.era;
       if (k) counts[k] = (counts[k] || 0) + 1;
     }
     total = items.length;
   }
-  const keys = isCategory
-    ? (bookData.categories
-        ? bookData.categories.map(c => c.name).filter(k => counts[k])
-        : ["工艺营造","医药本草","农书","算历","地理博物","生活艺术"].filter(k => counts[k]))
-    : ERAS.filter(k => counts[k]);
+  const keys = isGenre
+    ? GENRE_ORDER.filter((k) => counts[k])
+    : isCategory
+      ? (bookData.categories
+          ? bookData.categories.map(c => c.name).filter(k => counts[k])
+          : ["工艺营造","医药本草","农书","算历","地理博物","生活艺术"].filter(k => counts[k]))
+      : ERAS.filter(k => counts[k]);
 
   const cell = (key, label, sub) => {
-    const active = currentEra === key;
-    return `<button class="sect-btn${active ? " active" : ""}" data-era="${key}">`
+    const active = isGenre ? currentGenre === key : currentEra === key;
+    return `<button class="sect-btn${active ? " active" : ""}" data-era="${key}" role="tab" aria-selected="${active}">`
       + `<span class="sect-main">${esc(label)}</span>`
       + `<span class="sect-sub">${esc(sub)}</span></button>`;
   };
@@ -417,7 +511,7 @@ function renderEraSwitch() {
   const unit = currentPage === "quiz" ? "题" : currentPage === "artifacts" ? "件" : "部";
   let html = cell("all", "全部", `${total} ${unit}`);
   for (const k of keys) {
-    html += cell(k, k, `${counts[k] || 0} ${unit}`);
+    html += cell(k, isGenre ? (GENRE_LABEL[k] || k) : k, `${counts[k] || 0} ${unit}`);
   }
   bar.innerHTML = html;
 
@@ -442,8 +536,15 @@ function renderEraSwitch() {
   bar.querySelectorAll(".sect-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.dataset.era;
-      if (currentEra === key) return;    // 再点已选中的朝代不做切换（避免误触清空）
-      currentEra = key;
+      // 再点已选中项不做切换（避免误触清空）
+      if (isGenre) {
+        if (currentGenre === key) return;
+        currentGenre = key;
+        currentShelf = "person";     // 换体裁回到人物主线，避免停在作品集
+      } else {
+        if (currentEra === key) return;
+        currentEra = key;
+      }
       currentBook = "all";
       renderSect();
       if (currentPage === "books") scrollBooksToTop();
@@ -464,6 +565,42 @@ function renderEraSwitch() {
           }
         }, 60);
       }
+    });
+  });
+}
+
+/** 渲染二级「人物 / 作品集」条。
+ *  诗人长廊的主线是人物；总集、选集（诗经、乐府诗集、唐诗三百首、宋词三百首、
+ *  花间集、古诗十九首）没有单一作者，另置一条，默认不出现。
+ *  当前体裁下没有作品集时（如「文」「小说」）整条隐藏，不占版面。 */
+function renderShelfSwitch() {
+  const bar = document.querySelector("#shelf-switch");
+  if (!bar) return;
+  const all = bookData.books || [];
+  if (currentPage !== "books" || !usesGenreAxis(all)) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+  const inGenre = currentGenre === "all"
+    ? all
+    : all.filter((b) => bookMainGenre(b) === currentGenre);
+  const collections = inGenre.filter(isCollection);
+  // 这一档没有作品集：不出二级条（文、小说两档就属于这种情况）
+  if (!collections.length) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+  bar.classList.remove("hidden");
+  const persons = inGenre.length - collections.length;
+  const cell = (key, label, sub) => {
+    const active = currentShelf === key;
+    return `<button class="sect-btn${active ? " active" : ""}" data-shelf="${key}" role="tab" aria-selected="${active}">`
+      + `<span class="sect-main">${esc(label)}</span>`
+      + `<span class="sect-sub">${esc(sub)}</span></button>`;
+  };
+  bar.innerHTML = cell("person", "人物", `${persons} 位`)
+    + cell("collection", "作品集", `${collections.length} 部`);
+  bar.querySelectorAll(".sect-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.shelf;
+      if (currentShelf === key) return;
+      currentShelf = key;
+      renderSect();
+      scrollBooksToTop();
     });
   });
 }
@@ -499,6 +636,9 @@ function startBooksAutoDrift() {
     _booksDriftState = "stopped";
     return;
   }
+  // 诗词鉴赏按体裁/体式分段后，段牌立在每段最左边。自动左移会把段牌推出视野，
+  // 让人以为卡片没有分段，所以这一类轨道不做自动漂移。
+  if (usesGenreAxis(bookData.books || [])) { _booksDriftState = "stopped"; return; }
   const maxLeft = () => wrap.scrollWidth - wrap.clientWidth;
   if (maxLeft() < 24) { _booksDriftState = "stopped"; return; }
 
@@ -542,28 +682,59 @@ function renderBooks() {
   const wrap = $("#books-scroll");
   let books = bookData.books || [];
 
-  // 朝代/分类筛选由顶部条驱动（诗词鉴赏按 era，格物致知按 category）
-  if (currentEra !== "all") {
+  // 分档轴：诗词鉴赏按体裁（诗/词/文/小说），格物按类别，其余按朝代
+  if (usesGenreAxis(books)) {
+    // 一级只认主类：兼收体裁不进档（《红楼梦》只在小说的档里出现）
+    if (currentGenre !== "all") {
+      books = books.filter((b) => bookMainGenre(b) === currentGenre);
+    }
+    // 二级：人物 / 作品集。主线是人物，总集与选集单独一栏，不相混杂
+    books = books.filter((b) => (currentShelf === "collection" ? isCollection(b) : !isCollection(b)));
+    // 一条横幅按朝代从左到右排；一张卡只出现一次
+    books = sortBooksByEra(books);
+  } else if (currentEra !== "all") {
     books = books.filter((b) => b.category ? b.category === currentEra : b.era === currentEra);
   }
 
   if (!books.length) {
+    // 体裁条只列出有内容的档，正常不会空；留一条兜底，避免数据补进后出现白屏
+    if (currentGenre !== "all" && usesGenreAxis(bookData.books || [])) {
+      wrap.innerHTML = `<div class="filter-empty">`
+        + `<div class="fe-main">「${esc(currentGenre)}」暂无收录</div>`
+        + `<div class="fe-sub">这一档还没有卡片，先看全部体裁。</div>`
+        + `<div class="fe-actions"><button class="fe-btn" data-reset="genre">看全部体裁</button></div></div>`;
+      wrap.querySelectorAll(".fe-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { currentGenre = "all"; renderSect(); });
+      });
+      $("#book-detail").classList.add("hidden");
+      _booksDriftState = "stopped";
+      return;
+    }
     wrap.innerHTML = `<div style="color:var(--muted);padding:30px;">该流派内容正在整理中…</div>`;
     $("#book-detail").classList.add("hidden");
     _booksDriftState = "stopped";   // 首次就空：本次打开不再有自动左移
     return;
   }
-  wrap.innerHTML = books.map((b, i) => {
+  wrap.innerHTML = books.map(cardHtml).join("");
+
+  function cardHtml(b) {
+    const i = books.indexOf(b);
     const cardMeta = b.cardMeta || (b.meta || "").split("·").pop().trim();
     const topLabel = b.collectionName ? `《${b.collectionName}》` : `《${b.name}》`;
+    // 右上角徽标写这张卡主类的体式（词卡就是「小令」「中调·长调」这种），
+    // 文、小说没有体式，徽标退回写体裁。一张卡只出现一次，徽标不再随分段变化。
+    const badgeText = bookForms(b).join("·") || bookMainGenre(b);
+    const formTag = badgeText ? `<span class="form-tag">${esc(badgeText)}</span>` : "";
     return `
     <div class="book-card" data-i="${i}" data-id="${b.id}">
       <div class="book-name">${topLabel}</div>
       ${b.portrait ? `<div class="portrait"><img src="../../data/portraits/${b.portrait}" alt="${b.person || b.name}" loading="lazy" decoding="async" width="84" height="84"></div>` : `<div class="icon">${b.icon || ""}</div>`}
       ${b.person ? `<div class="person-name">${b.person}</div>` : ""}
       <div class="meta">${cardMeta}</div>
+      ${formTag}
     </div>`;
-  }).join("");
+  }
+
   wrap.querySelectorAll(".book-card").forEach(card => {
     card.addEventListener("click", () => {
       wrap.querySelectorAll(".book-card").forEach(c => c.classList.remove("active"));
@@ -2009,6 +2180,12 @@ async function applyDeepLink() {
   // 4. 典籍卡片：打开指定书
   const bookId = params.get("book");
   if (tab === "books" && bookId) {
+    // 深链指向的是总集/选集时，先把二级条切到「作品集」，否则卡片不在当前轨道里
+    const target = (bookData.books || []).find((b) => b.id === bookId);
+    if (target && isCollection(target) && currentShelf !== "collection") {
+      currentShelf = "collection";
+      renderSect();
+    }
     const ok = await waitFor(() => document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`));
     if (ok) document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`).click();
   }
