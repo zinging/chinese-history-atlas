@@ -1518,8 +1518,14 @@ function showSectEventsSummary() {
   const shown = (overflow && !sectEventShowAll) ? events.slice(0, LIMIT) : events;
   const chips = shown.map((e) => {
     const where = (e.place && e.place.name) || "";
+    // 诗词事件的标题多不含人名（「流放遇赦东归」单看不知是谁），补一位核心人物在后面；
+    // 思想板块的事件名本身常带人名（「孔子杏坛讲学」），再拼一遍就重复了，所以不加。
+    // 人物取 people[0]：约定首位即该卡主角（如「长安听李凭弹箜篌」people 为 李贺+李凭）。
+    const who = (currentSect === "shiwen" && e.people && e.people[0]) ? String(e.people[0]) : "";
+    // 人物提一级（比地名深一点），让人先落到「这是谁」再落到「在哪」
+    const tail = `${who ? `<em>${esc(who)}</em>` : ""}${who && where ? "·" : ""}${where ? esc(where) : ""}`;
     return `<button class="sect-evt-chip${e.id === activeSectEventId ? " on" : ""}" data-eid="${esc(e.id)}">`
-      + `<b>${esc(e.date)}</b> ${esc(e.name)}${where ? `<i>${esc(where)}</i>` : ""}</button>`;
+      + `<b>${esc(e.date)}</b> ${esc(e.name)}${tail ? `<i>${tail}</i>` : ""}</button>`;
   }).join("");
 
   box.classList.remove("hidden");

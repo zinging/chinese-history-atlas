@@ -989,6 +989,8 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 }
 .sect-evt-chip b { color: var(--primary); font-weight: 700; }
 .sect-evt-chip i { font-style: normal; font-size: 12px; color: var(--muted); }
+/* 诗词事件胶囊里的核心人物：比地名深一档并稍加粗，先认人再看地点 */
+.sect-evt-chip i em { font-style: normal; color: #8a6231; font-weight: 600; }
 .sect-evt-chip:hover { border-color: #b99a55; background: #fdf3e8; }
 .sect-evt-chip.on { border-color: var(--primary); background: #fdf0ec; }
 
