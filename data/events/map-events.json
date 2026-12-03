@@ -18,7 +18,8 @@
         "name": "鄱阳湖",
         "modern": "江西鄱阳湖",
         "note": "朱元璋在此火攻大败陈友谅，奠定建国基础。"
-      }
+      },
+      "source": "《明史·太祖本纪》"
     },
     {
       "eventId": "ming-event-hongwu-yimin",
@@ -33,7 +34,8 @@
         "name": "洪洞大槐树",
         "modern": "山西洪洞县",
         "note": "明初大移民的集合出发地，很多北方人祖籍都写这里。"
-      }
+      },
+      "source": "《明史·食货志》（洪武徙民）"
     },
     {
       "eventId": "ming-event-jingnan",
@@ -48,7 +50,8 @@
         "name": "南京",
         "modern": "江苏南京",
         "note": "朱棣从北平打到南京，攻入皇宫登基。"
-      }
+      },
+      "source": "《明史·成祖本纪》"
     },
     {
       "eventId": "ming-event-pingding-hanwang",
@@ -63,7 +66,8 @@
         "name": "乐安",
         "modern": "山东惠民县一带",
         "note": "宣德帝亲征乐安，擒获造反的汉王朱高煦。"
-      }
+      },
+      "source": "《明史·宣宗本纪》"
     },
     {
       "eventId": "ming-event-tumu",
@@ -78,7 +82,8 @@
         "name": "土木堡",
         "modern": "河北怀来县土木堡一带",
         "note": "英宗亲征在此被瓦剌包围俘虏。"
-      }
+      },
+      "source": "《明史·英宗本纪》"
     },
     {
       "eventId": "ming-event-beijing-fangwei",
@@ -93,7 +98,8 @@
         "name": "北京",
         "modern": "北京",
         "note": "于谦率军民死守北京城，打退瓦剌。"
-      }
+      },
+      "source": "《明史·于谦传》"
     },
     {
       "eventId": "ming-event-duomen",
@@ -108,7 +114,8 @@
         "name": "南宫",
         "modern": "北京",
         "note": "英宗被软禁的南宫，夺门之变后复辟。"
-      }
+      },
+      "source": "《明史·英宗本纪》"
     },
     {
       "eventId": "ming-event-chenghua-liting",
@@ -123,7 +130,8 @@
         "name": "建州",
         "modern": "辽宁东部新宾一带",
         "note": "成化年间明军犁平建州女真，史称成化犁庭。"
-      }
+      },
+      "source": "《明史·宪宗本纪》"
     },
     {
       "eventId": "ming-event-yingzhou-dajie",
@@ -138,7 +146,8 @@
         "name": "应州",
         "modern": "山西应县",
         "note": "武宗自称大将军亲征，在此击退蒙古骑兵。"
-      }
+      },
+      "source": "《明史·武宗本纪》"
     },
     {
       "eventId": "ming-event-gengxu",
@@ -153,7 +162,8 @@
         "name": "北京",
         "modern": "北京",
         "note": "俺答汗兵临北京城下，明廷求和，史称庚戌之变。"
-      }
+      },
+      "source": "《明史·鞑靼传》"
     },
     {
       "eventId": "ming-event-taizhou",
@@ -168,7 +178,8 @@
         "name": "台州",
         "modern": "浙江台州",
         "note": "戚继光率戚家军在台州九战九捷抗倭。"
-      }
+      },
+      "source": "《明史·戚继光传》"
     },
     {
       "eventId": "ming-event-zhangjuzheng",
@@ -183,7 +194,8 @@
         "name": "北京",
         "modern": "北京",
         "note": "张居正任首辅推行一条鞭法等改革，十年新政。"
-      }
+      },
+      "source": "《明史·张居正传》"
     },
     {
       "eventId": "ming-event-kangwo-yuanchao",
@@ -198,7 +210,8 @@
         "name": "平壤",
         "modern": "朝鲜平壤",
         "note": "万历援朝抗倭，李如松收复平壤。"
-      }
+      },
+      "source": "《明史·朝鲜传》"
     },
     {
       "eventId": "ming-event-saerhu",
@@ -217,7 +230,8 @@
       "refDyn": "qing",
       "refDynLabel": "清",
       "refLabel": "参见清朝",
-      "refEvent": "qing-ev-1619"
+      "refEvent": "qing-ev-1619",
+      "source": "《明史·杨镐传》"
     },
     {
       "eventId": "ming-event-wei-zhongxian",
@@ -232,7 +246,8 @@
         "name": "北京",
         "modern": "北京",
         "note": "魏忠贤把持朝政，阉党乱政的中心。"
-      }
+      },
+      "source": "《明史·魏忠贤传》"
     },
     {
       "eventId": "ming-event-ningyuan",
@@ -247,7 +262,8 @@
         "name": "宁远",
         "modern": "辽宁兴城",
         "note": "袁崇焕坚守宁远孤城，炮伤努尔哈赤。"
-      }
+      },
+      "source": "《明史·袁崇焕传》"
     },
     {
       "eventId": "ming-event-shanhaiguan",
@@ -262,7 +278,8 @@
         "name": "山海关",
         "modern": "河北秦皇岛山海关",
         "note": "吴三桂引清军入关的关口，明亡清兴。"
-      }
+      },
+      "source": "《清史稿·世祖本纪》"
     },
     {
       "eventId": "ming-event-chongzhen-ziyi",
@@ -277,7 +294,8 @@
         "name": "煤山",
         "modern": "北京景山",
         "note": "李自成破北京，崇祯帝在此自缢，明朝灭亡。"
-      }
+      },
+      "source": "《明史·庄烈帝本纪》"
     },
     {
       "eventId": "ming-event-fengyang-qibing",
@@ -292,7 +310,8 @@
         "name": "濠州",
         "modern": "安徽凤阳",
         "note": "朱元璋在濠州投红巾军，从此起兵。"
-      }
+      },
+      "source": "《明史·太祖本纪》"
     },
     {
       "eventId": "ming-event-ke-dadu",
@@ -307,7 +326,8 @@
         "name": "大都",
         "modern": "北京",
         "note": "徐达攻克元大都，元顺帝北逃，元朝灭亡。"
-      }
+      },
+      "source": "《明史·徐达传》"
     },
     {
       "eventId": "ming-event-buyuerhai",
@@ -322,7 +342,8 @@
         "name": "捕鱼儿海",
         "modern": "内蒙古贝尔湖一带",
         "note": "蓝玉在此扫灭北元王庭。"
-      }
+      },
+      "source": "《明史·蓝玉传》"
     },
     {
       "eventId": "ming-event-hu-weiyong",
@@ -337,7 +358,8 @@
         "name": "南京",
         "modern": "江苏南京",
         "note": "胡惟庸案爆发，朱元璋废丞相，株连数万人。"
-      }
+      },
+      "source": "《明史·胡惟庸传》"
     },
     {
       "eventId": "ming-event-longchang",
@@ -352,7 +374,8 @@
         "name": "龙场",
         "modern": "贵州修文县",
         "note": "王阳明被贬龙场驿，悟出知行合一。"
-      }
+      },
+      "source": "《明史·王守仁传》"
     },
     {
       "eventId": "ming-event-ningwang",
@@ -367,7 +390,8 @@
         "name": "南昌",
         "modern": "江西南昌",
         "note": "宁王朱宸濠从南昌起兵，王阳明43天平叛。"
-      }
+      },
+      "source": "《明史·王守仁传》"
     },
     {
       "eventId": "ming-event-daliyi",
@@ -382,7 +406,8 @@
         "name": "左顺门",
         "modern": "北京故宫午门外",
         "note": "大礼议之争，官员在左顺门哭谏被廷杖。"
-      }
+      },
+      "source": "《明史·世宗本纪》"
     },
     {
       "eventId": "ming-event-renyin",
@@ -397,7 +422,8 @@
         "name": "乾清宫",
         "modern": "北京故宫",
         "note": "壬寅宫变，宫女们夜里想勒死嘉靖帝。"
-      }
+      },
+      "source": "《明史·后妃传》（世宗方皇后）"
     },
     {
       "eventId": "ming-event-zhenggong",
@@ -412,7 +438,8 @@
         "name": "宁波",
         "modern": "浙江宁波",
         "note": "日本两拨使节在宁波为争贡互斗，引发争贡之役。"
-      }
+      },
+      "source": "《明史·日本传》"
     },
     {
       "eventId": "ming-event-ningxia-zhi",
@@ -427,7 +454,8 @@
         "name": "宁夏",
         "modern": "宁夏银川",
         "note": "宁夏之役，万历派兵平定哱拜叛乱。"
-      }
+      },
+      "source": "《明史·魏学曾传》"
     },
     {
       "eventId": "ming-event-bozhou-zhi",
@@ -442,7 +470,8 @@
         "name": "播州",
         "modern": "贵州遵义一带",
         "note": "播州之役，万历平定杨应龙之乱。"
-      }
+      },
+      "source": "《明史·李化龙传》"
     },
     {
       "eventId": "ming-event-hetuala",
@@ -457,7 +486,8 @@
         "name": "赫图阿拉",
         "modern": "辽宁新宾",
         "note": "努尔哈赤在赫图阿拉建后金称汗。"
-      }
+      },
+      "source": "《清史稿·太祖本纪》"
     },
     {
       "eventId": "ming-event-jisi",
@@ -472,7 +502,8 @@
         "name": "北京",
         "modern": "北京",
         "note": "己巳之变，皇太极绕道入关兵临北京城下。"
-      }
+      },
+      "source": "《明史·袁崇焕传》"
     },
     {
       "eventId": "ming-event-wuqiao",
@@ -487,7 +518,8 @@
         "name": "吴桥",
         "modern": "河北吴桥县",
         "note": "吴桥兵变，孔有德叛明降清，带去火炮。"
-      }
+      },
+      "source": "《清史稿·孔有德传》"
     },
     {
       "eventId": "ming-event-zhangxianzhong",
@@ -502,7 +534,8 @@
         "name": "成都",
         "modern": "四川成都",
         "note": "张献忠在成都称帝，建立大西政权。"
-      }
+      },
+      "source": "《明史·张献忠传》"
     },
     {
       "eventId": "ming-event-yangzhou",
@@ -517,7 +550,8 @@
         "name": "扬州",
         "modern": "江苏扬州",
         "note": "清军攻扬州十日屠城，史可法殉国。"
-      }
+      },
+      "source": "《明史·史可法传》"
     },
     {
       "eventId": "ming-event-jiangyin",
@@ -532,7 +566,8 @@
         "name": "江阴",
         "modern": "江苏江阴",
         "note": "江阴百姓坚守八十一日抗清，宁死不降。"
-      }
+      },
+      "source": "正史无专条；见《小腆纪年附考》"
     },
     {
       "eventId": "ming-event-longqing-kaiguan",
@@ -547,7 +582,8 @@
         "name": "月港",
         "modern": "福建漳州海澄",
         "note": "隆庆开关，开放月港为唯一对外通商口岸。"
-      }
+      },
+      "source": "《明史·食货志》（月港开海）"
     },
     {
       "eventId": "ming-event-yongle-dadian",
@@ -562,7 +598,8 @@
         "name": "南京",
         "modern": "江苏南京",
         "note": "永乐大典在此编成，世界最大百科全书。"
-      }
+      },
+      "source": "《明史·解缙传》"
     },
     {
       "eventId": "ming-event-tangsair",
@@ -577,7 +614,8 @@
         "name": "蒲台",
         "modern": "山东滨州蒲台县",
         "note": "唐赛儿在山东蒲台起义，明初女起义领袖。"
-      }
+      },
+      "source": "《明史·卫青传》（附唐赛儿）"
     },
     {
       "eventId": "ming-event-nuergan",
@@ -592,7 +630,8 @@
         "name": "奴儿干",
         "modern": "黑龙江下游特林",
         "note": "明设奴儿干都司管辖黑龙江流域。"
-      }
+      },
+      "source": "《明史·地理志》（奴儿干都司）"
     },
     {
       "eventId": "ming-event-zhenghe-qihang",
@@ -607,7 +646,8 @@
         "name": "刘家港",
         "modern": "江苏太仓",
         "note": "郑和船队从刘家港起锚，七下西洋。"
-      }
+      },
+      "source": "《明史·郑和传》"
     },
     {
       "eventId": "ming-event-caoshi",
@@ -622,7 +662,8 @@
         "name": "北京",
         "modern": "北京",
         "note": "曹吉祥、石亨在京城发动叛乱，被平定。"
-      }
+      },
+      "source": "《明史·曹吉祥传》"
     },
     {
       "eventId": "ming-event-hongzhi-zhongxing",
@@ -637,7 +678,8 @@
         "name": "北京",
         "modern": "北京",
         "note": "明孝宗在京城刷新庶政，史称弘治中兴。"
-      }
+      },
+      "source": "《明史·孝宗本纪》"
     },
     {
       "eventId": "ming-event-liudaxia-he",
@@ -652,7 +694,8 @@
         "name": "黄陵冈",
         "modern": "河南兰考县一带",
         "note": "刘大夏在此主持治理黄河水患。"
-      }
+      },
+      "source": "《明史·河渠志》"
     }
   ]
 }

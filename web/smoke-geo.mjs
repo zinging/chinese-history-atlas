@@ -11,18 +11,29 @@ const clueCards = [];
 const casesEl = { innerHTML: '' };
 const caseTabsEl = { innerHTML: '', querySelectorAll: () => [] };
 const routeDetailEl = { innerHTML: '', classList: { add: () => {}, remove: () => {} }, scrollIntoView: () => {}, querySelectorAll: () => [] };
-const mapLeaf = { innerHTML: '', setAttribute: () => {}, appendChild: () => {}, style: {} };
+const mapLeaf = { innerHTML: '', setAttribute: () => {}, appendChild: () => {}, style: {}, querySelector: () => genericEl(), querySelectorAll: () => [], classList: { add: () => {}, remove: () => {}, contains: () => false }, getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }) };
 const detailEl = {
-  innerHTML: '', classList: { remove: () => {}, add: () => {} },
+  innerHTML: '', classList: { remove: () => {}, add: () => {}, contains: () => false },
+  dataset: {}, style: {},
   querySelector: (sel) => {
     if (sel === '.entry-grid') return { appendChild: () => {}, querySelectorAll: () => [] };
     if (sel === '.entry-panel') return null;
     if (sel === '.detail-panel') return { insertAdjacentElement: () => {} };
-    return { style: {} };
+    return genericEl();
   },
   querySelectorAll: () => [], appendChild: () => {}, scrollIntoView: () => {},
 };
-const container = () => ({ innerHTML: '', appendChild: (n) => { if (n.className === 'clue-card') clueCards.push(n); } });
+// 通用元素桩：从 F-5 起地图会读容器 classList / 内嵌元素，缺一个就让 renderMap 中断
+const genericEl = () => ({
+  innerHTML: '', textContent: '', style: {}, dataset: {}, disabled: false,
+  classList: { add: () => {}, remove: () => {}, toggle: () => true, contains: () => false },
+  querySelector: () => genericEl(), querySelectorAll: () => [],
+  appendChild: () => {}, insertBefore: () => {}, removeChild: () => {},
+  addEventListener: () => {}, removeEventListener: () => {},
+  setAttribute: () => {}, getAttribute: () => null,
+  getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
+});
+const container = () => ({ innerHTML: '', appendChild: (n) => { if (n.className === 'clue-card') clueCards.push(n); }, addEventListener: () => {}, querySelector: () => genericEl(), querySelectorAll: () => [], classList: { add: () => {}, remove: () => {}, contains: () => false } });
 
 // 带图层状态跟踪的 L 桩：能验证 removeLayer/addTo 后地图上实际有哪些标记
 const mapState = { layers: new Set(), visibleLines: new Map() };
@@ -31,20 +42,28 @@ const LStub = {
     setView: () => {}, invalidateSize: () => {}, flyTo: () => {}, getZoom: () => 4,
     hasLayer: (l) => mapState.layers.has(l), getCenter: () => ({ lat: 0, lng: 0 }), stop: () => {}, off: () => {}, on: () => {},
     addLayer: (l) => mapState.layers.add(l), removeLayer: (l) => mapState.layers.delete(l),
+    // 地形贴图与版权行改用 imageOverlay + attributionControl，桩里补上这两样
+    getContainer: () => ({ classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false }, querySelectorAll: () => [], style: {} }),
+    attributionControl: { addAttribution: () => {}, setPrefix: () => {} },
+    createPane: () => ({ style: {}, appendChild: () => {}, querySelectorAll: () => [] }),
+    getPane: () => ({ style: {}, appendChild: () => {}, querySelectorAll: () => [], querySelector: () => null }),
   }),
+  imageOverlay: () => { const lyr = { addTo: () => lyr, setOpacity: () => lyr, bringToFront: () => lyr }; return lyr; },
+  layerGroup: () => { const lyr = { addTo: () => lyr, addLayer: () => lyr, clearLayers: () => lyr }; return lyr; },
   tileLayer: () => ({ addTo: () => ({}), on: () => {} }),
+  control: { scale: () => ({ addTo: () => ({}) }), attribution: () => ({ addTo: () => ({}) }) },
   geoJSON: (geo, opts) => {
     // 模拟真实 Leaflet：对每个 feature 调 onEachFeature，feature layer 有 getBounds
     if (opts && opts.onEachFeature && geo && geo.features) {
       geo.features.forEach((f) => {
-        const fl = { getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }), on: () => fl };
+        const fl = { getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }), on: () => fl, bindTooltip: () => fl, unbindTooltip: () => fl, bindPopup: () => fl, closeTooltip: () => fl, openTooltip: () => fl, getElement: () => null, setStyle: () => fl };
         opts.onEachFeature(f, fl);
       });
     }
-    const lyr = { addTo: () => lyr, getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }) };
+    const lyr = { addTo: () => lyr, getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }), bindTooltip: () => lyr, unbindTooltip: () => lyr, closeTooltip: () => lyr, openTooltip: () => lyr, bindPopup: () => lyr, on: () => lyr, off: () => lyr, setStyle: () => lyr, getElement: () => null };
     return lyr;
   },
-  polygon: () => { const lyr = { addTo: () => lyr, getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }) }; return lyr; },
+  polygon: () => { const lyr = { addTo: () => lyr, getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }), bindTooltip: () => lyr, unbindTooltip: () => lyr, openTooltip: () => lyr, closeTooltip: () => lyr, bindPopup: () => lyr, on: () => lyr, off: () => lyr, setStyle: () => lyr, getElement: () => null }; return lyr; },
   polyline: () => {
     const lyr = {
       addTo: () => { mapState.layers.add(lyr); return lyr; },
@@ -80,7 +99,7 @@ const dom = {
   querySelector(sel) {
     if (sel === '#map-leaf') return mapLeaf;
     // insertBefore / firstChild：renderMapControls 用 insertBefore 把「该朝事件」放到最前
-    if (sel === '#map-route-btns') return { innerHTML: '', appendChild: () => {}, insertBefore: () => {}, firstChild: null, parentNode: { insertBefore: () => {} } };
+    if (sel === '#map-route-btns') return { innerHTML: '', appendChild: () => {}, insertBefore: () => {}, firstChild: null, parentNode: { insertBefore: () => {} }, querySelector: () => null, querySelectorAll: () => [] };
     if (sel === '#timeline-scroll') return { innerHTML: '', appendChild: (n) => timelineCards.push(n), querySelector: () => null, addEventListener: () => {}, scrollLeft: 0, clientWidth: 1000, scrollWidth: 1000, scrollBy: () => {} };
     if (sel === '#era-strip') return { innerHTML: '', appendChild: () => {}, addEventListener: () => {}, scrollLeft: 0, clientWidth: 1000, scrollWidth: 1000, scrollBy: () => {} };
     if (sel === '#era-prev' || sel === '#era-next') return { disabled: false, onclick: null };
@@ -89,21 +108,22 @@ const dom = {
     if (sel === '#cases-list') return casesEl;
     if (sel === '#case-tabs') return caseTabsEl;
     if (sel === '#route-detail') return routeDetailEl;
-    if (sel === '.map-wrap') return { scrollIntoView: () => {} };
+    if (sel === '.map-wrap') return Object.assign(genericEl(), { scrollIntoView: () => {} });
     if (sel === '#detective-week') return container();
     if (sel === '#detective-clues') return container();
-    if (sel === '#detective-create') return { innerHTML: '' };
-    if (sel === '#ask-input') return { value: '' };
+    if (sel === '#detective-create') return genericEl();
+    if (sel === '#ask-input') return Object.assign(genericEl(), { value: '' });
     if (sel === '#ask-btn') return { addEventListener: () => {} };
     if (sel === '#ask-result') return { innerHTML: '' };
-    if (sel === '#create-input') return { value: '', classList: { add: () => {}, remove: () => {} } };
+    if (sel === '#create-input') return Object.assign(genericEl(), { value: '' });
     if (sel === '#create-save') return { addEventListener: () => {} };
     if (sel === '#detective-next') return { addEventListener: () => {} };
     if (sel === '#create-msg') return { textContent: '', classList: { add: () => {}, remove: () => {} } };
     if (sel === '#map-popup') return { innerHTML: '', classList: { add: () => {}, remove: () => {} }, querySelector: () => ({ addEventListener: () => {} }), querySelectorAll: () => [] };
     if (sel === '#page-map') return { classList: { contains: () => true } };
     if (sel === '#page-cases') return { classList: { contains: () => true } };
-    if (sel === '#shiguo-gantt') return { classList: { add: () => {}, remove: () => {} }, innerHTML: '', querySelector: () => null, querySelectorAll: () => [] };
+    // 时间轴会把起止年份写进 dataset（t0/t1），桩里必须有 dataset，否则 renderGantt 直接崩
+    if (sel === '#shiguo-gantt') return { classList: { add: () => {}, remove: () => {}, contains: () => false, toggle: () => true }, innerHTML: '', querySelector: () => genericEl(), querySelectorAll: () => [], dataset: {}, style: {}, addEventListener: () => {} };
     if (sel === '#brand') return { textContent: '' };
     if (sel === '#legend-note') return { textContent: '' };
     if (sel === '#footer') return { textContent: '' };
@@ -113,11 +133,11 @@ const dom = {
   createElement: (tag) => ({
     className: '', dataset: {}, style: {}, textContent: '', innerHTML: '',
     classList: { add: () => {}, remove: () => {}, toggle: () => true },
-    addEventListener: () => {}, appendChild: () => {},
+    addEventListener: () => {}, appendChild: () => {}, getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
     querySelector: () => null, querySelectorAll: () => [],
   }),
-  getElementById: () => null,
-  body: { innerHTML: '' },
+  getElementById: () => genericEl(),
+  body: { innerHTML: '', classList: { add: () => {}, remove: () => {}, toggle: () => true, contains: () => false }, appendChild: () => {}, setAttribute: () => {} },
 };
 
 const context = {
@@ -182,11 +202,11 @@ const waitLoop = setInterval(() => {
         const ok1 = md.shape && md.shape.type === 'geojson' && md.shape.geo.features.length >= 10;
         console.log(`${ok1 ? '✅' : '❌'} 明朝走真实 geojson 边界（${md.shape?.geo?.features?.length || 0} 个区块）`);
         if (!ok1) fail++;
-        // 宋无 geojson → 回退 FALLBACK polygon
-        await t.switchDynasty('song');
+        // 三国没有 geojson → 回退 FALLBACK polygon（宋/隋/五代现在都有手绘分块了）
+        await t.switchDynasty('sanguo');
         const songShape = t.buildMapData().shape;
         const okSong = songShape.type === 'polygon' && songShape.points.length >= 10;
-        console.log(`${okSong ? '✅' : '❌'} 宋朝无 geojson → 回退 FALLBACK polygon`);
+        console.log(`${okSong ? '✅' : '❌'} 三国无 geojson → 回退 FALLBACK polygon`);
         if (!okSong) fail++;
         // 七朝轮廓各不相同（元/清等走 geojson，测 feature 数与 bbox 不同）
         const sigs = new Set();

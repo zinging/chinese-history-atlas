@@ -1,5 +1,5 @@
 // 验证：五朝地图数据层各自正确（buildMapData 不抛错、疆域形状合理、事件/路线/城市按数据存在）
-// ming/tang/yuan/qing 有 geojson → shape.type==='geojson'；song 无 → polygon 回退。
+// 七朝都有手绘边界 geojson → shape.type==='geojson'；无 geojson 的朝代（三国、两晋、秦、汉等）才 polygon 回退。
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 
@@ -22,31 +22,60 @@ const detailEl = {
   },
   querySelectorAll: () => [], appendChild: () => {}, scrollIntoView: () => {},
 };
-const container = () => ({ innerHTML: '', appendChild: (n) => { if (n.className === 'clue-card') clueCards.push(n); } });
+// 图层桩：renderMap 会往图层上挂 tooltip/popup/事件/样式，缺一个就让整张地图渲染中断。
+// 一律返回自身，链式调用怎么串都不会断。
+const layerStub = () => {
+  const lyr = {
+    addTo: () => lyr, removeFrom: () => lyr, remove: () => lyr,
+    setStyle: () => lyr, setOpacity: () => lyr, bringToFront: () => lyr, bringToBack: () => lyr,
+    bindTooltip: () => lyr, unbindTooltip: () => lyr, openTooltip: () => lyr, closeTooltip: () => lyr,
+    bindPopup: () => lyr, openPopup: () => lyr, closePopup: () => lyr,
+    on: () => lyr, off: () => lyr, once: () => lyr,
+    getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }), getWest: () => 66, getEast: () => 148, getSouth: () => 6, getNorth: () => 58, isValid: () => true }),
+    getElement: () => null, getLatLng: () => ({ lat: 35, lng: 110 }),
+    setLatLng: () => lyr, setIcon: () => lyr,
+    _path: { getTotalLength: () => 100, style: {}, getBoundingClientRect: () => ({}) },
+  };
+  return lyr;
+};
+const container = () => ({
+  innerHTML: '', appendChild: (n) => { if (n.className === 'clue-card') clueCards.push(n); },
+  addEventListener: () => {}, removeEventListener: () => {},
+  getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
+  querySelector: () => null, querySelectorAll: () => [], classList: { add: () => {}, remove: () => {}, toggle: () => true },
+});
 const LStub = {
-  map: () => ({ setView: () => {}, removeLayer: () => {}, invalidateSize: () => {}, hasLayer: () => false, getCenter: () => ({ lat: 0, lng: 0 }), getZoom: () => 4, flyTo: () => {}, stop: () => {}, off: () => {}, on: () => {} }),
+  // 地形底图改成了 imageOverlay（Natural Earth 晕渲图），版权行也挂到 attributionControl 上，
+  // 桩里得补齐这两样，否则各朝 renderMap 会在这里中断、只剩数据层断言能过。
+  map: () => ({ setView: () => {}, removeLayer: () => {}, invalidateSize: () => {}, hasLayer: () => false, getCenter: () => ({ lat: 0, lng: 0 }), getZoom: () => 4, flyTo: () => {}, stop: () => {}, off: () => {}, on: () => {}, getContainer: () => null, attributionControl: { addAttribution: () => {}, setPrefix: () => {} }, createPane: () => ({ style: {} }), getPane: () => ({ style: {}, appendChild: () => {}, querySelectorAll: () => [], querySelector: () => null }), on: () => {}, once: () => {} }),
+  imageOverlay: () => { const lyr = { addTo: () => lyr, setOpacity: () => lyr, bringToFront: () => lyr }; return lyr; },
+  layerGroup: () => { const lyr = { addTo: () => lyr, addLayer: () => lyr, clearLayers: () => lyr }; return lyr; },
+  canvas: () => ({ addTo: () => ({}) }),
+  control: { attribution: () => ({ addTo: () => ({}) }), scale: () => ({ addTo: () => ({}) }) },
+  latLngBounds: () => ({ getWest: () => 66, getEast: () => 148, getSouth: () => 6, getNorth: () => 58, isValid: () => true, pad: () => ({}) }),
+  latLng: (a, b) => ({ lat: a, lng: b }),
+  point: (a, b) => ({ x: a, y: b }),
   tileLayer: () => ({ addTo: () => ({}), on: () => {} }),
   geoJSON: (geo, opts) => {
     if (opts && opts.onEachFeature && geo && geo.features) {
       geo.features.forEach((f) => {
-        const fl = { getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }), on: () => fl };
+        const fl = layerStub();
         opts.onEachFeature(f, fl);
       });
     }
-    const lyr = { addTo: () => lyr, getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }) };
-    return lyr;
+    return layerStub();
   },
-  polygon: () => { const lyr = { addTo: () => lyr, getBounds: () => ({ getCenter: () => ({ lng: 110, lat: 35 }) }) }; return lyr; },
-  polyline: () => { const lyr = { addTo: () => lyr, setStyle: () => {}, _path: { getTotalLength: () => 100, style: {}, getBoundingClientRect: () => ({}) } }; return lyr; },
-  circleMarker: () => { const lyr = { addTo: () => lyr, setStyle: () => {}, setOpacity: () => {}, bindTooltip: () => lyr, getElement: () => null }; return lyr; },
-  marker: () => { const lyr = { addTo: () => lyr, setOpacity: () => {}, bindTooltip: () => lyr, on: () => lyr, getElement: () => null }; return lyr; },
+  polygon: () => layerStub(),
+  polyline: () => { const lyr = layerStub(); lyr._path = { getTotalLength: () => 100, style: {}, getBoundingClientRect: () => ({}) }; return lyr; },
+  circleMarker: () => { const lyr = layerStub(); return lyr; },
+  marker: () => { const lyr = layerStub(); return lyr; },
   divIcon: () => ({}),
 };
 const dom = {
   querySelector(sel) {
     if (sel === '#map-leaf') return mapLeaf;
     // insertBefore / firstChild：renderMapControls 用 insertBefore 把「该朝事件」放到最前
-    if (sel === '#map-route-btns') return { innerHTML: '', appendChild: () => {}, insertBefore: () => {}, firstChild: null, parentNode: { insertBefore: () => {} } };
+    if (sel === '#map-route-btns') return { innerHTML: '', appendChild: () => {}, insertBefore: () => {}, firstChild: null, parentNode: { insertBefore: () => {} }, querySelector: () => null, querySelectorAll: () => [] };
     if (sel === '#timeline-scroll') return { innerHTML: '', appendChild: (n) => timelineCards.push(n), querySelector: () => null, addEventListener: () => {}, scrollLeft: 0, clientWidth: 1000, scrollWidth: 1000, scrollBy: () => {} };
     if (sel === '#era-strip') return { innerHTML: '', appendChild: () => {}, addEventListener: () => {}, scrollLeft: 0, clientWidth: 1000, scrollWidth: 1000, scrollBy: () => {} };
     if (sel === '#era-prev' || sel === '#era-next') return { disabled: false, onclick: null };
@@ -56,12 +85,13 @@ const dom = {
     if (sel === '#case-tabs') return caseTabsEl;
     if (sel === '#route-detail') return routeDetailEl;
     if (sel === '#detective-week') return container();
+    // 侧栏折叠与 SVG 轨道会读容器尺寸：通用桩里给一个零尺寸矩形，避免 addEventListener/量尺寸就崩
     if (sel === '#detective-clues') return container();
-    if (sel === '#detective-create') return { innerHTML: '' };
-    if (sel === '#ask-input') return { value: '' };
+    if (sel === '#detective-create') return { innerHTML: '', classList: { add: () => {}, remove: () => {} }, addEventListener: () => {} };
+    if (sel === '#ask-input') return { value: '', addEventListener: () => {}, classList: { add: () => {}, remove: () => {} } };
     if (sel === '#ask-btn') return { addEventListener: () => {} };
     if (sel === '#ask-result') return { innerHTML: '' };
-    if (sel === '#create-input') return { value: '', classList: { add: () => {}, remove: () => {} } };
+    if (sel === '#create-input') return { value: '', classList: { add: () => {}, remove: () => {} }, addEventListener: () => {}, focus: () => {} };
     if (sel === '#create-save') return { addEventListener: () => {} };
     if (sel === '#detective-next') return { addEventListener: () => {} };
     if (sel === '#create-msg') return { textContent: '', classList: { add: () => {}, remove: () => {} } };
@@ -83,22 +113,41 @@ const dom = {
       setAttribute: () => {}, getAttribute: () => null,
       querySelector: () => null, querySelectorAll: () => [],
       parentNode: { insertBefore: () => {}, appendChild: () => {} },
+      getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
     };
   },
   querySelectorAll(sel) { return []; },
+  addEventListener: () => {}, removeEventListener: () => {},
   createElement: (tag) => ({
     className: '', dataset: {}, style: {}, textContent: '', innerHTML: '',
     classList: { add: () => {}, remove: () => {}, toggle: () => true },
     addEventListener: () => {}, appendChild: () => {},
     querySelector: () => null, querySelectorAll: () => [],
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
   }),
-  getElementById: () => null,
-  body: { innerHTML: '' },
+  getElementById: (id) => ({
+    id, innerHTML: '', textContent: '', style: {}, dataset: {}, disabled: false, checked: false,
+    classList: { add: () => {}, remove: () => {}, toggle: () => true, contains: () => false },
+    addEventListener: () => {}, removeEventListener: () => {},
+    setAttribute: () => {}, getAttribute: () => null,
+    appendChild: () => {}, removeChild: () => {},
+    querySelector: () => null, querySelectorAll: () => [],
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
+  }),
+  body: {
+    innerHTML: '',
+    classList: { add: () => {}, remove: () => {}, toggle: () => true, contains: () => false },
+    appendChild: () => {}, setAttribute: () => {},
+  },
 };
 const context = {
   document: dom,
-  window: { localStorage: { getItem: () => null, setItem: () => {} } },
+  window: { localStorage: { getItem: () => null, setItem: () => {} }, location: { search: '', hash: '', href: 'http://localhost/web/' } },
   localStorage: { getItem: () => null, setItem: () => {} },
+  location: { search: '', hash: '', href: 'http://localhost/web/', reload: () => {} },
+  history: { replaceState: () => {}, pushState: () => {} },
+  URLSearchParams,
+  navigator: { userAgent: 'node-smoke' },
   L: LStub,
   alert: (m) => console.log('alert:', m),
   fetch: async (path) => {
@@ -132,15 +181,17 @@ const waitLoop = setInterval(() => {
     }
     (async () => {
       let fail = 0;
-      const expectGeo = { ming: true, tang: true, song: false, yuan: true, qing: true, sui: false, wudai: false };
-      // 各朝 polygon 轮廓坐标应不同（隋/五代应有自己的形状，而非明朝回退）
+      const expectGeo = { ming: true, tang: true, song: true, yuan: true, qing: true, sui: true, wudai: true };
+      // 各朝轮廓应各不相同（隋/五代要有自己的形状，不能回退成明朝）
       const shapeSig = {};
       for (const d of ['ming', 'tang', 'song', 'sui', 'wudai']) {
         try {
           await t.switchDynasty(d);
           vm.runInContext(`MAP_GEO = { '${d}': ${JSON.stringify(geoFor(d))} }`, context);
           const md = t.buildMapData();
-          if (md.shape.type === 'polygon') shapeSig[d] = md.shape.points.length + ':' + md.shape.points.join(',');
+          shapeSig[d] = md.shape.type === 'polygon'
+            ? 'p' + md.shape.points.length + ':' + md.shape.points.join(',')
+            : 'g' + ((md.shape.geo && md.shape.geo.features) || []).length;
         } catch (e) {
           console.log(`❌ [${d}] 取轮廓签名失败: ${e.message}`);
           process.exit(1);

@@ -1035,6 +1035,9 @@ div.detail-portrait { font-size: 34px; }
   height: 540px;
   display: block;
 }
+/* 绢本底图（默认）：海面淡青、陆地由多边形填宣纸色，整张图没有现代国界与道路。
+   背景色必须写在 #map-leaf 上——.leaflet-container 自带的 #ddd 是灰的，压不住纸感。 */
+#map-leaf.map-paper { background: #d0dfd8; }
 .map-unavailable {
   padding: 80px 20px; text-align: center; color: var(--muted); font-size: 16px;
 }
@@ -1331,6 +1334,24 @@ div.detail-portrait { font-size: 34px; }
   border-color: var(--primary);
   color: #fff;
 }
+
+/* 「路线演绎」开关：默认收起，点开才摆出路线胶囊（事件胶囊与路线胶囊不再平铺两排）。
+   与「该朝事件」同形状、同选中色，两个是同一层级的两档视图。 */
+.route-btn.route-mode-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 8px;
+  border-color: #b99a55;
+  color: #6b5836;
+}
+.route-btn.route-mode-btn:hover { background: #fdf6e9; border-color: #d9b56b; }
+.route-btn.route-mode-btn.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+/* 路线胶囊的容器：独占一行，内部照旧换行排布 */
+.route-chip-row { display: flex; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.route-chip-row.hidden { display: none; }
 
 /* 郑和七次下西洋：航次胶囊（点某一次只看那一次的航线与地点顺序）。
    放进路线详情卡顶部，视觉上从属于「郑和航线」这条蓝色路线，
@@ -2247,3 +2268,285 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
 /* 分批加载：页签数据补齐期间的占位提示（与正文同色，不抢视觉） */
 .rest-loading{color:#8a7a5c;font-size:15px;padding:28px 6px;text-align:center}
 
+
+/* ---------- 语义深链：年份徽标 / 一地千年卡 / embed 与 lock 展示 ---------- */
+/* 徽标挂在地图左上角，跟着 .map-wrap 定位；右上角让给图例面板（z-index 800） */
+.map-year-badge{
+  position:absolute; left:12px; bottom:14px; z-index:700;
+  max-width:calc(100% - 320px);
+  background:rgba(255,250,238,.94); border:1px solid var(--gold,#c9a86a);
+  border-radius:10px; padding:6px 12px; font-size:13px; line-height:1.5;
+  color:#4a3f2d; box-shadow:0 2px 10px rgba(120,96,60,.14);
+  pointer-events:none;
+}
+.map-year-badge b{color:#8a2b1f;font-size:14px}
+.map-year-badge .mb-sep{color:#c9b18a;margin:0 6px}
+.map-year-badge i{font-style:normal;color:#6d6353}
+.map-year-badge em{font-style:normal;color:#8a7a5c;font-size:12px}
+.map-year-badge.hidden{display:none}
+
+/* 空段成因（方案 L2-8/L2-9）：十五个空桶的分段说明。三段各不同色，一眼能分出
+   「王世推定 / 载记稀疏 / 缺朝代节点」，不要用同一套灰底糊过去。 */
+.en-note{border-left:3px solid #c9a86a;padding:2px 0 2px 12px;margin:4px 0 2px}
+.en-note p{margin:0 0 7px;line-height:1.75}
+.en-note p:last-child{margin-bottom:0}
+.en-note b{color:#4a3f2d}
+.en-note.en-yin{border-left-color:#b08948}
+.en-note.en-sparse{border-left-color:#8f9a86}
+.en-note.en-gap{border-left-color:#8a2b1f}
+.en-note.en-gap b{color:#8a2b1f}
+.en-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.en-jump{display:inline-block;padding:3px 10px;border:1px solid var(--gold,#c9a86a);border-radius:999px;
+  background:rgba(255,250,238,.9);color:#8a2b1f;font-size:13px;cursor:pointer;text-decoration:none}
+.en-jump:hover{background:#f6ecd6}
+
+
+/* 一地千年卡的记录行：年份用朱色小字顶格，正文不做加粗（避免满屏黑体） */
+.map-popup .yp-year{color:#8a2b1f;font-weight:600;font-variant-numeric:tabular-nums;margin-right:6px}
+.map-popup .yp-more,.map-popup .yp-lead{color:#8a7a5c;font-size:13px}
+.map-popup .yp-lead{display:block;margin-bottom:6px;color:#4a3f2d}
+
+/* embed=1：只留地图本体，去掉外壳（嵌 iframe / 嵌图用） */
+body.embed-mode .mega-sidebar,
+body.embed-mode .topbar,
+body.embed-mode .mega-support,
+body.embed-mode .module-head,
+body.embed-mode .page-tabs,
+body.embed-mode .era-strip,
+body.embed-mode .era-info{display:none !important}
+body.embed-mode .module-inner{padding-left:0 !important}
+body.embed-mode .map-wrap{border-radius:0;border:none;margin:0}
+
+/* lock=1：锁住交互，只展示 */
+body.lock-mode #map-leaf .leaflet-control-zoom{display:none}
+body.lock-mode #map-leaf{cursor:default}
+
+
+
+
+
+
+/* ---------- 绢本底图上的注记与图廓（仅纸底生效，瓦片对照模式仍用旧样） ---------- */
+/* 旧样式是白底圆角小块 + 现代无衬线，压在宣纸上像贴了一排 UI 标签；
+   古地图的做法是墨字直排、留白、字距略开。深色山影上靠一层浅色描边保证可读。 */
+#map-leaf.map-paper .map-label-inner {
+  background: transparent; border: none; box-shadow: none; padding: 0 2px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 10.5px; font-weight: 500; letter-spacing: .6px; color: #574025;
+  text-shadow: 0 0 2px rgba(251, 247, 236, .96), 0 0 1px rgba(251, 247, 236, .96);
+}
+#map-leaf.map-paper .map-label-region .map-label-inner {
+  /* 分区名要压得住色块：11.5 号 60% 棕字在新色块上几乎化进去，放大到 13 号、加粗、
+     颜色压到 92% 的深墨，仍用淡描边保证压在山影上也读得清。 */
+  font-size: 13px; letter-spacing: 1.6px; font-weight: 700; color: rgba(52, 36, 16, .92);
+  /* 长分区名会在「·」处折成两行（见 addLabel），行高与居中得跟上，否则两行挤成一坨 */
+  line-height: 1.4; text-align: center;
+}
+/* 境外地形去一点饱和度、提一点亮：疆域是设色块，外面退成灰白底，边界才"立"得起来
+   （江山时序也是这么处理的：境内实色、境外只留地形与灰字）。境内被色块盖住，不受影响。 */
+#map-leaf.map-paper .leaflet-tile-pane { filter: saturate(.70) contrast(.96); }
+/* 河湖注记：比山名再轻一档，斜体淡青，压在色块上不抢字 */
+#map-leaf.map-paper .map-label-water .map-label-inner {
+  font-size: 10.5px; font-style: italic; letter-spacing: .4px;
+  color: #45758c; opacity: .82;
+}
+/* 水体本身：湖泊用极淡的青灰，湖岸线细而浅；河流在 JS 里按大小分三档粗细 */
+#map-leaf.map-paper .map-place-inner {
+  background: transparent; border: none; box-shadow: none; padding: 0; gap: 3px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 10.5px; font-weight: 500; color: #43301c;
+  text-shadow: 0 0 2px rgba(251, 247, 236, .96);
+}
+#map-leaf.map-paper .map-place-modern { font-size: 8px; color: #8b7355; font-weight: 400; letter-spacing: 0; }
+#map-leaf.map-paper .map-event-inner {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  background: rgba(252, 246, 232, .78); border-color: rgba(140, 105, 60, .55);
+}
+/* 图廓：双线细框，像裱在画心上 */
+#map-leaf.map-paper::after {
+  content: ""; position: absolute; inset: 5px; pointer-events: none; z-index: 1000;
+  border: 2px solid rgba(108, 84, 46, .68);
+  outline: 1px solid rgba(108, 84, 46, .3); outline-offset: 4px;
+}
+
+/* 纸底模式：图例从地图上挪到图下方，不再压住地形；右上补指北 */
+#map-leaf.map-paper + .map-legend {
+  position: static; top: auto; right: auto; z-index: auto;
+  background: transparent; border: none; box-shadow: none; border-radius: 0;
+  margin: 6px 0 0; padding: 7px 6px 0;
+  justify-content: center; font-size: 11px; color: #6b5636;
+  border-top: 1px solid rgba(120, 95, 55, .22);
+}
+#map-leaf.map-paper + .map-legend .legend-item { font-size: 11px; gap: 5px; }
+.map-north {
+  position: absolute; top: 14px; right: 16px; z-index: 810;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  color: #6b5230; font-family: "Songti SC", "STSong", "SimSun", serif;
+  text-shadow: 0 0 3px rgba(251, 247, 236, .9);
+  pointer-events: none; user-select: none;
+}
+.map-north i { font-style: normal; font-size: 13px; letter-spacing: 0; }
+.map-north span { font-size: 12px; line-height: 1; opacity: .85; }
+
+/* 纸底模式：图例从地图上挪到图下方（不再压住地形），比例尺与指北也换成纸色 */
+.map-legend.paper-legend {
+  position: static; top: auto; right: auto; z-index: auto;
+  background: transparent; border: none; box-shadow: none; border-radius: 0;
+  margin: 6px 0 0; padding: 7px 6px 0;
+  justify-content: center; font-size: 11px; color: #6b5636;
+  border-top: 1px solid rgba(120, 95, 55, .22);
+}
+.map-legend.paper-legend .legend-item { font-size: 11px; gap: 5px; }
+/* 图例里的「虚线」样标：与唐外圈那条 dashArray 10 7 的羁縻界线对应 */
+.legend-dash {
+  display: inline-block; width: 18px; height: 0;
+  border-top: 1px dashed rgba(122, 90, 46, .72);
+  vertical-align: middle;
+}
+.legend-item-frontier { opacity: .78; }
+#map-leaf.map-paper .leaflet-control-scale-line {
+  background: rgba(251, 247, 236, .78); border-color: rgba(108, 84, 46, .5);
+  color: #5a4426; font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 10px; padding: 1px 4px;
+}
+.map-north {
+  position: absolute; top: 14px; right: 16px; z-index: 810;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  color: #6b5230; font-family: "Songti SC", "STSong", "SimSun", serif;
+  text-shadow: 0 0 3px rgba(251, 247, 236, .9);
+  pointer-events: none; user-select: none;
+}
+.map-north i { font-style: normal; font-size: 13px; }
+.map-north span { font-size: 12px; line-height: 1; opacity: .85; }
+
+/* 低缩放（整朝视野）：只留都城的名字，其余点位只留圆点 ——
+   整朝图里若所有地名齐显会叠成一团，但连都城都不标，图就只剩色块了。 */
+#map-leaf.map-paper.map-labels-off .map-place-capital .map-place-name { display: inline; }
+#map-leaf.map-paper.map-labels-off .map-place-capital .map-place-modern { display: none; }
+#map-leaf.map-paper.map-labels-off .map-place-capital .map-place-inner { font-size: 11px; color: #7a3018; }
+#map-leaf.map-paper .map-place-dot { width: 5px; height: 5px; box-shadow: 0 0 0 1px rgba(251, 247, 236, .9); }
+
+/* 避让掉的注记：整块隐去，比半透明更干净（半透明会变成灰雾） */
+.leaflet-marker-icon.label-hidden { display: none !important; }
+
+/* 山形符号：古地图的画法符号，大小按屏幕像素固定，缩放不放大；
+   只借当下的墨色，不描真形，也不压住注记 */
+.map-mtn { background: transparent; border: 0; }
+.map-mtn svg { width: 22px; height: 13px; display: block; color: #5f4a2c; opacity: .8; }
+
+
+
+/* 治所符号：纸底上不再一律画圆点——都城作实心方、前朝·诸国都城作小方、
+   重镇作空心方、战场名胜作菱，与古地图记府州的方式一致，也把这批彩点从 UI 味里拉出来 */
+#map-leaf.map-paper .map-place-dot { border-radius: 1px; box-shadow: 0 0 0 1px rgba(251, 247, 236, .9); }
+/* 都城画双层方（外框空心 + 内实心点），读起来像古地图上的「京」；
+   诸国·前朝都城仍是单层实心方，重镇空心、名胜菱——四类靠形状就能分开，
+   不只依赖红褐蓝黄四色（色弱读者也认得出） */
+#map-leaf.map-paper .map-place-capital .map-place-dot {
+  position: relative; width: 9px; height: 9px; box-sizing: border-box;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1.5px #c0392b, 0 0 0 1px rgba(251, 247, 236, .9);
+}
+#map-leaf.map-paper .map-place-capital .map-place-dot::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px;
+  background: #c0392b;
+}
+#map-leaf.map-paper .map-place-regime .map-place-dot { width: 6px; height: 6px; }
+#map-leaf.map-paper .map-place-city .map-place-dot {
+  width: 5px; height: 5px; background: transparent !important;
+  box-shadow: inset 0 0 0 1px #247bc1, 0 0 0 1px rgba(251, 247, 236, .9);
+}
+#map-leaf.map-paper .map-place-site .map-place-dot { transform: rotate(45deg); }
+
+/* 图例同步：纸底模式下治所符号已改方框，图例不能还是圆点 */
+.map-legend.paper-legend .dot { border-radius: 1px; border-width: 1px; box-shadow: 0 0 0 1px rgba(251, 247, 236, .9); }
+.map-legend.paper-legend .dot-city { background: transparent; box-shadow: inset 0 0 0 1px #247bc1; }
+.map-legend.paper-legend .dot-capital { position: relative; background: transparent; box-shadow: inset 0 0 0 1.5px #c0392b, 0 0 0 1px rgba(251, 247, 236, .9); }
+.map-legend.paper-legend .dot-capital::after { content: ''; position: absolute; left: 50%; top: 50%; width: 2.5px; height: 2.5px; margin: -1.25px 0 0 -1.25px; background: #c0392b; }
+.map-legend.paper-legend .dot-site { transform: rotate(45deg); }
+/* 地图操作提示：一行小字压在顶上，pointer-events:none，绝不挡拖拽与点击 */
+.map-hint {
+  position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+  z-index: 520; pointer-events: none; white-space: nowrap;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 11px; letter-spacing: .9px; color: rgba(84, 62, 34, .50);
+  /* 不铺底板：底板会把图廓的双线切断，读起来像贴了一条 UI 标签。
+     用纸色描边保证压在图上也能看清，仍然是「纸上的一行小字」。 */
+  background: transparent; padding: 0 8px;
+  text-shadow: 0 0 3px rgba(251, 247, 236, .95), 0 0 1px rgba(251, 247, 236, .9);
+}
+/* 触屏没有"滚轮"，这条提示纯误导，直接收掉 */
+@media (max-width: 760px) { .map-hint { display: none; } }
+
+/* 图层开关（P1 第 6 项）：左上角一枚纸色小按钮，展开是三行复选。
+   放缩放下方，右上角留给图例，两块不打架。 */
+.map-layers {
+  position: absolute; left: 12px; top: 62px; z-index: 810;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 12px; color: rgba(84, 62, 34, .86);
+}
+.map-layers-toggle {
+  appearance: none; cursor: pointer;
+  padding: 4px 10px; border-radius: 6px;
+  border: 1px solid rgba(150, 120, 60, .38);
+  background: rgba(255, 252, 240, .92);
+  color: inherit; font: inherit; letter-spacing: .6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+.map-layers-toggle:hover { background: rgba(255, 250, 232, .98); }
+.map-layers-panel {
+  margin-top: 6px;
+  background: rgba(255, 252, 240, .96);
+  border: 1px solid rgba(150, 120, 60, .38);
+  border-radius: 8px;
+  padding: 9px 11px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+  display: grid; gap: 8px;
+  min-width: 168px;
+}
+.map-layers-panel.hidden { display: none; }
+.map-layer-row {
+  display: flex; align-items: center; gap: 7px;
+  cursor: pointer; white-space: nowrap;
+}
+.map-layer-row input {
+  width: 13px; height: 13px; margin: 0;
+  accent-color: #a3702e; cursor: pointer;
+}
+.map-layer-row .layer-name { font-weight: 600; letter-spacing: .4px; }
+.map-layer-row .layer-sub {
+  margin-left: auto; padding-left: 10px;
+  color: rgba(120, 100, 70, .62); font-size: 11px;
+}
+.map-layer-row.disabled { cursor: default; }
+.map-layer-row.disabled .layer-name { color: rgba(120, 100, 70, .55); }
+.map-layer-row.disabled input { cursor: default; }
+/* 地名层被关掉时，下方「地名 N 处」按钮置灰，避免点开一层看不见的点 */
+.route-btn.place-toggle-btn.off { opacity: .55; cursor: default; }
+/* 层撤掉时图例也跟着撤：图例是「图上有什么」的清单，留着等于让人去找看不见的东西 */
+.map-legend.no-states #legend-states { display: none !important; }
+.map-legend.no-places .legend-item-places { display: none !important; }
+@media (max-width: 760px) {
+  .map-layers { top: 54px; left: 8px; font-size: 11px; }
+  .map-layers-panel { min-width: 150px; padding: 7px 9px; }
+  .map-layer-row .layer-sub { display: none; }
+}
+/* 并立政权名：比本朝的府路名重一档、颜色偏灰褐，明确"这是别人家" */
+#map-leaf.map-paper .map-label-state .map-label-inner {
+  font-size: 15px; font-weight: 700; letter-spacing: 3px; color: rgba(90, 72, 50, .88);
+}
+#map-leaf.map-paper .map-label-state-sub .map-label-inner {
+  font-size: 10px; letter-spacing: 1.4px; font-weight: 500; color: rgba(90, 72, 50, .62);
+}
+
+/* 事件卡「出处」行：只给 map-events 里补了 source 的七朝（144 条）。
+   与摘要正文隔一条虚线，字号比正文小一号，颜色取纸上的淡墨，
+   避免读者把它当成正文的一部分。 */
+#map-popup .event-source {
+  font-size: 12.5px;
+  color: #8a7a5c;
+  border-top: 1px dashed rgba(138, 122, 92, .35);
+  padding-top: 6px;
+  margin: 10px 0 0;
+}

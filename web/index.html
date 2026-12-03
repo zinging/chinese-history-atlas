@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中国历史图谱 · Chinese History Atlas</title>
-<link rel="stylesheet" href="style.css?v=gapp90">
+<link rel="stylesheet" href="style.css?v=gapp121">
 <link rel="stylesheet" href="search-ui.css?v=gapp89">
 <script src="split.js?v=gapp89"></script>
 </head>
@@ -196,14 +196,30 @@
     <div id="era-info" class="era-info hidden"></div>
     <div class="map-wrap">
       <div id="map-leaf" role="img" aria-label="示意地图"></div>
+      <!-- 操作提示：只写这里真能做到的四件事，不写成说明书 -->
+      <div class="map-hint" aria-hidden="true">滚轮缩放 · 拖拽平移 · 点色块看这一区讲的是什么 · 鼠标停在地名上看今地</div>
+      <!-- 图层开关：水系 / 并立政权 / 地名点位 三层各自独立。
+           放左上（缩放下方），右上留给图例，两块不打架。 -->
+      <div class="map-layers" id="map-layers">
+        <button class="map-layers-toggle" id="map-layers-toggle" aria-expanded="false" aria-controls="map-layers-panel" title="打开图层开关">图层 ▾</button>
+        <div class="map-layers-panel hidden" id="map-layers-panel">
+          <label class="map-layer-row"><input type="checkbox" id="layer-water" checked><span class="layer-name">水系</span><span class="layer-sub">河与湖</span></label>
+          <label class="map-layer-row"><input type="checkbox" id="layer-states" checked><span class="layer-name">并立政权</span><span class="layer-sub">辽·西夏·金·大理</span></label>
+          <label class="map-layer-row"><input type="checkbox" id="layer-places" checked><span class="layer-name">地名点位</span><span class="layer-sub">城市·战场·名胜</span></label>
+        </div>
+      </div>
       <div class="map-legend map-legend-float">
-        <span class="legend-item"><i class="dot dot-capital"></i>都城</span>
-        <span class="legend-item"><i class="dot dot-regime"></i>诸国都城</span>
-        <span class="legend-item"><i class="dot dot-city"></i>重镇</span>
-        <span class="legend-item"><i class="dot dot-site"></i>战场·名胜</span>
+        <span class="legend-item legend-item-places"><i class="dot dot-capital"></i>都城</span>
+        <span class="legend-item legend-item-places"><i class="dot dot-regime"></i>诸国都城</span>
+        <span class="legend-item legend-item-places"><i class="dot dot-city"></i>重镇</span>
+        <span class="legend-item legend-item-places"><i class="dot dot-site"></i>战场·名胜</span>
         <span class="legend-item"><span class="event-badge"><i>⚑</i>地名</span>事件古地名</span>
         <span class="legend-item"><i class="dot dot-route-start"></i>路线起点</span>
         <span class="legend-item"><i class="dot dot-route-end"></i>路线终点</span>
+        <!-- 只有唐朝会出现：外圈虚线代表安北、室韦等羁縻/都护府的名义范围，不设色 -->
+        <span class="legend-item legend-item-frontier hidden" id="legend-frontier"><i class="legend-dash"></i>羁縻·名义范围</span>
+        <!-- 只有宋朝会出现：辽、西夏、金、大理的示意范围（淡色 + 虚线，不设分块色） -->
+        <span class="legend-item legend-item-states hidden" id="legend-states"><i class="legend-dash"></i>并立政权·示意</span>
       </div>
       <div id="map-popup" class="map-popup hidden"></div>
     </div>
@@ -236,9 +252,29 @@
 </div>
 <script src="search-core.js?v=sc6"></script>
 <script>window.__dbg={};</script>
-<script src="app.js?v=gapp92"></script>
+<script src="app.js?v=gapp151"></script>
 <!-- guide-highlight.js（逐句导览，38KB）改为按需注入：默认关闭时不下载，见 app.js 的 loadGuideScript -->
 <script src="atlas-jump.js?v=gapp89"></script>
 <script src="search-ui.js?v=gapp89"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

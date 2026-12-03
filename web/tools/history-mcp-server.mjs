@@ -765,6 +765,146 @@ function loadMythSchematic() {
 }
 
 // ---------- 工具实现 ----------
+// ---------- 语义深链三件套：地名、年份、链接 ----------
+// 读 data/places/index.json 与 data/index/year-map.json（与前端同源，不另建一套口径）。
+let _placeIdx = null;
+let _yearMap = null;
+function placeIndex() {
+  if (!_placeIdx) _placeIdx = readJson(path.join(DATA, 'places', 'index.json'));
+  return _placeIdx;
+}
+function yearMap() {
+  if (!_yearMap) _yearMap = readJson(path.join(DATA, 'index', 'year-map.json'));
+  return _yearMap;
+}
+
+/** 年份解析：815 / -221 / 约858 / 前299 / 975..1279 都认；0 就近取 1 */
+const SPAN_RE = /^(?:约)?(前)?(-?\d{1,4})(?:\.\.(?:约)?(前)?(-?\d{1,4}))?$/;
+function parseYearArg(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  const m = s.match(SPAN_RE);
+  if (!m) return null;
+  const one = (neg, num) => (neg ? -Math.abs(parseInt(num, 10)) : parseInt(num, 10));
+  let a = one(m[1], m[2]);
+  let b = m[3] === undefined && m[4] === undefined ? a : one(m[3], m[4]);
+  let note = '';
+  if (a === 0) { a = 1; note = '无公元 0 年，已就近取值'; }
+  if (b === 0) { b = 1; note = '无公元 0 年，已就近取值'; }
+  return { from: Math.min(a, b), to: Math.max(a, b), single: m[3] === undefined && m[4] === undefined, note };
+}
+function fmtY(y) { return y < 0 ? `前${Math.abs(y)}` : String(y); }
+
+const PLACE_SUFFIX = /(府|郡|州|县|路|道|卫|所)$/;
+function normPlace(s) {
+  let t = String(s == null ? '' : s).trim().replace(/^今/, '').replace(/（[^）]*）|\([^)]*\)/g, '');
+  for (let i = 0; i < 2; i++) t = t.replace(PLACE_SUFFIX, '');
+  return t;
+}
+
+/** 某年/某段：落在哪个节点、哪位皇帝在位、库里有哪些事件 */
+function tInspectYear({ year }) {
+  const span = parseYearArg(year);
+  if (!span) return { found: false, error: 'year 参数不认识', input: year, accepted: ['815', '-221', '前221', '约858', '960..1279'] };
+  const ym = yearMap();
+  const modes = { e: '帝王舆图', s: '诗词', r: '儒家', d: '道家', f: '佛学', l: '理学', z: '诸子' };
+  const evs = [];
+  for (const k of Object.keys(ym.events || {})) {
+    const y = Number(k);
+    if (!Number.isFinite(y) || y < span.from || y > span.to) continue;
+    for (const e of ym.events[k]) evs.push({ year: y, id: e[0], name: e[1], module: e[2], moduleName: modes[e[2]] || e[2], node: e[3] || null });
+  }
+  evs.sort((a, b) => a.year - b.year);
+  const nodeAt = (y) => (ym.nodes || []).find((n) => n.f <= y && n.t >= y) || null;
+  const gapAt = (y) => (ym.gaps || []).find((g) => g.f <= y && g.t >= y) || null;
+  const nodes = span.single ? [nodeAt(span.from)].filter(Boolean) : (ym.nodes || []).filter((n) => n.f <= span.to && n.t >= span.from);
+  const gap = span.single ? gapAt(span.from) : ((ym.gaps || []).find((g) => g.f >= span.from && g.t <= span.to) || null);
+  const emps = (ym.emperors || []).filter((e) => e.f <= span.to && e.t >= span.from)
+    .map((e) => ({ id: e.i, name: e.n, node: e.o, era: e.e, reign: `${fmtY(e.f)}-${fmtY(e.t)}` }));
+  const q = span.single ? `year=${span.from}` : `year=${span.from}..${span.to}`;
+  return {
+    found: true,
+    year: span.single ? fmtY(span.from) : `${fmtY(span.from)}—${fmtY(span.to)}`,
+    span,
+    nodes: nodes.map((n) => ({ node: n.n, label: n.l, from: fmtY(n.f), to: fmtY(n.t) })),
+    gap: gap ? { from: fmtY(gap.f), to: fmtY(gap.t), label: gap.l } : (span.single && !nodes.length ? { label: '本站暂无该段的独立朝代节点' } : null),
+    emperors: emps,
+    events: { total: evs.length, items: evs.slice(0, 40).map((e) => ({ year: fmtY(e.year), name: e.name, module: e.moduleName, id: e.id })) },
+    note: span.note || undefined,
+    url: deepLink('index.html?' + q + '&page=map').url,
+    hint: evs.length ? '要定位到具体地点，再用 locate_place 配 place + year。' : '这一段库里没有带坐标的事件，可直接给上面 url 让用户看这一年的疆域。',
+  };
+}
+
+/** 地名 → 坐标、古今名、跨朝记录；同名异地时给多处并说明取舍 */
+function tLocatePlace({ place, year, scope }) {
+  const raw = String(place == null ? '' : place).trim();
+  if (!raw) return { found: false, error: 'place 不能为空' };
+  const idx = placeIndex();
+  const want = normPlace(raw);
+  const span = year ? parseYearArg(year) : null;
+  const mythHits = (idx.myth || []).filter((x) => normPlace(x.n) === want);
+  const hits = (idx.places || []).filter((p) => [p.n, p.mo].concat(p.nm || []).filter(Boolean).some((n) => normPlace(n) === want));
+
+  if (scope === 'myth' || (!hits.length && mythHits.length)) {
+    if (!mythHits.length) return { found: false, place: raw, scope: 'myth', note: ' myth 索引里没有这个示意点。' };
+    return {
+      found: true, scope: 'myth', place: mythHits[0].n,
+      note: '此地属神话/演义路线，用古图示意布局，没有真实经纬度，不能钉到现代地图上。',
+      routes: mythHits.map((x) => ({ module: x.m, route: x.r })),
+      url: deepLink('index.html?module=' + enc(x.m) + '&tab=map').url,
+    };
+  }
+  if (!hits.length) {
+    const first = want.charAt(0);
+    const near = [...new Set((idx.places || []).filter((p) => p.n && p.n.includes(first)).slice(0, 3).map((p) => p.n))];
+    return { found: false, place: raw, suggestions: near, note: '本站未收录此地，也没有做就近猜测。可以换用索引里已有的地名，或改用年份深链看疆域。' };
+  }
+  const primary = hits[0];
+  const all = hits.map((p) => ({
+    name: p.n, modern: p.mo || null, lat: p.la, lng: p.lo, records: p.c,
+    chain: (idx.chain || []).filter((c) => c[1] === p.n).map((c) => c[0]),
+    sameNameOthers: hits.length > 1 ? hits.length - 1 : 0,
+  }));
+  const recs = (primary.r || []).filter((r) => Number.isFinite(Number(r.y)))
+    .sort((a, b) => Number(a.y) - Number(b.y))
+    .map((r) => ({ year: fmtY(Number(r.y)), name: r.n, module: r.m, eventId: r.i || null }));
+  const stories = (primary.r || []).filter((r) => !Number.isFinite(Number(r.y))).map((r) => r.o).filter(Boolean);
+  const q = span ? `year=${span.single ? span.from : `${span.from}..${span.to}`}&place=${enc(primary.n)}` : `place=${enc(primary.n)}`;
+  return {
+    found: true, scope: 'real', place: primary.n, modern: primary.mo || null,
+    lat: primary.la, lng: primary.lo,
+    recordCount: primary.c,
+    alsoKnownAs: primary.nm || [],
+    chain: all[0].chain,
+    records: recs.slice(0, 20),
+    storyCount: stories.length,
+    storySample: stories[0] ? stories[0].slice(0, 60) : undefined,
+    ambiguous: hits.length > 1 ? { count: hits.length, picked: primary.n, others: all.slice(1) } : null,
+    note: hits.length > 1 ? '同名异地：这里按记录数最多的一组取，others 里是其余几处。坐标差异较大的几组仍在人工核史中，引用前请核对。' : undefined,
+    url: deepLink('index.html?' + q + '&page=map').url,
+  };
+}
+
+/** 组一条地图深链：给什么拼什么，不给就不编 */
+function tMapLink({ place, year, dynasty, embed, lock, guide, tab }) {
+  const q = [];
+  if (dynasty) q.push('dynasty=' + enc(dynasty));
+  if (year) q.push('year=' + enc(String(year)));
+  if (place) q.push('place=' + enc(place));
+  q.push('page=map');
+  if (embed) q.push('embed=1');
+  if (lock) q.push('lock=1');
+  if (guide) q.push('guide=1');
+  if (tab) q.push('tab=' + enc(tab));
+  const query = q.join('&');
+  return {
+    url: deepLink('index.html?' + query).url,
+    params: Object.fromEntries(new URLSearchParams(query)),
+    hint: place || year ? '打开即落到对应年份/地点并弹卡。' : '没给 year/place 时只是打开舆图首页，不保证定位到具体人物或事件。',
+  };
+}
+
 function tListModules() {
   const counts = {};
   // 帝王
@@ -1777,6 +1917,29 @@ const TOOLS = [
       dynasty: { type: 'string', enum: DYNASTIES },
     } },
     run: (a) => tGetQuiz(a) },
+  { name: 'locate_place', description: '地名 → 真实经纬度、今地名、古今名沿革与跨朝记录，并给出可直接打开的深链。涉地问题先用它定位，不要自己编坐标。同名异地会返回多组并说明取的是哪一组。',
+    inputSchema: { type: 'object', required: ['place'], properties: {
+      place: { type: 'string', description: '古地名或今地名，如“江州”“九江”“土木堡”“长安”' },
+      year: { type: 'string', description: '可选。带上年份让结果更贴合语境，如“815”“-221”“1449”' },
+      scope: { type: 'string', enum: ['real', 'myth'], description: 'real=真实地理（默认）；myth=神话/演义示意点（无真实经纬度）' },
+    } },
+    run: (a) => tLocatePlace(a) },
+  { name: 'inspect_year', description: '某一年或某个年份区间落在哪个朝代节点、哪位皇帝在位、库里有哪些事件（帝王舆图/诗词/六学派），并给出该年的地图深链。年份可写 815、-221、前221、约858、960..1279。',
+    inputSchema: { type: 'object', required: ['year'], properties: {
+      year: { type: 'string', description: '单年或区间，如“815”“-221”“前221”“约858”“960..1279”' },
+    } },
+    run: (a) => tInspectYear(a) },
+  { name: 'map_link', description: '按给定条件拼一条地图深链（朝代/年份/地点/嵌入/锁定/讲解）。只拼参数，不编事实；没给 year 与 place 时只打开舆图首页。',
+    inputSchema: { type: 'object', properties: {
+      place: { type: 'string', description: '地名' },
+      year: { type: 'string', description: '单年或区间，区间用两个英文句点' },
+      dynasty: { type: 'string', description: '朝代节点 id，如 tang / ming / song' },
+      embed: { type: 'boolean', description: '只留地图本体（嵌 iframe 用）' },
+      lock: { type: 'boolean', description: '锁住拖动与缩放，只展示' },
+      guide: { type: 'boolean', description: '讲解员模式（逐站播放）' },
+      tab: { type: 'string', description: '可选，子站内的页签' },
+    } },
+    run: (a) => tMapLink(a) },
 ];
 
 // 开场提示词模板（MCP prompts）：客户端 UI 中可点击，强制锁定正确开场
@@ -2173,6 +2336,28 @@ async function selftest() {
     '所有板块深链都用主壳模块 id（thought→guoxue、shiwen→shici），不会落到空 iframe');
   assert(/module=guoxue/.test(modList.modules.find((m) => m.id === 'thought').url || ''),
     '思想源流入口链接指向 module=guoxue');
+
+  // ---- P0 语义三件套 ----
+  const loc = JSON.parse((await call({ jsonrpc: '2.0', id: 31, method: 'tools/call', params: { name: 'locate_place', arguments: { place: '江州', year: '815' } } })).result.content.filter((b) => b.type === 'text').at(-1).text);
+  assert(loc.found && loc.place === '九江' && loc.records.some((r) => r.year === '815' && r.eventId === 'shiwen-baiju-pipa')
+    && /year=815&place=/.test(loc.url || ''),
+    'locate_place(江州, 815) 落到九江并给出 815 年那条与深链');
+  const r32 = await call({ jsonrpc: '2.0', id: 32, method: 'tools/call', params: { name: 'inspect_year', arguments: { year: '1449' } } });
+  if (!r32 || !r32.result) { console.error('inspect_year 报错：', JSON.stringify(r32 && r32.error)); process.exit(1); }
+  const insp = JSON.parse(r32.result.content.filter((b) => b.type === 'text').at(-1).text);
+  assert(insp.found && insp.nodes[0] && insp.nodes[0].node === 'ming'
+    && insp.emperors.some((e) => e.name === '朱祁镇')
+    && insp.events.items.some((e) => e.name === '土木堡之变'),
+    'inspect_year(1449) 返回明·朱祁镇与土木堡之变');
+  const inspR = JSON.parse((await call({ jsonrpc: '2.0', id: 33, method: 'tools/call', params: { name: 'inspect_year', arguments: { year: '-221..-207' } } })).result.content.filter((b) => b.type === 'text').at(-1).text);
+  assert(inspR.found && inspR.events.total >= 4 && inspR.nodes.some((n) => n.node === 'qin'),
+    'inspect_year(-221..-207) 区间过滤落在秦且事件 ≥4 条');
+  const lnk = JSON.parse((await call({ jsonrpc: '2.0', id: 34, method: 'tools/call', params: { name: 'map_link', arguments: { place: '土木堡', year: '1449', embed: true } } })).result.content.filter((b) => b.type === 'text').at(-1).text);
+  assert(/year=1449/.test(lnk.url) && /place=/.test(lnk.url) && /embed=1/.test(lnk.url) && /page=map/.test(lnk.url),
+    'map_link 拼出 year + place + embed + page=map');
+  const locBad = JSON.parse((await call({ jsonrpc: '2.0', id: 35, method: 'tools/call', params: { name: 'locate_place', arguments: { place: '阿瓦隆' } } })).result.content.filter((b) => b.type === 'text').at(-1).text);
+  assert(locBad.found === false && !locBad.lat, 'locate_place 未收录地名时不编坐标');
+
   console.log('\n全部自测通过。');
 }
 
@@ -2190,3 +2375,4 @@ if (process.argv.includes('--build-index')) {
 } else {
   runStdio();
 }
+

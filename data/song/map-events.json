@@ -21,7 +21,8 @@
       "refDyn": "wudai",
       "refDynLabel": "五代",
       "refLabel": "参见五代",
-      "refEvent": "wudai-ev-chenqiao"
+      "refEvent": "wudai-ev-chenqiao",
+      "source": "《宋史·太祖本纪》"
     },
     {
       "eventId": "song-event-yongxi",
@@ -36,7 +37,8 @@
         "name": "陈家谷",
         "modern": "山西朔州一带",
         "note": "杨业在陈家谷战败被俘，绝食殉国。"
-      }
+      },
+      "source": "《宋史·杨业传》"
     },
     {
       "eventId": "song-event-chanyuan",
@@ -51,7 +53,8 @@
         "name": "澶州",
         "modern": "河南濮阳",
         "note": "宋真宗亲征澶州，与辽订澶渊之盟。"
-      }
+      },
+      "source": "《宋史·真宗本纪》"
     },
     {
       "eventId": "song-event-wanganshi",
@@ -66,7 +69,8 @@
         "name": "开封",
         "modern": "河南开封",
         "note": "王安石在汴京推行变法。"
-      }
+      },
+      "source": "《宋史·王安石传》"
     },
     {
       "eventId": "song-event-jiakang",
@@ -81,7 +85,8 @@
         "name": "东京",
         "modern": "河南开封",
         "note": "金兵攻破东京开封，北宋灭亡，靖康之变。"
-      }
+      },
+      "source": "《宋史·钦宗本纪》"
     },
     {
       "eventId": "song-event-nandu",
@@ -96,7 +101,8 @@
         "name": "临安",
         "modern": "浙江杭州",
         "note": "宋高宗南渡定都临安，史称建炎南渡。"
-      }
+      },
+      "source": "《宋史·高宗本纪》"
     },
     {
       "eventId": "song-event-yuefei",
@@ -111,7 +117,8 @@
         "name": "郾城",
         "modern": "河南漯河郾城区",
         "note": "岳飞在郾城大破金军铁浮屠。"
-      }
+      },
+      "source": "《宋史·岳飞传》"
     },
     {
       "eventId": "song-event-shaoxing-heyi",
@@ -126,7 +133,8 @@
         "name": "风波亭",
         "modern": "浙江杭州",
         "note": "岳飞被以莫须有罪名害死在风波亭。"
-      }
+      },
+      "source": "《宋史·岳飞传》"
     },
     {
       "eventId": "song-event-longxing",
@@ -141,7 +149,8 @@
         "name": "符离",
         "modern": "安徽宿州符离集",
         "note": "隆兴北伐，宋军符离之溃。"
-      }
+      },
+      "source": "《宋史·孝宗本纪》"
     },
     {
       "eventId": "song-event-kaixi",
@@ -156,7 +165,8 @@
         "name": "宿州",
         "modern": "安徽宿州",
         "note": "开禧北伐，宋军兵溃宿州。"
-      }
+      },
+      "source": "《宋史·宁宗本纪》"
     },
     {
       "eventId": "song-event-duanping",
@@ -171,7 +181,8 @@
         "name": "洛阳",
         "modern": "河南洛阳",
         "note": "端平入洛，宋军收复洛阳旋即失败。"
-      }
+      },
+      "source": "《宋史·理宗本纪》"
     },
     {
       "eventId": "song-event-xiangfan",
@@ -186,7 +197,8 @@
         "name": "襄樊",
         "modern": "湖北襄阳樊城",
         "note": "襄阳保卫战坚守六年，城破南宋门户失守。"
-      }
+      },
+      "source": "《宋史·度宗本纪》"
     },
     {
       "eventId": "song-event-yashan",
@@ -201,7 +213,8 @@
         "name": "崖山",
         "modern": "广东江门新会",
         "note": "崖山海战宋军覆没，陆秀夫负帝蹈海，南宋亡。"
-      }
+      },
+      "source": "《宋史·陆秀夫传》"
     },
     {
       "eventId": "song-event-wentianxiang",
@@ -216,7 +229,8 @@
         "name": "大都",
         "modern": "北京",
         "note": "文天祥被俘押到大都，宁死不降，就义于此。"
-      }
+      },
+      "source": "《宋史·文天祥传》"
     }
   ]
 }

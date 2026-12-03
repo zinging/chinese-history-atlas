@@ -55,7 +55,7 @@ const LStub = {
 const dom = {
   querySelector(sel) {
     if (sel === '#map-leaf') return mapLeaf;
-    if (sel === '#map-route-btns') return { innerHTML: '', appendChild: () => {}, parentNode: { insertBefore: () => {} } };
+    if (sel === '#map-route-btns') return { innerHTML: '', appendChild: () => {}, parentNode: { insertBefore: () => {} }, querySelector: () => null, querySelectorAll: () => [] };
     if (sel === '#timeline-scroll') return { innerHTML: '', appendChild: (n) => timelineCards.push(n), querySelector: () => null, addEventListener: () => {}, scrollLeft: 0, clientWidth: 1000, scrollWidth: 1000, scrollBy: () => {} };
     if (sel === '#era-strip') return { innerHTML: '', appendChild: () => {}, addEventListener: () => {}, scrollLeft: 0, clientWidth: 1000, scrollWidth: 1000, scrollBy: () => {} };
     if (sel === '#era-prev' || sel === '#era-next') return { disabled: false, onclick: null };
