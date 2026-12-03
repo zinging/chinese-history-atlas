@@ -635,6 +635,37 @@ body.sidebar-collapsed #modules-pop { left: calc(var(--sidebar-w-collapsed) + 12
 }
 .support-pop-gh:hover { background: rgba(201,169,106,.18); border-color: #e8c86a; color: #ffe9a8; }
 
+/* 右上角「点赞支持」：与右上角搜索圆钮并排的一枚星标圆钮（搜索在其左，右让 50px 见 search-ui.css）。
+   侧栏那枚入口原样保留——两处指向同一份支持说明，只是位置各自顺手。
+   圆形 + 米色描边 + 投影与搜索钮同族，一眼看出是同一排控件；卡片沿用侧栏深色 support-pop，改贴右上。 */
+.top-support {
+  position: fixed; top: 14px; right: 16px; z-index: 61;
+}
+.top-support-btn {
+  appearance: none;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  border: 1.5px solid #c9b380;
+  background: linear-gradient(180deg, #fdf8ec 0%, #f6ecd2 100%);
+  color: #c08a12;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(84, 62, 20, .18);
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease;
+  flex: none;
+}
+.top-support-btn:hover, .top-support-btn:focus-visible { background: #f3e6c4; color: #8a5a00; }
+.top-support-btn[aria-expanded="true"] { background: #f3e6c4; color: #8a5a00; transform: scale(.96); }
+/* 卡片贴按钮下方、右缘对齐（按钮底 54 + 8）；宽度比侧栏卡片略窄，免得压住地图边角 */
+.top-support-pop {
+  left: auto; right: 16px; bottom: auto; top: 62px;
+  width: 300px;
+}
+@media (max-width: 760px) {
+  /* 手机顶部只有一枚搜索钮的空间，点赞入口仍走侧栏那枚 */
+  .top-support { display: none; }
+}
+
 .page-title { font-size: 24px; margin: 18px 0 2px; text-align: center; }
 
 .hidden { display: none !important; }

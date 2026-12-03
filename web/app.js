@@ -5,7 +5,7 @@
 'use strict';
 
 // 数据文件构建号：追加到 fetch URL 末尾，避免浏览器缓存旧的 JSON（尤其是新增文件前的 404）
-const APP_BUILD = '20261203s';
+const APP_BUILD = '20261203t';
 
 // 帝王单文件合并包的回退开关：URL 带 ?nobundle=1 时强制走旧的「index + 逐文件」路径，
 // 用于线上出现问题时一键回退（不必回滚整个发布），也方便对照两种加载方式的耗时。
@@ -4189,7 +4189,7 @@ function renderMap() {
 }
 
 /** 地图下方的路线按钮区 + 郑和航次选择（与图例一起挂在 route-panel） */
-// 路线胶囊是否已展开（默认收起，只露前 8 条）。每次重渲染都回到收起态。
+// 路线胶囊是否已展开（默认收起，只露前 12 条）。每次重渲染都回到收起态。
 let routeShowAll = false;
 // 地图下方的两种模式：默认「该朝事件」（铺事件汇总），点「路线演绎」才把路线胶囊摆出来。
 // 两排胶囊不同时平铺——七朝合计三十余条，铺开会把地图挤出视口，也看不出先看哪个。
@@ -4424,9 +4424,9 @@ function renderMapControls(data) {
     // 点哪条，地图才飞过去只亮那一个⚑（见 showSingleEvent）。
     showPlacesOnMap();
   };
-  // 路线胶囊默认只露出前 8 个，其余折进「展示更多」——「全部」朝代下七朝合计三十余条，
-  // 全平铺会把地图挤出视口。郑和航线也算一条，按整体顺序一起折叠。
-  const ROUTE_LIMIT = 8;
+  // 路线胶囊默认只露出前 12 个，其余折进「展示更多」——「全部」朝代下七朝合计三十余条，
+  // 全平铺会把地图挤出视口。与事件汇总的 12 条对齐：翻开路线这一档，第一屏的容量和事件一样。
+  const ROUTE_LIMIT = 12;
   const routeBtns = [];
   visibleDomestic.forEach((r, ri) => {
     const realRi = data.routes.indexOf(r);
@@ -4509,7 +4509,7 @@ function renderMapControls(data) {
       routeModeBtn.title = routeModeTip();
       syncModeOn();
     }
-    // 目标可能被折叠进「展示更多」里（默认只露前 8 条）
+    // 目标可能被折叠进「展示更多」里（默认只露前 12 条）
     if (targetBtn.classList.contains('hidden')) {
       const moreBtn = legend.querySelector('.route-more-btn');
       if (moreBtn) moreBtn.click();
@@ -6158,40 +6158,45 @@ async function askLLM(message, history = []) {
   return r.json();
 }
 
-// 侧栏「支持」弹出卡片：hover 展开
+// 「支持」弹出卡片：侧栏一枚、右上角一枚，共用同一套开合逻辑（hover 展开 / 触控点按）。
+// 两处内容一致，位置各自顺手；不互相排斥——同时开着也不挡别的控件。
 (function setupSupportPop() {
-  const btn = document.getElementById('support-btn');
-  const pop = document.getElementById('support-pop');
-  const close = document.getElementById('support-close');
-  if (!btn || !pop) return;
-  let timer = null;
-  const show = () => { clearTimeout(timer); pop.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); };
-  const hide = () => { pop.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
-  // 悬停与点击必须分流，不能同时绑：真机 tap 的事件序列是 mouseenter → click，
-  // 两者共用一个开合状态会让弹层「刚打开又被 click 关掉」（DOM 序列实测：
-  // afterEnter=true → afterClick=false）。按输入能力二选一：
-  //   · 能 hover（鼠标/触控板）→ 沿用原悬停逻辑，桌面行为与改动前完全一致；
-  //   · 不能 hover（手机/平板）→ 只绑 click，并允许点弹层外关闭。
-  const hoverMQ = (typeof window.matchMedia === 'function') ? window.matchMedia('(hover: hover)') : null;
-  const hoverMode = hoverMQ ? hoverMQ.matches : true;
-  if (hoverMode) {
-    btn.addEventListener('mouseenter', show);
-    pop.addEventListener('mouseenter', show);
-    btn.addEventListener('mouseleave', () => { timer = setTimeout(hide, 600); });
-    pop.addEventListener('mouseleave', () => { timer = setTimeout(hide, 600); });
-  } else {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (pop.classList.contains('hidden')) show(); else hide();
-    });
-    if (typeof document.addEventListener === 'function') {
-      document.addEventListener('click', (e) => {
-        if (btn.contains(e.target) || pop.contains(e.target)) return;
-        hide();
+  function bindSupportPop(btnId, popId, closeId) {
+    const btn = document.getElementById(btnId);
+    const pop = document.getElementById(popId);
+    const close = document.getElementById(closeId);
+    if (!btn || !pop) return;
+    let timer = null;
+    const show = () => { clearTimeout(timer); pop.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); };
+    const hide = () => { pop.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
+    // 悬停与点击必须分流，不能同时绑：真机 tap 的事件序列是 mouseenter → click，
+    // 两者共用一个开合状态会让弹层「刚打开又被 click 关掉」（DOM 序列实测：
+    // afterEnter=true → afterClick=false）。按输入能力二选一：
+    //   · 能 hover（鼠标/触控板）→ 沿用原悬停逻辑，桌面行为与改动前完全一致；
+    //   · 不能 hover（手机/平板）→ 只绑 click，并允许点弹层外关闭。
+    const hoverMQ = (typeof window.matchMedia === 'function') ? window.matchMedia('(hover: hover)') : null;
+    const hoverMode = hoverMQ ? hoverMQ.matches : true;
+    if (hoverMode) {
+      btn.addEventListener('mouseenter', show);
+      pop.addEventListener('mouseenter', show);
+      btn.addEventListener('mouseleave', () => { timer = setTimeout(hide, 600); });
+      pop.addEventListener('mouseleave', () => { timer = setTimeout(hide, 600); });
+    } else {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (pop.classList.contains('hidden')) show(); else hide();
       });
+      if (typeof document.addEventListener === 'function') {
+        document.addEventListener('click', (e) => {
+          if (btn.contains(e.target) || pop.contains(e.target)) return;
+          hide();
+        });
+      }
     }
+    if (close) close.addEventListener('click', hide);
   }
-  close.addEventListener('click', hide);
+  bindSupportPop('support-btn', 'support-pop', 'support-close');
+  bindSupportPop('top-support-btn', 'top-support-pop', 'top-support-close');
 })();
 
 /* 侧栏弹出卡片统一管理：「AI 配置」「模块管理」共用一套开合逻辑。
