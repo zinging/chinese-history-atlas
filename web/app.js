@@ -5,7 +5,7 @@
 'use strict';
 
 // 数据文件构建号：追加到 fetch URL 末尾，避免浏览器缓存旧的 JSON（尤其是新增文件前的 404）
-const APP_BUILD = '20261205b';
+const APP_BUILD = '20261205k';
 
 // 帝王单文件合并包的回退开关：URL 带 ?nobundle=1 时强制走旧的「index + 逐文件」路径，
 // 用于线上出现问题时一键回退（不必回滚整个发布），也方便对照两种加载方式的耗时。
@@ -328,7 +328,37 @@ const DYNASTY_SEGS = {
 // 秦、西汉、新莽、东汉同样没有手绘边界 geojson，走「示意」路径。
 const DYNASTY_HAS_MAP = { ming: true, tang: true, song: true, yuan: true, qing: true, sui: true, wudai: true, sanguo: true, jin: true, qin: true, han: true, xihan: true, xin: true, donghan: true, xia: true, shang: true, zhou: true };
 // 是否有真实边界 geojson（data/boundaries/<朝>.geojson）。没有的朝代回退示意色块，不去发 404 请求。
-const DYNASTY_HAS_GEO = { ming: true, tang: true, song: true, nansong: true, yuan: true, qing: true, sui: true, wudai: true, sanguo: false, jin: false, qin: false, han: false, xihan: false, xin: false, donghan: false, xia: false, shang: false, zhou: false };
+const DYNASTY_HAS_GEO = { ming: true, tang: true, song: true, nansong: true, yuan: true, qing: true, sui: true, wudai: true, qin: true, han: true, sanguo: true, jin: false, xihan: false, xin: false, donghan: false, xia: false, shang: false, zhou: false, 'tang-640': true, 'tang-669': true, 'ming-1407': true };
+// 多阶段疆域：只给有「两个以上可比节点」的朝代开切换；其余朝仍用单份 geojson。
+// 默认节点写 default:true，切朝时回到默认；同朝内切事件/年号不丢用户选的阶段。
+const GEO_STAGES = {
+  tang: [
+    { key: 'tang-640', year: 640, label: '贞观十四年 640', short: '640', btnLabel: '贞观 640', note: '灭高昌，安西初设；四镇未入', diff: null },
+    { key: 'tang-669', year: 669, label: '总章二年 669', short: '669', btnLabel: '总章 669', note: '极盛；青藏仍属吐蕃', diff: 'tang-669-diff', diffLabel: '较 640 新增', default: true },
+  ],
+  ming: [
+    { key: 'ming', year: 1580, label: '万历年间', short: '万历', btnLabel: '万历', note: '两京十三司 + 辽东都司', diff: null, default: true },
+    { key: 'ming-1407', year: 1407, label: '永乐五年 1407', short: '1407', btnLabel: '永乐 1407', note: '交趾入版图；奴儿干未并', diff: 'ming-1407-diff', diffLabel: '较万历新增' },
+  ],
+};
+let GEO_STAGE = null;
+let stageControlBound = false;
+let stageDiffLayer = null;
+let stageDiffSeq = 0;
+function stageListFor(d) { return GEO_STAGES[d] || null; }
+function defaultStageKey(d) {
+  const list = stageListFor(d);
+  if (!list) return null;
+  const def = list.find((s) => s.default) || list[0];
+  return def.key;
+}
+function currentStage(d = currentDynasty) {
+  const list = stageListFor(d);
+  if (!list) return null;
+  const key = (d === currentDynasty && GEO_STAGE && list.some((s) => s.key === GEO_STAGE))
+    ? GEO_STAGE : defaultStageKey(d);
+  return list.find((s) => s.key === key) || list[0];
+}
 // 年代范围：公元前用负数（-221 即前 221 年）
 const DYNASTY_RANGE = {
   ming: '1368-1644', tang: '618-907', song: '960-1279', yuan: '1271-1368', qing: '1616-1912',
@@ -2462,14 +2492,23 @@ const LEAFLET_TILES = {
 // ---------- 绢本底图（第 0 层） ----------
 // 默认不挂现代瓦片：高德底图上有现代国界、高速与今天的城市名，历史疆域压在上面怎么调都出戏。
 // 底子用一张「绢本淡彩地形」——Natural Earth 1:10m 灰度晕渲（公有领域，SRTM Plus 高程派生）
-// 裁东亚窗口、按宣纸色与淡赭两色重映射成一张 2600×1649 / 625KB 的 JPEG，
+// 裁东亚窗口、按宣纸色与淡赭两色重映射成一张 2600×1649 的 JPEG，
 // 平原近乎素纸、山脊与高原带淡赭阴影，海面统一填淡青。图上没有任何现代国界、道路与今地名。
-// 生成脚本 .sessions/relief-style2.py（源数据 .sessions/SR_LR/SR_LR.tif）。
+// 首屏用 1800px 版本（约 360KB），放大到 6 级再换 2600px 原图（约 780KB）；
+// 不转 WebP/AVIF，保留 JPEG 兼容性与既有缓存。生成脚本 .sessions/relief-style2.py。
 // ?flat=1 退回纯色纸底（陆地多边形填色）；?tiles=1 切回高德瓦片对照。
 const USE_TILES = /[?&]tiles=1(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
 const USE_FLAT = /[?&]flat=1(&|$)/.test((typeof location !== 'undefined' && location.search) || '');
 const RELIEF_URL = 'assets/geo/relief-eastasia.jpg';
+const RELIEF_URL_LOW = 'assets/geo/relief-eastasia-1800.jpg';
+const RELIEF_HI_ZOOM = 6;
 const RELIEF_BOUNDS = [[6, 66], [58, 148]];
+
+/** 默认视图用 1800px 首屏图；放大到 6 级再换 2600px 原图，避免一上来就下 780KB。 */
+function reliefUrlForZoom() {
+  const z = leafletMap && leafletMap.getZoom ? leafletMap.getZoom() : 4;
+  return z >= RELIEF_HI_ZOOM ? RELIEF_URL : RELIEF_URL_LOW;
+}
 let GEO_BASE = null;
 let GEO_BASE_PENDING = null;
 
@@ -2501,7 +2540,7 @@ function drawPaperBase() {
 
   if (!USE_FLAT) {
     // tilePane 是瓦片层，历史要素都在 overlayPane 之上，地形图不会被疆域盖住
-    leafletLayers.relief = [L.imageOverlay(RELIEF_URL, RELIEF_BOUNDS, {
+    leafletLayers.relief = [L.imageOverlay(reliefUrlForZoom(), RELIEF_BOUNDS, {
       pane: 'tilePane', interactive: false, opacity: 0.92,
     }).addTo(leafletMap)];
   } else if (GEO_BASE && (GEO_BASE.land || []).length) {
@@ -2576,7 +2615,11 @@ const FALLBACK_SHAPES = {
     [109.7,38.8],[107.0,38.5],[105.0,38.8],[102.0,38.5],[100.0,39.0],
     [98.2,39.8],
   ],
-  // 北宋最大范围：北界白沟河—雁门，西界到秦凤（约 103°E）。
+  // 永乐五年（1407）：万历十六司外轮廓 + 交趾布政使司，南界压到 17.6°N。
+  // 由 shapely 合并十六司与交趾后取外环，只作底图托色；交趾块本身在 ming-1407.geojson。
+  'ming-1407': [
+    [114,38.5],[115,40.5],[117,41],[119.5,40],[118.65,38.31],[120.5,38],[122.5,37],[121,35],[116,34.5],[116,32.5],[114.27,31.64],[115.5,30],[115.34,29.06],[116,29.5],[117.5,28],[117.21,26.54],[119.5,27],[120,25.5],[119,23.5],[117,23],[116.43,23.29],[116,22],[111,20.8],[109.5,21],[109.75,21.5],[107.22,21.57],[107.8,20.6],[107.2,19.3],[106.2,18.2],[105,17.6],[103.8,18.2],[102.8,19.3],[102.2,20.6],[102.2,21.73],[100,21],[98,21],[97.5,21.5],[99,26.5],[99.6,26.7],[98,27.5],[100,31.5],[103,33],[106,32.5],[108,31],[107.5,29],[105,27.5],[102.75,27.12],[104,26.5],[104.22,25.38],[105.5,27.5],[108.5,27.5],[108.56,27.25],[109,29],[111.25,32],[110.5,32.5],[110.89,35.37],[110.5,33],[108,32.5],[105,33.5],[102,33.5],[99,34],[97.5,35],[99,38.5],[103,39],[107,39],[110,38.5],[110.73,36.67],[112,40.5],[114,40.5],[114,38.5],
+  ],
   // 南界止于广南西路——交趾此时已独立，大理只是藩属，都不能圈进来；
   // 旧轮廓把界线从钦州斜拉到大理、再兜到交趾，分块上色后这条斜线一眼就露馅。
   song: [
@@ -2691,7 +2734,11 @@ const FALLBACK_SHAPES = {
     [97.0,27.5],[95.0,30.0],[93.0,33.0],[91.0,35.0],[88.0,36.0],
     [85.0,36.5],[82.0,36.0],[80.0,36.5],[77.0,37.0],[75.0,37.5],[73.0,39.5],
   ],
-  // 元（1271-1368）：据谭其骧《中国历史地图集·元时期》——
+  // 贞观十四年（640）：十道核心 + 西州/伊州初设。没有安西四镇、北庭、安北、安东，
+  // 也没有室韦/松漠羁縻州；外轮廓由核心块与西州块合并后取外环（含一条河西—伊州走廊）。
+  'tang-640': [
+    [106,32],[103.5,34.5],[99,35.5],[94,36],[92,38],[96.98,40.99],[93,40.8],[92.6,41.4],[89,41.6],[88.6,42.2],[90,43],[92,43.4],[94,43.2],[94.36,41.23],[97.2,41.4],[97.06,40.99],[103.5,40],[107,36.5],[111,37.5],[114.5,41.5],[118,42],[121,41],[120,38],[116,34.5],[118.5,33],[117,31],[119.5,32.5],[121.5,31.5],[121.5,28],[119,26],[117.5,27],[113,23],[110,21.5],[107.5,22],[106.5,25],[106.5,27.5],[103,26],[97.5,31],[97,33.5],[102,34],[106,32],
+  ],
   // 北逾阴山、岭北行省直抵北冰洋沿岸（约 55°N）；西尽阿姆河以东、新疆东部（约 85°E，不含西域绿洲）；
   // 东含库页岛（约 142°E）；西南含吐蕃宣慰司；南到南海
   yuan: [
@@ -2739,6 +2786,8 @@ const FALLBACK_CORE = {
     [80.0,36.5],[77.0,37.0],[75.0,37.5],[73.0,39.5],
   ],
 };
+// 669 极盛沿用唐的「实控核心」判定：安北/室韦等块仍画在核心之外，用虚线表示名义范围。
+FALLBACK_CORE['tang-669'] = FALLBACK_CORE.tang;
 
 // 明长城（九边重镇连线：嘉峪关→山海关→辽东）示意走向
 const GREAT_WALL = [
@@ -2940,10 +2989,10 @@ const MAP_VIEW = {
   qing: { center: [38, 102], zoom: 4 },
   sui: { center: [35, 105], zoom: 4 },
   wudai: { center: [34, 106], zoom: 4 },
-  sanguo: { center: [33.5, 108], zoom: 4 },
+  sanguo: { center: [33, 95], zoom: 4 },
   jin: { center: [34, 106], zoom: 4 },
-  qin: { center: [34, 108], zoom: 4 },
-  han: { center: [34.5, 106.5], zoom: 4 },
+  qin: { center: [32.5, 108], zoom: 5 },
+  han: { center: [34, 95.5], zoom: 4 },
   xihan: { center: [35, 105], zoom: 4 },
   xin: { center: [35, 106], zoom: 4 },
   donghan: { center: [34, 108], zoom: 4 },
@@ -2967,12 +3016,15 @@ function syncPlaceLabelDensity() {
  *  年份筛选（?year= 或 from-to）落到 1127 之后时切到南宋，"全部"仍按北宋画——
  *  那是宋的极盛范围，也是点进"宋"这个朝代条目时默认该看到的形态。 */
 function geoKeyFor(d) {
-  if (d !== 'song') return d;
-  const to = YEAR_FILTER && Number.isFinite(Number(YEAR_FILTER.to)) ? Number(YEAR_FILTER.to) : null;
-  // 年份深链优先（?year= / from-to）；没有年份就看年号胶囊选中的那位帝王起始年
-  // （点「建炎」= 1127 年，就该出南宋）；两样都没有＝「全部」，按北宋画。
-  const y = to != null ? to : ERA_ACTIVE_YEAR;
-  return y != null && y >= 1127 ? 'nansong' : 'song';
+  if (d === 'song') {
+    const to = YEAR_FILTER && Number.isFinite(Number(YEAR_FILTER.to)) ? Number(YEAR_FILTER.to) : null;
+    // 年份深链优先（?year= / from-to）；没有年份就看年号胶囊选中的那位帝王起始年
+    // （点「建炎」= 1127 年，就该出南宋）；两样都没有＝「全部」，按北宋画。
+    const y = to != null ? to : ERA_ACTIVE_YEAR;
+    return y != null && y >= 1127 ? 'nansong' : 'song';
+  }
+  const stage = currentStage(d);
+  return stage ? stage.key : d;
 }
 
 function buildMapData() {
@@ -2983,7 +3035,7 @@ function buildMapData() {
   const isNansong = geoKey === 'nansong';
   const fill = DYNASTY_FILL[d] || DYNASTY_FILL.ming;
   // 疆域：优先真实边界 geojson（各区块 Polygon，供描边/标签/点击区分）；
-  //       无 geojson 的朝代（三国、两晋、秦、汉）回退 FALLBACK_SHAPES 单连续多边形
+  //       无 geojson 的朝代（两晋、夏商周）回退 FALLBACK_SHAPES 单连续多边形
   //       「全部」不画疆域——它是九朝 103 帝的合并视图，画任何一朝轮廓都是错的。
   const geo = (typeof MAP_GEO !== 'undefined') ? MAP_GEO[geoKey] : null;
   let shape = null;
@@ -3003,10 +3055,11 @@ function buildMapData() {
     songBorder: isSong && isNansong ? SONG_JIN_BORDER : null,
     // 「实控 + 羁縻」两层的朝代（目前只有唐）：这一行能不能点，看的是「本朝有没有羁縻轮廓」，
     // 不看 geojson 此刻到没到——切朝瞬间边界还在路上，面板不该先闪一下「本朝无」再变可用。
-    frontier: !!FALLBACK_CORE[d],
+    // 640 阶段只画实控核心，没有羁縻外圈，故按 geoKey 判断，不按 currentDynasty。
+    frontier: !!FALLBACK_CORE[geoKey],
     rivers: { huanghe: HUANGHE, changjiang: CHANGJIANG },
     mountains: MOUNTAINS,
-    provinces: isMing ? MING_PROVINCES : [],
+    provinces: isMing ? (geoKey === 'ming-1407' ? MING_PROVINCES.concat([{ name: '交趾', lng: 105.5, lat: 20.8 }]) : MING_PROVINCES) : [],
     neighbors: isNansong ? NANSONG_NEIGHBORS : (isSong ? SONG_NEIGHBORS : (NEIGHBORS_BY[d] || NEIGHBORS)),
     // onlyFor：两宋同文件，开封只在北宋图上是都城、临安只在南宋图上是行在，其余朝代没有这个字段
     places: mergePlaces((DATA.places || []).filter((p) => p.type !== 'overseas' && (!p.onlyFor || d === 'all' || p.onlyFor === geoKey))),
@@ -3022,6 +3075,7 @@ function buildMapData() {
           ? { key: k, pts: FALLBACK_SHAPES[k], fill: DYNASTY_FILL[k].fill, stroke: DYNASTY_FILL[k].stroke } : null))
         .filter(Boolean)
       : null,
+    geoKey,
     fill,
   };
 }
@@ -3983,6 +4037,14 @@ function renderMap() {
     }
     // 缩放决定城市标签密度：低缩放下只留圆点，放大才铺地名（见 syncPlaceLabelDensity）
     leafletMap.on('zoomend', () => { syncPlaceLabelDensity(); syncInnerPlaceVisibility(); setTimeout(applyLabelCollision, 0); });
+    // 底图双档：默认 1800px，放大到 6 级才换 2600px 原图
+    leafletMap.on('zoomend', () => {
+      const relief = (leafletLayers.relief || [])[0];
+      if (relief && relief.setUrl) {
+        const want = reliefUrlForZoom();
+        if (relief._url !== want) relief.setUrl(want);
+      }
+    });
     // ?lock=1：只展示不操作（线上嵌图/截图场景用），建图时一次性关掉拖动与缩放
     if (document.body.classList.contains('lock-mode')) {
       leafletMap.dragging.disable();
@@ -3991,8 +4053,12 @@ function renderMap() {
       if (leafletMap.zoomControl) leafletMap.zoomControl.remove();
     }
   }
+  if (stageDiffLayer && leafletMap) {
+    leafletMap.removeLayer(stageDiffLayer);
+    stageDiffLayer = null;
+  }
   clearLeafletLayers();
-  const v = MAP_VIEW[currentDynasty] || MAP_VIEW.ming;
+  const v = MAP_VIEW[data.geoKey] || MAP_VIEW[currentDynasty] || MAP_VIEW.ming;
   leafletMap.setView(v.center, v.zoom);
   syncPlaceLabelDensity();
   // 先铺绢本底（陆地/海岸/经纬网），再画疆域——层序天然正确
@@ -4041,8 +4107,11 @@ function renderMap() {
     // 分块设色的前提是分区真的铺满外轮廓，但唐的十道只画到河西、清的各将军辖区之间有大空档、
     // 元的行省只覆盖核心——硬铺满就得编造出并不存在的行政区。按《中国历史地图集》的老办法：
     // 内地设色、羁縻与藩部不设色，只把疆界画成虚线，正好是史图对「未列目」地区的画法。
-    const fallback = FALLBACK_SHAPES[currentDynasty] || FALLBACK_SHAPES.ming;
-    const coreShape = FALLBACK_CORE[currentDynasty] || null;
+    // 阶段外轮廓按 geoKey 取：唐 640 比 669 少安西四镇/北庭/安北/安东，明 1407 多交趾。
+    // 没有阶段专属外轮廓时，再退回本朝总轮廓。
+    const geoKey = data.geoKey || currentDynasty;
+    const fallback = FALLBACK_SHAPES[geoKey] || FALLBACK_SHAPES[currentDynasty] || FALLBACK_SHAPES.ming;
+    const coreShape = FALLBACK_CORE[geoKey] || (geoKey === currentDynasty ? FALLBACK_CORE[currentDynasty] : null) || null;
     const blockArea = (data.shape.geo.features || []).reduce((s, f) => s + geoDegArea(f.geometry), 0);
     const frameArea = ringDegArea(fallback);
     const fillBlocks = frameArea > 0 && blockArea / frameArea >= 0.72;
@@ -4094,19 +4163,22 @@ function renderMap() {
     });
     const geoLayer = L.geoJSON(blockGeo, {
       style: (f) => {
-        const fill = paperTint(data.fill.fill, (f.properties && f.properties.__ti) || 0);
+        // 三国三方各有一色（properties.fill/stroke），其余朝代仍按朝色淡彩分块
+        const forcedFill = f.properties && f.properties.fill;
+        const stroke = (f.properties && f.properties.stroke) || data.fill.stroke;
+        const fill = forcedFill || paperTint(data.fill.fill, (f.properties && f.properties.__ti) || 0);
         if (!fillBlocks) {
           // 铺不满外轮廓的朝代：内地各块仍各自设色（只是比明朝淡一档），
           // 剩下的羁縻地带由外轮廓那层淡底 + 虚线疆界承担，不再硬凑面积
-          return { fillColor: fill, fillOpacity: 0.63, color: data.fill.stroke, weight: 1.15, opacity: 0.66 };
+          return { fillColor: fill, fillOpacity: 0.63, color: stroke, weight: 1.15, opacity: 0.66 };
         }
         // 唐这类「实控 + 羁縻」的朝代：块心落在实控核心之外的（安北、室韦·靺鞨、安西、安东），
         // 只是名义臣属，压到四成并放细描边，免得和内地十道一样实、把「管到哪儿」说错。
         if (coreShape && !blockInCore(f.geometry, coreShape)) {
-          return { fillColor: fill, fillOpacity: 0.40, color: data.fill.stroke, weight: 1.0, opacity: 0.40 };
+          return { fillColor: fill, fillOpacity: 0.40, color: stroke, weight: 1.0, opacity: 0.40 };
         }
         // 块界必须看得见：0.8px/28% 的细线在地形晕渲上等于没有，全区读成一整片淡色。
-        return { fillColor: fill, fillOpacity: 0.80, color: data.fill.stroke, weight: 1.05, opacity: 0.60 };
+        return { fillColor: fill, fillOpacity: 0.80, color: stroke, weight: 1.05, opacity: 0.60 };
       },
       onEachFeature: (f, layer) => {
         const name = f.properties?.name || '';
@@ -4114,7 +4186,7 @@ function renderMap() {
         // 区块名：明朝已有更精确的「两京十三布政司」标签层（MING_PROVINCES），
         // 这里再按外接框中心常显一遍，图上就会出现「陕西 陕西」两个叠字，故明朝不常显；
         // 其余朝没有独立省名层，分区名仍常显，同时统一挂 hover 提示。
-        if (currentDynasty !== 'ming') addLabel(layer.getBounds().getCenter().lng, layer.getBounds().getCenter().lat, shortRegionName(name), { region: true });
+        if (currentDynasty !== 'ming') addLabel(layer.getBounds().getCenter().lng, layer.getBounds().getCenter().lat, f.properties?.label || shortRegionName(name), { region: true });
         layer.bindTooltip(name, { sticky: true, direction: 'top', className: 'map-region-tip' });
         // 点击弹窗：说明这个区划是什么
         const note = REGION_NOTES[name];
@@ -4125,6 +4197,14 @@ function renderMap() {
     });
     geoLayer.addTo(leafletMap);
     leafletLayers.shapeGeo = geoLayer;
+    // 640 的西州·伊州是孤悬河西以西的一块，和陇右之间没有连续色块；
+    // 补一条淡褐虚线表示河西—伊州道，只作地理联系，不画成实控疆界。
+    if (geoKey === 'tang-640') {
+      leafletLayers._stageCorridor = addPolyline(
+        [[93.6, 40.8], [95.0, 40.6], [96.5, 40.3], [98.0, 39.6], [100.0, 38.6], [101.5, 37.5], [103.0, 36.8]],
+        { color: '#8a5a2b', weight: 1.2, opacity: 0.55, dash: '4 5' },
+      );
+    }
     // 羁縻外圈的虚线要压在区块色块之上才看得见（否则被 0.5 以上的色块盖成一片实色），
     // 但它只是线，不挡点击——区块的 hover/弹窗仍在最上面。
     if (frontierPoly && frontierPoly.bringToFront) frontierPoly.bringToFront();
@@ -4136,7 +4216,7 @@ function renderMap() {
     if (statesLegend) statesLegend.classList.toggle('hidden', !(data.states && data.states.length));
     // 朝代号标在疆域总中心
     const c = basePoly.getBounds().getCenter();
-    const shortName = { ming:'明', tang:'唐', song:'宋', yuan:'元', qing:'清', sui:'隋', wudai:'五代', sanguo:'三国', jin:'晋' }[currentDynasty] || '';
+    const shortName = { ming:'明', tang:'唐', song:'宋', yuan:'元', qing:'清', sui:'隋', wudai:'五代', sanguo:'', jin:'晋' }[currentDynasty] || '';
     if (shortName) addLabel(c.lng, c.lat, shortName, { prio: 0 });
   } else if (data.shape) {
     const poly = L.polygon(toLatLngs(data.shape.points), {
@@ -4149,7 +4229,7 @@ function renderMap() {
     const pts = data.shape.points;
     const clng = pts.reduce((s, p) => s + p[0], 0) / pts.length;
     const clat = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-    const shortName = { ming:'明', tang:'唐', song:'宋', yuan:'元', qing:'清', sui:'隋', wudai:'五代', sanguo:'三国', jin:'晋' }[currentDynasty] || '';
+    const shortName = { ming:'明', tang:'唐', song:'宋', yuan:'元', qing:'清', sui:'隋', wudai:'五代', sanguo:'', jin:'晋' }[currentDynasty] || '';
     if (shortName) addLabel(clng, clat, shortName, { prio: 0 });
   }
 
@@ -4229,8 +4309,81 @@ function renderMap() {
   // 切朝重画后按当前开关再收一遍：新画的山形、长城、羁縻、邻国默认都上了图，
   // 用户在上一朝关掉的层不能因为换了朝代又自己冒出来（applyMapLayers 幂等）
   applyMapLayers();
+  // 阶段疆域：唐 640/669、明万历/永乐两档；只有两档以上时才露出选择器。
+  renderStageControl();
+  renderStageDiff();
   // 注记避让：等这一帧的 marker 定位落定后再判重叠
   setTimeout(applyLabelCollision, 0);
+}
+
+/** 疆域阶段选择器：只给有 2 个以上节点的朝代显示；选项平铺成按钮，
+ *  当前阶段红底，另一阶段纸底——不再用下拉把选项藏起来。
+ *  切换后重新拉阶段 geojson 再画，同一朝内切事件/年号保留当前阶段。 */
+function renderStageControl() {
+  const box = $('#map-stage');
+  const host = $('#map-stage-btns');
+  const note = $('#map-stage-note');
+  const dyn = $('#map-stage-dyn');
+  if (!box || !host) return;
+  const list = stageListFor(currentDynasty);
+  if (!list || list.length < 2) {
+    box.classList.add('hidden');
+    return;
+  }
+  box.classList.remove('hidden');
+  if (dyn) dyn.textContent = DYNASTY_SHORT[currentDynasty] || '';
+  const active = currentStage();
+  const activeKey = active ? active.key : list[0].key;
+  host.innerHTML = list.map((s) => {
+    const on = s.key === activeKey;
+    return `<button type="button" class="map-stage-btn${on ? ' is-on' : ''}" data-stage="${escapeHtml(s.key)}" aria-pressed="${on}" title="${escapeHtml(s.label)}：${escapeHtml(s.note)}"><b>${escapeHtml(s.btnLabel || s.short || s.label)}</b></button>`;
+  }).join('');
+  if (note) note.textContent = active ? active.note : '';
+  if (!stageControlBound) {
+    stageControlBound = true;
+    host.addEventListener('click', async (e) => {
+      const btn = e.target.closest ? e.target.closest('button[data-stage]') : null;
+      if (!btn) return;
+      const key = btn.dataset.stage;
+      const cur = currentStage();
+      if (cur && key === cur.key) return;
+      GEO_STAGE = key;
+      await loadBoundaries();
+      renderMap();
+    });
+  }
+}
+
+/** 阶段差值：只画「相对另一阶段新增的部分」，朱红点线 + 极淡填充，
+ *  压在疆域色块上、地名点下。没有 diff 文件的阶段（如 640 初年）不画。 */
+async function renderStageDiff() {
+  const seq = ++stageDiffSeq;
+  if (stageDiffLayer && leafletMap) {
+    leafletMap.removeLayer(stageDiffLayer);
+    stageDiffLayer = null;
+  }
+  syncMapLegend();
+  const stage = currentStage();
+  if (!leafletMap || !stage || !stage.diff) return;
+  try {
+    const r = await fetch(`../data/boundaries/${stage.diff}.geojson`);
+    if (!r.ok) return;
+    const geo = await r.json();
+    if (seq !== stageDiffSeq) return;
+    if (!geo || !geo.features || !geo.features.length) return;
+    stageDiffLayer = L.geoJSON(geo, {
+      interactive: false,
+      style: {
+        color: '#a33b2b', weight: 1.4, opacity: 0.85, dashArray: '2 4',
+        fill: true, fillColor: '#a33b2b', fillOpacity: 0.05,
+      },
+    }).addTo(leafletMap);
+    const diffLegend = document.querySelector('[data-leg="diff"]');
+    if (diffLegend) diffLegend.innerHTML = `<i class="legend-dash legend-dash-diff"></i>${escapeHtml(stage.diffLabel || '阶段差值')}`;
+    syncMapLegend();
+  } catch (e) {
+    console.warn('阶段差值加载失败', e);
+  }
 }
 
 /** 地图下方的路线按钮区 + 郑和航次选择（与图例一起挂在 route-panel） */
@@ -4353,6 +4506,7 @@ function syncMapLegend() {
   put('frontier', MAP_LAYERS.frontier && drawn(leafletLayers._frontier));
   put('states', MAP_LAYERS.states && (leafletLayers.states || []).some(on));
   put('stack', (leafletLayers.stack || []).some(on));
+  put('diff', !!(stageDiffLayer && leafletMap.hasLayer(stageDiffLayer)));
 }
 
 let mapLayerPanelBound = false;
@@ -4495,14 +4649,20 @@ function renderMapControls(data) {
   const routeRow = el('div', 'route-chip-row');
   const routeModeBtn = el('button', 'route-btn route-mode-btn');
   const routeMenuOpen = () => !!(routeDir && !routeDir.classList.contains('hidden'));
+  // 三角统一用实心、同字号：上下两态只换方向，不再一大一小
+  const routeCaret = (up) => `<span class="route-caret" aria-hidden="true">${up ? '▲' : '▼'}</span>`;
   const routeModeLabel = () => {
-    if (mapActiveRouteName) return `路线：${mapActiveRouteName} ▾`;
-    return `路线演绎 ${routeCount} 条 ▾`;
+    // 回目录＝通用文案；详情＝固定动作文案（不塞线名，避免每选一条按钮长短不一）
+    if (routeMenuOpen()) return `路线演绎 ${routeCount} 条${routeCaret(false)}`;
+    if (mapActiveRouteName) return `点击该处返回所有路线${routeCaret(true)}`;
+    return `路线演绎 ${routeCount} 条${routeCaret(false)}`;
   };
-  const routeModeTip = () => (mapActiveRouteName
-    ? '换一条路线在地图上演绎'
-    : '展开该朝全部路线，点选一条在地图上演绎');
-  routeModeBtn.textContent = `路线演绎 ${routeCount} 条 ▾`;
+  const routeModeTip = () => {
+    if (routeMenuOpen()) return '当前在路线选择，点一条线在地图上演绎';
+    if (mapActiveRouteName) return '点击该处返回所有路线';
+    return '展开该朝全部路线，点选一条在地图上演绎';
+  };
+  routeModeBtn.innerHTML = `路线演绎 ${routeCount} 条${routeCaret(false)}`;
   routeModeBtn.title = routeModeTip();
   routeModeBtn.setAttribute('aria-expanded', 'false');
   // 选中态统一收口：一键清掉所有胶囊的底色，再把「模式按钮 / 地名按钮」的状态补回来
@@ -4520,7 +4680,7 @@ function renderMapControls(data) {
     placeBtn.classList.toggle('on', placesShowAll);
   };
   const setRouteModeLabel = () => {
-    routeModeBtn.textContent = routeModeLabel();
+    routeModeBtn.innerHTML = routeModeLabel();
     routeModeBtn.title = routeModeTip();
     routeModeBtn.setAttribute('aria-expanded', String(routeMenuOpen()));
   };
@@ -5267,11 +5427,12 @@ function fillPlaceTimeline(el, name) {
   loadPlaceIndex().then(fill);
 }
 
-function showPopup(name, modern, story) {
+function showPopup(name, modern, story, source) {
   const pop = $('#map-popup');
   if (!pop) return;
   pop.classList.remove('hidden');
   const modernTxt = modern ? ` <small style="color:#8a7a5c">（今${modern}）</small>` : '';
+  const srcLine = source ? `<p class="event-source"><b>出处：</b>${source}</p>` : '';
   pop.innerHTML = `<button class="close" aria-label="关闭">✕</button>
     <h4>${name}${modernTxt}</h4>
     <p>${story}</p>${srcLine}`;
@@ -6194,6 +6355,7 @@ async function switchDynasty(d) {
   if (d === currentDynasty) return;
   stopGuideIfAny();                 // 换朝即停：朗读/推进不得跨内容继续
   currentDynasty = d;
+  GEO_STAGE = null;                 // 切朝回默认阶段；同朝内切事件/年号才保留
   setBodyData('era', d === 'all' ? null : d); // 全部视图用默认背板纹样
   // 令牌：快速连点朝代时，只有最后一次切换的结果允许落地渲染（旧版会被先返回的旧朝数据覆盖）
   const token = ++_dynastyToken;
@@ -6245,7 +6407,7 @@ document.querySelectorAll('.dynasty-btn').forEach((b) => {
 });
 
 // 测试钩子（生产无害）：供 smoke/浏览器测试直接触发渲染
-window.__mingTest = { renderMap, showEmperor, renderTimeline, renderCases, showRouteDetail, hideRouteDetail, buildMapData, switchDynasty, showEventsSummary, buildEventClusters, showSingleEvent, setEvtSummaryShowAll: (v) => { evtSummaryShowAll = !!v; }, get evtSummaryShowAll() { return evtSummaryShowAll; }, get DATA() { return DATA; }, get SEARCH() { return typeof SEARCH !== 'undefined' ? SEARCH : null; }, get leafletMap() { return leafletMap; } };
+window.__mingTest = { renderMap, showEmperor, renderTimeline, renderCases, showRouteDetail, hideRouteDetail, buildMapData, switchDynasty, showEventsSummary, buildEventClusters, showSingleEvent, setEvtSummaryShowAll: (v) => { evtSummaryShowAll = !!v; }, get evtSummaryShowAll() { return evtSummaryShowAll; }, get DATA() { return DATA; }, get SEARCH() { return typeof SEARCH !== 'undefined' ? SEARCH : null; }, get leafletMap() { return leafletMap; }, stageListFor, currentStage, geoKeyFor, setStage: (k) => { GEO_STAGE = k; }, get GEO_STAGE() { return GEO_STAGE; } };
 
 // 各朝真实边界 GeoJSON（loadBoundaries 填充；文件不存在则该朝为 null，地图回退示意色块）
 let MAP_GEO = {};
@@ -6290,6 +6452,8 @@ const REGION_NOTES = {
   '云南': '西南边疆，大理、昆明都在这里。',
   '贵州': '西南山区，明中期才正式设省。',
   '辽东都司': '东北军事辖区，守护山海关外，防女真。',
+  '交趾布政使司': '永乐五年（1407）设，辖今越南北中部；宣德二年（1427）明军撤出，交趾重归安南。',
+  '西州·伊州（安西都护府初设）': '贞观十四年（640）灭高昌，设西州与安西都护府；伊州在此前后归唐。安西四镇尚未全入。',
   // 唐朝：十道 + 西域都护府
   '关内·京畿道': '唐朝首都长安所在的核心区，京畿直辖区。',
   '关内道·西域（安西都护府）': '唐朝在新疆一带设立的西域统治机构，管理丝绸之路。',
@@ -6390,6 +6554,38 @@ const REGION_NOTES = {
   '河东（太原）': '沙陀集团的老巢，后唐、后晋、后汉都从这里起家。',
   '河北（魏博·成德·义武）': '河北三镇，藩镇割据的老地方，骄兵悍将最难管。',
   '河南（开封·许·蔡）': '后周的核心，开封是都城，柴荣从这里开始统一战争。',
+  // 秦：11 个郡界概括区
+  '陇西·北地': '秦的西北门户，陇西是秦人老家，北地防御匈奴。',
+  '关中（内史）': '秦都咸阳所在，郑国渠灌溉的粮仓，也是秦始皇陵与兵马俑的地方。',
+  '河东·太原': '黄河以东的山西高原，太原是北方军事重镇。',
+  '三川·上党': '洛阳一带与太行山上的上党，是秦东出中原的咽喉。',
+  '邯郸·巨鹿': '河北南部，赵国的旧地，巨鹿是秦末项羽破釜沉舟的地方。',
+  '齐·琅琊': '山东半岛，齐国的旧地，琅琊是秦东巡海上的港口。',
+  '燕·辽西·辽东': '今天北京、辽宁一带，秦长城东端到辽东，防御东胡。',
+  '巴蜀': '四川盆地，李冰修都江堰后成了秦的粮仓。',
+  '南郡·黔中': '长江中游的湖北、湖南一带，原属楚国。',
+  '九江·会稽': '长江下游到浙江，项羽起兵的会稽就在这一带。',
+  '南海·桂林·象郡': '秦南征百越后设的三郡，管到今广东、广西和越南北部。',
+  // 西汉：11 个州郡概括区
+  '关中·三辅': '西汉首都长安所在，京兆、冯翊、扶风合称三辅。',
+  '陇西·河西': '陇山以西到河西走廊，霍去病打下的四郡，通往西域的咽喉。',
+  '朔方·五原': '河套平原，汉武帝北击匈奴后设朔方郡，屯田守边。',
+  '河东·太原': '山西高原，李广、卫青都从这里出击匈奴。',
+  '冀州·幽州': '河北到北京一带，汉朝的北边大州。',
+  '青徐·兖豫': '山东、河南东部，人口稠密的中原腹地。',
+  '荆襄·淮南': '长江中游到淮河，南阳、襄阳是南北通道。',
+  '巴蜀·西南': '四川盆地到云贵，汉武帝在这里开西南夷。',
+  '吴越·岭南': '长江下游到广东、广西，吴王刘濞的封国就在江东。',
+  '西域都护府': '前 60 年设立，管西域三十六国，丝绸之路由此畅通。',
+  '幽州·辽东·乐浪': '东北到朝鲜半岛北部，汉武帝灭卫氏朝鲜后设乐浪、玄菟四郡。',
+  // 三国：魏蜀吴三方
+  '魏·中原河北': '曹魏的核心，许昌、邺城、洛阳都在这一片，人口和屯田最集中。',
+  '魏·关中陇右': '曹魏的西北，长安、陈仓、祁山道，诸葛亮北伐多走这里。',
+  '魏·辽东': '曹魏的东北，司马懿平公孙渊后收回辽东。',
+  '魏·西域长史府': '曹魏沿袭汉制，在西域设长史府，管敦煌以西的城邦。',
+  '蜀汉·益州': '刘备、诸葛亮的根据地，成都为中心，含汉中与南中。',
+  '吴·江东荆扬': '孙吴的核心，建业、武昌、荆州，长江天险是它的屏障。',
+  '吴·交州': '孙吴南境，管到今广东、广西和越南北部，士燮家族曾长期据守。',
 };
 
 // 各朝区块轮换浅色调（同朝相邻区块用不同色相，肉眼可区分但整体仍是该朝主色调）
@@ -6410,13 +6606,13 @@ const DYNASTY_FILL = {
   qing: { fill: '#c4d4c0', stroke: '#5a7a4a', title: '清 朝 疆 域（乾隆/嘉庆年间，据《中国历史地图集》简化示意）' },
   sui: { fill: '#d8c0e0', stroke: '#6a4a8a', title: '隋 朝 疆 域（据《中国历史地图集·隋时期》简化示意）' },
   wudai: { fill: '#e0b8a0', stroke: '#8a5a3a', title: '五 代 十 国（中原五代与南方十国并立，据《中国历史地图集》简化示意）' },
-  sanguo: { fill: '#e6cfa8', stroke: '#7a5a30', title: '三 国 疆 域（魏·蜀·吴三方合计范围，据《中国历史地图集·三国时期》示意）' },
+  sanguo: { fill: '#e6cfa8', stroke: '#7a5a30', title: '三 国 疆 域（魏·蜀汉·吴三方分界，据《中国历史地图集·三国时期》示意）' },
   jin: { fill: '#cfc6e0', stroke: '#57457f', title: '两 晋 疆 域（西晋太康年间极盛范围，据《中国历史地图集》示意）' },
   // 夏商周为示意轮廓：夏尚黑、商尚白、周尚赤（《礼记·檀弓》），尚色只作点缀，可读性优先。
   xia: { fill: '#a9b4bf', stroke: '#43515e', title: '夏 朝 疆 域（豫西·晋南为核，据《中国历史地图集》与二里头遗址分布示意）' },
   shang: { fill: '#ddd6c6', stroke: '#8a7a5c', title: '商 朝 疆 域（内服王畿·外服方国，据《中国历史地图集》与郑州商城、殷墟示意）' },
   zhou: { fill: '#e6bcab', stroke: '#8a3f28', title: '周 朝 疆 域（西周王畿丰镐·东周王畿洛邑，诸侯屏周，据《中国历史地图集》示意）' },
-  // 秦汉四朝没有手绘边界 geojson，这里用简化外轮廓示意；秦尚黑、汉尚赤，配色按五德终始取色。
+  // 秦汉三国已补手绘边界 geojson（qin/han/sanguo），分区分块设色；秦尚黑、汉尚赤，配色按五德终始取色。
   qin: { fill: '#bcb0a4', stroke: '#3f382f', title: '秦 朝 疆 域（前 221 年并六国，北以长城为界，据《中国历史地图集·秦时期》示意）' },
   han: { fill: '#e2a08a', stroke: '#8a3a28', title: '汉 朝 疆 域（西京·新莽·东京三段，取武帝极盛范围，据《中国历史地图集》示意）' },
   xihan: { fill: '#e2a08a', stroke: '#8a3a28', title: '西 汉 疆 域（武帝极盛，西领西域、东置乐浪，据《中国历史地图集·西汉时期》示意）' },
@@ -7615,21 +7811,3 @@ function renderModuleManager() {
   [SPEECH, DWELL].forEach((box) => box.addEventListener('change', warmGuide, { once: true }));
   if (guideWantedAtStartup()) warmGuide();
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

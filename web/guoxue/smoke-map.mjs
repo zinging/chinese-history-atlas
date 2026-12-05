@@ -306,6 +306,7 @@ const evtLayer = await evalJs(`(async () => {
   const afterRoute = {
     toggleOn: toggle ? toggle.classList.contains('on') : null,
     modeOn: mode ? mode.classList.contains('on') : null,
+    label: mode ? mode.textContent : '',
   };
   // 再开清单：选中态应落在「路线演绎」上，已选那枚胶囊仍是红底
   if (mode) mode.click();
@@ -314,7 +315,9 @@ const evtLayer = await evalJs(`(async () => {
     panelOpen: !!dir && !dir.classList.contains('hidden') && !dir.querySelector('.route-sub').classList.contains('hidden'),
     modeOn: mode ? mode.classList.contains('on') : null,
     evtOn: toggle ? toggle.classList.contains('on') : null,
-    pickedOn: !!(rb && rb.classList.contains('on')),\n    pickedBg: rb ? getComputedStyle(rb).backgroundColor : '',
+    label: mode ? mode.textContent : '',
+    pickedOn: !!(rb && rb.classList.contains('on')),
+    pickedBg: rb ? getComputedStyle(rb).backgroundColor : '',
   };
   return { before, afterPick, afterReset, afterRoute, afterOpen };
 })()`);
@@ -332,9 +335,55 @@ ok(evtLayer.afterReset.marker === 0 && evtLayer.afterReset.places > 0,
   `点回开关后标记撤除、地名恢复（${evtLayer.afterReset.places} 个）`);
 ok(evtLayer.afterRoute.toggleOn === false, '选中路线时「百家纪事」让出选中态');
 ok(evtLayer.afterRoute.modeOn === true, '选中路线后「路线演绎」拿到红底选中态');
+ok(/^点击该处返回所有路线/.test(evtLayer.afterRoute.label), `选线后触发器写固定返回文案（${evtLayer.afterRoute.label}）`);
 ok(evtLayer.afterOpen.panelOpen && evtLayer.afterOpen.modeOn && !evtLayer.afterOpen.evtOn
   && evtLayer.afterOpen.pickedOn && /192, 57, 43/.test(evtLayer.afterOpen.pickedBg),
   '重开面板：路线按钮红底、百家纪事让位、已选胶囊仍标红');
+ok(/^路线演绎 \d+ 条/.test(evtLayer.afterOpen.label), `回目录触发器恢复通用文案（${evtLayer.afterOpen.label}）`);
+
+// 地名层：与主站「地名 N 处」同语义。关掉整层撤下、图例两项同步下线；
+// 再开恢复；点地名圆点出纸卡，有同地记载时补在卡末。
+console.log('\n=== 地名层与同地记载 ===');
+await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/web/guoxue/index.html?sect=rujia&tab=map` });
+await sleep(4500);
+const placeLayer = await evalJs(`(async () => {
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const btn = document.querySelector('.place-toggle-btn');
+  const tips = () => [...document.querySelectorAll('.map-place-tip')]
+    .filter(t => parseFloat(getComputedStyle(t).opacity) > 0.5).length;
+  const legend = () => [...document.querySelectorAll('.map-legend .legend-item')]
+    .filter(e => e.offsetParent !== null).map(e => e.textContent.trim());
+  const before = { text: btn ? btn.textContent.trim() : '', on: !!(btn && btn.classList.contains('on')), tips: tips(), legend: legend() };
+  if (btn) btn.click();
+  await wait(500);
+  const off = { on: !!(btn && btn.classList.contains('on')), tips: tips(), legend: legend(),
+    bg: btn ? getComputedStyle(btn).backgroundColor : '' };
+  if (btn) btn.click();
+  await wait(500);
+  const back = { on: !!(btn && btn.classList.contains('on')), tips: tips(), legend: legend() };
+  const dot = [...document.querySelectorAll('#map-leaf path.leaflet-interactive')]
+    .find(p => p.getAttribute('fill') === '#c0392b' && /a7,7/.test(p.getAttribute('d') || ''));
+  if (dot) {
+    const r = dot.getBoundingClientRect();
+    dot.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+  }
+  await wait(800);
+  const pop = document.getElementById('map-popup');
+  const his = pop ? pop.querySelector('.popup-place-his') : null;
+  const card = { open: !!(pop && !pop.classList.contains('hidden')), text: pop ? pop.innerText.replace(/\\s+/g, ' ').slice(0, 180) : '',
+    hasHistory: !!(his && !his.classList.contains('hidden') && his.innerText.trim().length > 0) };
+  return { before, off, back, card };
+})()`);
+ok(placeLayer.before.text.includes('地名') && placeLayer.before.on === true && placeLayer.before.tips > 0,
+  `「${placeLayer.before.text}」存在且默认开启（可见标签 ${placeLayer.before.tips} 枚）`);
+ok(placeLayer.off.on === false && placeLayer.off.tips === 0 && placeLayer.off.legend.length === 0
+  && !/192, 57, 43/.test(placeLayer.off.bg),
+  `关闭后整层撤下、图例同步下线、按钮退出红底（${placeLayer.off.legend.length} 项）`);
+ok(placeLayer.back.on === true && placeLayer.back.tips === placeLayer.before.tips
+  && placeLayer.back.legend.includes('圣贤故里'),
+  `再开恢复 ${placeLayer.back.tips} 枚标签与图例`);
+ok(placeLayer.card.open && placeLayer.card.text.length > 0 && placeLayer.card.hasHistory,
+  `点地名出纸卡并补同地记载（${placeLayer.card.text.slice(0, 56)}）`);
 
 // ============ 诗词舆图：诗路站点层 ============
 // 诗词页只有五六处故里，整幅晕渲偏空，于是把 13 条诗路的落脚点去重后铺成一层「驿站」。

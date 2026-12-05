@@ -189,7 +189,7 @@ const waitLoop = setInterval(() => {
         console.log(`❌ renderMap 抛错: ${e.message}`);
         fail++;
       }
-      // 场景 1：geojson 优先策略 —— 明/唐/元/清走真实边界 geojson，宋/隋/五代回退 FALLBACK
+      // 场景 1：geojson 优先策略 —— 明/唐/元/清走真实边界 geojson，无文件的两晋回退 FALLBACK
       let md;
       try {
         // 注入四朝真实 geojson（读盘）
@@ -204,11 +204,11 @@ const waitLoop = setInterval(() => {
         const ok1 = md.shape && md.shape.type === 'geojson' && md.shape.geo.features.length >= 10;
         console.log(`${ok1 ? '✅' : '❌'} 明朝走真实 geojson 边界（${md.shape?.geo?.features?.length || 0} 个区块）`);
         if (!ok1) fail++;
-        // 三国没有 geojson → 回退 FALLBACK polygon（宋/隋/五代现在都有手绘分块了）
-        await t.switchDynasty('sanguo');
+        // 两晋没有 geojson → 回退 FALLBACK polygon（三国、秦汉现在都有手绘分块了）
+        await t.switchDynasty('jin');
         const songShape = t.buildMapData().shape;
         const okSong = songShape.type === 'polygon' && songShape.points.length >= 10;
-        console.log(`${okSong ? '✅' : '❌'} 三国无 geojson → 回退 FALLBACK polygon`);
+        console.log(`${okSong ? '✅' : '❌'} 两晋无 geojson → 回退 FALLBACK polygon`);
         if (!okSong) fail++;
         // 七朝轮廓各不相同（元/清等走 geojson，测 feature 数与 bbox 不同）
         const sigs = new Set();

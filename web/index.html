@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中国历史图谱 · Chinese History Atlas</title>
-<link rel="stylesheet" href="style.css?v=gapp142">
+<link rel="stylesheet" href="style.css?v=gapp152">
 <link rel="stylesheet" href="search-ui.css?v=gapp90">
 <script src="split.js?v=gapp89"></script>
 </head>
@@ -219,7 +219,14 @@
     <div class="map-wrap">
       <div id="map-leaf" role="img" aria-label="示意地图"></div>
       <!-- 操作提示：只写这里真能做到的四件事，不写成说明书 -->
-      <div class="map-hint" aria-hidden="true">滚轮缩放 · 拖拽平移 · 点色块看这一区讲的是什么 · 鼠标停在地名上看今地</div>
+      <div class="map-hint" aria-hidden="true">滚轮缩放 · 拖拽平移 · 点色块看区划 · 悬停地名看今地</div>
+      <!-- 疆域阶段：只有唐（640/669）、明（万历/永乐 1407）两档时露出；
+           平铺成两枚切换按钮，不用下拉——下拉会把另一个阶段藏起来，用户不知道还能切。 -->
+      <div class="map-stage hidden" id="map-stage">
+        <span class="map-stage-cap">疆域·<span id="map-stage-dyn">唐</span></span>
+        <div class="map-stage-btns" id="map-stage-btns" role="group" aria-label="疆域阶段"></div>
+        <span class="map-stage-note" id="map-stage-note"></span>
+      </div>
       <!-- 图层开关：水系 / 并立政权 / 地名点位 三层各自独立。
            放左上（缩放下方），右上留给图例，两块不打架。 -->
       <div class="map-layers" id="map-layers">
@@ -246,6 +253,8 @@
         <span class="legend-item" data-leg="route"><i class="dot dot-route-end"></i>路线终点</span>
         <!-- 只有唐朝会出现：外圈虚线代表安北、室韦等羁縻/都护府的名义范围，不设色 -->
         <span class="legend-item legend-item-frontier hidden" id="legend-frontier" data-leg="frontier"><i class="legend-dash"></i>羁縻·名义范围</span>
+        <!-- 阶段差值：唐 640→669、明万历→永乐 1407 新增的疆域，朱红虚线 -->
+        <span class="legend-item legend-item-diff hidden" data-leg="diff"><i class="legend-dash legend-dash-diff"></i>阶段差值</span>
         <!-- 只有宋朝会出现：辽、西夏、金、大理的示意范围（淡色 + 虚线，不设分块色） -->
         <span class="legend-item legend-item-states hidden" id="legend-states" data-leg="states"><i class="legend-dash"></i>并立政权·示意</span>
         <!-- 只有「全部」视图会出现：七朝疆域叠合，极淡填充、细虚线，只示意不指认某一朝 -->
@@ -282,29 +291,9 @@
 </div>
 <script src="search-core.js?v=sc6"></script>
 <script>window.__dbg={};</script>
-<script src="app.js?v=gapp171"></script>
+<script src="app.js?v=gapp180"></script>
 <!-- guide-highlight.js（逐句导览，38KB）改为按需注入：默认关闭时不下载，见 app.js 的 loadGuideScript -->
 <script src="atlas-jump.js?v=gapp89"></script>
 <script src="search-ui.js?v=gapp89"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

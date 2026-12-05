@@ -182,13 +182,14 @@ const waitLoop = setInterval(() => {
     }
     (async () => {
       let fail = 0;
-      const expectGeo = { ming: true, tang: true, song: true, yuan: true, qing: true, sui: true, wudai: true };
+      const expectGeo = { ming: true, tang: true, song: true, yuan: true, qing: true, sui: true, wudai: true, qin: true, han: true, sanguo: true, jin: false };
       // 各朝轮廓应各不相同（隋/五代要有自己的形状，不能回退成明朝）
       const shapeSig = {};
       for (const d of ['ming', 'tang', 'song', 'sui', 'wudai']) {
         try {
           await t.switchDynasty(d);
-          vm.runInContext(`MAP_GEO = { '${d}': ${JSON.stringify(geoFor(d))} }`, context);
+          const gSig = geoFor(d);
+          vm.runInContext('MAP_GEO = ' + JSON.stringify(d === 'tang' ? { tang: gSig, 'tang-669': gSig } : { [d]: gSig }), context);
           const md = t.buildMapData();
           shapeSig[d] = md.shape.type === 'polygon'
             ? 'p' + md.shape.points.length + ':' + md.shape.points.join(',')
@@ -202,11 +203,11 @@ const waitLoop = setInterval(() => {
       const okShapes1 = distinctShapes >= 3;
       console.log(`${okShapes1 ? '✅' : '❌'} 明朝/宋/隋/五代轮廓各不相同（实际 ${distinctShapes} 种）`);
       if (!okShapes1) fail++;
-      for (const d of ['ming', 'tang', 'song', 'yuan', 'qing', 'sui', 'wudai']) {
+      for (const d of ['ming', 'tang', 'song', 'yuan', 'qing', 'sui', 'wudai', 'qin', 'han', 'sanguo', 'jin']) {
         try {
           await t.switchDynasty(d);
           const g = geoFor(d);
-          vm.runInContext('MAP_GEO = ' + JSON.stringify({ [d]: g }), context);
+          vm.runInContext('MAP_GEO = ' + JSON.stringify(d === 'tang' ? { tang: g, 'tang-669': g } : { [d]: g }), context);
           const md = t.buildMapData();
           const type = md.shape.type;
           const okShape = expectGeo[d] ? type === 'geojson' : type === 'polygon';
@@ -227,7 +228,58 @@ const waitLoop = setInterval(() => {
           fail++;
         }
       }
-      console.log(fail === 0 ? '\n七朝地图数据层全部通过' : `\n${fail} 项失败`);
+      // ---- P2 阶段疆域：唐 640/669、明万历/永乐 1407 ----
+      console.log('\n阶段疆域');
+      const stageFail = (msg) => { console.log(`❌ ${msg}`); fail++; };
+      const stageOk = (msg) => console.log(`✅ ${msg}`);
+      const tangStages = t.stageListFor('tang') || [];
+      stageOk(`唐阶段 ${tangStages.length} 档：${tangStages.map((s) => s.key).join(' / ')}`) ;
+      if (tangStages.length !== 2 || !tangStages.some((s) => s.key === 'tang-640') || !tangStages.some((s) => s.key === 'tang-669')) stageFail('唐阶段不是 640/669 两档');
+      const mingStages = t.stageListFor('ming') || [];
+      if (mingStages.length !== 2 || !mingStages.some((s) => s.key === 'ming-1407')) stageFail('明阶段不是万历/1407 两档'); else stageOk('明阶段 2 档：万历 / 1407');
+      if (t.stageListFor('song')) stageFail('宋不应有阶段选择器'); else stageOk('宋无阶段（选择器应隐藏）');
+
+      await t.switchDynasty('tang');
+      t.setStage('tang-640');
+      vm.runInContext('MAP_GEO = ' + JSON.stringify({ 'tang-640': geoFor('tang-640') }), context);
+      const md640 = t.buildMapData();
+      const n640 = (md640.shape.geo && md640.shape.geo.features || []).map((f) => f.properties?.name || f.properties?.NAME || '');
+      if (md640.geoKey !== 'tang-640') stageFail(`640 geoKey=${md640.geoKey}`); else stageOk('640 geoKey 生效');
+      if (n640.length !== 11) stageFail(`640 要素 ${n640.length}，期望 11`); else stageOk('640 要素 11');
+      if (!n640.some((x) => /西州|伊州/.test(x))) stageFail('640 缺西州·伊州'); else stageOk('640 含西州·伊州');
+      if (n640.some((x) => /^(安西|北庭|安北|安东)/.test(x))) stageFail('640 不应含安西/北庭/安北/安东'); else stageOk('640 不含四镇/北庭/安北/安东');
+      if (md640.frontier) stageFail('640 不应有羁縻外圈'); else stageOk('640 无羁縻外圈');
+
+      t.setStage('tang-669');
+      vm.runInContext('MAP_GEO = ' + JSON.stringify({ 'tang-669': geoFor('tang-669') }), context);
+      const md669 = t.buildMapData();
+      const n669 = (md669.shape.geo && md669.shape.geo.features || []).map((f) => f.properties?.name || '');
+      if (md669.geoKey !== 'tang-669') stageFail(`669 geoKey=${md669.geoKey}`); else stageOk('669 geoKey 生效');
+      if (n669.length !== 17) stageFail(`669 要素 ${n669.length}，期望 17`); else stageOk('669 要素 17');
+      for (const need of ['安西', '北庭', '安北', '安东']) {
+        if (!n669.some((x) => x.includes(need))) stageFail(`669 缺 ${need}`);
+      }
+      if (!n669.some((x) => x.includes('安西'))) stageFail('669 缺安西'); else stageOk('669 含安西/北庭/安北/安东');
+      if (!md669.frontier) stageFail('669 应有羁縻外圈'); else stageOk('669 有羁縻外圈');
+      const diff669 = geoFor('tang-669-diff');
+      if (!diff669 || !diff669.features || !diff669.features.length) stageFail('669 差值文件为空'); else stageOk(`669 差值要素 ${diff669.features.length}`);
+
+      await t.switchDynasty('ming');
+      t.setStage('ming-1407');
+      vm.runInContext('MAP_GEO = ' + JSON.stringify({ 'ming-1407': geoFor('ming-1407') }), context);
+      const md1407 = t.buildMapData();
+      const n1407 = (md1407.shape.geo && md1407.shape.geo.features || []).map((f) => f.properties?.name || '');
+      if (md1407.geoKey !== 'ming-1407') stageFail(`1407 geoKey=${md1407.geoKey}`); else stageOk('1407 geoKey 生效');
+      if (n1407.length !== 17) stageFail(`1407 要素 ${n1407.length}，期望 17`); else stageOk('1407 要素 17');
+      if (!n1407.some((x) => x.includes('交趾'))) stageFail('1407 缺交趾块'); else stageOk('1407 含交趾块');
+      if (!md1407.provinces.some((p) => p.name === '交趾')) stageFail('1407 缺交趾标签'); else stageOk('1407 含交趾标签');
+      const diff1407 = geoFor('ming-1407-diff');
+      if (!diff1407 || !diff1407.features || diff1407.features.length !== 1) stageFail('1407 差值不是 1 个要素'); else stageOk('1407 差值 1 个要素');
+
+      await t.switchDynasty('tang');
+      if (t.GEO_STAGE !== null) stageFail(`切朝后 GEO_STAGE 仍为 ${t.GEO_STAGE}`); else stageOk('切朝重置阶段');
+
+      console.log(fail === 0 ? '\n各朝地图数据层全部通过' : `\n${fail} 项失败`);
       process.exit(fail ? 1 : 0);
     })();
   }

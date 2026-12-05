@@ -83,7 +83,14 @@ function normKey(placeName, modern) {
   return norm.sort((a, b) => a.length - b.length)[0] || "未具名";
 }
 function yearNum(s) {
-  const m = String(s ?? "").trim().match(/^(-?\d{1,4})/);
+  const t = String(s ?? "").trim();
+  // 国学板块的系年写「前522」，旧版只认阿拉伯数字，导致这些事件在索引里全没有年份，
+  // 「一地千年」卡也就串不起来。这里补「前」与「公元前」；「前6世纪」这类约数不猜。
+  let m = t.match(/^前(\d{1,4})\s*年?$/);
+  if (m) return -parseInt(m[1], 10);
+  m = t.match(/^公元前(\d{1,4})\s*年?$/);
+  if (m) return -parseInt(m[1], 10);
+  m = t.match(/^(-?\d{1,4})/);
   return m ? parseInt(m[1], 10) : null;
 }
 

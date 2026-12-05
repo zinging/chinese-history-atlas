@@ -65,7 +65,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v152";
+const DATA_VER = "v153";
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -116,6 +116,18 @@ let poemStationsOn = true;
 let poemStationMarks = [];
 let poemStationReflow = null;
 let poemStationTimer = null;
+
+// 地名点位开关（与主站「地名 N 处」同一语义）：关掉整层撤回，图例两项随之下线。
+// 默认开，切流派/重绘都保留用户的选择。
+let gxPlacesOn = true;
+// 合并后的地名数量（12km 内同城/同山只算一处），按钮上显示这个数，不拿原始记录数充数
+let gxPlaceGroupCount = 0;
+// 地名索引按需加载：只在真的点开一张地名卡时请求，首屏不多拉 100KB
+let GX_PLACE_IDX = null;
+const GX_MODULE_CN = {
+  emperors: "帝王", shiwen: "诗文", rujia: "儒家", daojia: "道家",
+  foxue: "佛学", lixue: "理学", zhuzi: "诸子", story: "地名",
+};
 
 /** 地名分类：书院寺观 vs 圣贤故里（决定圆点颜色，对应图例两项） */
 function placeKind(name) {
@@ -196,6 +208,127 @@ function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/** 地名归一：只取「·」前的主名，去「今」字、括注与府/郡/州/县/路/卫/所后缀。
+ *  国学地点常写成「曲阜 · 阙里」「洛阳 · 周王城」，索引里登记的是「曲阜」「洛阳」；
+ *  先按全名查，查不到再退回主名，避免把一座城的胜迹错配到另一座城。 */
+function gxNormPlaceName(s) {
+  let t = String(s == null ? "" : s).trim().replace(/^今/, "").replace(/（[^）]*）|\([^)]*\)/g, "");
+  for (let i = 0; i < 2; i++) t = t.replace(/(府|郡|州|县|路|道|卫|所)$/, "");
+  return t;
+}
+function gxPlaceQueryNames(s) {
+  const full = gxNormPlaceName(s);
+  const main = gxNormPlaceName(String(s == null ? "" : s).split(/[·・]/)[0]);
+  return [...new Set([full, main].filter(Boolean))];
+}
+/** 年份：索引里的 y 可能是 -522，也可能因旧构建脚本留下「前522」「前6世纪」。
+ *  只认完整的年数字，世纪、约数一律不猜，宁可这条不上时间串。 */
+function gxRecordYear(x) {
+  const raw = x && x.y;
+  if (Number.isFinite(Number(raw)) && String(raw).trim() !== "") return Number(raw);
+  const t = String(raw == null ? "" : raw).trim();
+  let m = t.match(/^前(\d{1,4})年?$/);
+  if (m) return -Number(m[1]);
+  m = String((x && x.o) || "").match(/^前(\d{1,4})\s*年/);
+  if (m) return -Number(m[1]);
+  m = String((x && x.o) || "").match(/^(\d{3,4})\s*年/);
+  if (m) return Number(m[1]);
+  return null;
+}
+function loadGxPlaceIndex() {
+  if (GX_PLACE_IDX) return Promise.resolve(GX_PLACE_IDX);
+  return fetch(`../../data/places/index.json?v=${DATA_VER}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((o) => (GX_PLACE_IDX = o))
+    .catch(() => null);
+}
+function gxFindPlacesIn(name) {
+  const idx = GX_PLACE_IDX;
+  if (!idx) return [];
+  const wants = gxPlaceQueryNames(name);
+  if (!wants.length) return [];
+  const out = [];
+  for (const p of idx.places || []) {
+    const keys = [p.n, p.mo].concat(p.nm || []).filter(Boolean).map(gxNormPlaceName);
+    if (wants.some((w) => keys.includes(w))) out.push(p);
+  }
+  return out.sort((a, b) => b.c - a.c);
+}
+/** 地名卡末尾「同地记载」：优先按系年排时间串；没有系年的，退回按板块列同地条目，
+ *  不硬写「千年」也不留一块空白。少于两条就不占版面。 */
+function fillGxPlaceHistory(el, name) {
+  if (!el) return;
+  const fill = () => {
+    if (!el.isConnected) return;
+    const hits = gxFindPlacesIn(name);
+    if (!hits.length) return;
+    const h = hits[0];
+    const recs = (h.r || []).map((x) => ({ ...x, _y: gxRecordYear(x) }));
+    // 记录里的 o 是 40 字摘要，常以「前497 年，」开头；年份已经在左侧单独排，
+    // 正文再带一遍会读成「前497 · 前497 年」。这里去掉行首纪年，并给摘要收口。
+    const label = (x) => {
+      if (x.n) return String(x.n).length > 24 ? `${String(x.n).slice(0, 24)}…` : String(x.n);
+      let s = String(x.o || "").replace(/^前?\d{1,4}\s*年[，,、]?\s*/, "").trim();
+      return s.length > 30 ? `${s.slice(0, 30)}…` : s;
+    };
+    const timed = recs.filter((x) => Number.isFinite(x._y))
+      .sort((a, b) => a._y - b._y).slice(0, 8);
+    if (timed.length >= 2) {
+      const untimed = recs.filter((x) => !Number.isFinite(x._y));
+      const room = Math.max(0, 8 - timed.length);
+      const extras = untimed.filter((x) => x.n).slice(0, room);
+      const rows = timed.map((x) => {
+        const tag = GX_MODULE_CN[x.m] || (x.d ? String(x.d) : "");
+        return `<span class="yp-year">${x._y < 0 ? `前${-x._y}` : x._y}</span> ${tag ? `${esc(tag)}·` : ""}${esc(label(x))}`;
+      }).concat(extras.map((x) => {
+        const tag = GX_MODULE_CN[x.m] || (x.d ? String(x.d) : "");
+        // 无系年条目里有一类是「鲁 · 曲阜」这种地名别名，不是事件名；
+        // 这种时候用原文里的故事，别把地名再抄一遍。
+        let text = label(x);
+        if (!x.n || /·/.test(x.n)) {
+          const s = String(x.o || x.n || "").replace(/^前?\d{1,4}\s*年[，,、]?\s*/, "").trim();
+          text = s.length > 30 ? `${s.slice(0, 30)}…` : s;
+        }
+        return `<span class="yp-year">—</span> ${tag ? `${esc(tag)}·` : ""}${esc(text)}`;
+      })).join("<br>");
+      const hidden = recs.length - timed.length - extras.length;
+      const more = hidden > 0
+        ? `<br><span class="yp-more">另有 ${hidden} 条${untimed.length > extras.length ? `（含 ${untimed.length - extras.length} 条无系年）` : ""}</span>` : "";
+      el.innerHTML = `<p class="popup-place-alias"><b>同地记载</b>　${h.c} 条，其中 ${recs.filter((x) => Number.isFinite(x._y)).length} 条有系年</p>`
+        + `<div class="popup-place-rows">${rows}${more}</div>`;
+    } else {
+      const list = recs.filter((x) => x.n || x.o).slice(0, 6);
+      if (list.length < 2) return;
+      const rows = list.map((x) => {
+        const tag = GX_MODULE_CN[x.m] || (x.d ? String(x.d) : "");
+        return `${tag ? `<b>${esc(tag)}</b>　` : ""}${esc(label(x))}`;
+      }).join("<br>");
+      el.innerHTML = `<p class="popup-place-alias"><b>同地记载</b>　${h.c} 条</p>`
+        + `<div class="popup-place-rows">${rows}${h.c > list.length ? `<br><span class="yp-more">另有 ${h.c - list.length} 条</span>` : ""}</div>`;
+    }
+    el.classList.remove("hidden");
+  };
+  if (GX_PLACE_IDX) { fill(); return; }
+  loadGxPlaceIndex().then(fill);
+}
+/** 地名卡：与主站「一地千年」同形，点圆点出纸卡，正文是此地来历，
+ *  末尾按需补同地记载。合并点把同城几处胜迹并列，避免一张卡只认第一处。 */
+function showGxPlacePopup(group) {
+  const pop = $("#map-popup");
+  if (!pop || !group || !group.items || !group.items.length) return;
+  const main = group.items[0];
+  pop.classList.remove("hidden");
+  const body = group.items.length > 1
+    ? `<p class="note">此处有 ${group.items.length} 处胜迹：</p><ul class="place-group-list">${
+      group.items.map((it) => `<li><b>${esc(it.name)}</b>${it.note ? `<span>${esc(it.note)}</span>` : ""}</li>`).join("")
+    }</ul>`
+    : (main.note ? `<p class="note">${esc(main.note)}</p>` : "");
+  pop.innerHTML = `<button class="close" aria-label="关闭">✕</button>
+    <h4>${esc(main.name)}</h4>${body}<div class="popup-place-his hidden"></div>`;
+  pop.querySelector(".close").addEventListener("click", () => pop.classList.add("hidden"));
+  fillGxPlaceHistory(pop.querySelector(".popup-place-his"), main.name);
 }
 
 /**
@@ -1279,6 +1412,9 @@ async function renderQuiz() {
 
 /** 离线晕渲底图的经纬框（与 web/app.js 的 RELIEF_BOUNDS 同值）：[[南, 西], [北, 东]] */
 const RELIEF_BOUNDS = [[6, 66], [58, 148]];
+const RELIEF_URL_HI = "../assets/geo/relief-eastasia.jpg";
+const RELIEF_URL_LOW = "../assets/geo/relief-eastasia-1800.jpg";
+const reliefUrlForZoom = (z) => (z >= 6 ? RELIEF_URL_HI : RELIEF_URL_LOW);
 
 /** 图例只列图上真有的符号：某流派没有书院寺观、或地名整层被收起时，对应条目跟着撤。
  *  路线起终点仍由 .route-on 控制（没有路线展开时图上本来就没有绿/红点）。 */
@@ -1286,7 +1422,7 @@ function syncGxLegend() {
   const lg = document.querySelector(".map-legend");
   if (!lg || !mapLayers || !mapLayers.places) return;
   const vis = (kind) => mapLayers.places.some((m) => m && m._kind === kind
-    && m.options && Number(m.options.fillOpacity) > 0.05);
+    && map.hasLayer(m) && m.options && Number(m.options.fillOpacity) > 0.05);
   lg.querySelectorAll('[data-leg="place"]').forEach((el) => el.classList.toggle("hidden", !vis("place")));
   lg.querySelectorAll('[data-leg="site"]').forEach((el) => el.classList.toggle("hidden", !vis("site")));
   // 诗路站点：这一层在图上才列（关掉开关、或展开某条路线时自动收起）
@@ -1305,7 +1441,7 @@ function initMap() {
     map = L.map(container, { scrollWheelZoom: true, maxZoom: 6 });
     // 底图与帝王谱系「舆图疆域」同一张：离线 Natural Earth 1:10m 晕渲，不再挂 OSM 瓦片。
     // 瓦片上全是现代市县名，与纸本、古地名混在一起最跳；地形本身足够读方位。
-    window.__reliefLayer = L.imageOverlay("../assets/geo/relief-eastasia.jpg", RELIEF_BOUNDS, {
+    window.__reliefLayer = L.imageOverlay(reliefUrlForZoom(map.getZoom()), RELIEF_BOUNDS, {
       pane: "tilePane", interactive: false, opacity: 0.92,
       attribution: "陆地轮廓 © Natural Earth（公有领域）· 示意非精确",
     }).addTo(map);
@@ -1323,7 +1459,18 @@ function initMap() {
       grid.push(L.polyline([[lat, 70], [lat, 140]], { color: "#c2ab80", weight: 0.9, opacity: 0.22, dashArray: "2 8", interactive: false }).addTo(map));
     }
     window.__paperGrid = grid;
-    map.on("zoomend", () => { syncGuoxueLabels(); declutterGuoxueLabels(); });
+    map.on("zoomend", () => {
+      syncGuoxueLabels();
+      declutterGuoxueLabels();
+      // 底图双档：默认 1800px，放大到 6 级才换 2600px 原图
+      if (window.__reliefLayer && window.__reliefLayer.setUrl) {
+        const want = reliefUrlForZoom(map.getZoom());
+        if (window.__reliefLayer._url !== want) window.__reliefLayer.setUrl(want);
+      }
+    });
+    // fitBounds 有 0.25s 动画，renderMapData 末尾 120ms 那次避让还在动画中途，
+    // 标签落位会差一截；等移动结束再排一次，重叠才真正消掉。
+    map.on("moveend", () => { if (map) declutterGuoxueLabels(); });
   }
   try { renderMapData(); } catch(e) { console.warn("initMap render:", e.message); }
   // 容器若处在隐藏的页面里，Leaflet 首次量到的尺寸是 0，图层会画到看不见的地方。
@@ -1360,6 +1507,7 @@ function syncGuoxueLabels() {
  *  与已放下的标签有重叠就先藏起来——点还在，点一下照样能看卡片；再放大一级自然散开。 */
 function declutterGuoxueLabels() {
   if (!map) return;
+  if (!gxPlacesOn) return;                    // 地名层整层收起时，别再重开标签
   if (activeSectEventId) return;              // 点选事件后只留那一枚地点名，别把总名重新摊开
   if (map.getZoom() < 4) return;              // 低缩放由 CSS 统一隐藏
   // 路线视图里要排的是当前这条线的站点名（起终点各一枚、途经点若干），
@@ -1371,18 +1519,47 @@ function declutterGuoxueLabels() {
     return;
   }
   const entries = (mapLayers.places || []).map((m) => {
+    if (!m || !map.hasLayer(m)) return null;
     const tip = m.getTooltip && m.getTooltip();
+    // 上一轮被收起的标签这一轮先重新挂上，否则 getElement() 恒为 null，避让永远不再跑
+    if (tip && !tip.getElement() && typeof m.openTooltip === "function") m.openTooltip();
     const el = tip && tip.getElement && tip.getElement();
     return { m, tip, el };
-  }).filter((x) => x.el);
+  }).filter((x) => x && x.el);
   entries.forEach(({ tip }) => tip.setOpacity(1));
-  // 点位本来就少的图（诗词鉴赏只有五六处故里）不做避让：宁可两枚名字挨近，
-  // 也不要出现「有圆点、没名字」的哑点。密集图（思想源流 40 余处）才进入下面的排布。
-  if (entries.length <= 12) return;
   const rank = (x) => (x.m._kind === "place" ? 0 : 1);
   entries.sort((a, b) => (rank(a) - rank(b)) || ((b.m._groupSize || 1) - (a.m._groupSize || 1)));
   const kept = [];
   const PAD = 4;
+  // 点位少的图（思想源流 8 处、诗词 4 处）不能再用「全向右」的排法：
+  // 华北—江淮一簇会叠成两层字。给每条标签依次试右/左/上/下四个方向，
+  // 取第一个不压字、且不越出图廓的位置；四个方向都放不下才收起文字。
+  if (entries.length <= 12) {
+    const box = map.getContainer().getBoundingClientRect();
+    entries.forEach(({ m, tip }, i) => {
+      const dirs = i % 2 ? ["left", "right", "top", "bottom"] : ["right", "left", "top", "bottom"];
+      let placed = false;
+      for (const dir of dirs) {
+        tip.options.direction = dir;
+        tip.options.offset = dir === "right" ? [8, 0] : dir === "left" ? [-8, 0] : dir === "top" ? [0, -8] : [0, 8];
+        // Tooltip 没有公开的 updatePosition；改方向后重开一次，让 Leaflet 按新方向重排。
+        if (typeof m.closeTooltip === "function") m.closeTooltip();
+        if (typeof m.openTooltip === "function") m.openTooltip();
+        const el = tip.getElement && tip.getElement();
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (r.left < box.left + 2 || r.right > box.right - 2 || r.top < box.top + 2 || r.bottom > box.bottom - 2) continue;
+        const hit = kept.some((k) => !(r.right + PAD < k.left || r.left - PAD > k.right || r.bottom + PAD < k.top || r.top - PAD > k.bottom));
+        if (hit) continue;
+        kept.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+        placed = true;
+        break;
+      }
+      if (!placed && typeof m.closeTooltip === "function") m.closeTooltip();
+    });
+    return;
+  }
   entries.forEach(({ tip, el }) => {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -1432,7 +1609,7 @@ function renderMapData() {
     if (g) { g.items.push(p); return; }
     placeGroups.push({ lat: p.lat, lng: p.lng, items: [p] });
   });
-  placeGroups.forEach((g) => {
+  placeGroups.forEach((g, gi) => {
     const main = g.items[0];
     const kind = placeKind(main.name);
     const dot = L.circleMarker([g.lat, g.lng], {
@@ -1440,22 +1617,27 @@ function renderMapData() {
       fillColor: kind === "site" ? "#f0a500" : "#c0392b", fillOpacity: 0.95,
     });
     const more = g.items.length > 1 ? `<small class="map-place-more">等 ${g.items.length} 处</small>` : "";
+    // 八个地名挤在华北—江淮时，全部向右排会叠成两层字。左右交替、上下错半行，
+    // 让每一枚点都留得住名字；更密的图仍由 declutterGuoxueLabels 兜底。
+    const dir = gi % 2 ? "left" : "right";
+    const dy = ((gi % 3) - 1) * 10;
     dot.bindTooltip(
       `<span class="map-place-inner"><i class="dot dot-${kind}"></i>${esc(main.name)}${more}</span>`,
-      { direction: "right", offset: [8, 0], permanent: true, className: "map-place-tip" }
+      { direction: dir, offset: [dir === "right" ? 8 : -8, dy], permanent: true, className: "map-place-tip" }
     );
-    // 合并点：一个卡里列出全部胜迹（各自带一句来历），点一下就能分清谁是谁
-    const body = g.items.length > 1
-      ? `<p class="note">此处有 ${g.items.length} 处胜迹：</p><ul class="place-group-list">${
-        g.items.map((it) => `<li><b>${esc(it.name)}</b>${it.note ? `<span>${esc(it.note)}</span>` : ""}</li>`).join("")
-      }</ul>`
-      : (main.note ? `<p class="note">${esc(main.note)}</p>` : "");
-    dot.bindPopup(`<b>${esc(main.name)}</b>${body}`);
+    // 点圆点出的是站内纸卡，不是 Leaflet 自带白框：这样才能和主站「一地千年」一样，
+    // 在同一张卡里补同地记载、同城胜迹，并把关闭按钮留在右上角。
+    dot.on("click", (e) => {
+      // 阻止冒泡到 document 的「点卡外关闭」监听：否则卡片刚打开就被同一次点击关掉
+      if (e && e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
+      showGxPlacePopup(g);
+    });
     dot._kind = kind === "site" ? "site" : "place";
     dot._groupSize = g.items.length;
-    dot.addTo(map);
+    if (gxPlacesOn) dot.addTo(map);
     mapLayers.places.push(dot);
   });
+  gxPlaceGroupCount = placeGroups.length;
   syncGuoxueLabels();
 
   // 路线：线 + 起终点标签，默认全部隐藏，点按钮才显示对应那条
@@ -1468,7 +1650,9 @@ function renderMapData() {
     const pts = (r.points || []).filter(p => typeof p.lat === "number" && typeof p.lng === "number");
     if (pts.length < 2) return;
     const line = L.polyline(pts.map((p) => [p.lat, p.lng]), {
-      color: "#c0392b", weight: 3, opacity: 0, dashArray: null,
+      // 路线本身没有点击语义（换线走卡片）。若保持可交互，默认透明的 13 条诗路线会压在
+      // 地名圆点上面，把「点地名出卡」的点击全吃掉；这里让路线永久不吃鼠标事件。
+      color: "#c0392b", weight: 3, opacity: 0, dashArray: null, interactive: false,
     });
     routeLayerGroups.push({ line, marks: [], arrows: [] });
     mapLayers.routes.push(line);
@@ -1639,13 +1823,21 @@ function renderMapData() {
   setTimeout(declutterGuoxueLabels, 120);
 }
 
-/** 「路线演绎」触发器上的文案：选中某条线后留线名，点开就是换一条 */
+/** 三角统一用实心、同字号：上下两态只换方向，不再一大一小 */
+function routeCaretHtml(up) {
+  return `<span class="route-caret" aria-hidden="true">${up ? "▲" : "▼"}</span>`;
+}
+
+/** 「路线演绎」触发器上的文案：目录打开时用通用文案；详情态用固定动作文案 */
 function routeModeLabelText() {
   const routes = bookData.routes || [];
+  const dir = routeDirEl || document.getElementById("map-route-dir");
+  const open = !!(dir && !dir.classList.contains("hidden"));
+  if (open) return `路线演绎 ${routes.length} 条${routeCaretHtml(false)}`;
   if (activeRoute !== null && activeRoute !== undefined && routes[activeRoute]) {
-    return `路线：${routes[activeRoute].name} ▾`;
+    return `点击该处返回所有路线${routeCaretHtml(true)}`;
   }
-  return `路线演绎 ${routes.length} 条 ▾`;
+  return `路线演绎 ${routes.length} 条${routeCaretHtml(false)}`;
 }
 
 /** 切内容区：路线清单与「百家纪事 / 诗人生平」共用 #route-detail 那一块。
@@ -1667,10 +1859,12 @@ function syncRouteModeState() {
   routeModeEl.classList.toggle("open", open);
   routeModeEl.setAttribute("aria-expanded", String(open));
   // 「路线演绎」只负责切到清单，不再变成「收起路线」；回汇总走「诗人生平」那枚开关
-  routeModeEl.textContent = routeModeLabelText();
-  routeModeEl.title = active
-    ? "换一条路线在地图上演绎"
-    : "展开全部路线，点选一条在地图上演绎";
+  routeModeEl.innerHTML = routeModeLabelText();
+  routeModeEl.title = open
+    ? "当前在路线选择，点一条线在地图上演绎"
+    : active
+      ? "点击该处返回所有路线"
+      : "展开全部路线，点选一条在地图上演绎";
   const evt = document.querySelector(".evt-toggle-btn");
   if (evt) evt.classList.toggle("on", !open && !active);
 }
@@ -1814,8 +2008,8 @@ function renderRouteButtons(routes) {
       + '<rect x="6.1" y="11.15" width="8.3" height="1.6" rx=".8" fill="currentColor"/>'
       + `</svg><span>${sectEventLabel()}</span>`;
     evtBtn.addEventListener("click", () => {
-      // 只清路线胶囊的选中态；「诗路站点」是图层开关，不能被事件开关顺手关掉
-      box.querySelectorAll(".route-btn:not(.station-toggle-btn)").forEach((b) => b.classList.remove("on"));
+      // 只清路线胶囊的选中态；「地名」「诗路站点」是图层开关，不能被事件开关顺手关掉
+      box.querySelectorAll(".route-btn:not(.station-toggle-btn):not(.place-toggle-btn)").forEach((b) => b.classList.remove("on"));
       evtBtn.classList.add("on");
       // 回到汇总视图 = 不再选中任何事件：撤掉地图上的事件标记，地名全部恢复
       activeSectEventId = null;
@@ -1824,6 +2018,31 @@ function renderRouteButtons(routes) {
       closeRoutePanel();   // 回到汇总时把路线浮层一并收起
     });
     box.insertBefore(evtBtn, box.firstChild);
+  }
+  // 「地名 N 处」：与主站同名开关。国学两图默认把地名点全铺开，点一下整层撤回，
+  // 图例里的「圣贤故里 / 书院寺观」跟着下线；再点恢复。只动地名层，不动路线与事件。
+  if (gxPlaceGroupCount > 0) {
+    const plBtn = document.createElement("button");
+    plBtn.className = "route-btn place-toggle-btn" + (gxPlacesOn ? " on" : "");
+    plBtn.type = "button";
+    plBtn.setAttribute("aria-pressed", String(gxPlacesOn));
+    plBtn.textContent = `地名 ${gxPlaceGroupCount} 处`;
+    plBtn.title = gxPlacesOn ? "收起地图上的地名点，只留路线与事件" : "铺开地图上的地名点";
+    plBtn.addEventListener("click", () => {
+      gxPlacesOn = !gxPlacesOn;
+      (mapLayers.places || []).forEach((m) => {
+        if (!m || !map) return;
+        if (gxPlacesOn) { if (!map.hasLayer(m)) m.addTo(map); }
+        else if (map.hasLayer(m)) map.removeLayer(m);
+      });
+      plBtn.classList.toggle("on", gxPlacesOn);
+      plBtn.setAttribute("aria-pressed", String(gxPlacesOn));
+      plBtn.title = gxPlacesOn ? "收起地图上的地名点，只留路线与事件" : "铺开地图上的地名点";
+      syncGxLegend();
+      syncGuoxueLabels();
+      declutterGuoxueLabels();
+    });
+    box.appendChild(plBtn);
   }
   // 「诗路站点 N 处」：诗词鉴赏专属的图层开关，默认开。
   // 语义是「把 13 条诗路的全部途经点铺成淡色底点」，展开某条路线时自动收起，
@@ -1847,10 +2066,9 @@ function renderRouteButtons(routes) {
       syncGxLegend();
       syncPoemMapNote();
     });
-    if (evtBtn) box.insertBefore(stBtn, evtBtn.nextSibling);
-    else box.insertBefore(stBtn, box.firstChild);
+    box.appendChild(stBtn);
   }
-  box.classList.toggle("hidden", routes.length === 0 && !(bookData.events || []).length);
+  box.classList.toggle("hidden", routes.length === 0 && !(bookData.events || []).length && gxPlaceGroupCount === 0);
   syncRouteModeState();
 }
 
@@ -2045,6 +2263,9 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
     const t = e.target;
     if (!t || typeof t.closest !== "function") return;
     if (pop.contains(t)) return;
+    // 地图内的点击不关地名卡：点另一个点要换卡，点空白处也不该把刚打开的卡收掉。
+    // 关闭走卡片右上角的 ✕，与站内其他纸卡一致。
+    if (t.closest("#map-leaf")) return;
     if (t.closest(".sect-evt-chip")) return;
     pop.classList.add("hidden");
   });

@@ -1405,12 +1405,20 @@ div.detail-portrait { font-size: 34px; }
   border-radius: 8px;
   border-color: #b99a55;
   color: #6b5836;
+  white-space: nowrap;
 }
 .route-btn.route-mode-btn:hover { background: #fdf6e9; border-color: #d9b56b; }
 .route-btn.route-mode-btn.on {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
+}
+/* 路线按钮的三角指示：上下两态统一实心同字号，比正文大一号 */
+.route-mode-btn .route-caret {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+  transform: translateY(-0.5px);
 }
 /* 路线清单：与事件汇总共用内容区，点开关是整块切换，不再浮在汇总上面。
    卡片沿用详情卡同款纸底，里面多列栅格吃满宽度；路线多时在卡片内部滚动。 */
@@ -1444,7 +1452,7 @@ div.detail-portrait { font-size: 34px; }
 .route-chip-row .route-group-head {
   display: flex; align-items: center; gap: 9px;
   margin: 2px 2px 8px; padding: 0;
-  color: #8c5a35; font-size: 11px; font-weight: 700; letter-spacing: .18em;
+  color: #8c5a35; font-size: 12px; font-weight: 700; letter-spacing: .14em;
 }
 .route-chip-row .route-group-head span::before {
   content: ""; display: inline-block; width: 5px; height: 5px;
@@ -1452,8 +1460,8 @@ div.detail-portrait { font-size: 34px; }
   vertical-align: 1px;
 }
 .route-chip-row .route-group-head em {
-  flex: 0 0 auto; font-style: normal; font-weight: 400;
-  font-size: 10px; letter-spacing: .02em; color: #b09a7a;
+  flex: 0 0 auto; font-style: normal; font-weight: 600;
+  font-size: 11.5px; letter-spacing: .02em; color: #7a5a38;
 }
 .route-chip-row .route-group-head::after {
   content: ""; flex: 1 1 auto; height: 1px;
@@ -1480,23 +1488,23 @@ div.detail-portrait { font-size: 34px; }
 }
 .route-chip-row .route-card-no {
   align-self: stretch; display: flex; align-items: center; justify-content: center;
-  border-right: 1px solid rgba(150, 112, 70, .18);
-  font: 10px/1 "SFMono-Regular", Consolas, monospace;
-  letter-spacing: .04em; color: #b49772;
+  border-right: 1px solid rgba(150, 112, 70, .22);
+  font: 700 12px/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .03em; color: #8a4a2f;
 }
-.route-chip-row .route-card-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.route-chip-row .route-card-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .route-chip-row .route-card-name {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: #3f2b1a; font-family: "Noto Serif SC", "Songti SC", serif;
-  font-size: 13.5px; font-weight: 600; line-height: 1.3;
+  font-size: 15px; font-weight: 600; line-height: 1.3;
 }
 .route-chip-row .route-card-meta {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  color: #8f785c; font-size: 10px; font-weight: 400; line-height: 1.3;
+  color: #5c4328; font-size: 12px; font-weight: 600; line-height: 1.35;
   letter-spacing: .01em;
 }
 .route-chip-row .route-card-go {
-  color: #b99a73; font-size: 16px; line-height: 1;
+  color: #9a6a3a; font-size: 16px; line-height: 1;
   transition: transform .14s ease, color .14s ease;
 }
 .route-chip-row .route-btn.route-card:hover .route-card-name,
@@ -1509,9 +1517,9 @@ div.detail-portrait { font-size: 34px; }
   color: #fff; box-shadow: 0 2px 7px rgba(120, 35, 28, .14);
 }
 .route-chip-row .route-btn.route-card.on .route-card-name { color: #fff; }
-.route-chip-row .route-btn.route-card.on .route-card-meta { color: rgba(255, 245, 232, .74); }
+.route-chip-row .route-btn.route-card.on .route-card-meta { color: rgba(255, 248, 238, .94); }
 .route-chip-row .route-btn.route-card.on .route-card-no {
-  color: rgba(255, 245, 232, .62); border-right-color: rgba(255, 255, 255, .18);
+  color: rgba(255, 248, 238, .94); border-right-color: rgba(255, 255, 255, .24);
 }
 .route-chip-row .route-btn.route-card.on .route-card-go { color: #f4d8b7; }
 .route-chip-row .route-btn.route-more-btn {
@@ -2578,6 +2586,8 @@ body.lock-mode #map-leaf{cursor:default}
   vertical-align: middle;
 }
 .legend-item-frontier { opacity: .78; }
+.legend-item-diff { opacity: .9; }
+.legend-dash-diff { border-top: 1px dotted #a33b2b; }
 #map-leaf.map-paper .leaflet-control-scale-line {
   background: rgba(251, 247, 236, .78); border-color: rgba(108, 84, 46, .5);
   color: #5a4426; font-family: "Songti SC", "STSong", "SimSun", serif;
@@ -2641,7 +2651,7 @@ body.lock-mode #map-leaf{cursor:default}
 .map-legend.paper-legend .dot-site { transform: rotate(45deg); }
 /* 地图操作提示：一行小字压在顶上，pointer-events:none，绝不挡拖拽与点击 */
 .map-hint {
-  position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 9px; left: 47%; transform: translateX(-50%);
   z-index: 520; pointer-events: none; white-space: nowrap;
   font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
   font-size: 11px; letter-spacing: .9px; color: rgba(84, 62, 34, .50);
@@ -2652,6 +2662,47 @@ body.lock-mode #map-leaf{cursor:default}
 }
 /* 触屏没有"滚轮"，这条提示纯误导，直接收掉 */
 @media (max-width: 760px) { .map-hint { display: none; } }
+
+/* 疆域阶段切换（唐 640/669、明万历/永乐 1407）：右上角纸色小控件。
+   两枚按钮平铺，当前阶段红底，另一阶段纸底；不用下拉，避免「另一个阶段看不见」。
+   不抢图层开关（左上）与图例（按钮行右端）；只有多阶段朝代才由 JS 露出。 */
+.map-stage {
+  position: absolute; top: 8px; right: 12px; z-index: 815;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px;
+  width: 250px; max-width: 250px; padding: 5px 9px 6px;
+  background: rgba(255, 252, 240, .94);
+  border: 1px solid rgba(150, 120, 60, .38);
+  border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 11.5px; color: rgba(84, 62, 34, .86);
+}
+.map-stage.hidden { display: none; }
+.map-stage-cap { letter-spacing: .5px; white-space: nowrap; }
+.map-stage-btns { display: inline-flex; align-items: center; gap: 4px; }
+.map-stage-btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 54px; padding: 4px 8px 3px;
+  border: 1px solid rgba(150, 120, 60, .42); border-radius: 6px;
+  background: rgba(255, 252, 240, .55); color: rgba(84, 62, 34, .9);
+  font: inherit; line-height: 1.2; white-space: nowrap; cursor: pointer;
+}
+.map-stage-btn b { font-size: 11.5px; font-weight: 700; letter-spacing: .1px; }
+.map-stage-btn:hover { background: #f7eed8; border-color: #b08a4a; }
+.map-stage-btn.is-on {
+  background: #8a1c1c; border-color: #6f1515; color: #fdf8ec;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.map-stage-btn:focus-visible { outline: 1px dotted #8a1c1c; outline-offset: 2px; }
+.map-stage-note {
+  flex: 1 0 100%; max-width: 232px; color: rgba(110, 88, 55, .72);
+  font-size: 10.5px; line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .map-stage { top: 6px; right: 8px; width: auto; max-width: 230px; padding: 4px 7px; }
+  .map-stage-btn { min-width: 50px; padding: 3px 6px 2px; }
+  .map-stage-btn b { font-size: 11px; }
+  .map-stage-note { display: none; }
+}
 
 /* 图层开关（P1 第 6 项）：左上角一枚纸色小按钮，展开是三行复选。
    放缩放下方，右上角留给图例，两块不打架。 */
