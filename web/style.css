@@ -670,6 +670,10 @@ body.sidebar-collapsed #modules-pop { left: calc(var(--sidebar-w-collapsed) + 12
 
 .hidden { display: none !important; }
 
+/* 首屏时间线在数据回来前先占一屏高度：否则页脚会从视口内被内容推到视口外，
+   造成整页 0.78 的布局位移；加载完成后实际内容比一屏高，最终排版不变。 */
+#page-timeline { min-height: 100vh; }
+
 /* ---- 时间线 ---- */
 .timeline-wrap {
   position: relative; display: flex; align-items: center; gap: 8px;

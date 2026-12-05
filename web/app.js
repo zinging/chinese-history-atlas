@@ -27,6 +27,13 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+/** 小尺寸画像走 192px 缩略图；详情页仍用 320px 原图，显示内容与清晰度不变。 */
+function portraitThumb(path) {
+  return path.includes('/portraits/people/')
+    ? path.replace('/portraits/people/', '/portraits/people/thumb/')
+    : path.replace('/portraits/', '/portraits/thumb/');
+}
+
 /** 渲染 AI 回复：先转义防注入，再把换行转成 <br>，保证段落可读 */
 function formatReply(s) {
   return escapeHtml(s).replace(/\r?\n/g, '<br>');
@@ -1052,8 +1059,9 @@ function renderTimeline() {
     if (groupEnd) card.classList.add('tl-group-end');
     // 头像按需加载 + 声明尺寸：首屏只取视口内几张卡片，其余等滚到再取（避免首屏一次性请求十几张画像）
     const lazy = ' loading="lazy" decoding="async" width="84" height="84"';
+    const portraitFull = e.portrait ? `../data/portraits/${e.portrait}` : '';
     const portrait = e.portrait
-      ? `<img class="emp-portrait" src="../data/portraits/${e.portrait}" alt="${e.name}" ${lazy} onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')"/>`
+      ? `<img class="emp-portrait" src="${portraitThumb(portraitFull)}" data-full="${portraitFull}" alt="${e.name}" ${lazy} onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src=this.dataset.full"/>`
       : `<div class="emp-portrait emp-portrait-fallback">${(e.templeName || e.name || '?').slice(0, 1)}</div>`;
     // 夏、商、周诸王本无年号，eraName 只是「王名代纪年」或异名：
     // 去掉与称号同字者，避免「武王 · 武王」。
@@ -2038,9 +2046,9 @@ function personPortrait(name) {
   if (!f) return null;
   // 皇帝互相关联的像在 portraits/ 根目录，其他人在 portraits/people/
   if (['英宗（朱祁镇）','朱瞻基','李世民','武曌','郭威','柴荣','李渊','爱育黎拔力八达','赵匡胤','和世㻋','曹操','曹植','诸葛亮','司马炎','司马昱','李克用','王莽','刘邦','刘秀','禹','启','太康','仲康','相','少康','杼','槐','孔甲','桀','孔子','老子','孙武','墨子','孟子','庄子','列子','荀子','韩非','苏秦','屈原','公孙龙','姬发','武王','周武王','姬诵','成王','周成王','姬钊','康王','周康王','姬瑕','昭王','周昭王','姬满','穆王','周穆王','姬繄扈','共王','周共王','姬囏','懿王','周懿王','姬辟方','孝王','周孝王','姬燮','夷王','周夷王','姬胡','厉王','周厉王','姬静','宣王','周宣王','姬宫湦','幽王','周幽王','姬宜臼','平王','周平王','姬林','桓王','周桓王','姬佗','庄王','周庄王','姬阆','惠王','周惠王','姬郑','襄王','周襄王','姬瑜','定王','周定王','姬匄','敬王','周敬王','姬午','威烈王','周威烈王','姬扁','显王','周显王','姬延','赧王','周赧王','成汤','大乙','外丙','卜丙','太甲','大甲','太戊','中宗','仲丁','中丁','盘庚','武丁','高宗','祖甲','帝祖甲','廪辛','且辛','武乙','帝乙','帝辛'].includes(name)) {
-    return `../data/portraits/${f}`;
+    return portraitThumb(`../data/portraits/${f}`);
   }
-  return `../data/portraits/people/${f}`;
+  return portraitThumb(`../data/portraits/people/${f}`);
 }
 
 function renderRelGraph(e) {
@@ -2194,7 +2202,7 @@ function showEmperor(e) {
   d.innerHTML = `
     <div class="detail-head">
       ${e.portrait
-        ? `<img class="detail-portrait" src="../data/portraits/${e.portrait}" alt="${e.name}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" />`
+        ? `<img class="detail-portrait" src="../data/portraits/${e.portrait}" alt="${e.name}" fetchpriority="high" decoding="async" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" />`
         : `<div class="detail-portrait">帝</div>`}
       <div class="meta">
         <h3 style="color:#c0392b;font-size:26px">${e.name} <small style="color:#8a7a5c;font-size:16px;font-weight:normal">${e.templeName}</small></h3>

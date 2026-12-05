@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中国历史图谱 · Chinese History Atlas</title>
-<link rel="stylesheet" href="style.css?v=gapp152">
+<link rel="stylesheet" href="style.css?v=gapp153">
 <link rel="stylesheet" href="search-ui.css?v=gapp90">
-<script src="split.js?v=gapp89"></script>
+<script src="split.js?v=gapp89" defer></script>
 </head>
 <body>
 <!-- 移动端顶部提示条：只在小屏竖屏出现、可关闭（关闭后记住），桌面端 display:none 不参与布局 -->
@@ -32,7 +32,7 @@
       <span class="label">卷收</span>
     </button>
     <div class="mega-logo" title="中华历史 · Chinese History Atlas">
-      <img src="assets/logo-zhls.png?v=2" alt="中华历史" style="width:100%;display:block;">
+      <img src="assets/logo-zhls-176.png?v=1" srcset="assets/logo-zhls-176.png?v=1 176w, assets/logo-zhls.png?v=2 256w" sizes="88px" alt="中华历史" style="width:100%;display:block;">
     </div>
 
     <!-- 模块按钮由 app.js 依 modules.json 动态生成（见 renderModuleList），此处不再硬编码 -->
@@ -291,7 +291,7 @@
 </div>
 <script src="search-core.js?v=sc6"></script>
 <script>window.__dbg={};</script>
-<script src="app.js?v=gapp180"></script>
+<script src="app.js?v=gapp181"></script>
 <!-- guide-highlight.js（逐句导览，38KB）改为按需注入：默认关闭时不下载，见 app.js 的 loadGuideScript -->
 <script src="atlas-jump.js?v=gapp89"></script>
 <script src="search-ui.js?v=gapp89"></script>
