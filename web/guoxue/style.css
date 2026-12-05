@@ -805,7 +805,7 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .95));
 }
 
-/* 地图右上角图例浮层 */
+/* 地图右上角图例浮层（旧位置；现在图例在地图下按钮行右端，见 .route-toggle .map-legend） */
 .map-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #5c5140; }
 .map-legend-float {
   position: absolute; top: 12px; right: 12px; z-index: 800;
@@ -824,6 +824,13 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 .dot-site { background: #f0a500; }
 .dot-route-start { background: #2e7d32; }
 .dot-route-end { background: #a0251c; }
+/* 诗路站点：纸色圆环裹朱砂芯，与图上「驿站」同款 */
+.dot-station {
+  background: radial-gradient(circle at 50% 50%, #a8352a 0 3px, #f8efdd 3.5px 100%);
+  border-color: rgba(139, 98, 56, .8);
+  box-shadow: 0 0 0 1.5px rgba(248, 239, 221, .6);
+  width: 8px; height: 8px; opacity: 1;
+}
 
 /* 路线开关与详情（对齐帝王谱系 .route-toggle / .route-detail） */
 .route-panel { margin: 10px 0 0; }
@@ -1563,4 +1570,275 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 @media (max-width: 340px) {
   .tabs-v .tab { font-size: 12px; padding: 13px 1px 13px 6px; }
   .tabs-v .tab::before { left: 1px; height: 20px; }
+}
+
+/* ==================================================================
+   绢本地形 · 与帝王谱系「舆图疆域」同一套观感（第 27 层下半）
+   底图换成离线 Natural Earth 晕渲、纸色图廓、地名退成宋体墨字；
+   图例从地图右上浮层搬进地图下按钮行的右端。
+   ================================================================== */
+
+/* 按钮行：左边 #map-route-btns（每次重渲染只清这里），右端图例 */
+.route-toggle { display: flex; gap: 8px 12px; flex-wrap: nowrap; align-items: center; margin: 12px 0; }
+.route-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1 1 auto; min-width: 0; }
+/* 路线清单：与「百家纪事 / 诗人生平」共用内容区，点开关是整块切换，不叠在汇总上。
+   卡片沿用详情卡同款纸底，内部多列栅格；路线多时在卡片内部滚动。 */
+.route-directory {
+  margin: 10px 0 0; padding: 14px 18px 12px;
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+.route-directory.hidden { display: none; }
+.route-directory .route-sub {
+  display: block; width: auto;
+  max-height: min(56vh, 500px); overflow: auto; overscroll-behavior: contain;
+  padding: 2px 4px 2px 2px; margin: 0 -4px 0 0; border-radius: 10px;
+  background: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(145, 105, 60, .32) transparent;
+}
+.route-directory .route-sub::-webkit-scrollbar { width: 8px; }
+.route-directory .route-sub::-webkit-scrollbar-track { background: transparent; }
+.route-directory .route-sub::-webkit-scrollbar-thumb {
+  background: rgba(145, 105, 60, .3); border: 2px solid transparent;
+  border-radius: 8px; background-clip: content-box;
+}
+.route-directory .route-sub::-webkit-scrollbar-thumb:hover { background: rgba(145, 105, 60, .48); background-clip: content-box; }
+/* 路线目录：按流派分节，节内两到三列卡片。相比「24 枚同权胶囊平铺」，
+   分节先给读者一个阅读顺序，卡片再把编号、线名、起止站分层。 */
+.route-directory .route-group { min-width: 0; }
+.route-directory .route-group + .route-group { margin-top: 15px; }
+.route-directory .route-group-head {
+  display: flex; align-items: center; gap: 9px;
+  margin: 2px 2px 8px; padding: 0;
+  color: #8c5a35; font-size: 11px; font-weight: 700; letter-spacing: .18em;
+}
+.route-directory .route-group-head span::before {
+  content: ""; display: inline-block; width: 5px; height: 5px;
+  margin-right: 7px; background: var(--primary); transform: rotate(45deg);
+  vertical-align: 1px;
+}
+.route-directory .route-group-head em {
+  flex: 0 0 auto; font-style: normal; font-weight: 400;
+  font-size: 10px; letter-spacing: .02em; color: #b09a7a;
+}
+.route-directory .route-group-head::after {
+  content: ""; flex: 1 1 auto; height: 1px;
+  background: linear-gradient(90deg, rgba(160, 120, 70, .24), rgba(160, 120, 70, 0));
+}
+.route-directory .route-card-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 8px; min-width: 0;
+}
+/* 路线卡：编号 / 线名 + 起止站 / 箭头三栏。默认纸色，悬停才浮起，
+   选中仍是实心朱红（与顶部「路线演绎」触发器同一套选中态）。 */
+.route-directory .route-sub .route-btn.route-card {
+  display: grid; grid-template-columns: 27px minmax(0, 1fr) 13px;
+  align-items: center; gap: 8px;
+  width: 100%; min-width: 0; min-height: 58px;
+  padding: 8px 10px 8px 7px; text-align: left;
+  border: 1px solid rgba(150, 110, 65, .27); border-radius: 7px;
+  background: rgba(255, 253, 247, .86);
+  box-shadow: 0 1px 2px rgba(92, 55, 24, .035), inset 0 1px 0 rgba(255, 255, 255, .78);
+  white-space: normal; overflow: hidden;
+  transition: background .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.route-directory .route-sub .route-btn.route-card:hover {
+  background: #fffaf0; border-color: rgba(168, 53, 42, .42);
+  box-shadow: 0 2px 7px rgba(92, 55, 24, .07);
+  transform: none;
+}
+.route-directory .route-card-no {
+  align-self: stretch; display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid rgba(150, 112, 70, .18);
+  font: 10px/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: .04em; color: #b49772;
+}
+.route-directory .route-card-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.route-directory .route-card-name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: #3f2b1a; font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13.5px; font-weight: 600; line-height: 1.3;
+}
+.route-directory .route-card-meta {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: #8f785c; font-size: 10px; font-weight: 400; line-height: 1.3;
+  letter-spacing: .01em;
+}
+.route-directory .route-card-go {
+  color: #b99a73; font-size: 16px; line-height: 1;
+  transition: transform .14s ease, color .14s ease;
+}
+.route-directory .route-sub .route-btn.route-card:hover .route-card-name,
+.route-directory .route-sub .route-btn.route-card:hover .route-card-go { color: var(--primary); }
+.route-directory .route-sub .route-btn.route-card:hover .route-card-go { transform: translateX(2px); }
+/* 已选线路：整张实心朱红，编号与副行压成暖白，保持「选中才是红底」 */
+.route-directory .route-sub .route-btn.route-card.on,
+.route-directory .route-sub .route-btn.route-card.on:hover {
+  background: var(--primary); border-color: var(--primary);
+  color: #fff; box-shadow: 0 2px 7px rgba(120, 35, 28, .14);
+}
+.route-directory .route-sub .route-btn.route-card.on .route-card-name { color: #fff; }
+.route-directory .route-sub .route-btn.route-card.on .route-card-meta { color: rgba(255, 245, 232, .74); }
+.route-directory .route-sub .route-btn.route-card.on .route-card-no {
+  color: rgba(255, 245, 232, .62); border-right-color: rgba(255, 255, 255, .18);
+}
+.route-directory .route-sub .route-btn.route-card.on .route-card-go { color: #f4d8b7; }
+@media (max-width: 760px) {
+  .route-directory .route-card-grid { grid-template-columns: 1fr; }
+  .route-directory .route-sub { max-height: min(54vh, 460px); }
+}
+.route-directory .route-sub.hidden { display: none !important; }
+.route-btn.route-mode-btn { background: #fbf4e4; border-color: #d9c08a; color: #6b4a22; letter-spacing: .3px; }
+.route-btn.route-mode-btn.open { background: #f6ead2; border-color: #b9905b; }
+/* 选中态＝红底白字，与「百家纪事 / 诗人生平」同一套：面板打开时是「正在选线」，
+   选完收起后仍保持，表示图上正在演这条线。写在 .open 之后才能盖过米色。 */
+.route-btn.route-mode-btn.on,
+.route-btn.route-mode-btn.on:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.route-toggle .map-legend {
+  position: static; top: auto; right: auto; z-index: auto;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
+  gap: 6px 12px; margin: 0 0 0 auto; padding: 0 10px 0 12px;
+  background: transparent; border: none; box-shadow: none; border-radius: 0;
+  border-left: 1px dashed rgba(140, 112, 66, .45);
+  font-size: 11.5px; color: #6b5636;
+  flex: 0 0 auto;
+  align-self: flex-start; margin-top: 9px;
+}
+.route-toggle .map-legend .legend-item { font-size: 11.5px; gap: 5px; }
+/* 9px 起才经得起 90% 缩放：8px 圆角方框在缩放下会掉边，看着像被裁了 */
+.route-toggle .map-legend .dot { width: 9px; height: 9px; border-width: 1px; }
+.map-legend .legend-item.hidden { display: none !important; }
+
+/* 纸底与图廓 */
+.map-wrap.paper-wrap { background: radial-gradient(ellipse at 50% 42%, #f9f3e4 0%, #ece1c8 100%); }
+#map-leaf.map-paper { background: #f5efe0; }
+#map-leaf.map-paper .leaflet-tile-pane { filter: saturate(.72) contrast(.97) brightness(1.02); }
+#map-leaf.map-paper::after {
+  content: ""; position: absolute; inset: 5px; pointer-events: none; z-index: 1000;
+  border: 2px solid rgba(108, 84, 46, .68);
+  outline: 1px solid rgba(108, 84, 46, .3); outline-offset: 4px;
+}
+/* 地名：白底胶囊改成纸上墨字，只留一枚小圆点 */
+/* Leaflet 自带 .leaflet-tooltip 的白底/描边在 vendor 里、加载在本文之后，
+   且与本文件旧规则同权重，所以弹窗本体的白底必须在这里用带 id 的选择器压掉 */
+#map-leaf.map-paper .map-place-tip,
+#map-leaf.map-paper .map-route-tip,
+#map-leaf.map-paper .route-pt-tip,
+#map-leaf.map-paper .map-event-tip {
+  background: transparent; border: none; box-shadow: none; padding: 0;
+}
+#map-leaf.map-paper .map-place-tip::before,
+#map-leaf.map-paper .map-route-tip::before,
+#map-leaf.map-paper .route-pt-tip::before,
+#map-leaf.map-paper .map-event-tip::before { display: none; border: none; }
+#map-leaf.map-paper .map-place-inner {
+  background: transparent; border: none; box-shadow: none; padding: 0 2px; gap: 3px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 10.5px; font-weight: 500; letter-spacing: .6px; color: #574025;
+  text-shadow: 0 0 2px rgba(251, 247, 236, .96), 0 0 1px rgba(251, 247, 236, .96);
+}
+#map-leaf.map-paper .map-place-inner .dot { width: 7px; height: 7px; border-width: 1px; box-shadow: none; }
+#map-leaf.map-paper .map-place-more { font-size: 8.5px; color: #8b7355; }
+#map-leaf.map-paper .route-pt-tip {
+  color: #2f6b33; font-weight: 600;
+  /* 路线在站点处常拐弯，标签正好压在虚线上：垫一层半透明纸色，红虚线不从字里穿过去 */
+  background: rgba(251, 247, 236, .88);
+  padding: 1px 7px; border-radius: 999px;
+}
+#map-leaf.map-paper .leaflet-tooltip-bottom .route-pt-tip { color: #8c2b1c; }
+/* 诗路站点（悬停才出名字）：与故里墨字同一套，只是小一号 */
+.station-pt-tip {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  font-size: 11px; font-weight: 600; color: #6b4a2a; white-space: nowrap;
+}
+.station-pt-tip small { font-size: 9.5px; font-weight: 400; color: #8b7355; }
+/* 诗路站点：不是散落的土色小点，而是「驿站」——纸色圆环裹一枚朱砂芯，
+   站名贴在点右侧；国家尺度排不下的站名先收起，悬停时浮出。 */
+#map-leaf.map-paper.poem-paper .leaflet-tile-pane {
+  filter: sepia(.24) saturate(.84) contrast(1.02) brightness(.995);
+}
+/* 诗路图：四周压一层旧纸的暖影，让晕渲不至于白得发空 */
+#map-leaf.map-paper.poem-paper::before {
+  content: ""; position: absolute; inset: 0; z-index: 350; pointer-events: none;
+  background: radial-gradient(ellipse at 48% 40%,
+    rgba(255, 250, 238, 0) 46%, rgba(103, 78, 40, .13) 100%);
+}
+.poem-map-note {
+  position: absolute; top: 12px; right: 12px; z-index: 1001;
+  width: 236px; padding: 9px 11px 10px;
+  background: rgba(251, 247, 236, .9);
+  border: 1px solid rgba(150, 120, 70, .34);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(80, 60, 30, .08);
+  pointer-events: none;
+  font-size: 10.5px; line-height: 1.65; color: #6b5636;
+}
+.poem-map-note b {
+  display: block; margin-bottom: 2px;
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 2px; color: #7a4a2a;
+}
+.poem-map-note.hidden { display: none; }
+.station-label-icon { background: none; border: 0; }
+.station-mark {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+}
+.station-mark i {
+  position: absolute; left: -4.5px; top: -4.5px; width: 9px; height: 9px;
+  border-radius: 50%; background: #f8efdd;
+  border: 1px solid rgba(139, 98, 56, .78);
+  box-shadow: 0 0 0 2px rgba(248, 239, 221, .62);
+  transition: transform .15s ease;
+}
+.station-mark i::after {
+  content: ""; position: absolute; inset: 1.5px;
+  border-radius: 50%; background: #a8352a; opacity: .82;
+}
+.station-mark b {
+  position: absolute; left: 9px; top: 0; transform: translateY(-50%);
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: 11px; font-weight: 600; letter-spacing: .2px; color: #5b3f27;
+  white-space: nowrap; line-height: 1;
+  text-shadow: 0 0 2px rgba(251, 247, 236, .98), 0 0 4px rgba(251, 247, 236, .92), 0 1px 0 rgba(251, 247, 236, .9);
+  transition: opacity .12s ease;
+}
+.station-mark.flip b { left: auto; right: 9px; text-align: right; }
+.station-mark b.is-muted { opacity: 0; visibility: hidden; }
+.station-label-icon:hover .station-mark b.is-muted { opacity: 1; visibility: visible; }
+.station-label-icon:hover .station-mark i { transform: scale(1.35); }
+.station-label-icon:hover { z-index: 5; }
+#map-leaf.map-paper .map-station-tip {
+  background: rgba(251, 247, 236, .97);
+  border: 1px solid rgba(150, 120, 70, .38);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(80, 60, 30, .12);
+  padding: 5px 8px;
+}
+#map-leaf.map-paper .map-station-tip::before { display: none; border: none; }
+#map-leaf.map-paper .station-pt-tip { text-shadow: none; }
+#map-leaf.map-paper .route-pt-tip,
+#map-leaf.map-paper .leaflet-control-scale-line,
+#map-leaf.map-paper .leaflet-control-zoom a {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+}
+#map-leaf.map-paper .leaflet-control-scale-line {
+  background: rgba(251, 247, 236, .78); border-color: rgba(108, 84, 46, .5);
+  color: #5a4426; font-size: 10px; padding: 1px 4px;
+}
+#map-leaf.map-paper .leaflet-control-attribution {
+  background: rgba(251, 247, 236, .72); color: #6b5636;
+}
+#map-leaf.map-paper .leaflet-control-zoom a {
+  background: rgba(251, 247, 236, .92); color: #5a4426; border-color: rgba(108, 84, 46, .35);
+}
+@media (max-width: 760px) {
+  .route-toggle { flex-wrap: wrap; }
+  .route-toggle .map-legend { flex-basis: 100%; justify-content: flex-end; margin-top: 0; border-left: none; padding-left: 0; }
+  /* 小屏地图先让给地形与站名，题签不占图面 */
+  .poem-map-note { display: none; }
 }

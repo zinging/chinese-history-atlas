@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中国历史图谱 · Chinese History Atlas</title>
-<link rel="stylesheet" href="style.css?v=gapp122">
+<link rel="stylesheet" href="style.css?v=gapp142">
 <link rel="stylesheet" href="search-ui.css?v=gapp90">
 <script src="split.js?v=gapp89"></script>
 </head>
@@ -223,25 +223,33 @@
       <!-- 图层开关：水系 / 并立政权 / 地名点位 三层各自独立。
            放左上（缩放下方），右上留给图例，两块不打架。 -->
       <div class="map-layers" id="map-layers">
-        <button class="map-layers-toggle" id="map-layers-toggle" aria-expanded="false" aria-controls="map-layers-panel" title="打开图层开关">图层 ▾</button>
-        <div class="map-layers-panel hidden" id="map-layers-panel">
-          <label class="map-layer-row"><input type="checkbox" id="layer-water" checked><span class="layer-name">水系</span><span class="layer-sub">河与湖</span></label>
+        <button class="map-layers-toggle" id="map-layers-toggle" aria-expanded="true" aria-controls="map-layers-panel" title="收起图层开关">图层 ▴</button>
+        <div class="map-layers-panel" id="map-layers-panel">
+          <label class="map-layer-row"><input type="checkbox" id="layer-water" checked><span class="layer-name">水系</span><span class="layer-sub">黄河·长江·运河</span></label>
           <label class="map-layer-row"><input type="checkbox" id="layer-states" checked><span class="layer-name">并立政权</span><span class="layer-sub">辽·西夏·金·大理</span></label>
-          <label class="map-layer-row"><input type="checkbox" id="layer-places" checked><span class="layer-name">地名点位</span><span class="layer-sub">城市·战场·名胜</span></label>
+          <label class="map-layer-row"><input type="checkbox" id="layer-places" checked><span class="layer-name">地名点位</span><span class="layer-sub">都城·重镇·战场</span></label>
+          <label class="map-layer-row"><input type="checkbox" id="layer-mountains" checked><span class="layer-name">山形</span><span class="layer-sub">山脊与「∧」符号</span></label>
+          <label class="map-layer-row"><input type="checkbox" id="layer-wall" checked><span class="layer-name">长城与界线</span><span class="layer-sub">明长城·宋金分界</span></label>
+          <label class="map-layer-row"><input type="checkbox" id="layer-frontier" checked><span class="layer-name">羁縻范围</span><span class="layer-sub">唐·名义臣属外圈</span></label>
+          <label class="map-layer-row"><input type="checkbox" id="layer-neighbors" checked><span class="layer-name">周边政权</span><span class="layer-sub">境外邻国</span></label>
         </div>
       </div>
+      <!-- 图例：由 JS 搬进地图下那条按钮行的右端（「地名 N 处」右边），
+           每一枚只在图上真的画了对应符号时才出现（data-leg 见 syncMapLegend）。 -->
       <div class="map-legend map-legend-float">
-        <span class="legend-item legend-item-places"><i class="dot dot-capital"></i>都城</span>
-        <span class="legend-item legend-item-places"><i class="dot dot-regime"></i>诸国都城</span>
-        <span class="legend-item legend-item-places"><i class="dot dot-city"></i>重镇</span>
-        <span class="legend-item legend-item-places"><i class="dot dot-site"></i>战场·名胜</span>
-        <span class="legend-item"><span class="event-badge"><i>⚑</i>地名</span>事件古地名</span>
-        <span class="legend-item"><i class="dot dot-route-start"></i>路线起点</span>
-        <span class="legend-item"><i class="dot dot-route-end"></i>路线终点</span>
+        <span class="legend-item legend-item-places" data-leg="capital"><i class="dot dot-capital"></i>都城</span>
+        <span class="legend-item legend-item-places" data-leg="regime"><i class="dot dot-regime"></i>诸国都城</span>
+        <span class="legend-item legend-item-places" data-leg="city"><i class="dot dot-city"></i>重镇</span>
+        <span class="legend-item legend-item-places" data-leg="site"><i class="dot dot-site"></i>战场·名胜</span>
+        <span class="legend-item" data-leg="event"><span class="event-badge"><i>⚑</i>地名</span>事件古地名</span>
+        <span class="legend-item" data-leg="route"><i class="dot dot-route-start"></i>路线起点</span>
+        <span class="legend-item" data-leg="route"><i class="dot dot-route-end"></i>路线终点</span>
         <!-- 只有唐朝会出现：外圈虚线代表安北、室韦等羁縻/都护府的名义范围，不设色 -->
-        <span class="legend-item legend-item-frontier hidden" id="legend-frontier"><i class="legend-dash"></i>羁縻·名义范围</span>
+        <span class="legend-item legend-item-frontier hidden" id="legend-frontier" data-leg="frontier"><i class="legend-dash"></i>羁縻·名义范围</span>
         <!-- 只有宋朝会出现：辽、西夏、金、大理的示意范围（淡色 + 虚线，不设分块色） -->
-        <span class="legend-item legend-item-states hidden" id="legend-states"><i class="legend-dash"></i>并立政权·示意</span>
+        <span class="legend-item legend-item-states hidden" id="legend-states" data-leg="states"><i class="legend-dash"></i>并立政权·示意</span>
+        <!-- 只有「全部」视图会出现：七朝疆域叠合，极淡填充、细虚线，只示意不指认某一朝 -->
+        <span class="legend-item hidden" id="legend-stack" data-leg="stack"><i class="legend-dash"></i>历朝疆域叠合·示意</span>
       </div>
       <div id="map-popup" class="map-popup hidden"></div>
     </div>
@@ -274,7 +282,7 @@
 </div>
 <script src="search-core.js?v=sc6"></script>
 <script>window.__dbg={};</script>
-<script src="app.js?v=gapp152"></script>
+<script src="app.js?v=gapp171"></script>
 <!-- guide-highlight.js（逐句导览，38KB）改为按需注入：默认关闭时不下载，见 app.js 的 loadGuideScript -->
 <script src="atlas-jump.js?v=gapp89"></script>
 <script src="search-ui.js?v=gapp89"></script>

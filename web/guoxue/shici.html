@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>诗词鉴赏 · Poetry Appreciation</title>
-<link rel="stylesheet" href="style.css?v=v96">
+<link rel="stylesheet" href="style.css?v=v112">
 </head>
 <body data-sect="shiwen">
 <div id="global-loader">
@@ -48,17 +48,25 @@
   <main id="page-map" class="page hidden">
     <div class="map-wrap">
       <div id="map-leaf" role="img" aria-label="文化地图"></div>
-      <div class="map-legend map-legend-float">
-        <span class="legend-item"><i class="dot dot-place"></i>圣贤故里</span>
-        <span class="legend-item"><i class="dot dot-site"></i>书院寺观</span>
-        <span class="legend-item"><i class="dot dot-route-start"></i>路线起点</span>
-        <span class="legend-item"><i class="dot dot-route-end"></i>路线终点</span>
+      <div class="poem-map-note hidden" id="poem-map-note">
+        <b>诗路舆图</b>
+        <span>点与站名是十三条诗路的落脚处。放大逐级展开，悬停看经此诗路。</span>
       </div>
       <div id="map-popup" class="map-popup hidden"></div>
     </div>
-    <!-- 地图线段+途经点详情：与帝王谱系同款 -->
+    <!-- 地图线段+途经点详情：与帝王谱系同款；图例放在这条按钮行的右端（路线胶囊右边） -->
     <div class="route-panel">
-      <div class="route-toggle" id="map-route-btns"></div>
+      <div class="route-toggle">
+        <div class="route-chips" id="map-route-btns"></div>
+        <div class="map-legend">
+          <span class="legend-item" data-leg="place"><i class="dot dot-place"></i>圣贤故里</span>
+          <span class="legend-item" data-leg="site"><i class="dot dot-site"></i>书院寺观</span>
+          <span class="legend-item" data-leg="station"><i class="dot dot-station"></i>诗路站点</span>
+          <span class="legend-item legend-route" data-leg="route"><i class="dot dot-route-start"></i>路线起点</span>
+          <span class="legend-item legend-route" data-leg="route"><i class="dot dot-route-end"></i>路线终点</span>
+        </div>
+      </div>
+      <div class="route-directory hidden" id="map-route-dir"></div>
       <div class="route-detail hidden" id="route-detail"></div>
     </div>
   </main>
@@ -71,7 +79,7 @@
   <footer class="footer" id="footer">内容以《诗经》《楚辞》及唐宋元明清诗文集为依据 · 地图为示意 · 人物画像 AI 生成古风</footer>
 </div>
 
-<script src="app.js?v=v260"></script>
+<script src="app.js?v=v278"></script>
 <script src="../split.js?v=gapp45"></script>
 <script src="../guide-highlight.js?v=gh9"></script>
 <script src="../atlas-jump.js?v=gapp45"></script>

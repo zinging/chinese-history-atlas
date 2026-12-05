@@ -5,7 +5,7 @@
 'use strict';
 
 // 数据文件构建号：追加到 fetch URL 末尾，避免浏览器缓存旧的 JSON（尤其是新增文件前的 404）
-const APP_BUILD = '20261203t';
+const APP_BUILD = '20261205b';
 
 // 帝王单文件合并包的回退开关：URL 带 ?nobundle=1 时强制走旧的「index + 逐文件」路径，
 // 用于线上出现问题时一键回退（不必回滚整个发布），也方便对照两种加载方式的耗时。
@@ -3001,6 +3001,9 @@ function buildMapData() {
     states: isSong ? NEIGHBOR_STATES.filter((s) => s.dynasties.includes(geoKey)) : [],
     wall: isMing ? GREAT_WALL : null,
     songBorder: isSong && isNansong ? SONG_JIN_BORDER : null,
+    // 「实控 + 羁縻」两层的朝代（目前只有唐）：这一行能不能点，看的是「本朝有没有羁縻轮廓」，
+    // 不看 geojson 此刻到没到——切朝瞬间边界还在路上，面板不该先闪一下「本朝无」再变可用。
+    frontier: !!FALLBACK_CORE[d],
     rivers: { huanghe: HUANGHE, changjiang: CHANGJIANG },
     mountains: MOUNTAINS,
     provinces: isMing ? MING_PROVINCES : [],
@@ -3010,6 +3013,15 @@ function buildMapData() {
     events: eventsForEra(activeEraId).filter((e) => !e.refDyn && inYearFilter(yearNum(e.date))),
     routes: (DATA.routes || []).filter((r) => r.id !== 'zhenghe-west'),
     zhenghe: (DATA.routes || []).find((r) => r.id === 'zhenghe-west') || null,
+    // 全部视图没有单一疆域，改铺一层「历朝疆域叠合」：七朝示意轮廓由小到大叠着画，极淡填充、细描边。
+    // 不是要给出某个朝代的版图（那一定是错的），只是让这张九朝合并图不至于只剩地形和海陆。
+    // 只用内存里的示意轮廓，不请求 data/boundaries 的 geojson——「全部」不该为一次总览拖八份边界文件。
+    stack: d === 'all'
+      ? ['wudai', 'song', 'sui', 'ming', 'tang', 'yuan', 'qing']
+        .map((k) => (FALLBACK_SHAPES[k] && DYNASTY_FILL[k]
+          ? { key: k, pts: FALLBACK_SHAPES[k], fill: DYNASTY_FILL[k].fill, stroke: DYNASTY_FILL[k].stroke } : null))
+        .filter(Boolean)
+      : null,
     fill,
   };
 }
@@ -3064,10 +3076,10 @@ let leafletMap = null;
 // 每次重渲染都触发一次胶囊 click 会把用户已调整好的视野反复复位。
 let appliedDeepRoute = '';
 let leafletLayers = {}; // { shape, wall, songBorder, rivers, mountains, provinces, neighbors, places, events, routes, zhenghe }
-/** 图层开关（P1 第 6 项）：水系、并立政权、地名点位三层各自独立。
+/** 图层开关（P1 第 6 项 → 第 24 层补齐）：水系、并立政权、地名点位、山形、长城与界线、羁縻范围、周边政权七层各自独立。
  *  切朝代不重置（关掉的层切过去仍是关的）；刷新页面回到默认全开。
- *  只作用于这三层，疆域、山形、路线、事件点不在这块面板里。 */
-const MAP_LAYERS = { water: true, states: true, places: true };
+ *  疆域本体、路线、事件点不在这块面板里——它们是这一页的主体，关掉就没东西可看了。 */
+const MAP_LAYERS = { water: true, states: true, places: true, mountains: true, wall: true, frontier: true, neighbors: true };
 
 /** '#rrggbb' → 色相（0–360）。疆域分块只借主色的色相，饱和与明度另行指定：
  *  主色是给整块填色用的浓色（#e8c86a 这类），直接减透明度铺在灰地形上会糊成一片。 */
@@ -3353,10 +3365,21 @@ function addLabel(lng, lat, text, opts = {}) {
     iconSize: null,
   });
   const m = L.marker([lat, lng], { icon, interactive: false });
-  // 图层开关按类别记在 marker 上：水系（河湖名）、并立政权（辽夏金大理）关掉时
-  // 连注记一起撤，否则河名还留在纸上、说明它本来属于哪一层就说不清了。
-  m._kind = opts.water ? 'water' : opts.state ? 'state' : '';
-  const off = (opts.water && !MAP_LAYERS.water) || (opts.state && !MAP_LAYERS.states);
+  // 图层开关按类别记在 marker 上：水系（河湖名）、并立政权（辽夏金大理）、山形、长城与界线、
+  // 羁縻范围、周边政权关掉时连注记一起撤，否则名字还留在纸上、说明它本来属于哪一层就说不清了。
+  m._kind = opts.water ? 'water'
+    : opts.state ? 'state'
+    : opts.relief ? 'relief'
+    : opts.wall ? 'wall'
+    : opts.frontier ? 'frontier'
+    : opts.neighbor ? 'neighbor'
+    : '';
+  const off = (opts.water && !MAP_LAYERS.water)
+    || (opts.state && !MAP_LAYERS.states)
+    || (opts.relief && !MAP_LAYERS.mountains)
+    || (opts.wall && !MAP_LAYERS.wall)
+    || (opts.frontier && !MAP_LAYERS.frontier)
+    || (opts.neighbor && !MAP_LAYERS.neighbors);
   if (!off) m.addTo(leafletMap);
   // 避让优先级：数字小的先占位（0 朝代号 / 1 都城 / 2 邻国省名 / 3 河流 / 4 山脉 / 5 界线注记）
   const el = m.getElement ? m.getElement() : null;
@@ -3666,6 +3689,7 @@ function animateRoute(layer, duration = 1500) {
   if (layer.eMark) {
     _routeTimers.push(setTimeout(() => showRouteMarker(layer.eMark), duration));
   }
+  syncMapLegend();
 }
 
 /** 清理所有路线动画定时器（防止旧动画残留覆盖新状态） */
@@ -3992,6 +4016,24 @@ function renderMap() {
       return poly;
     });
   }
+  // 图例「历朝疆域叠合」只在全部视图出现
+  const stackLegend = document.getElementById('legend-stack');
+  if (stackLegend) stackLegend.classList.toggle('hidden', !(data.stack && data.stack.length));
+  // ---- 历朝疆域叠合（仅「全部」视图）----
+  // 七朝示意轮廓由小到大叠着画：极淡填充、细虚线描边、不设分块色、不可点。
+  // 九朝合并视图的用意是「这片土地被反复经营过」，不是给出某一朝的版图，所以不标朝名。
+  if (data.stack && data.stack.length) {
+    leafletLayers.stack = data.stack.map((s) => {
+      const poly = L.polygon(toLatLngs(s.pts), {
+        color: s.stroke, weight: 1.2, opacity: 0.7,
+        fillColor: s.fill, fillOpacity: 0.08, interactive: false, dashArray: '4 3',
+      });
+      poly.addTo(leafletMap);
+      return poly;
+    });
+    // 不再往图面中央压一行「历朝疆域叠合」的注记：那里已经有山名、河名和邻国名，
+    // 压上去只会互相打架。这一层是什么，图例最后一行写着（只在这一视图出现）。
+  }
   // ---- 疆域 ----
   // 「全部」视图 data.shape 为 null：九朝合并视图不画任何一朝疆域（见 buildMapData）
   if (data.shape && data.shape.type === 'geojson') {
@@ -4118,12 +4160,12 @@ function renderMap() {
   if (data.wall) {
     const wall = addPolyline(toLatLngs(data.wall), { color: '#7a4a22', weight: 2.5, dash: '12 4 3 4', opacity: 0.85 });
     leafletLayers.wall = wall;
-    addLabel(113, 41.6, '— 明长城（九边）—', { pos: 'center', prio: 5 });
+    addLabel(113, 41.6, '— 明长城（九边）—', { pos: 'center', prio: 5, wall: true });
   }
   if (data.songBorder) {
     const jb = addPolyline(toLatLngs(data.songBorder), { color: '#8e44ad', weight: 2.2, dash: '14 6', opacity: 0.8 });
     leafletLayers.songBorder = jb;
-    addLabel(113.5, 33.9, '— 绍兴和议·宋金分界（大散关—淮河）—', { pos: 'center', prio: 5 });
+    addLabel(113.5, 33.9, '— 绍兴和议·宋金分界（大散关—淮河）—', { pos: 'center', prio: 5, wall: true });
   }
 
   // ---- 水系：河与湖 ----
@@ -4151,7 +4193,7 @@ function renderMap() {
           iconSize: [22, 13], iconAnchor: [11, i % 2 ? 8 : 11],
         }),
       }).addTo(leafletMap));
-    addLabel(mid[0], mid[1], m.name, { pos: 'center', prio: 4 });
+    addLabel(mid[0], mid[1], m.name, { pos: 'center', prio: 4, relief: true });
     return [line, ...marks];
   });
 
@@ -4159,7 +4201,7 @@ function renderMap() {
   leafletLayers.provinces = data.provinces.map((p) => addLabel(p.lng, p.lat, p.name, { pos: 'center', prio: 2, region: true }));
 
   // ---- 周边政权 ----
-  leafletLayers.neighbors = data.neighbors.map((n) => addLabel(n.lng, n.lat, `${n.name}${n.sub ? `（${n.sub}）` : ''}`, { pos: 'center', prio: 2 }));
+  leafletLayers.neighbors = data.neighbors.map((n) => addLabel(n.lng, n.lat, `${n.name}${n.sub ? `（${n.sub}）` : ''}`, { pos: 'center', prio: 2, neighbor: true }));
 
   // ---- 城市点 ----
   leafletLayers.places = data.places.map(addPlaceMarker);
@@ -4184,16 +4226,23 @@ function renderMap() {
   }
   // 年份徽标：切朝/重渲染后仍要显示当前过滤年份（否则切朝就丢了「为什么停在这一年」）
   if (YEAR_FILTER) renderYearBadge(yearContext(YEAR_FILTER.from), YEAR_FILTER);
+  // 切朝重画后按当前开关再收一遍：新画的山形、长城、羁縻、邻国默认都上了图，
+  // 用户在上一朝关掉的层不能因为换了朝代又自己冒出来（applyMapLayers 幂等）
+  applyMapLayers();
   // 注记避让：等这一帧的 marker 定位落定后再判重叠
   setTimeout(applyLabelCollision, 0);
 }
 
 /** 地图下方的路线按钮区 + 郑和航次选择（与图例一起挂在 route-panel） */
-// 路线胶囊是否已展开（默认收起，只露前 12 条）。每次重渲染都回到收起态。
-let routeShowAll = false;
+// 路线胶囊是否已展开（默认收起）。每次重渲染都回到收起态。
 // 地图下方的两种模式：默认「该朝事件」（铺事件汇总），点「路线演绎」才把路线胶囊摆出来。
 // 两排胶囊不同时平铺——七朝合计三十余条，铺开会把地图挤出视口，也看不出先看哪个。
 let mapRouteMode = false;
+// 当前选中的路线名：收起面板后触发器上留着「路线：某线」，点开即为换一条。
+// 与 mapRouteMode 分开：一个是「面板开着」，一个是「有没有正在演绎的线」。
+let mapActiveRouteName = '';
+// 当前选中线的胶囊（重开面板时要把红底恢复到这一枚上，不能一开面板就全清成米色）
+let mapActiveRouteBtn = null;
 // 地名点是否展开（默认只留都城；点「地名 N 处」才把城市/战场/名胜一起铺开）
 let placesShowAll = false;
 
@@ -4229,45 +4278,94 @@ function syncInnerPlaceVisibility() {
   });
 }
 
-/** 把三个图层开关落到当前图上（幂等：切开关、切朝代都能直接调）。
- *  只动水系、并立政权、地名点位三层；疆域、山形、路线、事件点不归这块面板管。 */
+/** 把七个图层开关落到当前图上（幂等：切开关、切朝代都能直接调）。
+ *  水系、并立政权、地名点位、山形、长城与界线、羁縻范围、周边政权；疆域、路线、事件点不归这块面板管。 */
 function applyMapLayers() {
   if (!leafletMap) return;
   const on = (l) => !!(l && leafletMap.hasLayer(l));
-  if (leafletLayers.water) {
-    if (MAP_LAYERS.water) { if (!on(leafletLayers.water)) leafletLayers.water.addTo(leafletMap); }
-    else if (on(leafletLayers.water)) leafletMap.removeLayer(leafletLayers.water);
-  }
-  (leafletLayers.states || []).forEach((l) => {
+  const setOn = (l, want) => {
     if (!l) return;
-    if (MAP_LAYERS.states) { if (!on(l)) l.addTo(leafletMap); }
+    if (want) { if (!on(l)) l.addTo(leafletMap); }
     else if (on(l)) leafletMap.removeLayer(l);
+  };
+  setOn(leafletLayers.water, MAP_LAYERS.water);
+  (leafletLayers.states || []).forEach((l) => setOn(l, MAP_LAYERS.states));
+  // 长城与界线：明长城、宋金绍兴和议线各是一条折线，归同一层
+  setOn(leafletLayers.wall, MAP_LAYERS.wall);
+  setOn(leafletLayers.songBorder, MAP_LAYERS.wall);
+  // 羁縻范围：唐的安北·安西等「名义臣属」外圈虚线
+  setOn(leafletLayers._frontier, MAP_LAYERS.frontier);
+  (leafletLayers.neighbors || []).forEach((l) => setOn(l, MAP_LAYERS.neighbors));
+  // 山形登记成一组一组：每组一条山脊折线 + 若干「∧」符号
+  (leafletLayers.mountains || []).forEach((group) => {
+    (Array.isArray(group) ? group : [group]).forEach((l) => setOn(l, MAP_LAYERS.mountains));
   });
-  // 注记跟着各自那一层走：河名湖名归水系，辽夏金大理的国名归并立政权
+  // 注记跟着各自那一层走：河湖名归水系，辽夏金大理国名归并立政权，山名归山形，
+  // 长城与界线注记归长城层，羁縻注记归羁縻层，周边政权名归邻国层
+  const KIND_ON = {
+    water: () => MAP_LAYERS.water,
+    state: () => MAP_LAYERS.states,
+    relief: () => MAP_LAYERS.mountains,
+    wall: () => MAP_LAYERS.wall,
+    frontier: () => MAP_LAYERS.frontier,
+    neighbor: () => MAP_LAYERS.neighbors,
+  };
   (leafletLayers._labels || []).forEach((m) => {
-    const k = m && m._kind;
-    if (k !== 'water' && k !== 'state') return;
-    const want = k === 'water' ? MAP_LAYERS.water : MAP_LAYERS.states;
-    if (want && !on(m)) m.addTo(leafletMap);
-    else if (!want && on(m)) leafletMap.removeLayer(m);
+    const fn = KIND_ON[m && m._kind];
+    if (fn) setOn(m, fn());
   });
   showPlacesOnMap();
+  syncMapLegend();
   const btn = document.querySelector('.place-toggle-btn');
   if (btn) {
     btn.classList.toggle('off', !MAP_LAYERS.places);
     btn.setAttribute('aria-disabled', String(!MAP_LAYERS.places));
   }
-  // 图例是"图上有什么"的清单：层撤了，对应那几枚符号也得跟着撤，否则读图的人会去找图上没有的东西
-  const leg = document.querySelector('.map-legend-float');
-  if (leg) {
-    leg.classList.toggle('no-states', !MAP_LAYERS.states);
-    leg.classList.toggle('no-places', !MAP_LAYERS.places);
-  }
   setTimeout(applyLabelCollision, 0);
 }
 
+/** 图例与图上真实符号对齐。
+ *  图例是「现在图上有什么」的清单，不是「这个朝代理论上有什么」的清单：
+ *  默认只铺都城时还列着「重镇／战场」，或没点路线就列着「路线起点／终点」，
+ *  读图的人会照着去找并不存在的东西。每一枚只在对应符号真的上了图时出现。
+ *  图层开关、点事件、演路线、切朝代之后都要重算一次（幂等，直接调用即可）。 */
+function syncMapLegend() {
+  const leg = document.querySelector('.map-legend');
+  if (!leg || !leafletMap) return;
+  const on = (l) => !!(l && leafletMap.hasLayer(l));
+  // 路线的线与起终点常驻图层、靠 opacity 开关，所以「在不在图上」要看透明度
+  const drawn = (l) => {
+    if (!on(l)) return false;
+    const o = (l.options && l.options.opacity != null) ? Number(l.options.opacity) : 1;
+    return o > 0.05;
+  };
+  const put = (k, show) => leg.querySelectorAll(`[data-leg="${k}"]`).forEach((it) => it.classList.toggle('hidden', !show));
+  // 地名四类：按图上真在的点算，而不是按数据里有没有
+  const types = new Set((leafletLayers.places || []).filter(on).map((m) => (m._place || {}).type));
+  put('capital', MAP_LAYERS.places && types.has('capital'));
+  put('regime', MAP_LAYERS.places && types.has('regime'));
+  put('city', MAP_LAYERS.places && placesShowAll && types.has('city'));
+  put('site', MAP_LAYERS.places && placesShowAll && types.has('site'));
+  // 事件古地名：只有点了某条事件、图上真摆了那一个⚑时才列
+  put('event', (leafletLayers.events || []).some(on));
+  // 路线起终点：任一条路线正在演绎（线被拉开）才列
+  put('route', (leafletLayers.routes || []).some((x) => x && drawn(x.line)));
+  put('frontier', MAP_LAYERS.frontier && drawn(leafletLayers._frontier));
+  put('states', MAP_LAYERS.states && (leafletLayers.states || []).some(on));
+  put('stack', (leafletLayers.stack || []).some(on));
+}
+
 let mapLayerPanelBound = false;
-/** 图层面板：控件是 index.html 里的静态元素，事件只绑一次；每次切朝只同步「政权」这一行的可用状态。 */
+/** 图层面板：控件是 index.html 里的静态元素，事件只绑一次；每次切朝同步各行「本朝有没有这一层」。 */
+const MAP_LAYER_ROWS = [
+  ['water', '#layer-water', '黄河·长江·运河'],
+  ['states', '#layer-states', '辽·西夏·金·大理'],
+  ['places', '#layer-places', '都城·重镇·战场'],
+  ['mountains', '#layer-mountains', '山脊与「∧」符号'],
+  ['wall', '#layer-wall', '明长城·宋金分界'],
+  ['frontier', '#layer-frontier', '唐·名义臣属外圈'],
+  ['neighbors', '#layer-neighbors', '境外邻国'],
+];
 function bindMapLayerPanel(data) {
   const toggle = $('#map-layers-toggle');
   const panel = $('#map-layers-panel');
@@ -4279,7 +4377,7 @@ function bindMapLayerPanel(data) {
       toggle.textContent = open ? '图层 ▴' : '图层 ▾';
       toggle.setAttribute('aria-expanded', String(open));
     });
-    [['water', '#layer-water'], ['states', '#layer-states'], ['places', '#layer-places']].forEach(([k, sel]) => {
+    MAP_LAYER_ROWS.forEach(([k, sel]) => {
       const box = $(sel);
       if (!box) return;
       box.checked = MAP_LAYERS[k];
@@ -4289,19 +4387,51 @@ function bindMapLayerPanel(data) {
       });
     });
   }
-  // 并立政权只有宋图有数据：别的朝代把这一行置灰，写明「本朝无」，而不是留一个点了没反应的开关
-  const stBox = $('#layer-states');
-  const stRow = stBox && stBox.closest ? stBox.closest('.map-layer-row') : null;
-  const hasStates = !!(data && data.states && data.states.length);
-  if (stBox) {
-    stBox.checked = MAP_LAYERS.states;
-    stBox.disabled = !hasStates;
-  }
-  if (stRow) {
-    stRow.classList.toggle('disabled', !hasStates);
-    const sub = stRow.querySelector('.layer-sub');
-    if (sub) sub.textContent = hasStates ? '辽·西夏·金·大理' : '本朝无';
-  }
+  // 每一层在本朝有没有数据。没有的整行收起来，不摆一行点了没反应的开关，
+  // 也不写「本朝无」占位置——面板只列「这一朝真的能开关的层」。
+  const avail = {
+    water: true,
+    states: !!(data && data.states && data.states.length),
+    places: true,
+    mountains: !!(data && data.mountains && data.mountains.length),
+    wall: !!(data && (data.wall || data.songBorder)),
+    frontier: !!(data && data.frontier),
+    neighbors: !!(data && data.neighbors && data.neighbors.length),
+  };
+  MAP_LAYER_ROWS.forEach(([k, sel, subText]) => {
+    const box = $(sel);
+    const row = box && box.closest ? box.closest('.map-layer-row') : null;
+    if (box) {
+      box.checked = MAP_LAYERS[k];
+      box.disabled = !avail[k];
+    }
+    if (row) {
+      row.classList.toggle('disabled', !avail[k]);
+      row.classList.toggle('hidden', !avail[k]);
+      const sub = row.querySelector('.layer-sub');
+      if (sub && avail[k]) sub.textContent = subText;
+    }
+  });
+}
+
+/** 路线卡副行：站数 + 起止站。只取「·」后的短地名，避免行政前缀把一行撑满。 */
+function routeCardMetaText(r) {
+  const n = (r.points || []).length;
+  const pts = (r.points || []).filter((p) => p && p.name);
+  const shortName = (p) => String(p.name || '').split(/[·・]/).pop().trim();
+  const from = pts.length ? shortName(pts[0]) : '';
+  const to = pts.length > 1 ? shortName(pts[pts.length - 1]) : '';
+  const path = from ? (to && to !== from ? `${from} → ${to}` : from) : '';
+  return `${n} ${r.unit || '站'}${path ? ` · ${path}` : ''}`;
+}
+
+/** 路线卡三栏：编号 / 线名 + 起止站 / 箭头。 */
+function routeCardMarkup(r, seq) {
+  return `<span class="route-card-no">${String(seq).padStart(2, '0')}</span>`
+    + `<span class="route-card-main">`
+    + `<span class="route-card-name">${escapeHtml(r.name || '')}</span>`
+    + `<span class="route-card-meta">${escapeHtml(routeCardMetaText(r))}</span>`
+    + `</span><span class="route-card-go" aria-hidden="true">›</span>`;
 }
 
 function renderMapControls(data) {
@@ -4310,10 +4440,11 @@ function renderMapControls(data) {
   legend.innerHTML = '';
   // 图层面板：控件静态、事件只绑一次；这里每朝同步一遍「并立政权」那行是否可用
   bindMapLayerPanel(data);
-  routeShowAll = false;
-  // 每次重渲染回到「该朝事件」：路线胶囊收起，事件汇总随后由 switchPage/showEventsSummary 展开；
+  // 每次重渲染回到「该朝事件」：路线面板收起，事件汇总随后由 switchPage/showEventsSummary 展开；
   // 带 route 深链时由 applyDeepRoute 重新展开路线那一排。
   mapRouteMode = false;
+  mapActiveRouteName = '';
+  mapActiveRouteBtn = null;
   const curEmp = currentEraEmperor();
   const inEra = (r) => {
     if (!curEmp || !r.year) return true;
@@ -4340,52 +4471,115 @@ function renderMapControls(data) {
       ? '收起城市、战场与名胜，只留都城'
       : '铺开该视图全部城市、战场与名胜（放大到 9 级以上还会展开城内的具体地点）';
     showPlacesOnMap();
+    syncMapLegend();
   });
-  // ---- 路线演绎：默认收起 ----
+  // ---- 路线演绎：与「该朝事件」是同一块内容区的两种读法，点开关就整块切换 ----
   // 事件胶囊与路线胶囊不平铺两排：七朝合计三十余条，铺开会把地图挤出视口，
-  // 也看不出「先看事、再看路」的顺序。点「路线演绎」才把路线胶囊摆出来，再点收回事件汇总。
+  // 也看不出「先看事、再看路」的顺序。点「路线演绎」时用多列路线清单接管下方内容区
+  // （事件汇总整块收起，不叠在上面），点某条路线再换成路线详情，收起则回到事件汇总。
   // 按钮次序：该朝事件 → 路线演绎 → 地名。事件与路线是同一件事的两种读法，挨在一起才顺；
   // 地名是图层性质的开关，放最末。
   const zhReady = !!(data.zhenghe && inEra(data.zhenghe));
   const routeCount = visibleDomestic.length + (zhReady ? 1 : 0);
-  const routeRow = el('div', 'route-chip-row hidden');
+  const routeDir = $('#map-route-dir');
+  const routeDetailBox = $('#route-detail');
+  if (routeDir) {
+    routeDir.classList.add('hidden');
+    // 标题跟着这一朝的路线数走；清单本体每次重渲染重建，标题先摆好
+    routeDir.innerHTML = `
+      <div class="route-detail-head" style="border-color:#c0392b">
+        <span class="route-detail-name">路线演绎 · 选一条在图上走</span>
+        <span class="route-detail-year">共 ${routeCount} 条</span>
+      </div>`;
+  }
+  const routeRow = el('div', 'route-chip-row');
   const routeModeBtn = el('button', 'route-btn route-mode-btn');
-  const routeModeLabel = () => (mapRouteMode ? '收起路线 ▴' : `路线演绎 ${routeCount} 条 ▶`);
-  const routeModeTip = () => (mapRouteMode
-    ? '收起路线胶囊，回到该朝事件汇总'
-    : '展开该朝全部路线胶囊，点选一条在地图上演绎');
-  routeModeBtn.textContent = `路线演绎 ${routeCount} 条 ▶`;
+  const routeMenuOpen = () => !!(routeDir && !routeDir.classList.contains('hidden'));
+  const routeModeLabel = () => {
+    if (mapActiveRouteName) return `路线：${mapActiveRouteName} ▾`;
+    return `路线演绎 ${routeCount} 条 ▾`;
+  };
+  const routeModeTip = () => (mapActiveRouteName
+    ? '换一条路线在地图上演绎'
+    : '展开该朝全部路线，点选一条在地图上演绎');
+  routeModeBtn.textContent = `路线演绎 ${routeCount} 条 ▾`;
   routeModeBtn.title = routeModeTip();
+  routeModeBtn.setAttribute('aria-expanded', 'false');
   // 选中态统一收口：一键清掉所有胶囊的底色，再把「模式按钮 / 地名按钮」的状态补回来
-  // （它们也是 .route-btn，会被上面那轮清空连带清掉）。
-  const clearChipOn = () => legend.querySelectorAll('.route-btn').forEach((b) => { b.style.background = ''; b.classList.remove('on'); });
+  // （它们也是 .route-btn，会被上面那轮清空连带清掉）。路线清单已经搬到内容区，
+  // 不在 legend 里了，两个根都要清，否则切回事件后清单里还留着一枚假红底。
+  const clearChipOn = () => {
+    [legend, routeDir].forEach((root) => {
+      if (root) root.querySelectorAll('.route-btn').forEach((b) => { b.style.background = ''; b.classList.remove('on'); });
+    });
+  };
   const syncModeOn = () => {
     const eb = legend.querySelector('.evt-toggle-btn');
-    if (eb) eb.classList.toggle('on', !mapRouteMode);
-    routeModeBtn.classList.toggle('on', mapRouteMode);
+    if (eb) eb.classList.toggle('on', !mapRouteMode && !routeMenuOpen());
+    routeModeBtn.classList.toggle('on', mapRouteMode || routeMenuOpen());
     placeBtn.classList.toggle('on', placesShowAll);
   };
-  routeModeBtn.addEventListener('click', () => {
-    mapRouteMode = !mapRouteMode;
-    routeRow.classList.toggle('hidden', !mapRouteMode);
+  const setRouteModeLabel = () => {
     routeModeBtn.textContent = routeModeLabel();
     routeModeBtn.title = routeModeTip();
-    if (mapRouteMode) {
-      // 进路线模式：地图回总览，事件汇总让位（两者共用 #route-detail 这个容器）
-      clearChipOn();
-      resetMapView();
-      hideRouteDetail();
-      showEvents();
-    } else {
-      // 回事件模式：复用「该朝事件」的完整路径，不另写一份清场逻辑
-      const eb = legend.querySelector('.evt-toggle-btn');
-      if (eb) { eb.click(); return; }
+    routeModeBtn.setAttribute('aria-expanded', String(routeMenuOpen()));
+  };
+  // 「路线演绎」不再浮在内容上：它与事件汇总共用 .route-panel 下方那一块内容区。
+  // 打开＝把汇总整块收起、摆出路线清单；收起＝把原来那块放回来（有选中线就回到路线详情，
+  // 没选线就回到事件汇总）。这样页面上永远只有一块内容，不存在「叠一层」。
+  const openRouteMenu = () => {
+    if (!routeDir) return;
+    if (routeDetailBox) routeDetailBox.classList.add('hidden');
+    routeDir.classList.remove('hidden');
+    if (routeRow.parentNode !== routeDir) routeDir.appendChild(routeRow);
+    routeRow.classList.remove('hidden');
+    clearChipOn();
+    // 已选线的那一枚恢复红底：重开是「换一条」，当前线要一眼看得出来
+    if (mapActiveRouteBtn && mapActiveRouteBtn.isConnected) {
+      mapActiveRouteBtn.style.background = 'var(--primary)';
+      mapActiveRouteBtn.classList.add('on');
     }
     syncModeOn();
+    setRouteModeLabel();
+  };
+  // 收起清单：把内容区还给打开前的那一块，不重绘、不重置地图
+  const closeRouteMenu = () => {
+    if (routeDir) routeDir.classList.add('hidden');
+    if (routeDetailBox) routeDetailBox.classList.remove('hidden');
+    syncModeOn();
+    setRouteModeLabel();
+  };
+  // 外部（换皇帝 / 换年号 / 深链补数据）要重绘事件汇总时，必须真正退出路线读法，
+  // 不能只把清单藏起来：否则触发器还写着「路线：某线」，图上那条线也还在演。
+  // 这里不复用 closeRouteMenu()，因为它只切两块卡，不负责清当前路线。
+  const closeRouteMenuForSummary = () => {
+    if (routeDir) routeDir.classList.add('hidden');
+    if (routeDetailBox) routeDetailBox.classList.remove('hidden');
+    mapRouteMode = false;
+    mapActiveRouteName = '';
+    mapActiveRouteBtn = null;
+    if (routeRow) routeRow.querySelectorAll('.route-btn.on').forEach((b) => b.classList.remove('on'));
+    syncModeOn();
+    setRouteModeLabel();
+  };
+  legend._closeRouteMenuForSummary = closeRouteMenuForSummary;
+  // 选中某条线：清单退场，详情接手（详情卡由 showRouteDetail 自己填）
+  const leaveRouteMenuForDetail = () => {
+    if (routeDir) routeDir.classList.add('hidden');
+    if (routeDetailBox) routeDetailBox.classList.remove('hidden');
+    syncModeOn();
+    setRouteModeLabel();
+  };
+  routeModeBtn.addEventListener('click', () => {
+    // 只负责切到清单；已经开着就不再收起，回事件汇总走「该朝事件」
+    if (!routeMenuOpen()) openRouteMenu();
   });
+  // Esc 收起清单（清单是内容区的一部分，点页面别处不该把它关掉）
+  if (legend._routeEsc) document.removeEventListener('keydown', legend._routeEsc);
+  legend._routeEsc = (e) => { if (e.key === 'Escape' && routeMenuOpen()) closeRouteMenu(); };
+  document.addEventListener('keydown', legend._routeEsc);
   legend.appendChild(routeModeBtn);
   legend.appendChild(placeBtn);
-  legend.appendChild(routeRow);
   /** 隐藏除目标路线外的所有动态图层（其他路线/事件点/城市点/郑和航线） */
   const hideOthers = (exceptRi) => {
     (leafletLayers.routes || []).forEach((l, i) => {
@@ -4423,28 +4617,81 @@ function renderMapControls(data) {
     // 整朝事件动辄几十条、地名标签互相压住，改成由下方事件胶囊按条点名：
     // 点哪条，地图才飞过去只亮那一个⚑（见 showSingleEvent）。
     showPlacesOnMap();
+    syncMapLegend();
   };
-  // 路线胶囊默认只露出前 12 个，其余折进「展示更多」——「全部」朝代下七朝合计三十余条，
-  // 全平铺会把地图挤出视口。与事件汇总的 12 条对齐：翻开路线这一档，第一屏的容量和事件一样。
-  const ROUTE_LIMIT = 12;
+  // 路线胶囊全部铺进浮层面板（面板内部滚动），一次展示完整清单
   const routeBtns = [];
+  // 目录结构：单朝不分组；「全部」按朝代分节，先给阅读顺序，再进每节的卡片。
+  // 63 条平铺成一大片按钮矩阵正是「密」的来源，分节后每节只留 2–10 条。
+  const routeGrids = new Map();
+  let routeDefaultGrid = null;
+  if (currentDynasty === 'all') {
+    const groups = [];
+    const groupIndex = new Map();
+    visibleDomestic.forEach((r) => {
+      const key = r._dynasty || '其他';
+      let g = groupIndex.get(key);
+      if (!g) {
+        g = { key, items: [] };
+        groupIndex.set(key, g);
+        groups.push(g);
+      }
+      g.items.push(r);
+    });
+    groups.forEach((g) => {
+      const section = el('section', 'route-group');
+      const head = el('div', 'route-group-head');
+      // 郑和航线不混进 visibleDomestic（它单独画七次叠影），但卡片落在「明」节，
+      // 这一节的条数必须把它算进去，否则会出现「明朝 9 条」下面摆 10 张卡。
+      const zhDyn = (data.zhenghe && (data.zhenghe._dynasty || 'ming')) || 'ming';
+      const n = g.items.length + (zhReady && g.key === zhDyn ? 1 : 0);
+      head.innerHTML = `<span>${escapeHtml(DYNASTY_LABEL[g.key] || g.key)}</span><em>${n} 条</em>`;
+      const grid = el('div', 'route-card-grid');
+      section.appendChild(head);
+      section.appendChild(grid);
+      routeRow.appendChild(section);
+      routeGrids.set(g.key, grid);
+    });
+  } else {
+    routeDefaultGrid = el('div', 'route-card-grid');
+    routeRow.appendChild(routeDefaultGrid);
+  }
+  if (!routeDefaultGrid) {
+    // 「全部」下给无朝代标记的条目留一个落点：挂到第一节的网格，绝不新建一个
+    // 没插进 DOM 的孤儿容器，否则这类路线的卡片会静默消失。
+    routeDefaultGrid = routeGrids.values().next().value || el('div', 'route-card-grid');
+    if (!routeDefaultGrid.parentNode) routeRow.appendChild(routeDefaultGrid);
+  }
+  const gridForRoute = (r) => {
+    if (currentDynasty !== 'all') return routeDefaultGrid;
+    return routeGrids.get(r._dynasty || '其他') || routeDefaultGrid;
+  };
+  let routeSeq = 0;
   visibleDomestic.forEach((r, ri) => {
     const realRi = data.routes.indexOf(r);
-    const btn = el('button', 'route-btn');
-    btn.textContent = `${r.name} ▶`;
+    const btn = el('button', 'route-btn route-card');
+    btn.innerHTML = routeCardMarkup(r, ++routeSeq);
+    btn.title = `${r.name} · ${routeCardMetaText(r)}`;
+    btn.setAttribute('aria-label', `${r.name}，${routeCardMetaText(r)}`);
     btn.dataset.layer = r.id;
-    btn.style.borderColor = r.color;
+    btn.style.boxShadow = `inset 3px 0 0 ${r.color}`;   // 左缘一条本色标记，代替整圈彩边
     btn.addEventListener('click', () => {
       clearChipOn();
-      btn.style.background = r.color;
+      btn.style.background = 'var(--primary)';   // 选中统一红底白字；本色只留在左缘
       btn.classList.add('on');
+      mapActiveRouteBtn = btn;
+      mapActiveRouteName = r.name;   // 触发器上留线名，关掉面板也知道在演绎哪条
+      mapRouteMode = true;
+      leaveRouteMenuForDetail();   // 清单退场，详情卡接手
       syncModeOn();   // 路线模式下「路线演绎」保持高亮，别被上面的清空带走
+      setRouteModeLabel();
       resetMapView();   // 从事件卡的放大视野收回该朝默认视野，再画整条路线
       showRoute(realRi);
       showRouteDetail(r);
       document.querySelector('#route-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
-    routeRow.appendChild(btn);
+    const grid = gridForRoute(r);
+    if (grid) grid.appendChild(btn);
     routeBtns.push(btn);
   });
   // 郑和航线：不再预画任何「合并折线」，主胶囊只负责 选中态 → 画七次叠影 → 展开详情卡；
@@ -4453,42 +4700,41 @@ function renderMapControls(data) {
     const zh = data.zhenghe;
     zhRouteData = zh;
     zhVoyageIndex = -1;   // 重渲染后回到叠影，避免沿用一个已失效的下标
-    const btn = el('button', 'route-btn');
-    btn.textContent = '郑和航线 ▶（含远洋）';
+    const btn = el('button', 'route-btn route-card');
+    btn.innerHTML = routeCardMarkup(zh, ++routeSeq);
+    btn.title = `${zh.name} · ${routeCardMetaText(zh)}`;
+    btn.setAttribute('aria-label', `${zh.name}，${routeCardMetaText(zh)}`);
     btn.dataset.layer = 'zhenghe-west';
-    btn.style.borderColor = zh.color;
+    btn.style.boxShadow = `inset 3px 0 0 ${zh.color}`;
     btn.addEventListener('click', () => {
       clearChipOn();
-      btn.style.background = zh.color;
+      btn.style.background = 'var(--primary)';
       btn.classList.add('on');
+      mapActiveRouteBtn = btn;
+      mapActiveRouteName = '郑和航线';
+      mapRouteMode = true;
+      leaveRouteMenuForDetail();   // 清单退场，详情卡接手
       syncModeOn();
+      setRouteModeLabel();
       zhVoyageIndex = -1;           // 点主胶囊＝回到七次叠影（也是从某次退回整体的入口）
       drawZhengheShadow();
       showRouteDetail(zh);
     });
-    routeRow.appendChild(btn);
+    const zhGrid = routeGrids.get(zh._dynasty || 'ming')
+      || routeGrids.get('ming')
+      || routeDefaultGrid
+      || routeGrids.values().next().value;
+    if (zhGrid) zhGrid.appendChild(btn);
     routeBtns.push(btn);
   }
-  // 折叠路口：超出 8 个时先藏起来，给一个「展示更多」胶囊（与该朝事件的同款）。
-  // 只切 class、不重渲染，避免把已选中的路线和地图图层状态清掉。
-  if (routeBtns.length > ROUTE_LIMIT) {
-    const applyFold = (expand) => {
-      routeBtns.forEach((b, i) => { if (i >= ROUTE_LIMIT) b.classList.toggle('hidden', !expand); });
-    };
-    applyFold(routeShowAll);
-    const more = el('button', 'route-btn route-more-btn');
-    more.textContent = routeShowAll
-      ? '收起 ▴'
-      : `展示更多（还有 ${routeBtns.length - ROUTE_LIMIT} 个）▾`;
-    more.addEventListener('click', () => {
-      routeShowAll = !routeShowAll;
-      applyFold(routeShowAll);
-      more.textContent = routeShowAll
-        ? '收起 ▴'
-        : `展示更多（还有 ${routeBtns.length - ROUTE_LIMIT} 个）▾`;
-    });
-    routeRow.appendChild(more);
-  }
+  // 郑和卡插在「明」这一节中间，不能沿用创建时的全局序号（会变成 63 号却排在
+  // 明节第 10 位）。全部建完后按 DOM 顺序重排编号，序号与阅读顺序一致。
+  routeRow.querySelectorAll('.route-card').forEach((b, i) => {
+    const no = b.querySelector('.route-card-no');
+    if (no) no.textContent = String(i + 1).padStart(2, '0');
+  });
+  // 面板本身可滚，不再折叠：63 条一次铺全，省一次「展示更多」，
+  // 也避免折叠后再展开把面板高度突然拉长。只在面板内部滚动。
   // 路线深链：?page=map&dynasty=<朝>&route=<id>（MCP get_route 返回的帝王路线链接）。
   // 直接触发对应胶囊的 click，复用「复位视野 → 画整条路线 → 展开详情面板」这一整套真实路径，
   // 不在这里另写一份绘制/高亮逻辑——两份逻辑一旦分叉，深链与手动点击就会不一致。
@@ -4501,19 +4747,12 @@ function renderMapControls(data) {
     appliedDeepRoute = location.search;
     const targetBtn = routeBtns.find((b) => b.dataset.layer === deepRouteId);
     if (!targetBtn) return;
-    // 路线深链：先把「路线演绎」摆开，否则胶囊藏在收起态里，用户点不到第二条
+    // 路线深链：不弹面板，直接选中目标线；胶囊 click 自己会收起面板、把线名留到触发器上
     if (!mapRouteMode) {
       mapRouteMode = true;
-      routeRow.classList.remove('hidden');
-      routeModeBtn.textContent = routeModeLabel();
-      routeModeBtn.title = routeModeTip();
       syncModeOn();
     }
-    // 目标可能被折叠进「展示更多」里（默认只露前 12 条）
-    if (targetBtn.classList.contains('hidden')) {
-      const moreBtn = legend.querySelector('.route-more-btn');
-      if (moreBtn) moreBtn.click();
-    }
+    // 全部路线都在面板里（不再折叠），深链直接点目标
     targetBtn.click();
     // 郑和航线的航次深链：?route=zhenghe-west&voyage=4 → 直接展开第四次
     const vParam = Number(new URLSearchParams(location.search).get('voyage'));
@@ -4554,9 +4793,11 @@ function renderMapControls(data) {
   evtBtn.dataset.layer = 'events';
   evtBtn.addEventListener('click', () => {
     clearChipOn();
-    // 从路线模式切回事件模式：把路线胶囊收起来（默认视图就是事件汇总）
+    // 从路线模式切回事件模式：把路线面板收起来，触发器回到「路线演绎 N 条」
     mapRouteMode = false;
-    routeRow.classList.add('hidden');
+    mapActiveRouteName = '';
+    mapActiveRouteBtn = null;
+    closeRouteMenu();   // 内容区从路线清单切回事件汇总
     routeModeBtn.textContent = routeModeLabel();
     routeModeBtn.title = routeModeTip();
     resetMapView();   // 回到总览：镜头从某个事件的放大视野收回该朝默认视野
@@ -4591,6 +4832,21 @@ let evtSummaryShowAll = false;
 function showEventsSummary(opts) {
   const box = $('#route-detail');
   if (!box) return;
+  // 清单和汇总是同一块内容区，别处（换皇帝、点年号、深链）要重绘汇总时，
+  // 先把清单收掉，否则两张卡会同时挂在页面上。注意不能再用
+  // `.route-mode-btn.click()`：第 34 层之后这枚按钮「只开不关」，点它反而会把
+  // 清单留在页面上；改为调用路线区挂出来的真正退出函数。
+  const dirBox = $('#map-route-dir');
+  if (dirBox && !dirBox.classList.contains('hidden')) {
+    const host = document.getElementById('map-route-btns');
+    if (host && typeof host._closeRouteMenuForSummary === 'function') {
+      host._closeRouteMenuForSummary();
+    } else {
+      dirBox.classList.add('hidden');
+      const detailBox = $('#route-detail');
+      if (detailBox) detailBox.classList.remove('hidden');
+    }
+  }
   // 「全部」视图首屏只取帝王，舆图事件是点开舆图页签后才延后补齐的。
   // 补齐前 DATA.mapEvents 还是空数组，这里若照常渲染就会先写一句「没有标记在地图上的事件」，
   // 而补完只有登记过的回调会重跑，汇总面板没人重跑——于是面板停在空态，要手动点「该朝事件」才恢复。
@@ -4851,6 +5107,8 @@ function showSingleEvent(ev, opts = {}) {
     flyTarget.addTo(leafletMap);
     leafletLayers.events.push(flyTarget);
   }
+  // 图例跟着变：只剩这一枚⚑，地名与路线条目都该收起来
+  syncMapLegend();
   // 飞到该地点，到达后弹窗
   mapFlyTo({ lat: ev.lat, lng: ev.lng }, targetZoom, 1.4, () => {
     // 事件胶囊 / 事件深链 → 弹【单事件卡片】（含该事件正文介绍）。
@@ -4858,6 +5116,7 @@ function showSingleEvent(ev, opts = {}) {
     showEventPopup(ev);
     // 关联路线只画线，不展开路线详情面板——路线详情属于「路线胶囊」的职责。
     showEventRoute(ev);
+    syncMapLegend();
     setTimeout(() => {
       const el = flyTarget.getElement && flyTarget.getElement();
       if (el) {
@@ -4974,8 +5233,38 @@ function showPlacePopup(p) {
   pop.innerHTML = `<button class="close" aria-label="关闭">✕</button>
     <h4>${p.name}${modern}</h4>
     ${aliasLine}${roleLine}${noteLine}
-    <p>${p.story || '（暂无故事）'}</p>`;
+    <p>${p.story || '（暂无故事）'}</p>
+    <div class="popup-place-his hidden"></div>`;
   pop.querySelector('.close').addEventListener('click', () => pop.classList.add('hidden'));
+  // 卡先按简版出来，跨朝记录随后补（索引按需加载，失败就只留简版，不把卡片变成报错页）
+  fillPlaceTimeline(pop.querySelector('.popup-place-his'), p.name);
+}
+
+/** 点地名补一段「跨朝记录」：数据来自 data/places/index.json（事件 / 路线 / 学派纪事的坐标聚合）。
+ *  只列有系年的记录，少于两条就不占版面；卡片已关或已被换掉时放弃写入。 */
+function fillPlaceTimeline(el, name) {
+  if (!el) return;
+  const fill = () => {
+    if (!el.isConnected) return;       // 卡片关掉或换了另一张
+    const hits = findPlacesIn(name, 'real');
+    if (!hits.length) return;          // 索引里没有这一地：安静地不显示
+    const h = hits[0];
+    const timed = (h.r || []).filter((x) => Number.isFinite(yearNum(x.y)));
+    if (timed.length < 2) return;
+    const recs = timed.slice().sort((a, b) => yearNum(a.y) - yearNum(b.y)).slice(0, 8);
+    const rows = recs.map((x) => {
+      const d = x.d && DYN_SHORT[x.d] ? `${DYN_SHORT[x.d]}·` : '';
+      const t = escapeHtml(x.n || x.o || '');
+      return `<span class="yp-year">${fmtYear(String(x.y))}</span> ${d}${t}`;
+    }).join('<br>');
+    const more = timed.length > recs.length
+      ? `<br><span class="yp-more">另有 ${timed.length - recs.length} 条</span>` : '';
+    el.innerHTML = `<p class="popup-place-alias"><b>跨朝记录</b>　${h.c} 条，其中 ${timed.length} 条有系年${h.mo ? `，今${escapeHtml(h.mo)}` : ''}</p>
+      <div class="popup-place-rows">${rows}${more}</div>`;
+    el.classList.remove('hidden');
+  };
+  if (PLACE_IDX) { fill(); return; }
+  loadPlaceIndex().then(fill);
 }
 
 function showPopup(name, modern, story) {
@@ -6748,15 +7037,27 @@ async function applyDeepLink() {
     // 地图在首次进入时渲染：按钮区 + 路线详情作为一个整体，插到图例前
     $('#map-route-btns') || (() => {
       const legend = document.querySelector('.map-legend');
+      const host = legend ? legend.parentNode : null;
       const panel = el('div', 'route-panel');
       panel.id = 'route-panel';
-      const btns = el('div', 'route-toggle');
+      // 一行两段：左边 #map-route-btns（每次重渲染清空重建胶囊），右端挂图例。
+      // 图例必须是这一行里不被清掉的固定成员，所以中间隔一层，不直接挂在 #map-route-btns 下。
+      const row = el('div', 'route-toggle');
+      const btns = el('div', 'route-chips');
       btns.id = 'map-route-btns';
       const detail = el('div', 'route-detail hidden');
       detail.id = 'route-detail';
-      panel.appendChild(btns);
+      row.appendChild(btns);
+      panel.appendChild(row);
+      // 选线清单与事件汇总共用同一块内容区：开「路线演绎」时整块换成清单，
+      // 而不是浮在汇总上面盖一层。两块互斥显示，页面上永远只有一块。
+      const dir = el('div', 'route-directory hidden');
+      dir.id = 'map-route-dir';
+      panel.appendChild(dir);
       panel.appendChild(detail);
-      legend.parentNode.insertBefore(panel, legend);
+      if (host) host.insertBefore(panel, legend);
+      // 先把面板插回图例原位，再把图例搬进这一行的右端（顺序反了会把面板插进按钮行里）
+      if (legend) row.appendChild(legend);
     })();
     // URL query 深链：定位到具体皇帝/悬案/地图事件
     await applyDeepLink();

@@ -108,10 +108,10 @@ for (const s of SECTS) {
       routePolylines: routes,
       routeEndMarkers: startEnd,
       // 只统计真正的路线胶囊：「百家纪事」开关与「展示更多」不是路线
-      btnTexts: [...document.querySelectorAll('#map-route-btns .route-btn')]
-        .filter(b => !b.classList.contains('evt-toggle-btn') && !b.classList.contains('route-more-btn'))
+      btnTexts: [...document.querySelectorAll('#map-route-dir .route-btn')]
+        .filter(b => !b.classList.contains('evt-toggle-btn') && !b.classList.contains('route-mode-btn') && !b.classList.contains('route-more-btn'))
         .map(b => b.textContent),
-      routePanelHidden: document.getElementById('map-route-btns').classList.contains('hidden'),
+      routePanelHidden: document.getElementById('map-route-dir').classList.contains('hidden'),
       detailHidden: document.getElementById('route-detail').classList.contains('hidden'),
       // 图层是否真在图上（total 覆盖面积大于 0 说明已渲染）
       svgPresent: !!document.querySelector('.leaflet-overlay-pane svg, .leaflet-overlay-pane canvas'),
@@ -131,7 +131,7 @@ for (const s of SECTS) {
     `${s}: 地名点位 ${r.placeLayers}（原始 ${exp.places} 条同城已并，组内合计 ${r.groupTotal}）`);
   ok(r.routePolylines === exp.routes, `${s}: 路线折线 ${r.routePolylines} = routes ${exp.routes}`);
   ok(r.routeEndMarkers === exp.routes * 2, `${s}: 起终点标记 ${r.routeEndMarkers} = ${exp.routes}×2`);
-  ok(r.routePanelHidden === (exp.routes === 0), `${s}: 路线按钮区显隐正确（routes=${exp.routes}）`);
+  ok(r.routePanelHidden === true, `${s}: 路线清单默认收起（routes=${exp.routes}）`);
   ok(r.btnTexts.length === exp.routes, `${s}: 路线按钮 ${r.btnTexts.length} 个`);
   if (exp.routes) ok(r.btnTexts[0].includes('站'), `${s}: 路线按钮含站数「${r.btnTexts[0]}」`);
 }
@@ -145,7 +145,7 @@ const routeInfo = await evalJs(`(async () => {
   await new Promise(r => setTimeout(r, 700));
   const T = window.__guoxueMapTest;
   const r0 = T.bookData.routes[0];
-  const btn = document.querySelector('#map-route-btns .route-btn:not(.evt-toggle-btn):not(.route-more-btn)');
+  const btn = document.querySelector('#map-route-dir .route-btn[data-ri]');
   btn.click();
   await new Promise(r => setTimeout(r, 250));
   const stops = [...document.querySelectorAll('#route-detail .route-detail-stops li')].map(li => li.textContent.trim());
@@ -179,7 +179,7 @@ const routeInfo = await evalJs(`(async () => {
     stopCount: stops.length, stops, activeOn, highlightedLines: styled,
     orderedNames, stopNames, dataNames,
     ledeLen: lede.length, quotePairs, meanings, dataQuotes, dataMeanings,
-    afterToggleHidden: document.getElementById('route-detail').classList.contains('hidden'),
+    afterToggleHidden: document.getElementById('route-detail').classList.contains('hidden'),\n    afterToggleSummary: !!document.querySelector('#route-detail .sect-evt-grid'),
     afterToggleOn: btn.classList.contains('on'),
     weightBack: T.mapLayers.routes.filter(l => l instanceof L.Polyline).every(l => l.options.weight === 3),
   };
@@ -198,7 +198,7 @@ ok(routeInfo.meanings.length === routeInfo.dataMeanings
   `历史意义 ${routeInfo.meanings.length} 条（= 数据 ${routeInfo.dataMeanings}），均非空`);
 ok(routeInfo.activeOn === true, '展开时按钮呈选中态');
 ok(routeInfo.highlightedLines === 1, '当前路线折线高亮（weight=5）');
-ok(routeInfo.afterToggleHidden === true, '再点一次收起详情');
+ok(routeInfo.afterToggleHidden === false && routeInfo.afterToggleSummary === true, '再点一次收起详情，内容区回到事件汇总');
 ok(routeInfo.afterToggleOn === false, '收起后按钮取消选中');
 ok(routeInfo.weightBack === true, '收起后所有折线恢复默认样式');
 
@@ -240,24 +240,31 @@ if (p.tileImgs === 0) console.log('ℹ 未加载到 OSM 瓦片（离线或网络
 
 console.log('\n=== 图例与容器 ===');
 const dom = await evalJs(`(() => {
-  const lg = document.querySelector('.map-legend-float');
+  const lg = document.querySelector('.map-legend');
   const wrap = document.querySelector('.map-wrap');
   const ml = document.getElementById('map-leaf');
+  const row = document.querySelector('.route-toggle');
+  const chips = document.getElementById('map-route-btns');
   const r = (e) => { const b = e.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height) }; };
-  const ov = (a, b) => !(a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left || a.left >= b.right);
   const rail = document.querySelector('.tabs-v');
   const rb = rail.getBoundingClientRect();
+  const visLegend = lg ? [...lg.querySelectorAll('.legend-item')].filter((x) => x.offsetParent !== null).map((x) => x.textContent.trim()) : [];
   return {
-    legendItems: lg ? [...lg.querySelectorAll('.legend-item')].map(x => x.textContent.trim()) : [],
+    legendItems: visLegend,
+    legendDefined: lg ? [...lg.querySelectorAll('.legend-item')].map(x => x.textContent.trim()) : [],
     mapH: r(ml).h, wrapW: r(wrap).w,
-    legendInsideMap: lg ? ov(lg.getBoundingClientRect(), r(wrap) && ml.getBoundingClientRect()) : false,
+    // 图例现在在地图下那条按钮行里：属于 .route-toggle、排在胶囊容器之后、且不再是绝对定位浮层
+    legendInRow: !!(lg && lg.closest('.route-toggle') === row && lg.previousElementSibling === chips),
+    legendFloating: lg ? getComputedStyle(lg).position === 'absolute' : null,
     contentRight: Math.round(document.querySelector('#app').getBoundingClientRect().right - parseFloat(getComputedStyle(document.querySelector('#app')).paddingRight)),
     railLeft: Math.round(rb.left),
   };
 })()`);
-ok(dom.legendItems.length === 4, `图例 4 项：${dom.legendItems.join(' / ')}`);
+ok(dom.legendDefined.length === 4, `图例定义 4 项：${dom.legendDefined.join(' / ')}`);
+ok(dom.legendItems.length === 2 && dom.legendItems.join('') === '圣贤故里书院寺观',
+  `未展开路线时只列图上真有的 2 项：${dom.legendItems.join(' / ')}`);
 ok(dom.mapH >= 500, `地图高度 ${dom.mapH}px（≥500）`);
-ok(dom.legendInsideMap === true, '图例浮在地图内部右上角');
+ok(dom.legendInRow === true && dom.legendFloating === false, '图例在地图下按钮行右端（不再浮在地图上）');
 ok(dom.railLeft >= dom.contentRight - 1, `右侧胶囊不占正文（正文右缘 ${dom.contentRight}，胶囊左缘 ${dom.railLeft}）`);
 
 // 「百家纪事」事件层：开关默认选中、点事件在地图落标记并把其余地名隐去、
@@ -291,11 +298,25 @@ const evtLayer = await evalJs(`(async () => {
   if (toggle) toggle.click();
   await wait(900);
   const afterReset = { marker: document.querySelectorAll('.map-event-inner').length, places: visPlaces() };
-  const rb = [...box.querySelectorAll('.route-btn')].find(b => b.dataset.ri !== undefined);
+  const dir = document.getElementById('map-route-dir');
+  const rb = dir ? [...dir.querySelectorAll('.route-btn')].find(b => b.dataset.ri !== undefined) : null;
   if (rb) rb.click();
   await wait(1000);
-  const afterRoute = { toggleOn: toggle ? toggle.classList.contains('on') : null };
-  return { before, afterPick, afterReset, afterRoute };
+  const mode = box.querySelector('.route-mode-btn');
+  const afterRoute = {
+    toggleOn: toggle ? toggle.classList.contains('on') : null,
+    modeOn: mode ? mode.classList.contains('on') : null,
+  };
+  // 再开清单：选中态应落在「路线演绎」上，已选那枚胶囊仍是红底
+  if (mode) mode.click();
+  await wait(500);
+  const afterOpen = {
+    panelOpen: !!dir && !dir.classList.contains('hidden') && !dir.querySelector('.route-sub').classList.contains('hidden'),
+    modeOn: mode ? mode.classList.contains('on') : null,
+    evtOn: toggle ? toggle.classList.contains('on') : null,
+    pickedOn: !!(rb && rb.classList.contains('on')),\n    pickedBg: rb ? getComputedStyle(rb).backgroundColor : '',
+  };
+  return { before, afterPick, afterReset, afterRoute, afterOpen };
 })()`);
 ok(evtLayer.before.hasToggle && evtLayer.before.toggleOn === true,
   `「百家纪事」开关存在且默认选中（${evtLayer.before.chips} 个事件胶囊）`);
@@ -310,6 +331,62 @@ ok(evtLayer.afterPick.popupOpen === true
 ok(evtLayer.afterReset.marker === 0 && evtLayer.afterReset.places > 0,
   `点回开关后标记撤除、地名恢复（${evtLayer.afterReset.places} 个）`);
 ok(evtLayer.afterRoute.toggleOn === false, '选中路线时「百家纪事」让出选中态');
+ok(evtLayer.afterRoute.modeOn === true, '选中路线后「路线演绎」拿到红底选中态');
+ok(evtLayer.afterOpen.panelOpen && evtLayer.afterOpen.modeOn && !evtLayer.afterOpen.evtOn
+  && evtLayer.afterOpen.pickedOn && /192, 57, 43/.test(evtLayer.afterOpen.pickedBg),
+  '重开面板：路线按钮红底、百家纪事让位、已选胶囊仍标红');
+
+// ============ 诗词舆图：诗路站点层 ============
+// 诗词页只有五六处故里，整幅晕渲偏空，于是把 13 条诗路的落脚点去重后铺成一层「驿站」。
+// 这里核三件事：默认铺满、开关能真的收起/恢复、展开路线时自动让位。
+console.log('\n=== 诗词舆图 · 诗路站点层 ===');
+await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/web/guoxue/shici.html` });
+await sleep(4500);
+await evalJs(`document.querySelector('[data-page="map"]').click()`);
+await sleep(2600);
+const st = await evalJs(`(async () => {
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const T = window.__guoxueMapTest;
+  const pane = () => document.querySelector('.leaflet-poemStations-pane');
+  const dots = () => (pane() ? pane().querySelectorAll('.station-label-icon').length : 0);
+  const btn = () => document.querySelector('.station-toggle-btn');
+  const legendItems = () => [...document.querySelectorAll('.map-legend .legend-item')]
+    .filter(x => x.offsetParent !== null).map(x => x.textContent.trim());
+  // 与页面同一套去重规则：取「·」后的站名
+  const uniq = new Set();
+  (T.bookData.routes || []).forEach(r => (r.points || []).forEach(p => {
+    if (p && p.name) uniq.add(String(p.name).replace(/^[^·]{1,6}·\\s*/, ''));
+  }));
+  const before = { dots: dots(), btn: btn() ? btn().textContent : null, on: btn() ? btn().classList.contains('on') : null, legend: legendItems() };
+  if (btn()) btn().click();
+  await wait(300);
+  const off = { dots: dots(), on: btn() ? btn().classList.contains('on') : null, legend: legendItems() };
+  if (btn()) btn().click();
+  await wait(300);
+  const back = { dots: dots(), legend: legendItems() };
+  const rb = document.querySelector('#map-route-dir .route-btn[data-ri]');
+  if (rb) rb.click();
+  await wait(900);
+  const during = { dots: dots(), routeOn: document.querySelector('.map-legend').classList.contains('route-on'), legend: legendItems() };
+  if (rb) rb.click();
+  await wait(900);
+  const after = { dots: dots(), legend: legendItems() };
+  return { expected: uniq.size, before, off, back, during, after };
+})()`);
+ok(st.expected >= 40, `诗路站点应有 40 处以上（去重后 ${st.expected} 处）`);
+ok(st.before.dots === st.expected, `默认铺满全部站点（图上 ${st.before.dots} 个 = 去重 ${st.expected}）`);
+ok(st.before.btn && st.before.btn.includes(String(st.expected)) && st.before.on === true,
+  `「${st.before.btn || '缺按钮'}」存在且默认开启`);
+ok(st.before.legend.includes('诗路站点'), `图例列出「诗路站点」（${st.before.legend.join(' / ')}）`);
+ok(st.off.dots === 0 && st.off.on === false && !st.off.legend.includes('诗路站点'),
+  '关掉开关后底点全部撤除、图例同步收起');
+ok(st.back.dots === st.expected && st.back.legend.includes('诗路站点'),
+  `再点回来恢复 ${st.back.dots} 个底点与图例项`);
+ok(st.during.dots === 0 && st.during.routeOn === true && !st.during.legend.includes('诗路站点'),
+  '展开某条路线时底色站点让位（换成路线起点/终点）');
+ok(st.after.dots === st.expected && st.after.legend.includes('诗路站点'),
+  `收起路线后站点层恢复 ${st.after.dots} 个`);
+
 
 ws.close(); chrome.kill(); server.kill();
 console.log(`\n${fail === 0 ? '全部通过' : '存在失败'}：${pass} 通过，${fail} 失败`);

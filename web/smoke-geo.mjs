@@ -96,6 +96,7 @@ const LStub = {
 };
 
 const dom = {
+  addEventListener: () => {}, removeEventListener: () => {},
   querySelector(sel) {
     if (sel === '#map-leaf') return mapLeaf;
     // insertBefore / firstChild：renderMapControls 用 insertBefore 把「该朝事件」放到最前
@@ -132,8 +133,9 @@ const dom = {
   querySelectorAll(sel) { return []; },
   createElement: (tag) => ({
     className: '', dataset: {}, style: {}, textContent: '', innerHTML: '',
-    classList: { add: () => {}, remove: () => {}, toggle: () => true },
-    addEventListener: () => {}, appendChild: () => {}, getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
+    classList: { add: () => {}, remove: () => {}, toggle: () => true, contains: () => false },
+    addEventListener: () => {}, appendChild: () => {}, setAttribute: () => {}, removeEventListener: () => {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
     querySelector: () => null, querySelectorAll: () => [],
   }),
   getElementById: () => genericEl(),
@@ -142,7 +144,7 @@ const dom = {
 
 const context = {
   document: dom,
-  window: { localStorage: { getItem: () => null, setItem: () => {} } },
+  window: { addEventListener: () => {}, removeEventListener: () => {}, localStorage: { getItem: () => null, setItem: () => {} } },
   localStorage: { getItem: () => null, setItem: () => {} },
   L: LStub,
   alert: (m) => console.log('alert:', m),

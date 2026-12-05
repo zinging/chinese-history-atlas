@@ -101,10 +101,94 @@ let routeLayerGroups = [];
 let routeTimers = [];
 // 当前展开的路线序号（null = 不展开）
 let activeRoute = null;
+// 「路线演绎」浮层：触发器与面板的引用（面板浮在内容上，点一条即切换并收起）
+let routePanelEl = null;
+let routeDirEl = null;
+let routeModeEl = null;
+// 诗路站点层（仅诗词鉴赏）：13 条诗路的落脚点去重后铺成一层「驿站」，
+// 底网是极淡的诗路虚线；诗词图只有五六处故里，整幅晕渲显得空，
+// 这一层补的是诗路本身的落脚点，不是补白。
+let poemStationGroup = null;
+let poemStationCount = 0;
+let poemStationsOn = true;
+// 站点「点 + 站名」：站名在 914×540 的国家尺度上不可能 46 个全排开，
+// 按重要度做一次屏幕坐标避让；放不下的只留点，悬停仍出全名与经过的诗路。
+let poemStationMarks = [];
+let poemStationReflow = null;
+let poemStationTimer = null;
 
 /** 地名分类：书院寺观 vs 圣贤故里（决定圆点颜色，对应图例两项） */
 function placeKind(name) {
   return /寺|观|庵|祠|院|书院|精舍|草堂|禅|庙|宫/.test(name) ? "site" : "place";
+}
+
+/** 诗路站名避让：按「经此诗路条数 → 名地权重 → 路线顺序」排优先级，
+ *  在屏幕坐标里逐个尝试摆放；与已放标签相交或越出图廓的，只留点，
+ *  悬停时 CSS 再把名字浮出来。缩放/平移后由 scheduleStationLabels 重排。 */
+function refreshStationLabels() {
+  if (!map || typeof map.getContainer !== "function") return;
+  if (!poemStationGroup || !map.hasLayer(poemStationGroup)) return;
+  const container = map.getContainer();
+  const frame = container.getBoundingClientRect();
+  const size = map.getSize();
+  const zoom = map.getZoom();
+  // 国家尺度只留最要紧的十几个名字，放大到 6 级（这张晕渲图的上限）再放到 24 个，
+  // 避免 46 个标签糊成一片；再多的靠悬停补
+  const cap = zoom >= 6 ? 24 : 14;
+  const placed = [];
+  let shown = 0;
+  // 故里/寺观的大字也是障碍物：站名不压「江油·李白故里」这类主线标签
+  container.querySelectorAll(".map-place-inner").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width > 2 && r.height > 2) {
+      placed.push({ left: r.left - 3, right: r.right + 3, top: r.top - 2, bottom: r.bottom + 2 });
+    }
+  });
+  // 右上题签也是障碍物，站名不钻到它后面
+  const noteEl = document.getElementById("poem-map-note");
+  if (noteEl && !noteEl.classList.contains("hidden")) {
+    const r = noteEl.getBoundingClientRect();
+    placed.push({ left: r.left - 3, right: r.right + 3, top: r.top - 2, bottom: r.bottom + 2 });
+  }
+  poemStationMarks
+    .slice()
+    .sort((a, b) => b.priority - a.priority)
+    .forEach((it) => {
+      const el = it.marker.getElement && it.marker.getElement();
+      if (!el) return;
+      const mark = el.querySelector(".station-mark");
+      const label = el.querySelector("b");
+      if (!mark || !label) return;
+      const pt = map.latLngToContainerPoint(it.marker.getLatLng());
+      mark.classList.toggle("flip", pt.x > size.x - 118);
+      label.classList.remove("is-muted");
+      const r = label.getBoundingClientRect();
+      const inside = r.left >= frame.left + 4 && r.right <= frame.right - 4
+        && r.top >= frame.top + 4 && r.bottom <= frame.bottom - 4;
+      const hit = placed.some((p) => !(r.right + 3 < p.left || r.left - 3 > p.right
+        || r.bottom + 2 < p.top || r.top - 2 > p.bottom));
+      if (!inside || hit || shown >= cap) { label.classList.add("is-muted"); return; }
+      placed.push(r);
+      shown += 1;
+    });
+  return shown;
+}
+
+function scheduleStationLabels() {
+  if (poemStationTimer) clearTimeout(poemStationTimer);
+  poemStationTimer = setTimeout(() => {
+    refreshStationLabels();
+    poemStationTimer = null;
+  }, 90);
+}
+
+/** 诗路图右上角的题签：说明点与站名的关系，站点层关掉就一起收起 */
+function syncPoemMapNote() {
+  const note = document.getElementById("poem-map-note");
+  if (!note) return;
+  const show = currentSect === "shiwen" && poemStationsOn && poemStationCount > 0
+    && activeRoute === null && !!poemStationGroup && map.hasLayer(poemStationGroup);
+  note.classList.toggle("hidden", !show);
 }
 
 /** 转义：地名与 note 来自数据文件，插进 popup 前统一处理 */
@@ -175,6 +259,7 @@ function clearMapLayers() {
     g.marks.forEach((m) => map.removeLayer(m));
   });
   routeLayerGroups = [];
+  if (poemStationGroup) { map.removeLayer(poemStationGroup); poemStationGroup = null; poemStationCount = 0; }
 }
 
 const $ = (sel) => document.querySelector(sel);
@@ -1192,6 +1277,23 @@ async function renderQuiz() {
   input.addEventListener("input", () => localStorage.setItem(storeKey, input.value.trim()));
 }
 
+/** 离线晕渲底图的经纬框（与 web/app.js 的 RELIEF_BOUNDS 同值）：[[南, 西], [北, 东]] */
+const RELIEF_BOUNDS = [[6, 66], [58, 148]];
+
+/** 图例只列图上真有的符号：某流派没有书院寺观、或地名整层被收起时，对应条目跟着撤。
+ *  路线起终点仍由 .route-on 控制（没有路线展开时图上本来就没有绿/红点）。 */
+function syncGxLegend() {
+  const lg = document.querySelector(".map-legend");
+  if (!lg || !mapLayers || !mapLayers.places) return;
+  const vis = (kind) => mapLayers.places.some((m) => m && m._kind === kind
+    && m.options && Number(m.options.fillOpacity) > 0.05);
+  lg.querySelectorAll('[data-leg="place"]').forEach((el) => el.classList.toggle("hidden", !vis("place")));
+  lg.querySelectorAll('[data-leg="site"]').forEach((el) => el.classList.toggle("hidden", !vis("site")));
+  // 诗路站点：这一层在图上才列（关掉开关、或展开某条路线时自动收起）
+  const stationsShown = !!(poemStationGroup && poemStationsOn && map.hasLayer(poemStationGroup));
+  lg.querySelectorAll('[data-leg="station"]').forEach((el) => el.classList.toggle("hidden", !stationsShown));
+}
+
 function initMap() {
   const container = $("#map-leaf");
   if (!container) return;
@@ -1199,12 +1301,28 @@ function initMap() {
   if (initialSect === "myth") return;
   if (!window.L) return; // Leaflet 还没加载（懒加载），等用户切到地图标签再初始化
   if (!map) {
-    map = L.map(container, { scrollWheelZoom: true });
-    window.__tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "© OpenStreetMap",
-      maxZoom: 12,
-      errorTileUrl: "",
+    // maxZoom 6：底图是整幅晕渲图，放大到 7 级以上只是把同一张图拉糊，多出来的倍率没有信息量
+    map = L.map(container, { scrollWheelZoom: true, maxZoom: 6 });
+    // 底图与帝王谱系「舆图疆域」同一张：离线 Natural Earth 1:10m 晕渲，不再挂 OSM 瓦片。
+    // 瓦片上全是现代市县名，与纸本、古地名混在一起最跳；地形本身足够读方位。
+    window.__reliefLayer = L.imageOverlay("../assets/geo/relief-eastasia.jpg", RELIEF_BOUNDS, {
+      pane: "tilePane", interactive: false, opacity: 0.92,
+      attribution: "陆地轮廓 © Natural Earth（公有领域）· 示意非精确",
     }).addTo(map);
+    // 旧代码按「瓦片层」调用 setOpacity 切示意图模式，这里用一个同形对象顶上
+    window.__tileLayer = { setOpacity: (v) => window.__reliefLayer.setOpacity(0.92 * v) };
+    // 绢本：纸色、图廓、5° 经纬格 —— 与主站 drawPaperBase() 同一套做法
+    container.classList.add("map-paper");
+    const wrap = document.querySelector(".map-wrap");
+    if (wrap) wrap.classList.add("paper-wrap");
+    const grid = [];
+    for (let lng = 70; lng <= 140; lng += 5) {
+      grid.push(L.polyline([[15, lng], [55, lng]], { color: "#c2ab80", weight: 0.9, opacity: 0.22, dashArray: "2 8", interactive: false }).addTo(map));
+    }
+    for (let lat = 20; lat <= 50; lat += 5) {
+      grid.push(L.polyline([[lat, 70], [lat, 140]], { color: "#c2ab80", weight: 0.9, opacity: 0.22, dashArray: "2 8", interactive: false }).addTo(map));
+    }
+    window.__paperGrid = grid;
     map.on("zoomend", () => { syncGuoxueLabels(); declutterGuoxueLabels(); });
   }
   try { renderMapData(); } catch(e) { console.warn("initMap render:", e.message); }
@@ -1234,27 +1352,54 @@ function syncGuoxueLabels() {
   if (!map) return;
   const box = map.getContainer && map.getContainer();
   if (!box) return;
-  box.classList.toggle("gx-labels-off", map.getZoom() < 6);
+  box.classList.toggle("gx-labels-off", map.getZoom() < 4);
 }
 
 /** 地名标签互相压住的处理：放大到 6 级后 43 枚常显标签仍会在中原—江淮一带撞在一起
  *  （曲阜/邹城、嵩山、商丘三团最密）。按「故里优先、合并点优先」的顺序逐条排布，
  *  与已放下的标签有重叠就先藏起来——点还在，点一下照样能看卡片；再放大一级自然散开。 */
 function declutterGuoxueLabels() {
-  if (!map || activeRoute !== null) return;   // 路线视图里地名点本来就是隐藏的
+  if (!map) return;
   if (activeSectEventId) return;              // 点选事件后只留那一枚地点名，别把总名重新摊开
-  if (map.getZoom() < 6) return;              // 低缩放由 CSS 统一隐藏
+  if (map.getZoom() < 4) return;              // 低缩放由 CSS 统一隐藏
+  // 路线视图里要排的是当前这条线的站点名（起终点各一枚、途经点若干），
+  // 只在这条线的 tooltip 之间互相避让，不能把别条路线的标签也点亮。
+  if (activeRoute !== null) {
+    const g = routeLayerGroups[activeRoute];
+    const tips = (g ? g.marks : []).map((m) => m.getTooltip && m.getTooltip()).filter(Boolean);
+    declutterTipList(tips, 3);
+    return;
+  }
   const entries = (mapLayers.places || []).map((m) => {
     const tip = m.getTooltip && m.getTooltip();
     const el = tip && tip.getElement && tip.getElement();
     return { m, tip, el };
   }).filter((x) => x.el);
   entries.forEach(({ tip }) => tip.setOpacity(1));
+  // 点位本来就少的图（诗词鉴赏只有五六处故里）不做避让：宁可两枚名字挨近，
+  // 也不要出现「有圆点、没名字」的哑点。密集图（思想源流 40 余处）才进入下面的排布。
+  if (entries.length <= 12) return;
   const rank = (x) => (x.m._kind === "place" ? 0 : 1);
   entries.sort((a, b) => (rank(a) - rank(b)) || ((b.m._groupSize || 1) - (a.m._groupSize || 1)));
   const kept = [];
   const PAD = 4;
   entries.forEach(({ tip, el }) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const hit = kept.some((k) => !(r.right + PAD < k.left || r.left - PAD > k.right || r.bottom + PAD < k.top || r.top - PAD > k.bottom));
+    if (hit) { tip.setOpacity(0); return; }
+    kept.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+  });
+}
+
+/** 一组 tooltip 之间做避让：首尾（起终点）优先，其余按数据顺序落位 */
+function declutterTipList(tips, pad) {
+  const kept = [];
+  const PAD = pad == null ? 4 : pad;
+  tips.forEach((tip) => {
+    const el = tip.getElement && tip.getElement();
+    if (!el) return;
+    if (parseFloat(getComputedStyle(el).opacity) < 0.5) return;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) return;
     const hit = kept.some((k) => !(r.right + PAD < k.left || r.left - PAD > k.right || r.bottom + PAD < k.top || r.top - PAD > k.bottom));
@@ -1333,6 +1478,9 @@ function renderMapData() {
         radius: i === 0 ? 7 : 5, color: "#fff", weight: 2,
         fillColor: i === 0 ? "#2e7d32" : (i === pts.length - 1 ? "#a0251c" : "#c0392b"),
         fillOpacity: 0,
+        // 白描边也要一起收起来：只把 fillOpacity 归零的话，中途站点的白圈仍留在图上，
+        // 默认视图里会漂着一片来路不明的空心圆（用户截图里那些白圈）
+        opacity: 0,
       });
       m.bindTooltip(
         `<span class="route-pt-tip"><b>${esc(pt.name || "")}</b>${pt.modern ? `<small>${esc(pt.modern)}</small>` : ""}</span>`,
@@ -1372,6 +1520,90 @@ function renderMapData() {
     g.arrows.forEach((a) => a.addTo(map));
   });
 
+  // 诗路站点（仅诗词鉴赏）：13 条诗路的途经点按站名去重，铺成一层「驿站」。
+  // 只补「诗路落脚点」，不动故里/寺观两类点位，也不参与「百家纪事」事件逻辑。
+  // 国家尺度上 46 个站名排不下，按重要度做屏幕避让：放不下的只留点，悬停补名字。
+  poemStationGroup = null;
+  poemStationCount = 0;
+  poemStationMarks = [];
+  if (currentSect === "shiwen") {
+    const byName = new Map();
+    const stationWeight = (name) => (
+      /长安|洛阳|金陵|建康|临安|杭州|成都|扬州|苏州|黄州|江州|岳阳|夔州|秦州|凉州|敦煌|幽州|广州|荆州|襄阳|汴州|开封/.test(name) ? 3 : 0
+    );
+    routes.forEach((r, ri) => {
+      (r.points || []).forEach((p) => {
+        if (typeof p.lat !== "number" || typeof p.lng !== "number") return;
+        const raw = String(p.name || "").trim();
+        if (!raw) return;
+        // 「卫国·濮阳」这类带国名的站点取「·」后的地名做去重键
+        const key = raw.replace(/^[^·]{1,6}·\s*/, "");
+        const hit = byName.get(key);
+        if (hit) { hit.routes.add(r.name); return; }
+        byName.set(key, { name: key, lat: p.lat, lng: p.lng, routes: new Set([r.name]), firstRi: ri });
+      });
+    });
+    if (byName.size) {
+      if (!map.getPane("poemRoutes")) {
+        const pane = map.createPane("poemRoutes");
+        pane.style.zIndex = 380;   // 诗路底网：在故里点位之下，只作背景
+      }
+      if (!map.getPane("poemStations")) {
+        const pane = map.createPane("poemStations");
+        pane.style.zIndex = 410;   // 驿站要能悬停：压在故里大点之上、路线动画标记之下
+      }
+      const group = L.layerGroup();
+      // 十三条诗路的底网：极淡的实线把落脚点串起来，让「点」读得出是路，不是撒芝麻。
+      // 不取代选中路线的高亮线，也不吃鼠标事件。
+      routes.forEach((r) => {
+        const coords = (r.points || [])
+          .filter((p) => typeof p.lat === "number" && typeof p.lng === "number")
+          .map((p) => [p.lat, p.lng]);
+        if (coords.length < 2) return;
+        L.polyline(coords, {
+          pane: "poemRoutes", color: "#7c5a35", weight: 1, opacity: .16,
+          lineCap: "round", interactive: false,
+        }).addTo(group);
+      });
+      [...byName.values()].forEach((s) => {
+        const icon = L.divIcon({
+          className: "station-label-icon",
+          html: `<span class="station-mark"><i></i><b>${esc(s.name)}</b></span>`,
+          iconSize: [9, 9],
+          iconAnchor: [4.5, 4.5],
+        });
+        const mk = L.marker([s.lat, s.lng], {
+          icon, pane: "poemStations", keyboard: false, riseOnHover: true,
+        });
+        mk.bindTooltip(
+          `<span class="station-pt-tip"><b>${esc(s.name)}</b><small>${s.routes.size} 条诗路经此</small></span>`,
+          { direction: "top", offset: [0, -3], className: "map-station-tip" }
+        );
+        mk.bindPopup(`<b>${esc(s.name)}</b><p class="note">经此诗路：${esc([...s.routes].join("、"))}</p>`);
+        mk.addTo(group);
+        poemStationMarks.push({
+          marker: mk,
+          priority: s.routes.size * 1000 + stationWeight(s.name) * 100 + (100 - Math.min(99, s.firstRi)),
+        });
+      });
+      poemStationGroup = group;
+      poemStationCount = byName.size;
+      if (poemStationsOn) group.addTo(map);
+    }
+  }
+  // 站名避让：缩放/平移后重排，标签互不压字；放不下的留点，悬停时再浮出
+  if (poemStationReflow) {
+    map.off("zoomend", poemStationReflow);
+    map.off("moveend", poemStationReflow);
+  }
+  poemStationReflow = scheduleStationLabels;
+  map.on("zoomend", poemStationReflow);
+  map.on("moveend", poemStationReflow);
+  const mapLeaf = document.getElementById("map-leaf");
+  if (mapLeaf) mapLeaf.classList.toggle("poem-paper", currentSect === "shiwen");
+  syncPoemMapNote();
+  requestAnimationFrame(scheduleStationLabels);
+
   renderRouteButtons(routes);
   // 默认没有任何路线展开：图例里的「路线起点/终点」先收起（它们对应的绿/红点此时不在图上）
   const mapLegend = document.querySelector(".map-legend");
@@ -1393,7 +1625,7 @@ function renderMapData() {
     ? routes.flatMap((r) => (r.points || []).map((p) => [p.lat, p.lng]))
     : places.map((p) => [p.lat, p.lng]));
   if (bounds.length) {
-    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 7 });
+    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 6 });
     // 龟兹（82.96E）、奈良（135.8E）这类远点会把整幅画压到 zoom≈4，中国东部挤成一小块，
     // 二十多枚地名标签互相盖住。低于 5 级就改成「以中国为主」的固定视野：
     // 远点仍在图上（滚轮缩小即可看到），但默认先看得清中原与江南。
@@ -1402,56 +1634,176 @@ function renderMapData() {
     map.setView([34.5, 108.9], 5);
   }
   syncGuoxueLabels();
+  syncGxLegend();
   // 首次渲染的标签位置要等视野定下来才算得准，这里再排一次
   setTimeout(declutterGuoxueLabels, 120);
 }
 
-/** 路线开关按钮：点一下展开该条路线的途经点详情，再点收起。
- *  「全部」流派下五派路线合计十余条，与帝王谱系舆图疆域同一套做法：
- *  默认只露前 8 个，其余折进「展示更多」，展开/收起只切 .hidden、不重渲染，
- *  避免把已选中的路线和地图图层状态清掉。每次重渲染回到收起态。 */
-const BOOK_ROUTE_LIMIT = 8;
-let bookRouteShowAll = false;
+/** 「路线演绎」触发器上的文案：选中某条线后留线名，点开就是换一条 */
+function routeModeLabelText() {
+  const routes = bookData.routes || [];
+  if (activeRoute !== null && activeRoute !== undefined && routes[activeRoute]) {
+    return `路线：${routes[activeRoute].name} ▾`;
+  }
+  return `路线演绎 ${routes.length} 条 ▾`;
+}
 
+/** 切内容区：路线清单与「百家纪事 / 诗人生平」共用 #route-detail 那一块。
+ *  开＝清单接管、汇总整块收起；关＝把原来那块放回来。不是浮层叠加。 */
+function setRouteDirOpen(open) {
+  const dir = routeDirEl || document.getElementById("map-route-dir");
+  const detail = document.getElementById("route-detail");
+  if (dir) dir.classList.toggle("hidden", !open);
+  if (detail) detail.classList.toggle("hidden", open);
+}
+
+/** 收口「路线演绎」的选中态：清单打开或图上正演着某条线，都是选中态（红底白字）。
+ *  与「百家纪事 / 诗人生平」互斥——有路线时它让出红底，回到汇总时再拿回来。 */
+function syncRouteModeState() {
+  if (!routeModeEl) return;
+  const open = !!(routeDirEl && !routeDirEl.classList.contains("hidden"));
+  const active = activeRoute !== null && activeRoute !== undefined;
+  routeModeEl.classList.toggle("on", open || active);
+  routeModeEl.classList.toggle("open", open);
+  routeModeEl.setAttribute("aria-expanded", String(open));
+  // 「路线演绎」只负责切到清单，不再变成「收起路线」；回汇总走「诗人生平」那枚开关
+  routeModeEl.textContent = routeModeLabelText();
+  routeModeEl.title = active
+    ? "换一条路线在地图上演绎"
+    : "展开全部路线，点选一条在地图上演绎";
+  const evt = document.querySelector(".evt-toggle-btn");
+  if (evt) evt.classList.toggle("on", !open && !active);
+}
+
+/** 收起路线清单（只收清单，不撤图上正在演绎的线；内容区还给原汇总） */
+function closeRoutePanel(opts = {}) {
+  if (!routePanelEl) return;
+  routePanelEl.classList.add("hidden");
+  setRouteDirOpen(false);
+  // 取消选中某条线后详情卡会被清空：这时把「百家纪事 / 诗人生平」放回来，
+  // 内容区永远有东西，不留下空白卡。
+  const active = activeRoute !== null && activeRoute !== undefined;
+  if (!active && !opts.silent) showSectEventsSummary();
+  syncRouteModeState();
+}
+
+/** 路线卡副行：站数 + 起止站。只取「·」后的短地名，避免「卫都·濮阳 → 陈国·淮阳」
+ *  这类行政前缀把一行撑满；没有坐标点时退回站数。 */
+function routeCardMetaText(r) {
+  const n = (r.points || []).length;
+  const pts = (r.points || []).filter((p) => p && p.name);
+  const shortName = (p) => String(p.name || "").split(/[·・]/).pop().trim();
+  const from = pts.length ? shortName(pts[0]) : "";
+  const to = pts.length > 1 ? shortName(pts[pts.length - 1]) : "";
+  const path = from ? (to && to !== from ? `${from} → ${to}` : from) : "";
+  return `${n} ${r.unit || "站"}${path ? ` · ${path}` : ""}`;
+}
+
+/** 路线开关按钮：与帝王谱系舆图疆域同一套——按钮行只留「路线演绎 N 条」一枚，
+ *  点开时用路线目录接管下方内容区（「百家纪事 / 诗人生平」整块收起）。
+ *  清单按流派分组、每条一张带编号与起止站的卡片，点一条即换成路线详情并收起清单。
+ *  展开/收起只切 .hidden、不重渲染。每次重渲染回到收起态。 */
 function renderRouteButtons(routes) {
   const box = $("#map-route-btns");
   if (!box) return;
   box.innerHTML = "";
-  bookRouteShowAll = false;
-  const btns = [];
-  routes.forEach((r, ri) => {
-    const n = (r.points || []).length;
-    const b = document.createElement("button");
-    b.className = "route-btn";
-    b.dataset.ri = String(ri);
-    b.textContent = `${r.name}（${n} ${r.unit || "站"}）`;
-    if (r._sectName) b.title = `${r._sectName} · ${r.name}`;
-    b.addEventListener("click", () => toggleRoute(ri));
-    box.appendChild(b);
-    btns.push(b);
-  });
-  if (btns.length > BOOK_ROUTE_LIMIT) {
-    const applyFold = (expand) => {
-      btns.forEach((b, i) => { if (i >= BOOK_ROUTE_LIMIT) b.classList.toggle("hidden", !expand); });
-    };
-    applyFold(false);
-    const label = () => (bookRouteShowAll
-      ? "收起 ▴"
-      : `展示更多（还有 ${btns.length - BOOK_ROUTE_LIMIT} 个）▾`);
-    const more = document.createElement("button");
-    more.className = "route-btn route-more-btn";
-    more.textContent = label();
-    more.addEventListener("click", () => {
-      bookRouteShowAll = !bookRouteShowAll;
-      applyFold(bookRouteShowAll);
-      more.textContent = label();
-    });
-    box.appendChild(more);
+  routePanelEl = null;
+  routeModeEl = null;
+  const dir = $("#map-route-dir");
+  routeDirEl = dir;
+  if (dir) {
+    dir.classList.add("hidden");
+    dir.innerHTML = `<div class="route-detail-head" style="border-left-color:#c0392b">
+        <span class="route-detail-name">路线演绎 · 选一条在图上走</span>
+        <span class="route-detail-year">共 ${routes.length} 条</span>
+      </div>`;
   }
+  // 路线清单先攒在 .route-sub 里，挂进内容区的清单卡；触发器单独留在按钮行。
+  // 「全部」下按流派分节，单派内不再加节标题——24 条平铺成一块才是「密」的根源。
+  const sub = document.createElement("div");
+  sub.className = "route-sub hidden";
+  routePanelEl = sub;
+  const btns = [];
+  const makeCard = (r, ri, seq) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "route-btn route-card";
+    b.dataset.ri = String(ri);
+    b.title = `${r._sectName ? `${r._sectName} · ` : ""}${r.name} · ${routeCardMetaText(r)}`;
+    b.setAttribute("aria-label", `${r.name}，${routeCardMetaText(r)}`);
+    b.innerHTML = `<span class="route-card-no">${String(seq).padStart(2, "0")}</span>`
+      + `<span class="route-card-main">`
+      + `<span class="route-card-name">${esc(r.name)}</span>`
+      + `<span class="route-card-meta">${esc(routeCardMetaText(r))}</span>`
+      + `</span><span class="route-card-go" aria-hidden="true">›</span>`;
+    b.addEventListener("click", () => {
+      toggleRoute(ri);
+      closeRoutePanel();   // 选中即收起：清单不留在页面上挡内容
+    });
+    btns.push(b);
+    return b;
+  };
+  const groups = [];
+  const groupIndex = new Map();
+  routes.forEach((r, ri) => {
+    const key = r._sectName || "路线";
+    let g = groupIndex.get(key);
+    if (!g) {
+      g = { key, items: [] };
+      groupIndex.set(key, g);
+      groups.push(g);
+    }
+    g.items.push({ r, ri });
+  });
+  let seq = 0;
+  if (groups.length > 1) {
+    groups.forEach((g) => {
+      const section = document.createElement("section");
+      section.className = "route-group";
+      const head = document.createElement("div");
+      head.className = "route-group-head";
+      head.innerHTML = `<span>${esc(g.key)}</span><em>${g.items.length} 条</em>`;
+      const grid = document.createElement("div");
+      grid.className = "route-card-grid";
+      g.items.forEach(({ r, ri }) => grid.appendChild(makeCard(r, ri, ++seq)));
+      section.appendChild(head);
+      section.appendChild(grid);
+      sub.appendChild(section);
+    });
+  } else {
+    const grid = document.createElement("div");
+    grid.className = "route-card-grid";
+    routes.forEach((r, ri) => grid.appendChild(makeCard(r, ri, ++seq)));
+    sub.appendChild(grid);
+  }
+  if (routes.length) {
+    const mode = document.createElement("button");
+    mode.className = "route-btn route-mode-btn";
+    routeModeEl = mode;
+    mode.type = "button";
+    mode.setAttribute("aria-expanded", "false");
+    mode.textContent = routeModeLabelText();
+    mode.addEventListener("click", () => {
+      const open = !dir || dir.classList.contains("hidden");
+      // 已经开着就不再收起：回「诗人生平 / 百家纪事」走它自己的开关
+      if (!open) { syncRouteModeState(); return; }
+      sub.classList.remove("hidden");
+      setRouteDirOpen(true);
+      syncRouteModeState();
+    });
+    box.appendChild(mode);
+    if (dir) dir.appendChild(sub);
+    else box.appendChild(sub);
+  }
+  // Esc 收起清单（清单是内容区的一部分，点页面别处不该把它关掉）
+  if (box._routeEsc) document.removeEventListener("keydown", box._routeEsc);
+  box._routeEsc = (e) => { if (e.key === "Escape") closeRoutePanel(); };
+  document.addEventListener("keydown", box._routeEsc);
   // 「百家纪事 / 本派纪事」开关：与帝王谱系舆图疆域的「该朝事件」同款，放在最前面。
   // 没有事件的流派（如诗词鉴赏）不出现这个开关。
+  let evtBtn = null;
   if ((bookData.events || []).length) {
-    const evtBtn = document.createElement("button");
+    evtBtn = document.createElement("button");
     evtBtn.className = "route-btn evt-toggle-btn on";
     evtBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
       + '<circle cx="3.1" cy="4" r="1.35" fill="currentColor"/>'
@@ -1462,16 +1814,44 @@ function renderRouteButtons(routes) {
       + '<rect x="6.1" y="11.15" width="8.3" height="1.6" rx=".8" fill="currentColor"/>'
       + `</svg><span>${sectEventLabel()}</span>`;
     evtBtn.addEventListener("click", () => {
-      box.querySelectorAll(".route-btn").forEach((b) => b.classList.remove("on"));
+      // 只清路线胶囊的选中态；「诗路站点」是图层开关，不能被事件开关顺手关掉
+      box.querySelectorAll(".route-btn:not(.station-toggle-btn)").forEach((b) => b.classList.remove("on"));
       evtBtn.classList.add("on");
       // 回到汇总视图 = 不再选中任何事件：撤掉地图上的事件标记，地名全部恢复
       activeSectEventId = null;
       clearSectEventMarker();
       showSectEventsSummary();
+      closeRoutePanel();   // 回到汇总时把路线浮层一并收起
     });
     box.insertBefore(evtBtn, box.firstChild);
   }
+  // 「诗路站点 N 处」：诗词鉴赏专属的图层开关，默认开。
+  // 语义是「把 13 条诗路的全部途经点铺成淡色底点」，展开某条路线时自动收起，
+  // 免得和那条线自己的站点标记叠在一起。
+  if (currentSect === "shiwen" && poemStationGroup && poemStationCount) {
+    const stBtn = document.createElement("button");
+    stBtn.className = "route-btn station-toggle-btn" + (poemStationsOn ? " on" : "");
+    stBtn.type = "button";
+    stBtn.setAttribute("aria-pressed", String(poemStationsOn));
+    stBtn.textContent = `诗路站点 ${poemStationCount} 处`;
+    stBtn.title = "把 13 条诗路的落脚点铺在图上；站名随缩放避让，悬停看经此诗路";
+    stBtn.addEventListener("click", () => {
+      poemStationsOn = !poemStationsOn;
+      if (poemStationsOn) {
+        if (activeRoute === null) { poemStationGroup.addTo(map); scheduleStationLabels(); }
+      } else {
+        map.removeLayer(poemStationGroup);
+      }
+      stBtn.classList.toggle("on", poemStationsOn);
+      stBtn.setAttribute("aria-pressed", String(poemStationsOn));
+      syncGxLegend();
+      syncPoemMapNote();
+    });
+    if (evtBtn) box.insertBefore(stBtn, evtBtn.nextSibling);
+    else box.insertBefore(stBtn, box.firstChild);
+  }
   box.classList.toggle("hidden", routes.length === 0 && !(bookData.events || []).length);
+  syncRouteModeState();
 }
 
 // ---------- 百家纪事（对应舆图疆域的「该朝事件」） ----------
@@ -1505,6 +1885,8 @@ function sectEventYear(e) {
 
 /** 事件汇总：把「百家纪事」的胶囊列进 #route-detail（与路线详情共用同一面板） */
 function showSectEventsSummary() {
+  // 清单与汇总是同一块内容区：别处要重绘汇总时先把清单收起，避免两张卡同时出现
+  if (routeDirEl && !routeDirEl.classList.contains("hidden")) closeRoutePanel({ silent: true });
   // 按时间排序：合并各派后若按流派顺序拼接，公元前后的条目会交错得很乱
   // （前6世纪、前5世纪这种世纪写法排在 819 年之后）。slice() 避免改动 bookData 本身。
   const events = (bookData.events || []).slice().sort((a, b) => sectEventYear(a) - sectEventYear(b));
@@ -1568,6 +1950,7 @@ function hideAllPlaces() {
     const tip = p.getTooltip && p.getTooltip();
     if (tip) tip.setOpacity(0);
   });
+  syncGxLegend();
 }
 
 /** 恢复所有地名圆点与常显地名标签 */
@@ -1577,6 +1960,7 @@ function showAllPlaces() {
     const tip = p.getTooltip && p.getTooltip();
     if (tip) tip.setOpacity(1);
   });
+  syncGxLegend();
   // 恢复后仍要避让一次，否则放大状态下又会叠成一团
   declutterGuoxueLabels();
 }
@@ -1888,7 +2272,7 @@ function toggleRoute(ri) {
     g.line.setStyle({ opacity: 0 });
     if (g.line._path) g.line._path.removeAttribute("marker-mid");
     g.marks.forEach((m) => {
-      m.setStyle({ fillOpacity: 0 });
+      m.setStyle({ fillOpacity: 0, opacity: 0 });
       const tip = m.getTooltip && m.getTooltip();
       if (tip) tip.setOpacity(0);
     });
@@ -1902,6 +2286,10 @@ function toggleRoute(ri) {
     const tip = p.getTooltip && p.getTooltip();
     if (tip) tip.setOpacity(0);
   });
+  // 诗路站点底点也一并收起：路线自己的站点标记马上要逐个浮现，底点留着会重影
+  if (poemStationGroup && map.hasLayer(poemStationGroup)) map.removeLayer(poemStationGroup);
+  syncGxLegend();
+  syncPoemMapNote();
 
   // 对选中路线做SVG画线路动画
   const g = routeLayerGroups[ri];
@@ -1929,7 +2317,7 @@ function toggleRoute(ri) {
     g.marks.forEach((m, i) => {
       const t = ((i + 1) / (g.marks.length + 1)) * duration;
       routeTimers.push(setTimeout(() => {
-        m.setStyle({ fillOpacity: 1 });
+        m.setStyle({ fillOpacity: 1, opacity: 1 });
         const tip = m.getTooltip && m.getTooltip();
         if (tip) tip.setOpacity(1);
       }, t));
@@ -1941,11 +2329,13 @@ function toggleRoute(ri) {
         if (a.getElement) { const el = a.getElement(); if (el) el.style.opacity = 1; }
       }, t));
     });
+    // 站点名全部浮出后再排一次：起点/终点与中途站贴得太近时，压住的那枚先收起来
+    routeTimers.push(setTimeout(declutterGuoxueLabels, duration + 320));
     // 视野切到当前路线范围
     if (g.line.getBounds && !g.line.getBounds().isValid()) {
       // 空路径保护
     } else if (g.line.getBounds) {
-      map.fitBounds(g.line.getBounds(), { padding: [50, 50], maxZoom: 7 });
+      map.fitBounds(g.line.getBounds(), { padding: [50, 50], maxZoom: 6 });
     }
   }
 
@@ -2014,7 +2404,7 @@ function hideRouteDetail(opts = {}) {
     g.line.setStyle({ opacity: 0, weight: 3 });
     if (g.line._path) g.line._path.removeAttribute("marker-mid");
     g.marks.forEach((m) => {
-      m.setStyle({ fillOpacity: 0 });
+      m.setStyle({ fillOpacity: 0, opacity: 0 });
       const tip = m.getTooltip && m.getTooltip();
       if (tip) tip.setOpacity(0);
     });
@@ -2028,6 +2418,13 @@ function hideRouteDetail(opts = {}) {
     const tip = p.getTooltip && p.getTooltip();
     if (tip) tip.setOpacity(1);
   });
+  // 诗路站点层若还开着，恢复到图上
+  if (poemStationGroup && poemStationsOn && !map.hasLayer(poemStationGroup)) {
+    poemStationGroup.addTo(map);
+    scheduleStationLabels();
+  }
+  syncGxLegend();
+  syncPoemMapNote();
   syncRouteButtons();
 }
 
@@ -2050,19 +2447,24 @@ function setRouteStyles(hiIndex = -1, hiStyle = null) {
  *  按按钮上记的 data-ri 取路线，不能拿 DOM 顺序当索引——按钮组里还混着
  *  「展示更多」这个非路线按钮，按位置取会越界读到 undefined。 */
 function syncRouteButtons() {
-  const box = $("#map-route-btns");
+  const box = routeDirEl || $("#map-route-dir") || $("#map-route-btns");
   if (!box) return;
   const routes = bookData.routes || [];
-  [...box.children].forEach((b) => {
+  box.querySelectorAll(".route-btn[data-ri]").forEach((b) => {
     const ri = Number(b.dataset && b.dataset.ri);
     if (!Number.isInteger(ri) || !routes[ri]) return;
     b.classList.toggle("on", ri === activeRoute);
-    b.textContent = `${routes[ri].name}（${(routes[ri].points || []).length} ${routes[ri].unit || "站"}）`;
+    // 卡片是编号 + 路线名 + 站数/起止站三栏，不能再用 textContent 整块覆盖：
+    // 一旦覆盖，编号和箭头会被抹掉，选中后清单会退回成一行白字。
+    const nameEl = b.querySelector(".route-card-name");
+    const metaEl = b.querySelector(".route-card-meta");
+    if (nameEl) nameEl.textContent = routes[ri].name;
+    if (metaEl) metaEl.textContent = routeCardMetaText(routes[ri]);
   });
   // 单选：路线胶囊与「百家纪事」开关互斥。选中某条路线时，开关必须让出选中态；
   // 反过来由开关自己的 click 处理器把路线的 .on 清掉（见 evtBtn 绑定）。
-  const toggle = box.querySelector(".evt-toggle-btn");
-  if (toggle && activeRoute !== null && activeRoute !== undefined) toggle.classList.remove("on");
+  // 触发器与「百家纪事」的红底由同一处收口：有选中线→路线红；无选中线且面板收起→事件红
+  syncRouteModeState();
 }
 
 // 切换 tab

@@ -42,7 +42,7 @@ const container = () => ({
   innerHTML: '', appendChild: (n) => { if (n.className === 'clue-card') clueCards.push(n); },
   addEventListener: () => {}, removeEventListener: () => {},
   getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
-  querySelector: () => null, querySelectorAll: () => [], classList: { add: () => {}, remove: () => {}, toggle: () => true },
+  querySelector: () => null, querySelectorAll: () => [], classList: { add: () => {}, remove: () => {}, toggle: () => true, contains: () => false },
 });
 const LStub = {
   // 地形底图改成了 imageOverlay（Natural Earth 晕渲图），版权行也挂到 attributionControl 上，
@@ -72,6 +72,7 @@ const LStub = {
   divIcon: () => ({}),
 };
 const dom = {
+  addEventListener: () => {}, removeEventListener: () => {},
   querySelector(sel) {
     if (sel === '#map-leaf') return mapLeaf;
     // insertBefore / firstChild：renderMapControls 用 insertBefore 把「该朝事件」放到最前
@@ -120,8 +121,8 @@ const dom = {
   addEventListener: () => {}, removeEventListener: () => {},
   createElement: (tag) => ({
     className: '', dataset: {}, style: {}, textContent: '', innerHTML: '',
-    classList: { add: () => {}, remove: () => {}, toggle: () => true },
-    addEventListener: () => {}, appendChild: () => {},
+    classList: { add: () => {}, remove: () => {}, toggle: () => true, contains: () => false },
+    addEventListener: () => {}, appendChild: () => {}, setAttribute: () => {}, removeEventListener: () => {},
     querySelector: () => null, querySelectorAll: () => [],
     getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
   }),
@@ -142,7 +143,7 @@ const dom = {
 };
 const context = {
   document: dom,
-  window: { localStorage: { getItem: () => null, setItem: () => {} }, location: { search: '', hash: '', href: 'http://localhost/web/' } },
+  window: { addEventListener: () => {}, removeEventListener: () => {}, localStorage: { getItem: () => null, setItem: () => {} }, location: { search: '', hash: '', href: 'http://localhost/web/' } },
   localStorage: { getItem: () => null, setItem: () => {} },
   location: { search: '', hash: '', href: 'http://localhost/web/', reload: () => {} },
   history: { replaceState: () => {}, pushState: () => {} },
