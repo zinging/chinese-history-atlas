@@ -16,6 +16,7 @@
     "build:emperors": "node scripts/build-emperors-bundle.mjs",
     "build:emperors:check": "node scripts/build-emperors-bundle.mjs --check",
     "verify:mobile": "node web/verify-mobile.mjs",
+    "verify:shiwen": "node scripts/verify-shiwen.mjs",
     "mcp": "node web/tools/history-mcp-server.mjs",
     "mcp:selftest": "node web/tools/history-mcp-server.mjs --selftest",
     "mcp:install": "powershell -ExecutionPolicy Bypass -File web/tools/install-mcp.ps1",
