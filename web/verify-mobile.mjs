@@ -114,6 +114,23 @@ async function load(url, w, h, mobile) {
   for (let i = 0; i < 150; i++) { if ((await ev('document.readyState')) === 'complete') break; await sleep(100); }
   for (let i = 0; i < 60; i++) { if ((await ev('document.querySelectorAll(".emp-card").length >= 3')) === true) break; await sleep(120); }
   await sleep(900);
+  // 首访移动端会先滑出侧栏提示再自动收起；等提示结束，避免把提示态误判成抽屉打开。
+  if (mobile) {
+    let peekSeen = false;
+    for (let i = 0; i < 40; i++) {
+      const st = await ev(`(() => ({ peek: !!(document.body && document.body.classList.contains('sidebar-peek')),
+        key: (() => { try { return localStorage.getItem('dsh.tip.sidebarPeeked'); } catch { return '1'; } })() }))()`);
+      if (st && st.peek) { peekSeen = true; break; }
+      if (st && st.key === '1') break;
+      await sleep(100);
+    }
+    if (peekSeen) {
+      for (let i = 0; i < 40; i++) {
+        if (!(await ev(`document.body.classList.contains('sidebar-peek')`))) break;
+        await sleep(100);
+      }
+    }
+  }
 }
 async function tap(x, y) {
   await S('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, radiusX: 1, radiusY: 1, force: 1 }] });

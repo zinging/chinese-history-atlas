@@ -1132,7 +1132,6 @@ function renderBookExtras(b) {
       <h4>篇外名句</h4>
       <span class="extras-count">${extras.length} 条</span>
     </div>
-    <p class="extras-intro">以下名句出自本书未收入「名篇精读」的篇章，按原书语境另列。</p>
     <ul class="quote-list">${extras.map(g => {
       const src = g.source ? `<span class="g-source">—— ${esc(g.source)}</span>` : "";
       return `<li><div class="g-text">${esc(g.text)} ${src}</div>${g.explain ? `<div class="g-explain">${esc(g.explain)}</div>` : ""}</li>`;

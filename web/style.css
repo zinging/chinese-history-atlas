@@ -2106,10 +2106,14 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
        不再铺 88% 屏宽，避免大片米黄空面板压住正文。 */
     width: calc(88px + 20px); max-width: none;
     transform: translateX(-100%);
-    transition: transform .28s ease, width .24s ease;
+    transition: transform .28s ease, width .24s ease, top .2s ease;
     box-shadow: 4px 0 24px rgba(0,0,0,.18);
   }
   body.sidebar-open .mega-sidebar { transform: translateX(0); }
+  /* 首次进入的侧栏提示：短暂滑出、无遮罩、不锁滚；只由 app.js 的首访逻辑加类。
+     顶部提示条还在时，抽屉从 34px 下缘滑出，避免盖住那句提示。 */
+  body.sidebar-peek .mega-sidebar { transform: translateX(0); }
+  body.tip-open.sidebar-peek .mega-sidebar { top: 34px; }
   /* 抽屉打开时锁住背景滚动：html,body 已锁 overflow-x，所以 body 的 overflow
      不会再传播到视口，必须锁在 html 上（由 JS 加 .drawer-lock，见 initMobileNav）。 */
   html.drawer-lock,

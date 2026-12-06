@@ -7346,7 +7346,8 @@ async function applyDeepLink() {
  *   1) body.is-mobile 时在顶部插入汉堡按钮 .mobile-menu-btn；
  *   2) 点按钮 → body.sidebar-open，CSS 把侧栏滑入并显示遮罩；
  *   3) 选模块（activateModule）自动关闭抽屉；
- *   4) 跨越断点（旋转/缩放窗口）时清理 mobile-only 状态。
+ *   4) 跨越断点（旋转/缩放窗口）时清理 mobile-only 状态；
+ *   5) 首访时让抽屉短暂滑出再收回，提示这里可以点开。
  * ============================================================ */
 (function initMobileNav() {
   // 必须与 web/style.css 末尾移动端块的媒体查询逐字一致（窄视口 或 手机横屏）。
@@ -7406,6 +7407,7 @@ async function applyDeepLink() {
     try { el.focus({ preventScroll: true }); } catch { el.focus(); }
   }
   function openSidebar() {
+    stopPeek();
     document.body.classList.add('sidebar-open');
     // 锁背景滚动：锁在 html 上，body 的 overflow 已被 overflow-x:hidden 打断传播
     document.documentElement.classList.add('drawer-lock');
@@ -7425,6 +7427,7 @@ async function applyDeepLink() {
   function closeSidebar(restoreFocus) {
     const wasOpen = document.body.classList.contains('sidebar-open');
     document.body.classList.remove('sidebar-open');
+    if (peekActive()) stopPeek();
     document.documentElement.classList.remove('drawer-lock');
     if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
     btn.setAttribute('aria-expanded', 'false');
@@ -7436,6 +7439,63 @@ async function applyDeepLink() {
     if (document.body.classList.contains('sidebar-open')) closeSidebar();
     else openSidebar();
   }
+
+  /* 首次进入的侧栏提示：短暂滑出 → 停一下 → 自动滑回。
+     与顶部「建议用电脑打开」同一种原理：只在移动端首访出现一次，用
+     localStorage 记住；没有遮罩、不锁滚、不抢焦点，用户碰页面或侧栏就提前收起。 */
+  const PEEK_KEY = 'dsh.tip.sidebarPeeked';
+  let peekTimer = 0;
+  let peekEndTimer = 0;
+  let peekScheduled = false;
+  const peekActive = () => document.body.classList.contains('sidebar-peek');
+
+  function stopPeek() {
+    if (peekTimer) { clearTimeout(peekTimer); peekTimer = 0; }
+    if (peekEndTimer) { clearTimeout(peekEndTimer); peekEndTimer = 0; }
+    document.body.classList.remove('sidebar-peek');
+    if (!document.body.classList.contains('sidebar-open')) setSidebarInert(isMobile());
+  }
+
+  function startPeek() {
+    if (!isMobile() || document.body.classList.contains('sidebar-open') || peekActive()) return;
+    try { localStorage.setItem(PEEK_KEY, '1'); } catch { /* 隐私模式下忽略 */ }
+    // 提示期间侧栏可见，也应可点；结束后若抽屉没真的打开，再恢复 inert。
+    setSidebarInert(false);
+    document.body.classList.add('sidebar-peek');
+    peekEndTimer = setTimeout(stopPeek, 1500);
+  }
+
+  function schedulePeek() {
+    if (peekScheduled || !isMobile()) return;
+    let seen = false;
+    try { seen = localStorage.getItem(PEEK_KEY) === '1'; } catch { /* 忽略 */ }
+    if (seen) return;
+    // 动效敏感用户直接跳过，不制造一段无提示的滑动。
+    if (typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    peekScheduled = true;
+    let tries = 0;
+    const waitForModules = () => {
+      if (!isMobile()) { peekScheduled = false; return; }
+      // 模块清单是异步读的；等按钮真的渲染出来再滑，避免只看到一条空侧栏。
+      if (!document.querySelector('.mega-sidebar .mega-btn[data-mega]')) {
+        if (++tries < 60) peekTimer = setTimeout(waitForModules, 100);
+        return;
+      }
+      peekTimer = setTimeout(startPeek, 500);
+    };
+    waitForModules();
+  }
+
+  function onPeekPointerDown(e) {
+    if (!peekActive()) return;
+    if (sidebar && sidebar.contains(e.target)) return;
+    stopPeek();
+  }
+  document.addEventListener('pointerdown', onPeekPointerDown, { passive: true });
+  window.addEventListener('scroll', () => { if (peekActive()) stopPeek(); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPeek(); });
+  if (sidebar) sidebar.addEventListener('click', () => { if (peekActive()) stopPeek(); });
 
   btn.addEventListener('click', toggleSidebar);
   // Esc 关闭抽屉 + Tab 不逃出抽屉：抽屉打开时背景已锁滚且被遮罩盖住，
@@ -7459,6 +7519,7 @@ async function applyDeepLink() {
   /** 进入移动端：装按钮；离开：清 mobile-only 状态 */
   function applyMode() {
     const mobile = isMobile();
+    if (!mobile) stopPeek();
     document.body.classList.toggle('is-mobile', mobile);
     if (mobile) {
       // 桌面「卷收」态在移动端无意义且有害：抽屉会只剩 64px（--sidebar-w-collapsed），
@@ -7484,6 +7545,7 @@ async function applyDeepLink() {
 
   // 初次进入即生效
   applyMode();
+  schedulePeek();
   // 监听断点跨越（旋转/分屏/窗口拖拽）
   if (typeof mql.addEventListener === 'function') mql.addEventListener('change', applyMode);
   else if (typeof mql.addListener === 'function') mql.addListener(applyMode);  // 老 Safari

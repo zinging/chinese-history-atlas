@@ -582,12 +582,6 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   font-size: 12px;
   line-height: 1.6;
 }
-.extras-intro {
-  margin: 5px 0 9px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
 .extras-block .quote-list li:first-child { margin-top: 0; }
 
 
