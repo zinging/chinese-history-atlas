@@ -224,6 +224,14 @@ try {
   check('抽屉打开：有可见的关闭按钮（44×44、z>侧栏）',
     !!opened.close && opened.close.vis && opened.close.w === 44 && opened.close.h === 44 && opened.close.z === '1001',
     JSON.stringify(opened.close));
+  const dgeo = await ev(expr(`(() => { const sb = document.querySelector('.mega-sidebar').getBoundingClientRect();
+    const btn = document.querySelector('.mega-btn').getBoundingClientRect();
+    const close = document.getElementById('drawer-close').getBoundingClientRect();
+    return { sideW: Math.round(sb.width), gapL: Math.round(btn.left - sb.left),
+      gapR: Math.round(sb.right - btn.right), closeGap: Math.round(close.left - sb.right) }; })()`));
+  check('抽屉只包住模块按钮，左右各留 10px，关闭键贴右侧 10px',
+    dgeo.sideW === 108 && Math.abs(dgeo.gapL - 10) <= 1 && Math.abs(dgeo.gapR - 10) <= 1 && dgeo.closeGap === 10,
+    JSON.stringify(dgeo));
   await S('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 320, y: 300, deltaX: 0, deltaY: 600 });
   await sleep(400);
   const wheel = await ev('window.scrollY');

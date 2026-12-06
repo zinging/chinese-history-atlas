@@ -2102,7 +2102,9 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
   /* 1) 侧栏抽屉化：默认推到视口外（-88%），点菜单按钮时 body.sidebar-open 滑入。
         不改 .mega-sidebar 主定义，这里只覆盖宽度与位移——桌面回退零风险。 */
   .mega-sidebar {
-    width: 88%; max-width: 340px;
+    /* 抽屉只包住 88px 的模块按钮，左右各留 10px；
+       不再铺 88% 屏宽，避免大片米黄空面板压住正文。 */
+    width: calc(88px + 20px); max-width: none;
     transform: translateX(-100%);
     transition: transform .28s ease, width .24s ease;
     box-shadow: 4px 0 24px rgba(0,0,0,.18);
@@ -2370,10 +2372,10 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
 
   /* 16) 抽屉的可见关闭入口：JS 在 body.is-mobile 时插入 .drawer-close。
         遮罩只能"点空白"，屏幕上没有任何可关闭的控件时用户会不知道能退出去；
-        放在视口右上、z 高于侧栏，且不随抽屉内部滚动（横屏时抽屉内容要滚动）。
-        宽度 44px 落在右侧遮罩带（>360 视口）上，不会压住抽屉里的模块按钮。 */
+        固定在抽屉右侧外 10px 处，不随抽屉内部滚动（横屏时抽屉内容要滚动）。
+        抽屉只有 108px 宽，关闭按钮贴着它放，避免跑到屏幕最右边变成孤立控件。 */
   .drawer-close {
-    position: fixed; top: 8px; right: 6px; z-index: 1001;
+    position: fixed; top: 8px; left: calc(108px + 10px); right: auto; z-index: 1001;
     width: 44px; height: 44px; display: none;
     align-items: center; justify-content: center;
     border: 1.5px solid var(--border); border-radius: 10px;
