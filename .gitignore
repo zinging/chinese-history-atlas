@@ -2,6 +2,7 @@
 node_modules/
 web/.tools/
 web/.npm-cache/
+.wrangler/
 
 # 本地敏感配置（含 API Key，绝不推送）
 web/llm-config.json

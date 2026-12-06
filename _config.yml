@@ -21,3 +21,4 @@ exclude:
   - .sessions
   - node_modules
   - .tools
+  - wrangler.jsonc

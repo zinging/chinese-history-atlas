@@ -1,0 +1,60 @@
+# Cloudflare Workers 静态资源清单
+# 只把 web/ 与 data/ 发布出去；开发期资源、截图、插件包、本地配置全部忽略。
+# 语法与 .gitignore 相同，相对于本文件所在目录（仓库根）。
+
+# 版本库与本地工作区
+.git/
+.github/
+.sessions/
+.tools/
+.wrangler/
+node_modules/
+skills/
+
+# 开发期资源
+docs/
+scripts/
+tools/
+plugin-atlas/
+plugin-final/
+download_myth_artifacts.js
+服务管理.bat
+/_*.png
+/*.png
+
+# 仓库说明与部署配置，不需要进入站点
+README.md
+README_EN.md
+LICENSE
+package.json
+package-lock.json
+_config.yml
+.mcp.json
+.gitignore
+wrangler.jsonc
+.assetsignore
+
+# 站点内的开发文件与本地敏感配置
+web/tools/
+web/llm-config.json
+web/llm-config.json.template
+web/.tools/
+web/.npm-cache/
+web/.chrome-profile/
+web/.tmp-*
+web/.check-*
+web/.diag-*
+web/.verify-*
+web/serve.mjs
+web/smoke.mjs
+web/smoke-geo.mjs
+web/smoke-dynasties.mjs
+web/verify-mobile.mjs
+web/search-core.test.mjs
+web/README.md
+web/MODULES.md
+
+# 本地生成/原图暂存，线上只需要缩图
+data/search-index.json
+data/portraits/.sect-raw/
+data/portraits/.poet-raw/
