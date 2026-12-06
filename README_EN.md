@@ -130,7 +130,7 @@ Send this to your AI client — DSH, Doubao, Cursor, Claude Desktop all work —
 From Qu Yuan to Cao Xueqin, **51 writers** on one rail, plus **6 collections** on their own shelf — the *Classic of Poetry*, *Yuefu Poems*, *Nineteen Old Poems*, *Three Hundred Tang Poems*, *Among the Flowers*, and *Three Hundred Song Ci*. Each collection opens with a **chapter guide** that walks its structure volume by volume, then a **transmission timeline** tracking compilation, printing and commentary, and only then the selected poems. No rote memorization — **first see where a life actually went, then read what stood behind a single poem**:
 
 - **197 close readings**, four layers each — original, plain translation, writing context, later commentary; proper nouns annotated inline; Zhuge Liang’s card carries the full text of the *Memorial on Sending Out the Troops*, its sequel (flagged as absent from the *Records of the Three Kingdoms* and first cited in the *Han Jin Chunqiu*), and the *Admonition to My Son*;
-- **244 golden lines**, each with the poet's state of mind and what it means for a real life. Why did Li Bai write "a light skiff has sailed past ten thousand mountains" at Jiangling? He had just received the amnesty order — spared and heading home, the boat felt that fast;
+- **244 memorable lines** — **155 annotated inline** inside the close readings, plus **89 extras** from works not included in the close-reading selection. Why did Li Bai write "a light skiff has sailed past ten thousand mountains" at Jiangling? He had just received the amnesty order — spared and heading home, the boat felt that fast;
 - **Poetry Routes**: **13 animated routes** — Su Shi's exiles, Li Bai's wanderings, Du Fu's drift, Cen Shen's frontier — where they went and where the famous lines were written, in one view;
 - **Life events**: **72 key events** in the poets' lives, covering background, key figures, place, course and outcome, plus the poem's original text and translation; clicking an event pins its location on the map and opens an illustrated card;
 - plus **438 life and transmission milestones, 177 trivia, 13 poetry cases, 3 inquiry prompts** (e.g. Li Yu's *Yu Mei Ren* and the qianji-poison mystery).
@@ -236,7 +236,7 @@ A built-in zero-dependency MCP server (v1.6.0, 15 read-only tools) plugs into Do
 | :--- | :--- |
 | 🏮 Emperor Lineage | 13 dynasties · 133 emperors · 930 timeline entries · 263 major events · 213 map events · 172 figures · 52 cases · 77 critical-choice questions · 57 campaign/voyage routes · 114 ancient places |
 | 📚 Thought Origins | 5 schools · 27 classics · 63 close readings · 15 cases · 13 inquiry prompts · 24 sage routes (82 waypoints, each with original line / translation / source / significance) · 38 Hundred Schools chronicles · 51 ancient places |
-| 🎋 Poetry Appreciation | 51 writers + 6 collections · 197 close readings · 244 golden lines · 438 milestones · 13 poetry cases · 13 routes · 72 life events · 3 inquiry prompts |
+| 🎋 Poetry Appreciation | 51 writers + 6 collections · 197 close readings · 155 inline-annotated lines + 89 extras · 438 milestones · 13 poetry cases · 13 routes · 72 life events · 3 inquiry prompts |
 | 🧭 Natural Sciences | 17 classics (6 categories) · 59 artifacts · 12 craft cases · 14 inquiry prompts |
 | 🐉 Myth & Legend | 9 classics (4 categories) · 113 beasts · 5 ancient maps with 69 hotspots · 8 inquiry prompts |
 | **Site total** | **84 eight-section case files · 58 inquiry questions · 77 critical-choice questions · 1019 original gongbi artworks (1260 image files including thumbnails)** |
@@ -253,7 +253,7 @@ A built-in zero-dependency MCP server (v1.6.0, 15 read-only tools) plugs into Do
 | Follow major events | Filter the territory map by reign and watch a campaign unfold from start to finish |
 | Train historical judgement | In each dynasty, take the causal-chain questions first, then the open dossiers |
 | Trace intellectual currents | From Kong-Meng to Zhu-Wang, see how the three teachings interacted and merged; walk a sage route and at each stop read "what happened → what was said → what it meant" |
-| Read poetry in context | See a poet's life journey first, then the close readings and golden lines behind it |
+| Read poetry in context | See a poet's life journey first, then the close readings with inline annotations and the extras behind it |
 | Follow science and craft | From the six proportions in *Kao Gong Ji* to papermaking in *Tiangong Kaiwu*, open an artifact card and zoom in |
 | Enter the mythic world | Walk the Shanhaijing's 22 stops, Journey to the West's 17 trials, Investiture's 14 battlefields, Liaozhai's 8 scenes, Taiping's 8 tales |
 | Ancient ↔ modern places | Click any ancient place on the map to see where it is today |

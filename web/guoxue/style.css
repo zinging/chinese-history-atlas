@@ -386,21 +386,22 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 }
 
 /* 名句列表 */
-.golden-list { list-style: none; padding: 0 !important; margin: 0; }
-.golden-list li {
+.quote-list { list-style: none; padding: 0 !important; margin: 0; }
+.quote-list li {
   background: #fbf6e8; border-left: 4px solid var(--gold);
   padding: 10px 14px; margin: 8px 0; border-radius: 6px;
 }
-.golden-list .g-text {
+.quote-list .g-text {
   font-weight: 700; color: var(--primary); font-size: 16px;
   font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
 }
-.golden-list .g-source {
+.quote-list .g-source {
   font-weight: 500; font-size: 12px; color: #8a6d2f;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   margin-left: 6px; opacity: 0.85;
+  white-space: nowrap;
 }
-.golden-list .g-explain { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.7; }
+.quote-list .g-explain { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.7; white-space: pre-wrap; }
 
 /* 核心思想框 */
 .core-box {
@@ -498,6 +499,97 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   background: var(--primary); padding: 1px 10px; border-radius: 4px;
   margin-right: 8px; font-size: 13px; letter-spacing: 0.5px;
 }
+
+/* 名篇原文内的名句高亮：只标位置，句意见下方旁批 */
+.chapter .original mark.chapter-hl {
+  color: inherit;
+  background: linear-gradient(180deg, transparent 52%, rgba(212, 175, 55, .48) 52%);
+  padding: 0 1px;
+  border-radius: 2px;
+  cursor: pointer;
+  outline: none;
+  transition: background .15s;
+}
+.chapter .original mark.chapter-hl:hover,
+.chapter .original mark.chapter-hl:focus {
+  background: rgba(212, 175, 55, .55);
+}
+.chapter .original mark.chapter-hl::after {
+  content: attr(data-no);
+  margin-left: 2px;
+  color: #8a6d2f;
+  font-size: .58em;
+  font-weight: 700;
+  vertical-align: super;
+  opacity: .8;
+}
+.chapter .hl-notes {
+  margin: 8px 0 10px;
+  padding: 10px 14px;
+  background: #fffdf5;
+  border: 1px dashed #e5cf9a;
+  border-radius: 8px;
+}
+.chapter .hl-notes-title {
+  color: #8a6d2f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin-bottom: 4px;
+}
+.chapter .hl-note {
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: #5c5140;
+  font-size: 13.5px;
+  line-height: 1.8;
+  transition: background .2s;
+}
+.chapter .hl-note + .hl-note { border-top: 1px solid #f0e6cf; }
+.chapter .hl-note.active { background: #fdf0cf; }
+.chapter .hl-no {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #c9a227;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.chapter .hl-note-text { white-space: pre-wrap; }
+
+/* 名篇未收的篇外名句：并入围读页脚，不再单独开页签 */
+.extras-block {
+  margin: 20px 0 4px;
+  padding-top: 14px;
+  border-top: 2px solid #e8d7b2;
+}
+.extras-head { display: flex; align-items: baseline; gap: 10px; }
+.extras-head h4 { margin: 0 !important; }
+.extras-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f3e2c0;
+  color: #8a6d2f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.extras-intro {
+  margin: 5px 0 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.extras-block .quote-list li:first-child { margin-top: 0; }
+
 
 /* ---- 详情页胶囊 tab：复刻 .entry-chip ---- */
 .entry-chip-row {

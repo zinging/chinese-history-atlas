@@ -128,7 +128,7 @@ node web/tools/install-dsh.mjs --port 8080  # 换端口（写入 bundle patch �
 | search | 全站全文检索（预构建单字/双字倒排索引，毫秒级；含皇帝、悬案、地图事件、典籍、公案、器物、神兽、舆图热点、路线、百家纪事、问典） |
 | list_emperors / get_emperor | 皇帝列表与详情 |
 | list_cases / get_case | 八段式悬案列表与详情 |
-| list_books / get_book | 典籍/诗人列表与详情（含名篇精读、金句） |
+| list_books / get_book | 典籍/诗人列表与详情（含名篇精读、章内名句高亮、篇外名句） |
 | list_creatures | 神话神兽图鉴 |
 | list_artifacts / get_artifact | 器物/神兽图鉴（含缩略图+原图） |
 | get_route | 帝王舆图路线与事件、神话五路线热点、诗路与圣贤行迹（每个途经点带「该地发生了什么」）、思想源流的 38 件百家纪事、诗词鉴赏的 44 件生平事件。传 `route` 只取单条路线（序号或名称），传 `event` 取单个事件详情：帝王给正文+逐句 guide，思想百家纪事与诗词生平事件给正文+原文译文+意义与影响 |
@@ -459,7 +459,7 @@ AI ：【结局与影响】四年战争如何改变明初政治格局；可引�
 
 ### 9.6.4 剧本三：典籍 / 诗词 / 神话 / 器物
 
-- 典籍/诗人：`get_book` → 发 `guoxue/shici.html?tab=books&book=...` 深链，讲名篇精读与金句；
+- 典籍/诗人：`get_book` → 发 `guoxue/shici.html?tab=books&book=...` 深链，讲名篇精读、章内名句与篇外名句；
   诗路类追加 `get_route(module=shiwen)` 走「诗路舆图」深链（`guoxue/shici.html?tab=map&route=N`）。
 - 神话舆图：`get_route(module=myth, route=0..4)` → 逐热点讲，深链 `guoxue/myth.html?tab=map&route=N&hotspot=<名>`，
   页面热点与口播一一对应；同样遵守「一个热点一条消息」。

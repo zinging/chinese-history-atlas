@@ -933,7 +933,7 @@ function tListModules() {
         ...deepLink('index.html'), counts: counts.emperors },
       { id: 'thought', name: MODULE_LABEL.thought, desc: `儒释道/诸子/理学心学五宗：${counts.thought.books} 部典籍、${counts.thought.cases} 件公案、${counts.thought.discourses} 道问典、${counts.thought.routes} 条圣贤行迹路线（${counts.thought.routePoints} 个途经点）、${counts.thought.events} 件百家纪事与 ${counts.thought.places} 处古今地名`,
         sects: THOUGHT_SECTS, ...deepLink('index.html?module=' + shellModule('thought')), counts: counts.thought },
-      { id: 'shiwen', name: MODULE_LABEL.shiwen, desc: `22 位诗人、71 篇名篇精读、95 条金句、${counts.shiwen.routes} 条诗路、${counts.shiwen.events} 件生平事件与品诗问典`,
+      { id: 'shiwen', name: MODULE_LABEL.shiwen, desc: `57 部诗文典籍、197 篇名篇精读、155 条章内名句、89 条篇外名句、${counts.shiwen.routes} 条诗路、${counts.shiwen.events} 件生平事件与品诗问典`,
         ...deepLink('index.html?module=' + shellModule('shiwen')), counts: counts.shiwen },
       { id: 'gewu', name: MODULE_LABEL.gewu, desc: '17 部科技典籍、59 件器物图谱、工艺公案与格物问典',
         ...deepLink('index.html?module=' + shellModule('gewu')), counts: counts.gewu },
@@ -1872,7 +1872,7 @@ const TOOLS = [
       sect: { type: 'string', enum: Object.keys(THOUGHT_SECTS) },
     } },
     run: (a) => tListBooks(a) },
-  { name: 'get_book', description: '按 id 或书名获取一部典籍/一位诗人的完整内容：原文金句、名篇精读、章节导读、冷知识、时间线等。',
+  { name: 'get_book', description: '按 id 或书名获取一部典籍/一位诗人的完整内容：名篇精读、章内名句高亮与旁批、篇外名句、章节导读、冷知识、时间线等。',
     inputSchema: { type: 'object', required: ['module'], properties: {
       module: { type: 'string', enum: ['thought', 'shiwen', 'gewu', 'myth'] },
       sect: { type: 'string', enum: Object.keys(THOUGHT_SECTS) },

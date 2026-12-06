@@ -141,7 +141,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v154";
+const DATA_VER = "v156";
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -625,7 +625,7 @@ async function ensureSection(name) {
   return [];
 }
 
-/** 加载某本书的详情分片（intro/core/chapters/golden/funFacts/outline 等）。 */
+/** 加载某本书的详情分片（intro/core/chapters/extras/funFacts/outline 等）。 */
 async function ensureBookDetail(book) {
   if (!book || !book.src || book.__loaded) return book;
   if (!book.__p) {
@@ -1075,6 +1075,71 @@ async function openBook(b) {
   renderBookDetail(b);
 }
 
+/** 章节内的名句锚点：只存字符偏移，不重复存诗句本身。 */
+function chapterHighlights(c) {
+  const text = String(c.original || "");
+  const raw = (Array.isArray(c.highlights) ? c.highlights : [])
+    .filter(h => h && Number.isFinite(h.start) && Number.isFinite(h.end))
+    .map(h => ({
+      start: Math.max(0, Math.round(h.start)),
+      end: Math.min(text.length, Math.round(h.end)),
+      note: String(h.note || "").trim(),
+    }))
+    .filter(h => h.end > h.start)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+  const out = [];
+  for (const h of raw) {
+    if (out.length && h.start < out[out.length - 1].end) continue;
+    out.push({ ...h, no: out.length + 1 });
+  }
+  return out;
+}
+
+function renderChapterOriginal(c) {
+  const text = String(c.original || "");
+  const hs = chapterHighlights(c);
+  if (!hs.length) return esc(text);
+  let html = "";
+  let pos = 0;
+  for (const h of hs) {
+    html += esc(text.slice(pos, h.start));
+    html += `<mark class="chapter-hl" data-hl="${h.no}" data-no="${h.no}" tabindex="0" role="button" aria-label="第 ${h.no} 条名句旁批" title="${esc(h.note)}">${esc(text.slice(h.start, h.end))}</mark>`;
+    pos = h.end;
+  }
+  return html + esc(text.slice(pos));
+}
+
+function renderChapterNotes(c) {
+  const hs = chapterHighlights(c).filter(h => h.note);
+  if (!hs.length) return "";
+  return `<div class="hl-notes">
+    <div class="hl-notes-title">名句旁批</div>
+    ${hs.map(h => `<div class="hl-note" data-hl="${h.no}">
+      <span class="hl-no">${h.no}</span>
+      <span class="hl-note-text">${esc(h.note)}</span>
+    </div>`).join("")}
+  </div>`;
+}
+
+/** 名篇未收的句子放在「名篇精读」底部，不再单独占一个页签。 */
+function renderBookExtras(b) {
+  const extras = (Array.isArray(b.extras) ? b.extras : [])
+    .map(g => (typeof g === "string" ? { text: g, source: "", explain: "" } : g))
+    .filter(g => g && String(g.text || "").trim());
+  if (!extras.length) return "";
+  return `<div class="extras-block">
+    <div class="extras-head">
+      <h4>篇外名句</h4>
+      <span class="extras-count">${extras.length} 条</span>
+    </div>
+    <p class="extras-intro">以下名句出自本书未收入「名篇精读」的篇章，按原书语境另列。</p>
+    <ul class="quote-list">${extras.map(g => {
+      const src = g.source ? `<span class="g-source">—— ${esc(g.source)}</span>` : "";
+      return `<li><div class="g-text">${esc(g.text)} ${src}</div>${g.explain ? `<div class="g-explain">${esc(g.explain)}</div>` : ""}</li>`;
+    }).join("")}</ul>
+  </div>`;
+}
+
 function renderBookDetail(b) {
   const el = $("#book-detail");
   el.classList.remove("hidden");
@@ -1127,13 +1192,11 @@ function renderBookDetail(b) {
     html += `</ul>`;
   }
 
-  // 胶囊 tab：名篇精读 / 金句 / 冷知识
+  // 胶囊 tab：名篇精读 / 冷知识；篇外名句并入名篇精读底部
   const hasChapters = b.chapters && b.chapters.length;
-  const hasGolden = b.golden && b.golden.length;
   const hasFunFacts = b.funFacts && b.funFacts.length;
   const chips = [];
   if (hasChapters) chips.push({ key: "chapters", label: "名篇精读", color: "chip-facts" });
-  if (hasGolden)   chips.push({ key: "golden",   label: "✨ 金句",     color: "chip-open" });
   if (hasFunFacts) chips.push({ key: "funfacts", label: "冷知识",   color: "chip-make" });
   if (chips.length) {
     const defaultTab = chips[0].key;
@@ -1158,21 +1221,14 @@ function renderBookDetail(b) {
         <div class="chapter">
           ${titleHtml}
           ${c.context ? `<div class="context">${c.context}</div>` : ""}
-          <div class="original">${c.original || ""}</div>
+          <div class="original">${renderChapterOriginal(c)}</div>
+          ${renderChapterNotes(c)}
           <div class="gloss">${c.gloss || ""}</div>
           ${c.afterword ? `<div class="afterword"><span class="afterword-tag">点评</span>${c.afterword}</div>` : ""}
         </div>`;
       }).join("");
+      html += renderBookExtras(b);
       html += `</div>`;
-    }
-    if (hasGolden) {
-      html += `<div class="entry-panel" data-panel="golden" style="${defaultTab === "golden" ? "" : "display:none;"}"><ul class="golden-list">`;
-      html += b.golden.map(g => {
-        if (typeof g === "string") return `<li>${g}</li>`;
-        const src = g.source ? `<span class="g-source">—— ${g.source}</span>` : "";
-        return `<li><div class="g-text">${g.text} ${src}</div><div class="g-explain">${g.explain || ""}</div></li>`;
-      }).join("");
-      html += `</ul></div>`;
     }
     if (hasFunFacts) {
       html += `<div class="entry-panel" data-panel="funfacts" style="${defaultTab === "funfacts" ? "" : "display:none;"}">`;
@@ -1193,6 +1249,25 @@ function renderBookDetail(b) {
       el.querySelectorAll(".entry-panel").forEach(p => {
         p.style.display = (p.dataset.panel === key) ? "" : "none";
       });
+    });
+  });
+  // 点正文里的金色名句，跳到同一章节的旁批
+  el.querySelectorAll(".chapter-hl").forEach(mark => {
+    const jump = () => {
+      const chapter = mark.closest(".chapter");
+      if (!chapter) return;
+      const note = chapter.querySelector(`.hl-note[data-hl="${mark.dataset.hl}"]`);
+      if (!note) return;
+      chapter.querySelectorAll(".hl-note").forEach(n => n.classList.remove("active"));
+      note.classList.add("active");
+      note.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    mark.addEventListener("click", jump);
+    mark.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        jump();
+      }
     });
   });
 }
