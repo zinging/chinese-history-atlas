@@ -290,7 +290,53 @@ try {
     check(`${w}px：${w <= 760 ? '移动端' : '桌面端'}分支`, b.isMobile === (w <= 760) && b.tabs === (w <= 760 ? 'static' : 'fixed'), JSON.stringify(b));
   }
 
-  // 7) prefers-reduced-motion
+  // 6.5) iframe 板块：顶部控件独立一行，流派/体裁切换条必须从 64px 下沿开始、吃满整宽
+  //      （帝王谱系是 inline，国学/诗词/格物/神话四个是 iframe；后四者共用 guoxue/style.css）
+  await load(PAGE, 390, 844, true);
+  await ev(`(() => { const b = document.querySelector('#tip-bar'); const c = document.querySelector('#tip-close');
+    if (b && !b.hidden && c) c.click(); return true; })()`);
+  for (const mid of ['guoxue', 'shici', 'gewu', 'myth']) {
+    await ev(`activateModule('${mid}'); true`);
+    let ready = false;
+    for (let i = 0; i < 80; i++) {
+      ready = await ev(`(() => { const f = document.getElementById('${mid}-frame');
+        return !!(f && f.contentDocument && f.contentDocument.readyState === 'complete' &&
+          f.contentDocument.querySelector('.sect-switch')); })()`);
+      if (ready) break;
+      await sleep(150);
+    }
+    await sleep(500);
+    const g = await ev(expr(`(() => {
+      const f = document.getElementById('${mid}-frame');
+      if (!f || !f.contentDocument) return { err: 'no frame' };
+      const fr = f.getBoundingClientRect();
+      const d = f.contentDocument;
+      const s = d.querySelector('.sect-switch');
+      if (!s) return { err: 'no sect' };
+      const sr = s.getBoundingClientRect();
+      const q = (sel) => document.querySelector(sel);
+      const b = (sel) => { const e = q(sel); if (!e) return null; const r = e.getBoundingClientRect();
+        return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; };
+      return { menu: b('#mobile-menu-btn'), search: b('#atlas-search .as-btn'), support: b('#top-support'),
+        sect: { top: Math.round(sr.top + fr.top), left: Math.round(sr.left + fr.left),
+          right: Math.round(sr.right + fr.left), width: Math.round(sr.width) }, vw: innerWidth };
+    })()`));
+    check(`${mid}：切换条从顶部控件行下沿开始、吃满整宽`,
+      !g.err && g.sect.top >= 64 && g.sect.left <= 1 && g.sect.right >= g.vw - 1 &&
+      [g.menu, g.search, g.support].every((x) => !x || x.bottom <= g.sect.top),
+      JSON.stringify(g));
+  }
+  // 提示条展开时 iframe 本身从 34px 开始，正文应落到 98px
+  await ev(`activateModule('guoxue'); true`);
+  await sleep(400);
+  await ev(`(() => { const b = document.querySelector('#tip-bar');
+    if (b) b.hidden = false; document.body.classList.add('tip-open'); return true; })()`);
+  await sleep(300);
+  const gTip = await ev(expr(`(() => { const f = document.getElementById('guoxue-frame'); const d = f.contentDocument;
+    const s = d.querySelector('.sect-switch').getBoundingClientRect(); const fr = f.getBoundingClientRect();
+    return { top: Math.round(s.top + fr.top), frameTop: Math.round(fr.top) }; })()`));
+  check('国学（提示条展开）：正文下移到 98px，不压按钮', gTip.top >= 98 && gTip.frameTop >= 34, JSON.stringify(gTip));
+
   await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await load(PAGE, 390, 844, true);
   const rm = await ev(expr(`(() => ({ sidebar: getComputedStyle(document.querySelector('.mega-sidebar')).transitionDuration,

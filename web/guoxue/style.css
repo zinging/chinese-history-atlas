@@ -1392,11 +1392,12 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
     margin-right: 0;
   }
   /* 2) 被主壳（web/index.html）以 iframe 嵌入时（app.js 在顶层打 html.in-frame）：
-        主壳移动端不再给汉堡按钮预留整条留白，正文直接从 y=0 开始，
-        故这里撤掉 12px 上内边距，并把首行「书/分类切换条」左缩 54px 让开按钮。
-        独立打开本页（无汉堡按钮）时不触发，保持原有 12px 与满宽。 */
-  html.in-frame #app { padding-top: 0; }
-  html.in-frame .sect-switch { padding-left: 54px; }
+        主壳移动端把「菜单 / 搜索 / 点赞」收成独立一行，悬浮在 iframe 上方；
+        这里给 iframe 正文让出同一行的高度（64px），首行不再左缩，
+        「书/分类切换条」因此能吃满整行。提示条展开时 iframe 本身在 y=34 开始，
+        正文自然落到 98px，与主壳帝王谱系页的 64 / 98 两档完全对齐。
+        独立打开本页（无主壳控件）时不触发，保持原有 12px 上内边距。 */
+  html.in-frame #app { padding-top: 64px; }
 
   /* 3) 首行「书/分类切换条」与页签条左右拉满：
         正文列留白 12px 是为了正文段落，两条切换栏没必要跟着缩（实测两条栏
