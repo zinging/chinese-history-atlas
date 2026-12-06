@@ -172,17 +172,18 @@
   .as-panel { transition: none; }
 }
 
-/* 移动端：无 hover，点击展开成整宽面板，键盘弹起时列表自适应 */
+/* 移动端：无 hover，点击展开成整宽面板，键盘弹起时列表自适应。
+   顶部「导航 / 搜索 / 点赞」独立一行：搜索钮与菜单、点赞同高，面板从这一行下沿展开。 */
 @media (max-width: 760px) {
-  .as-root { top: 10px; right: 10px; }
+  .as-root { top: 12px; right: 58px; }
+  body.tip-open .as-root { top: 46px; }
   .as-root.is-expanded .as-panel {
     position: fixed;
-    /* 92px = 汉堡按钮底边（44+44）再留 4px：面板别压在抽屉入口上，
-       否则手机上想收侧栏得先关搜索。横向仍压住页签区，这是下拉层本来的行为。 */
-    top: 92px; left: 10px; right: 58px;
+    top: 64px; left: 10px; right: 10px;
     width: auto;
     max-height: 58vh;
   }
+  body.tip-open .as-root.is-expanded .as-panel { top: 98px; }
   .as-list { max-height: calc(58vh - 96px); }
   .as-input { font-size: 16px; }   /* iOS 上 <16px 会触发页面缩放 */
 }

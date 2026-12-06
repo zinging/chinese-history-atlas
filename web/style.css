@@ -662,8 +662,11 @@ body.sidebar-collapsed #modules-pop { left: calc(var(--sidebar-w-collapsed) + 12
   width: 300px;
 }
 @media (max-width: 760px) {
-  /* 手机顶部只有一枚搜索钮的空间，点赞入口仍走侧栏那枚 */
-  .top-support { display: none; }
+  /* 手机顶部把「导航 / 搜索 / 点赞」收成独立一行，别再从朝代条左右抠空间 */
+  .top-support { display: flex; top: 12px; right: 10px; }
+  body.tip-open .top-support { top: 46px; }
+  /* 点赞卡片在手机上仍走底部弹层，清掉桌面右上角定位留下的 top */
+  .top-support-pop { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; }
 }
 
 .page-title { font-size: 24px; margin: 18px 0 2px; text-align: center; }
@@ -2139,16 +2142,16 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
     margin-left: 0;
     margin-right: 0;
   }
-  .dynasty-switch { padding-left: 66px; }
+  .dynasty-switch { padding-left: 0; }
 
   /* 3.5) 两条顶部切换栏左右拉满：正文留白来自 .module-inner 的 16px + .topbar 的 6px，
         合计左右各 22px（实测 dynasty-switch l=22 / r=368，390 屏白丢 44px）。
-        移动端把 .topbar 拉出血、两条栏铺满整个视口，只有首行仍左缩 54px 让开汉堡按钮；
-        正文（卡片/正文段落）保持原有 16px 留白，不受影响。 */
+        移动端把 .topbar 拉出血、两条栏铺满整个视口；
+        顶部先让出一行给「导航 / 搜索 / 点赞」，朝代条从这一行下面开始。 */
   .topbar {
     margin-left: -16px;
     margin-right: -16px;
-    padding: 4px 0 2px;
+    padding: 64px 0 2px;
   }
 
   /* 3.6) 页签条与人物卡片行之间的竖向空隙：页签条下边距 12 + .topbar 下内边距 10 +
@@ -2212,8 +2215,8 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
 
   /* 5) 顶部朝代切换条：手机上不折行（12 朝折起来要三四行、把时间线挤到屏幕外），
         维持单行横滑，箭头缩到 24px 让出格子空间。
-        右侧 58px 让给固定的搜索圆钮（.as-root 占 330→380 的竖条），否则右箭头正好被它压住点不到。 */
-  .dynasty-switch { width: calc(100% - 58px); margin-right: 58px; margin-left: 0; --dyn-out: 0px; }
+        顶部控件已挪到独立一行，朝代条不再给搜索圆钮让 58px，直接吃满整行。 */
+  .dynasty-switch { width: 100%; margin-right: 0; margin-left: 0; --dyn-out: 0px; }
   .dyn-track { scroll-snap-type: x proximity; }
   .dyn-arrow { flex: 0 0 26px; width: 26px; }
   .dyn-arrow svg { width: 10px; height: 13px; }
