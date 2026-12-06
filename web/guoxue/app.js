@@ -141,7 +141,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v156";
+const DATA_VER = "v157";
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -1109,6 +1109,21 @@ function renderChapterOriginal(c) {
   return html + esc(text.slice(pos));
 }
 
+const CHAPTER_SCROLL_MIN = 360;
+
+// 长章（如《滕王阁序》）原文与译文各自限高、内部上下滚动；
+// 短章保持原来的自然高度，不出现多余滚动条。
+function renderChapterBox(kind, inner, raw) {
+  const label = kind === "original" ? "原文" : "白话译文";
+  if (String(raw || "").length <= CHAPTER_SCROLL_MIN) {
+    return `<div class="${kind}">${inner}</div>`;
+  }
+  return `<div class="scroll-frame">
+    <div class="${kind} chapter-scroll" tabindex="0" role="region" aria-label="${label}，可上下滚动">${inner}</div>
+    <span class="scroll-cue" aria-hidden="true">↕ ${label} · 上下滚动</span>
+  </div>`;
+}
+
 function renderChapterNotes(c) {
   const hs = chapterHighlights(c).filter(h => h.note);
   if (!hs.length) return "";
@@ -1220,9 +1235,9 @@ function renderBookDetail(b) {
         <div class="chapter">
           ${titleHtml}
           ${c.context ? `<div class="context">${c.context}</div>` : ""}
-          <div class="original">${renderChapterOriginal(c)}</div>
+          ${renderChapterBox("original", renderChapterOriginal(c), c.original)}
+          ${renderChapterBox("gloss", esc(c.gloss || ""), c.gloss)}
           ${renderChapterNotes(c)}
-          <div class="gloss">${c.gloss || ""}</div>
           ${c.afterword ? `<div class="afterword"><span class="afterword-tag">点评</span>${c.afterword}</div>` : ""}
         </div>`;
       }).join("");

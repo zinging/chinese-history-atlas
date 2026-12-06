@@ -487,6 +487,44 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   border-radius: 6px;
   white-space: pre-wrap;
 }
+
+/* 长章原文/译文：限高滚动，避免《滕王阁序》《出师表》这类全篇把页面拉得过长。
+   只给超过阈值的章节加 .chapter-scroll，短诗仍是自然高度。 */
+.chapter .scroll-frame {
+  position: relative;
+  margin: 10px 0 6px;
+}
+.chapter .scroll-frame .original,
+.chapter .scroll-frame .gloss { margin: 0; }
+.chapter .chapter-scroll {
+  max-height: 400px;
+  max-height: min(400px, 48vh);
+  overflow-y: auto;
+  padding-bottom: 30px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #c9a227 rgba(138, 75, 31, .06);
+  scrollbar-gutter: stable;
+}
+.chapter .chapter-scroll:focus-visible {
+  outline: 2px solid rgba(138, 75, 31, .55);
+  outline-offset: 2px;
+}
+.chapter .scroll-cue {
+  display: block;
+  width: max-content;
+  margin: 5px 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid #e5cf9a;
+  border-radius: 999px;
+  background: #fffdf5;
+  color: #8a6d2f;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  pointer-events: none;
+}
 .chapter .afterword {
   margin-top: 10px; font-size: 14px; color: #4d4234;
   background: linear-gradient(135deg, #fdf6e8 0%, #fbe8d4 100%);
@@ -2048,4 +2086,7 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   .route-toggle .map-legend { flex-basis: 100%; justify-content: flex-end; margin-top: 0; border-left: none; padding-left: 0; }
   /* 小屏地图先让给地形与站名，题签不占图面 */
   .poem-map-note { display: none; }
+  /* 手机端再压矮长章滚动框，一屏能同时看到原文和译文两个窗口 */
+  .chapter .chapter-scroll { max-height: min(320px, 42vh); padding-bottom: 27px; }
+  .chapter .scroll-cue { margin-top: 4px; font-size: 10px; padding: 1px 7px; }
 }

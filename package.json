@@ -17,6 +17,7 @@
     "build:emperors:check": "node scripts/build-emperors-bundle.mjs --check",
     "verify:mobile": "node web/verify-mobile.mjs",
     "verify:shiwen": "node scripts/verify-shiwen.mjs",
+    "verify:gloss": "node scripts/verify-gloss.mjs",
     "verify:quotes": "node scripts/verify-book-quotes.mjs",
     "mcp": "node web/tools/history-mcp-server.mjs",
     "mcp:selftest": "node web/tools/history-mcp-server.mjs --selftest",
