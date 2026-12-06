@@ -7453,12 +7453,19 @@ async function applyDeepLink() {
     if (peekTimer) { clearTimeout(peekTimer); peekTimer = 0; }
     if (peekEndTimer) { clearTimeout(peekEndTimer); peekEndTimer = 0; }
     document.body.classList.remove('sidebar-peek');
+    document.body.classList.remove('tip-visible');
     if (!document.body.classList.contains('sidebar-open')) setSidebarInert(isMobile());
   }
 
   function startPeek() {
     if (!isMobile() || document.body.classList.contains('sidebar-open') || peekActive()) return;
     try { localStorage.setItem(PEEK_KEY, '1'); } catch { /* 隐私模式下忽略 */ }
+    // 只有提示条真的在屏幕顶端时才给抽屉让出 34px；页面已下滑时让条已不可见，
+    // 再留这条缝会变成顶部一段空白。
+    const tip = document.getElementById('tip-bar');
+    const tipVisible = !!tip && !tip.hidden && getComputedStyle(tip).display !== 'none'
+      && (window.scrollY || 0) <= 1;
+    document.body.classList.toggle('tip-visible', tipVisible);
     // 提示期间侧栏可见，也应可点；结束后若抽屉没真的打开，再恢复 inert。
     setSidebarInert(false);
     document.body.classList.add('sidebar-peek');
