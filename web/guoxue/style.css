@@ -1416,8 +1416,8 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   }
 
   /* 3a) 主分类条两端加三角滚动区，做法对齐帝王谱系 .dynasty-switch：
-         左箭头 + 横滑条 + 右箭头。手机始终保留两端三角；
-         481–760 的窄平板/横屏只在真的溢出时显示（见下方媒体查询）。 */
+         左箭头 + 横滑条 + 右箭头。是否显示箭头由实际宽度决定：
+         装不下才出三角并横滑；刚好铺满时收成自然宽度居中，不硬塞箭头。 */
   .sect-shell {
     display: flex;
     align-items: stretch;
@@ -1436,7 +1436,15 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
     border-right: 0;
     border-radius: 0;
   }
-  .sect-shell .sect-arrow { display: flex; }
+  .sect-shell.is-scrollable .sect-arrow { display: flex; }
+  .sect-shell:not(.is-scrollable) > .sect-switch {
+    flex: 0 1 auto;
+    width: auto;
+    margin: 0 auto;
+    border-left: 1px solid #c9b88a;
+    border-right: 1px solid #c9b88a;
+    border-radius: 6px;
+  }
   .sect-arrow {
     flex: 0 0 26px;
     width: 26px;
@@ -1650,8 +1658,8 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 }
 
 
-/* 481–760 的窄平板 / 横屏：空间够时收成自然宽度居中，只有真的溢出才保留三角区。
-   手机（≤480）不套这条，始终保留两端三角区，和帝王谱系一致。 */
+/* 481–760 的窄平板 / 横屏：和手机同一套按需逻辑——空间够时收成自然宽度居中，
+   只有真的溢出才保留三角区。 */
 @media (min-width: 481px) and (max-width: 760px),
        (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
   .sect-shell .sect-arrow { display: none; }

@@ -291,7 +291,7 @@ try {
   }
 
   // 6.5) iframe 板块：顶部控件独立一行，流派/体裁切换条必须从 64px 下沿开始；
-  //      外层 .sect-shell 吃满整宽，左右各有一块三角滚动区，中间条可横滑。
+  //      分类条按实际宽度决定是否出两端三角：溢出才横滑，刚好铺满就自然收起。
   //      （帝王谱系是 inline，国学/诗词/格物/神话四个是 iframe；后四者共用 guoxue/style.css）
   await load(PAGE, 390, 844, true);
   await ev(`(() => { const b = document.querySelector('#tip-bar'); const c = document.querySelector('#tip-close');
@@ -328,32 +328,40 @@ try {
         shell: { left: Math.round(hr.left + fr.left), right: Math.round(hr.right + fr.left), width: Math.round(hr.width) },
         sect: { top: Math.round(sr.top + fr.top), left: Math.round(sr.left + fr.left),
           right: Math.round(sr.right + fr.left), width: Math.round(sr.width) },
+        scrollable: shell.classList.contains('is-scrollable'),
+        overflow: Math.round(s.scrollWidth - s.clientWidth),
         arrows: { left: { display: getComputedStyle(left).display, width: Math.round(lr.width) },
           right: { display: getComputedStyle(right).display, width: Math.round(rr.width) } },
         vw: innerWidth };
     })()`));
-    check(`${mid}：切换条外框吃满整宽，两端有三角滚动区`,
+    const hasArrows = !g.err && g.arrows.left.display !== 'none' && g.arrows.right.display !== 'none';
+    check(`${mid}：切换条按需决定是否出两端三角`,
       !g.err && g.sect.top >= 64 && g.shell.left <= 1 && g.shell.right >= g.vw - 1 &&
-      g.sect.left >= g.shell.left + 20 && g.sect.right <= g.shell.right - 20 &&
-      g.arrows.left.display !== 'none' && g.arrows.right.display !== 'none' &&
-      [g.menu, g.search, g.support].every((x) => !x || x.bottom <= g.sect.top),
+      [g.menu, g.search, g.support].every((x) => !x || x.bottom <= g.sect.top) &&
+      (g.scrollable
+        ? hasArrows && g.sect.left >= g.shell.left + 20 && g.sect.right <= g.shell.right - 20
+        : !hasArrows && g.overflow <= 8),
       JSON.stringify(g));
-    // 右三角必须真的能把中间条向右推；否则只是装饰。
-    const beforeScroll = await ev(expr(`(() => {
-      const d = document.getElementById('${mid}-frame').contentDocument;
-      return Math.round(d.querySelector('.sect-switch').scrollLeft);
-    })()`));
-    await ev(expr(`(() => {
-      const d = document.getElementById('${mid}-frame').contentDocument;
-      d.querySelector('.sect-arrow-r').click();
-      return true;
-    })()`));
-    await sleep(550);
-    const afterScroll = await ev(expr(`(() => {
-      const d = document.getElementById('${mid}-frame').contentDocument;
-      return Math.round(d.querySelector('.sect-switch').scrollLeft);
-    })()`));
-    check(`${mid}：右三角可横向滚动内容`, afterScroll > beforeScroll, JSON.stringify({ before: beforeScroll, after: afterScroll }));
+    // 只有真溢出的条需要点动右三角；已经铺满的条不应出现三角。
+    if (g.scrollable) {
+      const beforeScroll = await ev(expr(`(() => {
+        const d = document.getElementById('${mid}-frame').contentDocument;
+        return Math.round(d.querySelector('.sect-switch').scrollLeft);
+      })()`));
+      await ev(expr(`(() => {
+        const d = document.getElementById('${mid}-frame').contentDocument;
+        d.querySelector('.sect-arrow-r').click();
+        return true;
+      })()`));
+      await sleep(550);
+      const afterScroll = await ev(expr(`(() => {
+        const d = document.getElementById('${mid}-frame').contentDocument;
+        return Math.round(d.querySelector('.sect-switch').scrollLeft);
+      })()`));
+      check(`${mid}：右三角可横向滚动内容`, afterScroll > beforeScroll, JSON.stringify({ before: beforeScroll, after: afterScroll }));
+    } else {
+      check(`${mid}：分类条刚好铺满时不放三角`, g.overflow <= 8 && !hasArrows, JSON.stringify(g));
+    }
   }
   // 提示条展开时 iframe 本身从 34px 开始，正文应落到 98px
   await ev(`activateModule('guoxue'); true`);
@@ -365,6 +373,30 @@ try {
     const s = d.querySelector('.sect-switch').getBoundingClientRect(); const fr = f.getBoundingClientRect();
     return { top: Math.round(s.top + fr.top), frameTop: Math.round(fr.top) }; })()`));
   check('国学（提示条展开）：正文下移到 98px，不压按钮', gTip.top >= 98 && gTip.frameTop >= 34, JSON.stringify(gTip));
+
+  // 手机横屏：诗词 7 个体裁刚好铺满，不应再出现两端三角。
+  await load(PAGE, 844, 390, true);
+  await ev(`(() => { const b = document.querySelector('#tip-bar'); const c = document.querySelector('#tip-close');
+    if (b && !b.hidden && c) c.click(); return true; })()`);
+  await ev(`activateModule('shici'); true`);
+  for (let i = 0; i < 60; i++) {
+    const ok = await ev(`(() => { const f = document.getElementById('shici-frame');
+      return !!(f && f.contentDocument && f.contentDocument.querySelector('.sect-switch')); })()`);
+    if (ok) break;
+    await sleep(150);
+  }
+  await sleep(600);
+  const gLand = await ev(expr(`(() => {
+    const f = document.getElementById('shici-frame'); const d = f.contentDocument;
+    const s = d.querySelector('.sect-switch'); const sh = s.closest('.sect-shell');
+    const sr = s.getBoundingClientRect(); const fr = f.getBoundingClientRect();
+    const l = d.querySelector('.sect-arrow-l'), r = d.querySelector('.sect-arrow-r');
+    return { top: Math.round(sr.top + fr.top), width: Math.round(sr.width),
+      overflow: Math.round(s.scrollWidth - s.clientWidth), scrollable: sh.classList.contains('is-scrollable'),
+      arrows: getComputedStyle(l).display !== 'none' || getComputedStyle(r).display !== 'none' };
+  })()`));
+  check('844×390 横屏：诗词体裁条已放得下，不显示三角',
+    gLand.top >= 64 && !gLand.scrollable && !gLand.arrows && gLand.overflow <= 8, JSON.stringify(gLand));
 
   await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await load(PAGE, 390, 844, true);

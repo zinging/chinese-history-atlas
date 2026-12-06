@@ -12,9 +12,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' &&
 
 /** 顶部主分类条（流派 / 体裁 / 类别）两端加三角滚动区。
  *  与帝王谱系 .dynasty-switch 同构：左箭头 + 横滑条 + 右箭头。
- *  - 手机（≤480）始终显示两端三角区，和帝王谱系一致；
- *  - 481–760 的窄平板/横屏只在真的溢出时显示箭头，不溢出时收成自然宽度居中；
- *  - 桌面（>760）保持原来的等分布局，不显示箭头（内容放得下，不需要横滑）。
+ *  - 不按屏幕宽度硬塞：任何宽度下都先量实际内容，真的溢出才出三角并横滑；
+ *    刚好放得下（误差 8px 内）就收成自然宽度居中，不出现多余的滚动控件。
  *  - 每次 renderEraSwitch() 重写按钮后由 MutationObserver 重新量宽度。
  *  注意：二级「人物 / 作品集」条 .shelf-switch 不包，避免两条都出现箭头。 */
 (function setupSectArrows() {
@@ -55,7 +54,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' &&
       }
       shell.hidden = false;
       const max = bar.scrollWidth - bar.clientWidth;
-      const scrollable = max > 2;
+      // 只差几像素时不值得为它加一整套三角+横滑 UI，让它自然铺满即可。
+      const scrollable = max > 8;
       shell.classList.toggle('is-scrollable', scrollable);
       left.disabled = !scrollable || bar.scrollLeft <= 2;
       right.disabled = !scrollable || bar.scrollLeft >= max - 2;
@@ -65,7 +65,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' &&
     bar.addEventListener('wheel', (e) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       const max = bar.scrollWidth - bar.clientWidth;
-      if (max <= 2) return;
+      if (max <= 8) return;
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? bar.clientWidth : 1;
       const next = bar.scrollLeft + e.deltaY * unit;
       if ((next <= 0 && e.deltaY < 0) || (next >= max && e.deltaY > 0)) return;
