@@ -290,7 +290,8 @@ try {
     check(`${w}px：${w <= 760 ? '移动端' : '桌面端'}分支`, b.isMobile === (w <= 760) && b.tabs === (w <= 760 ? 'static' : 'fixed'), JSON.stringify(b));
   }
 
-  // 6.5) iframe 板块：顶部控件独立一行，流派/体裁切换条必须从 64px 下沿开始、吃满整宽
+  // 6.5) iframe 板块：顶部控件独立一行，流派/体裁切换条必须从 64px 下沿开始；
+  //      外层 .sect-shell 吃满整宽，左右各有一块三角滚动区，中间条可横滑。
   //      （帝王谱系是 inline，国学/诗词/格物/神话四个是 iframe；后四者共用 guoxue/style.css）
   await load(PAGE, 390, 844, true);
   await ev(`(() => { const b = document.querySelector('#tip-bar'); const c = document.querySelector('#tip-close');
@@ -312,19 +313,47 @@ try {
       const fr = f.getBoundingClientRect();
       const d = f.contentDocument;
       const s = d.querySelector('.sect-switch');
-      if (!s) return { err: 'no sect' };
+      const shell = s && s.closest('.sect-shell');
+      const left = d.querySelector('.sect-arrow-l');
+      const right = d.querySelector('.sect-arrow-r');
+      if (!s || !shell || !left || !right) return { err: 'no sect shell/arrows' };
       const sr = s.getBoundingClientRect();
+      const hr = shell.getBoundingClientRect();
+      const lr = left.getBoundingClientRect();
+      const rr = right.getBoundingClientRect();
       const q = (sel) => document.querySelector(sel);
       const b = (sel) => { const e = q(sel); if (!e) return null; const r = e.getBoundingClientRect();
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; };
       return { menu: b('#mobile-menu-btn'), search: b('#atlas-search .as-btn'), support: b('#top-support'),
+        shell: { left: Math.round(hr.left + fr.left), right: Math.round(hr.right + fr.left), width: Math.round(hr.width) },
         sect: { top: Math.round(sr.top + fr.top), left: Math.round(sr.left + fr.left),
-          right: Math.round(sr.right + fr.left), width: Math.round(sr.width) }, vw: innerWidth };
+          right: Math.round(sr.right + fr.left), width: Math.round(sr.width) },
+        arrows: { left: { display: getComputedStyle(left).display, width: Math.round(lr.width) },
+          right: { display: getComputedStyle(right).display, width: Math.round(rr.width) } },
+        vw: innerWidth };
     })()`));
-    check(`${mid}：切换条从顶部控件行下沿开始、吃满整宽`,
-      !g.err && g.sect.top >= 64 && g.sect.left <= 1 && g.sect.right >= g.vw - 1 &&
+    check(`${mid}：切换条外框吃满整宽，两端有三角滚动区`,
+      !g.err && g.sect.top >= 64 && g.shell.left <= 1 && g.shell.right >= g.vw - 1 &&
+      g.sect.left >= g.shell.left + 20 && g.sect.right <= g.shell.right - 20 &&
+      g.arrows.left.display !== 'none' && g.arrows.right.display !== 'none' &&
       [g.menu, g.search, g.support].every((x) => !x || x.bottom <= g.sect.top),
       JSON.stringify(g));
+    // 右三角必须真的能把中间条向右推；否则只是装饰。
+    const beforeScroll = await ev(expr(`(() => {
+      const d = document.getElementById('${mid}-frame').contentDocument;
+      return Math.round(d.querySelector('.sect-switch').scrollLeft);
+    })()`));
+    await ev(expr(`(() => {
+      const d = document.getElementById('${mid}-frame').contentDocument;
+      d.querySelector('.sect-arrow-r').click();
+      return true;
+    })()`));
+    await sleep(550);
+    const afterScroll = await ev(expr(`(() => {
+      const d = document.getElementById('${mid}-frame').contentDocument;
+      return Math.round(d.querySelector('.sect-switch').scrollLeft);
+    })()`));
+    check(`${mid}：右三角可横向滚动内容`, afterScroll > beforeScroll, JSON.stringify({ before: beforeScroll, after: afterScroll }));
   }
   // 提示条展开时 iframe 本身从 34px 开始，正文应落到 98px
   await ev(`activateModule('guoxue'); true`);

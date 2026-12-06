@@ -89,6 +89,11 @@ body[data-sect="myth"] {
   max-width: 100%;
   margin: 0 auto;
 }
+/* 主分类条两端的三角滚动区：桌面隐藏，移动端由 JS 按是否溢出决定显示。
+   结构与帝王谱系 .dynasty-switch 一致：左箭头 + 可横滑条 + 右箭头。 */
+.sect-shell { display: block; min-width: 0; }
+.sect-shell[hidden] { display: none !important; }
+.sect-arrow { display: none; }
 .sect-btn {
   flex: 1 1 0;
   border: none; background: transparent; cursor: pointer;
@@ -1402,12 +1407,63 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   /* 3) 首行「书/分类切换条」与页签条左右拉满：
         正文列留白 12px 是为了正文段落，两条切换栏没必要跟着缩（实测两条栏
         都是 l=12 / r=378，390 屏白丢 24px，可滑出的按钮更少、页签也更窄）。
-        用负边距让它们铺满整个视口；首行仍左缩 54px 让开汉堡按钮（见第 2 条）。 */
+        用负边距让它们铺满整个视口；顶部已由 html.in-frame #app 让出 64px。 */
   .sect-switch {
     margin-left: -12px;
     margin-right: -12px;
     width: calc(100% + 24px);
     max-width: none;
+  }
+
+  /* 3a) 主分类条两端加三角滚动区，做法对齐帝王谱系 .dynasty-switch：
+         左箭头 + 横滑条 + 右箭头。手机始终保留两端三角；
+         481–760 的窄平板/横屏只在真的溢出时显示（见下方媒体查询）。 */
+  .sect-shell {
+    display: flex;
+    align-items: stretch;
+    margin-left: -12px;
+    margin-right: -12px;
+    width: calc(100% + 24px);
+    max-width: none;
+  }
+  .sect-shell > .sect-switch {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+  .sect-shell .sect-arrow { display: flex; }
+  .sect-arrow {
+    flex: 0 0 26px;
+    width: 26px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    color: #fdf1dd;
+    background: linear-gradient(180deg, #a8352a 0%, #8c2318 100%);
+    border: 1px solid #6d1a11;
+    border-radius: 4px;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .sect-arrow-l { border-radius: 5px 0 0 5px; border-right: 0; }
+  .sect-arrow-r { border-radius: 0 5px 5px 0; border-left: 0; }
+  .sect-arrow svg { width: 10px; height: 13px; display: block; }
+  .sect-arrow svg path { fill: currentColor; }
+  .sect-arrow:hover:not(:disabled) {
+    background: linear-gradient(180deg, #bd3d2f 0%, #9a2a1d 100%);
+    border-color: #5c150d;
+    color: #fff8ea;
+  }
+  .sect-arrow:disabled {
+    cursor: default;
+    background: linear-gradient(180deg, #8f2c22 0%, #761c12 100%);
+    border-color: #5b1409;
+    color: #c49a8c;
   }
 
   /* 2) 右竖排胶囊 .tabs-v 改为正文上方横向条（与主站 .tabs 同款做法：
@@ -1470,6 +1526,8 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   .sect-switch {
     overflow-x: auto;
     overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     justify-content: flex-start;
   }
@@ -1484,13 +1542,10 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   .sect-btn .sect-main { font-size: 13.5px; }
   .sect-btn .sect-sub { font-size: 11px; height: 14px; line-height: 14px; }
 
-  /* 3b) 诗词体裁条例外：体裁档已增至 7 个（诗歌/曲子词/散曲/辞赋/文章/小说），
-        横向滚动会把最后一个挡在屏外，改为整行等分——7 格各约 55px，
-        fitEraFont() 会继续压字号，保证七档同时可见。 */
-  #era-switch { overflow: visible; justify-content: flex-start; }
-  #era-switch .sect-btn { flex: 1 1 0; min-width: 0; padding: 7px 3px; }
-  #era-switch .sect-btn .sect-main { font-size: 12px; }
-  #era-switch .sect-btn .sect-sub { font-size: 10px; }
+  /* 3b) 体裁/分类轴不再强行等分：按钮保持完整文字，交给两端三角 + 横滑查看。
+         fitEraFont() 仍负责单格内防溢出，但不再为了塞满 7 档把字压到 10px。 */
+  #era-switch { justify-content: flex-start; }
+  #era-switch .sect-btn { flex: 0 0 auto; min-width: 0; padding: 7px 10px; }
 
   /* 4) 典籍/人物详情头：120px 头像 + 元数据改上下排布（与主站 .detail-head 同款）。 */
   .detail-head { flex-direction: column; gap: 14px; align-items: center; }
@@ -1592,6 +1647,27 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   }
   .map-popup .evt-body { font-size: 15px; line-height: 1.85; }
   .map-popup .close { font-size: 22px; top: 8px; right: 12px; width: 34px; height: 34px; }
+}
+
+
+/* 481–760 的窄平板 / 横屏：空间够时收成自然宽度居中，只有真的溢出才保留三角区。
+   手机（≤480）不套这条，始终保留两端三角区，和帝王谱系一致。 */
+@media (min-width: 481px) and (max-width: 760px),
+       (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
+  .sect-shell .sect-arrow { display: none; }
+  .sect-shell.is-scrollable .sect-arrow { display: flex; }
+  .sect-shell:not(.is-scrollable) > .sect-switch {
+    border-left: 1px solid #c9b88a;
+    border-right: 1px solid #c9b88a;
+    border-radius: 6px;
+  }
+  /* 不溢出时不强行等分：让整条收成自然宽度并居中，避免按钮被压扁或条内留一大块空白。 */
+  .sect-shell:not(.is-scrollable) > #sect-switch,
+  .sect-shell:not(.is-scrollable) > #era-switch {
+    flex: 0 1 auto;
+    width: auto;
+    margin: 0 auto;
+  }
 }
 
 /* 极窄视口（iPhone SE 一代 320、或 360 上 125% 缩放）：

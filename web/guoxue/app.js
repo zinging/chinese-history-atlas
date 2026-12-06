@@ -1,14 +1,90 @@
 // 国学图谱 · app.js
 
 /** 页面被主壳（web/index.html）以 iframe 形式嵌入时打标记。
- *  主壳的移动端布局把汉堡按钮悬浮在左上角、不再预留整条留白，
- *  故 iframe 里的第一行（.sect-switch）需要左缩 54px 让开它；
- *  直接独立打开本页（无汉堡按钮）时不缩，靠这条类名区分。 */
+ *  主壳的移动端布局把汉堡按钮、搜索和点赞收成独立的顶部一行，
+ *  故 iframe 里的正文需要从 64px 下沿开始（见 style.css 的 html.in-frame #app）；
+ *  直接独立打开本页（无主壳控件）时不加这层上边距，靠这条类名区分。 */
 if (typeof window !== 'undefined' && typeof document !== 'undefined' &&
     typeof window.top !== 'undefined' && window.self !== window.top &&
     document.documentElement) {
   document.documentElement.classList.add('in-frame');
 }
+
+/** 顶部主分类条（流派 / 体裁 / 类别）两端加三角滚动区。
+ *  与帝王谱系 .dynasty-switch 同构：左箭头 + 横滑条 + 右箭头。
+ *  - 手机（≤480）始终显示两端三角区，和帝王谱系一致；
+ *  - 481–760 的窄平板/横屏只在真的溢出时显示箭头，不溢出时收成自然宽度居中；
+ *  - 桌面（>760）保持原来的等分布局，不显示箭头（内容放得下，不需要横滑）。
+ *  - 每次 renderEraSwitch() 重写按钮后由 MutationObserver 重新量宽度。
+ *  注意：二级「人物 / 作品集」条 .shelf-switch 不包，避免两条都出现箭头。 */
+(function setupSectArrows() {
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+  const bars = Array.from(document.querySelectorAll('.sect-switch:not(.shelf-switch)'));
+  bars.forEach((bar) => {
+    if (!bar || !bar.parentNode || bar.closest('.sect-shell')) return;
+    const shell = document.createElement('div');
+    shell.className = 'sect-shell';
+    bar.parentNode.insertBefore(shell, bar);
+    shell.appendChild(bar);
+
+    const arrow = (dir) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sect-arrow ' + (dir < 0 ? 'sect-arrow-l' : 'sect-arrow-r');
+      b.setAttribute('aria-label', dir < 0 ? '向左查看更多' : '向右查看更多');
+      if (bar.id) b.setAttribute('aria-controls', bar.id);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'
+        + (dir < 0 ? 'M16 3 L5 12 L16 21 Z' : 'M8 3 L19 12 L8 21 Z')
+        + '"/></svg>';
+      b.addEventListener('click', () => {
+        // 与帝王谱系 .dyn-arrow 同一步长：一屏的 62%，避免一下跳过头。
+        const step = Math.max(120, Math.round(bar.clientWidth * 0.62));
+        bar.scrollBy({ left: dir * step, behavior: 'smooth' });
+      });
+      return b;
+    };
+    const left = arrow(-1);
+    const right = arrow(1);
+    shell.insertBefore(left, bar);
+    shell.appendChild(right);
+
+    const sync = () => {
+      if (bar.classList.contains('hidden')) {
+        shell.hidden = true;
+        return;
+      }
+      shell.hidden = false;
+      const max = bar.scrollWidth - bar.clientWidth;
+      const scrollable = max > 2;
+      shell.classList.toggle('is-scrollable', scrollable);
+      left.disabled = !scrollable || bar.scrollLeft <= 2;
+      right.disabled = !scrollable || bar.scrollLeft >= max - 2;
+    };
+    bar.addEventListener('scroll', sync, { passive: true });
+    // 触控板横滑走原生滚动；鼠标纵向滚轮落在分类条上时也转成横滑。
+    bar.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = bar.scrollWidth - bar.clientWidth;
+      if (max <= 2) return;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? bar.clientWidth : 1;
+      const next = bar.scrollLeft + e.deltaY * unit;
+      if ((next <= 0 && e.deltaY < 0) || (next >= max && e.deltaY > 0)) return;
+      e.preventDefault();
+      bar.scrollLeft = next;
+    }, { passive: false });
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+    if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(bar);
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(sync).observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(sync).catch(() => {});
+    }
+    requestAnimationFrame(sync);
+    setTimeout(sync, 300);
+  });
+})();
 
 /** 内容切换（换书/换神话热点）时停止逐句朗读与自动推进。
  *  不停止的话，旧内容的播放会延续到新内容，表现为"换了内容还在念/还在动"。
