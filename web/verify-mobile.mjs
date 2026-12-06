@@ -204,33 +204,34 @@ try {
     check(`${w}×${h}：抽屉关闭时侧栏 inert`, m.inert === true);
   }
 
-  // 3) 抽屉：打开→锁滚→焦点→关闭按钮→Esc→Tab 循环
+  // 3) 抽屉：打开→锁滚→焦点→顶部卷收键→Esc→Tab 循环
   await load(PAGE, 390, 844, true);
   const ham = await ev(`(() => { const r = document.querySelector('.mobile-menu-btn').getBoundingClientRect();
     return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })()`);
   await tap(ham.x, ham.y);
   await sleep(300);
   const opened = await ev(expr(`(() => { const sb = document.querySelector('.mega-sidebar');
-    const c = document.getElementById('drawer-close'); const cr = c ? c.getBoundingClientRect() : null;
+    const c = document.getElementById('sidebar-toggle'); const cr = c ? c.getBoundingClientRect() : null;
     return { open: document.body.classList.contains('sidebar-open'),
       lock: document.documentElement.classList.contains('drawer-lock'),
       overflow: getComputedStyle(document.documentElement).overflow,
       inert: sb.hasAttribute('inert'), left: Math.round(sb.getBoundingClientRect().left),
       active: document.activeElement ? document.activeElement.id || document.activeElement.className : null,
-      close: cr ? { w: Math.round(cr.width), h: Math.round(cr.height), vis: cr.top >= 0 && cr.right <= innerWidth, z: getComputedStyle(c).zIndex } : null }; })()`));
+      toggle: cr ? { w: Math.round(cr.width), h: Math.round(cr.height), top: Math.round(cr.top), vis: cr.top >= 0 && cr.right <= innerWidth } : null }; })()`));
   check('抽屉打开：侧栏解除 inert 并滑入', opened.inert === false && opened.left <= 1, `inert=${opened.inert} left=${opened.left}`);
   check('抽屉打开：html 加锁，背景锁滚', opened.lock === true && opened.overflow === 'hidden', `lock=${opened.lock} overflow=${opened.overflow}`);
-  check('抽屉打开：焦点进入抽屉（不是 body）', String(opened.active) === 'drawer-close', String(opened.active));
-  check('抽屉打开：有可见的关闭按钮（44×44、z>侧栏）',
-    !!opened.close && opened.close.vis && opened.close.w === 44 && opened.close.h === 44 && opened.close.z === '1001',
-    JSON.stringify(opened.close));
+  check('抽屉打开：焦点进入抽屉顶部卷收键', String(opened.active) === 'sidebar-toggle', String(opened.active));
+  check('抽屉打开：顶部卷收键可见（88×44）',
+    !!opened.toggle && opened.toggle.vis && opened.toggle.w === 88 && opened.toggle.h === 44 && opened.toggle.top <= 14,
+    JSON.stringify(opened.toggle));
   const dgeo = await ev(expr(`(() => { const sb = document.querySelector('.mega-sidebar').getBoundingClientRect();
     const btn = document.querySelector('.mega-btn').getBoundingClientRect();
-    const close = document.getElementById('drawer-close').getBoundingClientRect();
+    const toggle = document.getElementById('sidebar-toggle').getBoundingClientRect();
     return { sideW: Math.round(sb.width), gapL: Math.round(btn.left - sb.left),
-      gapR: Math.round(sb.right - btn.right), closeGap: Math.round(close.left - sb.right) }; })()`));
-  check('抽屉只包住模块按钮，左右各留 10px，关闭键贴右侧 10px',
-    dgeo.sideW === 108 && Math.abs(dgeo.gapL - 10) <= 1 && Math.abs(dgeo.gapR - 10) <= 1 && dgeo.closeGap === 10,
+      gapR: Math.round(sb.right - btn.right), toggleL: Math.round(toggle.left - sb.left), toggleW: Math.round(toggle.width) }; })()`));
+  check('抽屉只包住模块按钮，左右各留 10px，卷收键贴顶',
+    dgeo.sideW === 108 && Math.abs(dgeo.gapL - 10) <= 1 && Math.abs(dgeo.gapR - 10) <= 1 &&
+    dgeo.toggleW === 88 && Math.abs(dgeo.toggleL - 10) <= 1,
     JSON.stringify(dgeo));
   await S('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 320, y: 300, deltaX: 0, deltaY: 600 });
   await sleep(400);
@@ -239,21 +240,23 @@ try {
   // Tab 循环
   await ev(expr(`(() => { const list = Array.from(document.querySelector('.mega-sidebar').querySelectorAll('button, a[href]'))
       .filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
-    (list[list.length - 1] || document.getElementById('drawer-close')).focus(); })()`));
+    (list[list.length - 1] || document.getElementById('sidebar-toggle')).focus(); })()`));
   await key('Tab', 'Tab', 9);
   const trap = await ev(`(() => document.activeElement.id)()`);
-  check('Tab 不逃出抽屉（末尾 Tab 回到关闭按钮）', trap === 'drawer-close', String(trap));
-  const cpos = await ev(`(() => { const r = document.getElementById('drawer-close').getBoundingClientRect();
+  check('Tab 不逃出抽屉（末尾 Tab 回到顶部卷收键）', trap === 'sidebar-toggle', String(trap));
+  const cpos = await ev(`(() => { const r = document.getElementById('sidebar-toggle').getBoundingClientRect();
     return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; })()`);
   await tap(cpos.x, cpos.y);
   const afterClose = await ev(expr(`(() => ({ open: document.body.classList.contains('sidebar-open'),
     lock: document.documentElement.classList.contains('drawer-lock'),
-    gone: !document.getElementById('drawer-close'),
+    gone: !document.querySelector('.drawer-close'),
+    offscreen: document.getElementById('sidebar-toggle').getBoundingClientRect().right <= 0,
     active: document.activeElement ? document.activeElement.id : null,
     inert: document.querySelector('.mega-sidebar').hasAttribute('inert') }))()`));
-  check('点关闭按钮：关闭 + 解锁 + 控件移除 + 焦点回汉堡',
+  check('点顶部卷收键：关闭 + 解锁 + 不残留悬浮关闭键 + 焦点回汉堡',
     afterClose.open === false && afterClose.lock === false && afterClose.gone === true &&
-    afterClose.active === 'mobile-menu-btn' && afterClose.inert === true, JSON.stringify(afterClose));
+    afterClose.offscreen === true && afterClose.active === 'mobile-menu-btn' && afterClose.inert === true,
+    JSON.stringify(afterClose));
   // Esc
   await tap(ham.x, ham.y);
   await key('Escape', 'Escape', 27);

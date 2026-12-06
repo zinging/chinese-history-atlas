@@ -7298,7 +7298,14 @@ async function applyDeepLink() {
   let collapsed = false;
   try { collapsed = localStorage.getItem(KEY) === '1'; } catch { /* 隐私模式 */ }
   apply(collapsed);
+  // 移动端复用同一枚按钮收起抽屉：不能让它去切桌面「卷收」态，
+  // 否则抽屉内容会缩成 64px。移动端入口由 initMobileNav 暴露。
+  window.__atlasSidebarApply = apply;
   btn.addEventListener('click', () => {
+    if (document.body.classList.contains('is-mobile')) {
+      if (typeof window.__atlasCloseMobileSidebar === 'function') window.__atlasCloseMobileSidebar();
+      return;
+    }
     collapsed = !collapsed;
     try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch { /* 忽略 */ }
     apply(collapsed);
@@ -7360,13 +7367,8 @@ async function applyDeepLink() {
   // 汉堡图标：与站点暖色系一致
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
 
-  // 抽屉的可见关闭入口：只有遮罩可点等于"没有可见的关闭方式"，触屏用户不知道能退出去。
-  const closeBtn = document.createElement('button');
-  closeBtn.className = 'drawer-close';
-  closeBtn.id = 'drawer-close';
-  closeBtn.type = 'button';
-  closeBtn.setAttribute('aria-label', '关闭导航');
-  closeBtn.textContent = '✕';
+  // 移动端不另造悬浮关闭键：直接复用侧栏顶部的桌面「卷收」按钮。
+  // 该按钮的 click 在 initSidebarToggle 里按 body.is-mobile 分支收起抽屉。
 
   let backdrop = null;
   function ensureBackdrop() {
@@ -7388,8 +7390,8 @@ async function applyDeepLink() {
       sidebar.removeAttribute('aria-hidden');
     }
   }
-  /* 取容器里「真的可见」的控件：`.mega-collapse-btn` 在移动端是 display:none，
-     直接 focus() 会静默失败（焦点仍留在 body）。 */
+  /* 取容器里「真的可见」的控件：顶部卷收按钮随抽屉一起进出，
+     抽屉关闭时侧栏带 inert，Tab 不会跳进屏幕外。 */
   function visibleFocusables(root) {
     if (!root || typeof root.querySelectorAll !== 'function') return [];
     const out = [];
@@ -7408,7 +7410,6 @@ async function applyDeepLink() {
     // 锁背景滚动：锁在 html 上，body 的 overflow 已被 overflow-x:hidden 打断传播
     document.documentElement.classList.add('drawer-lock');
     document.body.appendChild(ensureBackdrop());
-    if (!closeBtn.parentNode) document.body.appendChild(closeBtn);
     btn.setAttribute('aria-expanded', 'true');
     btn.setAttribute('aria-label', '关闭导航');
     setSidebarInert(false);
@@ -7418,8 +7419,7 @@ async function applyDeepLink() {
     // 若这一拍之内抽屉已被关掉，就不再落焦（否则焦点会掉进隐藏的抽屉里）。
     setTimeout(() => {
       if (!document.body.classList.contains('sidebar-open')) return;
-      const first = closeBtn.parentNode ? closeBtn : (visibleFocusables(sidebar)[0] || null);
-      focusFirst(first);
+      focusFirst(visibleFocusables(sidebar)[0] || null);
     }, 0);
   }
   function closeSidebar(restoreFocus) {
@@ -7427,7 +7427,6 @@ async function applyDeepLink() {
     document.body.classList.remove('sidebar-open');
     document.documentElement.classList.remove('drawer-lock');
     if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
-    if (closeBtn.parentNode) closeBtn.parentNode.removeChild(closeBtn);
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-label', '打开导航');
     setSidebarInert(isMobile());
@@ -7439,7 +7438,6 @@ async function applyDeepLink() {
   }
 
   btn.addEventListener('click', toggleSidebar);
-  closeBtn.addEventListener('click', () => closeSidebar());
   // Esc 关闭抽屉 + Tab 不逃出抽屉：抽屉打开时背景已锁滚且被遮罩盖住，
   // 允许 Tab 跑到遮罩后面的正文只会让焦点落到看不见的地方。
   if (typeof document.addEventListener === 'function') {
@@ -7447,7 +7445,7 @@ async function applyDeepLink() {
       if (!document.body.classList.contains('sidebar-open')) return;
       if (e.key === 'Escape') { closeSidebar(); return; }
       if (e.key !== 'Tab') return;
-      const list = [closeBtn].concat(visibleFocusables(sidebar));
+      const list = visibleFocusables(sidebar);
       if (!list.length) return;
       const first = list[0], last = list[list.length - 1];
       const active = document.activeElement;
@@ -7465,21 +7463,22 @@ async function applyDeepLink() {
     if (mobile) {
       // 桌面「卷收」态在移动端无意义且有害：抽屉会只剩 64px（--sidebar-w-collapsed），
       // 连「AI 配置」弹层都被压成 45px。移动端一律按展开态呈现；
-      // localStorage 值原样保留，回到桌面时 initSidebarToggle 会重新应用它。
-      document.body.classList.remove('sidebar-collapsed');
+      // localStorage 值原样保留，回到桌面时再恢复。
+      if (window.__atlasSidebarApply) window.__atlasSidebarApply(false);
+      else document.body.classList.remove('sidebar-collapsed');
       if (!btn.parentNode) document.body.appendChild(btn);
       // 抽屉默认是关的：关着就让侧栏 inert，Tab 不会跳进屏幕外
       if (!document.body.classList.contains('sidebar-open')) setSidebarInert(true);
     } else {
       if (btn.parentNode) btn.parentNode.removeChild(btn);
-      if (closeBtn.parentNode) closeBtn.parentNode.removeChild(closeBtn);
       closeSidebar();
       // 回到桌面：侧栏是主入口，必须可聚焦、可被读屏读到
       setSidebarInert(false);
       // 回到桌面：恢复用户此前保存的「卷收」偏好（移动端期间被临时清掉了）
       let collapsed = false;
       try { collapsed = localStorage.getItem('dsh-sidebar-collapsed') === '1'; } catch { /* 隐私模式 */ }
-      document.body.classList.toggle('sidebar-collapsed', collapsed);
+      if (window.__atlasSidebarApply) window.__atlasSidebarApply(collapsed);
+      else document.body.classList.toggle('sidebar-collapsed', collapsed);
     }
   }
 

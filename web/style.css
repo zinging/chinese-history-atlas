@@ -2352,7 +2352,7 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
         固定吸顶在左上角，不透明米黄底 + 阴影，滚动时压在正文上仍有明确边界；
         正文顶部已不留空带（见第 2、3 条），首行内容左缩 54px 让开它。
         抽屉打开时汉堡被侧栏（z-index:1000）盖住、点不到——
-        打开态直接隐藏它，关闭走右侧的「关闭」按钮、遮罩点击或 Esc。 */
+        打开态直接隐藏它，关闭走侧栏顶部的「卷收」按钮、遮罩点击或 Esc。 */
   .mobile-menu-btn {
     position: fixed; top: 10px; left: 10px; z-index: 900;
     width: 44px; height: 44px;
@@ -2370,30 +2370,21 @@ body.sidebar-collapsed .mega-area { margin-left: var(--sidebar-w-collapsed); }
   .mobile-menu-btn svg { width: 22px; height: 22px; display: block; }
   body.sidebar-open .mobile-menu-btn { display: none; }
 
-  /* 16) 抽屉的可见关闭入口：JS 在 body.is-mobile 时插入 .drawer-close。
-        遮罩只能"点空白"，屏幕上没有任何可关闭的控件时用户会不知道能退出去；
-        固定在抽屉右侧外 10px 处，不随抽屉内部滚动（横屏时抽屉内容要滚动）。
-        抽屉只有 108px 宽，关闭按钮贴着它放，避免跑到屏幕最右边变成孤立控件。 */
-  .drawer-close {
-    position: fixed; top: 8px; left: calc(108px + 10px); right: auto; z-index: 1001;
-    width: 44px; height: 44px; display: none;
-    align-items: center; justify-content: center;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    background: var(--bg); color: #8a4b1f; font-size: 18px; line-height: 1;
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
-    box-shadow: 0 2px 8px rgba(90,66,30,.2);
+  /* 16) 抽屉顶部复用桌面「卷收」按钮：收起入口就在侧栏最上方，
+        不再额外造一个悬浮 ✕。按钮留在抽屉内部，随内容一起滚；
+        遮罩点击与 Esc 仍然可关。 */
+  .mega-collapse-btn {
+    display: inline-flex;
+    width: 88px;
+    height: 44px;
+    margin-bottom: 8px;
   }
-  .drawer-close:active { background: #f5e6c4; }
-  body.sidebar-open .drawer-close { display: inline-flex; }
 
   /* 17) 尊重"减少动态效果"：抽屉滑入/遮罩淡入/页签过渡一律取消，其余不变。 */
   @media (prefers-reduced-motion: reduce) {
     .mega-sidebar, .sidebar-backdrop { transition: none; }
-    .tabs .tab, .mobile-menu-btn, .drawer-close { transition: none; }
+    .tabs .tab, .mobile-menu-btn, .mega-collapse-btn { transition: none; }
   }
-
-  /* 18) 折叠侧栏按钮在移动端隐藏（用户改用菜单按钮开合）。 */
-  .mega-collapse-btn { display: none; }
 }
 
 /* 移动端顶部提示条：只在「竖屏手机 / 窄窗口」出现。
