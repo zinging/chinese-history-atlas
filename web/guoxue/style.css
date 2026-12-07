@@ -493,6 +493,8 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 .chapter .scroll-frame {
   position: relative;
   margin: 10px 0 6px;
+  /* 顶部留出窄带放「↕ 原文 · 上下滚动」，提示固定在框的右上角，不压正文 */
+  padding-top: 24px;
 }
 .chapter .scroll-frame .original,
 .chapter .scroll-frame .gloss { margin: 0; }
@@ -500,7 +502,7 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   max-height: 400px;
   max-height: min(400px, 48vh);
   overflow-y: auto;
-  padding-bottom: 30px;
+  padding-bottom: 12px;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -512,9 +514,12 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   outline-offset: 2px;
 }
 .chapter .scroll-cue {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: block;
   width: max-content;
-  margin: 5px 0 0 auto;
+  max-width: 100%;
   padding: 2px 8px;
   border: 1px solid #e5cf9a;
   border-radius: 999px;
@@ -2087,6 +2092,7 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   /* 小屏地图先让给地形与站名，题签不占图面 */
   .poem-map-note { display: none; }
   /* 手机端再压矮长章滚动框，一屏能同时看到原文和译文两个窗口 */
-  .chapter .chapter-scroll { max-height: min(320px, 42vh); padding-bottom: 27px; }
-  .chapter .scroll-cue { margin-top: 4px; font-size: 10px; padding: 1px 7px; }
+  .chapter .scroll-frame { padding-top: 20px; }
+  .chapter .chapter-scroll { max-height: min(320px, 42vh); padding-bottom: 10px; }
+  .chapter .scroll-cue { font-size: 10px; padding: 1px 7px; }
 }
