@@ -358,6 +358,9 @@ body.sidebar-collapsed .tabs {
   -webkit-overflow-scrolling: touch;
 }
 .dyn-track::-webkit-scrollbar { width: 0; height: 0; display: none; }
+/* 条尾留白：只在装不下时由 JS 撑开半条宽，让末尾几个朝代也能滚到正中；
+   装得下时宽度归零，不会白出一条空白。 */
+.dyn-pad { flex: 0 0 auto; width: 0; pointer-events: none; }
 /* 两端箭头：高度与朝代按钮齐平（跟着条子 stretch）、扁而宽的一截，朱印红实底，
    与右上导航胶囊同一套配色；滑到头压暗一档、只收淡字符，不用半透明 */
 .dyn-arrow {
@@ -422,7 +425,7 @@ body.sidebar-collapsed .tabs {
   font-size: 12px; font-weight: 600; color: #8a6d3b; opacity: .85;
 }
 .dynasty-btn.active .dyn-sub { color: #f0c75e; opacity: 1; }
-.dynasty-btn:last-child { border-right: none; }
+.dynasty-btn:last-of-type { border-right: none; }
 .dynasty-btn:hover { background: #e5d7b8; color: #3d2f1a; }
 .dynasty-btn.active {
   background: #2c3e50; color: #f5e6c8;

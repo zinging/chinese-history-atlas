@@ -6312,6 +6312,11 @@ function fitTopbar() {
     }
   }
   updateDynArrows();
+  // 条子的可用宽度变了（改窗、切模块、侧栏折叠）就把选中项重新摆正；
+  // 用 instant 是刻意的：用户不该在改宽时看见条子二次滑动。
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => centerDynBtn(document.querySelector('.dynasty-btn.active'), true));
+  }
 }
 
 /* 朝代条横滑：箭头可用态、按屏宽步进、滚轮也能横滚 */
@@ -6331,15 +6336,32 @@ function dynScrollBy(dir) {
   const step = Math.max(180, Math.round(track.clientWidth * 0.62));
   track.scrollBy({ left: dir * step, behavior: 'smooth' });
 }
-/* 选中的朝代若被滑到看不见的地方，横向把它带回来（不惊动页面纵向滚动） */
-function revealDynBtn(btn) {
+/* 条尾垫片：条子装不下时补半条宽，末尾几个朝代才可能真正滚到正中；
+   装得下时归零，避免宽屏上白出一条空白。 */
+function syncDynPad() {
+  const track = document.getElementById('dyn-track');
+  const pad = track && track.querySelector('.dyn-pad');
+  if (!pad) return;
+  pad.style.width = '0px';
+  if (track.scrollWidth - track.clientWidth <= 1) return;
+  const btn = track.querySelector('.dynasty-btn');
+  const btnW = btn ? btn.getBoundingClientRect().width : 0;
+  pad.style.width = Math.max(0, Math.round((track.clientWidth - btnW) / 2)) + 'px';
+}
+/* 选中的朝代滚到条子正中：两边到界就自然夹住，不越界；只横滚，不动页面纵向位置。
+   instant=true 用于首屏/深链/改宽，避免用户先看到一段动画。 */
+function centerDynBtn(btn, instant) {
   const track = document.getElementById('dyn-track');
   if (!track || !btn) return;
+  if (!track.clientWidth) return;                 // 模块还没显示（宽度为 0）时先不算
+  syncDynPad();
   const tr = track.getBoundingClientRect();
   const br = btn.getBoundingClientRect();
-  const pad = 6;
-  if (br.left < tr.left + pad) track.scrollLeft -= (tr.left + pad - br.left);
-  else if (br.right > tr.right - pad) track.scrollLeft += (br.right - (tr.right - pad));
+  const offset = br.left - tr.left + track.scrollLeft;   // 按钮在内容坐标里的左缘
+  const max = Math.max(0, track.scrollWidth - track.clientWidth);
+  const target = offset - (track.clientWidth - br.width) / 2;
+  const left = Math.max(0, Math.min(target, max));
+  track.scrollTo({ left, behavior: instant ? 'instant' : 'smooth' });
   updateDynArrows();
 }
 function initDynScroll() {
@@ -6374,7 +6396,7 @@ async function switchDynasty(d) {
   document.querySelectorAll('.dynasty-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.d === d);
   });
-  revealDynBtn(document.querySelector('.dynasty-btn.active'));
+  centerDynBtn(document.querySelector('.dynasty-btn.active'));
   // 更新页头/标题/图例/页脚文案（按配置表）
   applyDynastyText(d);
   // 重新加载数据并渲染
@@ -7212,8 +7234,8 @@ async function applyDeepLink() {
     if (!$('#page-detective').classList.contains('hidden')) renderDetective();
     initDynScroll();
     fitTopbar();
-    // 深链指定了靠后的朝代（?dynasty=ming 等），首屏就把它滑进可视区
-    revealDynBtn(document.querySelector('.dynasty-btn.active'));
+    // 深链指定了靠后的朝代（?dynasty=ming 等），首屏直接把它摆到条子正中
+    centerDynBtn(document.querySelector('.dynasty-btn.active'), true);
     if (!window._fitTopbarBound) {
       window._fitTopbarBound = true;
       let raf = 0;
