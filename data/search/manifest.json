@@ -1,9 +1,9 @@
 {
  "v": "1.6.0",
- "sig": "9f6308a6c933fec74440547f71e16370cd99bc9f",
- "builtAt": "2026-12-06T16:13:33.311Z",
+ "sig": "33a668dd4c9f0074d1daf9113c713d4ec6aca122",
+ "builtAt": "2026-12-08T10:12:32.575Z",
  "docs": 1259,
- "title": 293081,
+ "title": 293047,
  "shards": [
   {
    "m": "emperors",
@@ -27,7 +27,7 @@
    "m": "thought",
    "f": "body-thought.json",
    "n": 199,
-   "bytes": 233124
+   "bytes": 241277
   },
   {
    "m": "gewu",

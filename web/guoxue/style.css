@@ -413,6 +413,32 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   margin: 8px 0 14px;
 }
 .core-box p { margin: 0; line-height: 1.85; color: #3d3428; font-size: 16px; font-weight: 600; }
+/* 内核段：跟着核心思想一起读，字号收一档、用细线隔开，避免两块同样重 */
+.core-box .core-kernel {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed #ddcfae;
+  font-size: 15px;
+  font-weight: 400;
+  color: #574a39;
+  line-height: 1.9;
+}
+.core-box .core-kernel-tag {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8a6a3c;
+  background: #f1e5cc;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 7px;
+  vertical-align: 1px;
+  font-weight: 400;
+  letter-spacing: .5px;
+}
+@media (max-width: 760px) {
+  .core-box .core-kernel { font-size: 14.5px; line-height: 1.85; }
+}
 
 /* ---- 人生时间线：复刻 .timeline-list ---- */
 .timeline { list-style: none; padding: 0 !important; margin: 0; position: relative; }
