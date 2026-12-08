@@ -1,7 +1,7 @@
 {
  "v": "1.6.0",
- "sig": "0de8ea4fe54a46c991f7e208a5a601784e79b2f4",
- "builtAt": "2026-12-08T10:19:04.164Z",
+ "sig": "e92bfc6e282d7924dccdc68db55685ba8023bd63",
+ "builtAt": "2026-12-08T11:26:45.889Z",
  "docs": 1259,
  "title": 293047,
  "shards": [
@@ -27,7 +27,7 @@
    "m": "thought",
    "f": "body-thought.json",
    "n": 199,
-   "bytes": 241034
+   "bytes": 245472
   },
   {
    "m": "gewu",
