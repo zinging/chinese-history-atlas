@@ -342,29 +342,39 @@ try {
       const d = f.contentDocument;
       const s = d.querySelector('.sect-switch');
       const shell = s && s.closest('.sect-shell');
+      const row = s && s.closest('.sect-row');
+      const view = row && row.querySelector('.view-switch');
       const left = d.querySelector('.sect-arrow-l');
       const right = d.querySelector('.sect-arrow-r');
       if (!s || !shell || !left || !right) return { err: 'no sect shell/arrows' };
       const sr = s.getBoundingClientRect();
       const hr = shell.getBoundingClientRect();
+      const rr = row && row.getBoundingClientRect();
+      const vr = view && view.getBoundingClientRect();
       const lr = left.getBoundingClientRect();
-      const rr = right.getBoundingClientRect();
+      const r2 = right.getBoundingClientRect();
       const q = (sel) => document.querySelector(sel);
       const b = (sel) => { const e = q(sel); if (!e) return null; const r = e.getBoundingClientRect();
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; };
       return { menu: b('#mobile-menu-btn'), search: b('#atlas-search .as-btn'), support: b('#top-support'),
+        row: rr ? { left: Math.round(rr.left + fr.left), right: Math.round(rr.right + fr.left), width: Math.round(rr.width) } : null,
+        view: vr ? { left: Math.round(vr.left + fr.left), right: Math.round(vr.right + fr.left), width: Math.round(vr.width) } : null,
         shell: { left: Math.round(hr.left + fr.left), right: Math.round(hr.right + fr.left), width: Math.round(hr.width) },
         sect: { top: Math.round(sr.top + fr.top), left: Math.round(sr.left + fr.left),
           right: Math.round(sr.right + fr.left), width: Math.round(sr.width) },
         scrollable: shell.classList.contains('is-scrollable'),
         overflow: Math.round(s.scrollWidth - s.clientWidth),
         arrows: { left: { display: getComputedStyle(left).display, width: Math.round(lr.width) },
-          right: { display: getComputedStyle(right).display, width: Math.round(rr.width) } },
+          right: { display: getComputedStyle(right).display, width: Math.round(r2.width) } },
         vw: innerWidth };
     })()`));
     const hasArrows = !g.err && g.arrows.left.display !== 'none' && g.arrows.right.display !== 'none';
+    const rowFits = g.row
+      ? g.row.left <= 1 && g.row.right >= g.vw - 1
+      : g.shell.left <= 1 && g.shell.right >= g.vw - 1;
     check(`${mid}：切换条按需决定是否出两端三角`,
-      !g.err && g.sect.top >= 64 && g.shell.left <= 1 && g.shell.right >= g.vw - 1 &&
+      !g.err && g.sect.top >= 64 && rowFits &&
+      (!g.view || g.view.right <= g.sect.left + 1) &&
       [g.menu, g.search, g.support].every((x) => !x || x.bottom <= g.sect.top) &&
       (g.scrollable
         ? hasArrows && g.sect.left >= g.shell.left + 20 && g.sect.right <= g.shell.right - 20

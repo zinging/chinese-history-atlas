@@ -116,6 +116,19 @@ const SECT_META = {
   foxue:   { name: "佛学", intro: "从印度来，但在中国长成了自己的样子。禅宗更是中国特产——不立文字，直指人心。", data: "foxue" },
   zhuzi:   { name: "诸子", intro: "百家争鸣时期的各种「解决方案」：墨子兼爱非攻、韩非子法治、孙子兵法、鬼谷子纵横。", data: "zhuzi" },
   lixue:   { name: "理学心学", intro: "宋明知识分子把儒释道捏成一套。朱熹讲「存天理」，王阳明讲「致良知」。", data: "lixue" },
+  // 问题线补档：不放进「按学派」的六格书架，只给问题线里新补的人物用。
+  // 卡片上的 tag 仍写具体主张；这些 name 只用于跨传统统计和详情归属。
+  thread:  { name: "问题线补档", intro: "只出现在问题线里的补档人物。", data: "thread" },
+  xuanxue: { name: "玄学", intro: "魏晋时期用老庄解释儒经的思想运动。", data: "thread" },
+  daojiao: { name: "道教", intro: "把养生、炼丹、斋醮和宫观组织成一套制度。", data: "thread" },
+  shixue:  { name: "实学", intro: "明末清初把学问转向制度、历史和民生的取向。", data: "thread" },
+  xixue:   { name: "西学", intro: "晚明传入的几何、历法、地图与天主教知识。", data: "thread" },
+  qimeng:  { name: "启蒙", intro: "清末以进化论、自由和国民教育推动变革的思想。", data: "thread" },
+  puxue:   { name: "朴学", intro: "清代以训诂、考据整理经典和字义的学问。", data: "thread" },
+  weixin:  { name: "维新", intro: "清末以今文经学为根据推动制度改革的运动。", data: "thread" },
+  daotong: { name: "道统", intro: "中唐以儒家传承谱系回应佛老的思想路线。", data: "thread" },
+  xinxue:  { name: "心学", intro: "南宋以后强调本心即理、向内用功的儒学传统。", data: "thread" },
+  banruo:  { name: "般若", intro: "东晋以中观解释缘起性空的佛教传统。", data: "thread" },
   shiwen:  { name: "诗文", intro: "中国人的审美和情绪出口。诗词不是用来背的，是一个人在某个处境下写的一句话。", data: "shiwen" },
   gewu:    { name: "格物", intro: "中国人怎么理解和改造物质世界：从《考工记》到《天工开物》，工艺、医药、农算、地理、博物。", data: "gewu" },
   myth:    { name: "神话", intro: "古人怎么想象天地山川和幽冥世界：从《山海经》的九尾狐、精卫、刑天，看中国想象力的源头。", data: "myth" },
@@ -141,7 +154,18 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v160";
+const DATA_VER = "v161";
+
+/* 思想源流的第二种读法：「按问题」。
+   与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
+   已有节点点进现有详情，缺口用「待补」占位，不另造人物条目。 */
+const THREAD_VER = "v4";
+let currentView = "school";        // school | thread
+let currentThread = "";            // 问题线 id
+let threadData = null;             // data/index/thought-threads.json
+const THREAD_SECT_CACHE = {};      // 问题线节点按需取书：sect -> index.json
+let bookOpenSeq = 0;               // 打开详情的序号：切读法时作废尚未返回的首次加载
+let threadOpenSeq = 0;             // 问题线默认首卡：切线程/切读法时作废尚未返回的自动打开
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -597,7 +621,9 @@ async function loadSect(sect) {
  */
 function sectDataUrl(rel, book) {
   let dataDir;
-  if (currentSect === 'all' && book && book._sect) {
+  // 问题线是跨学派的：节点可能来自道家/佛学，而当前流派条仍停在儒家。
+  // 只要书对象带着 _sect，就按它自己的流派取分片，不能跟着顶部选中项走。
+  if (book && book._sect) {
     dataDir = SECT_META[book._sect].data;
   } else {
     dataDir = SECT_META[currentSect].data;
@@ -644,13 +670,328 @@ async function ensureBookDetail(book) {
   return book.__p;
 }
 
+/* ---------- 读法切换：按学派 / 按问题 ----------
+   问题线是索引层，不是新的人物档：已有节点只存 bookId + sect，
+   点击时按需取对应流派的书卡，再走原来的 openBook()。 */
+
+/** 两套读法共用一个典籍长廊：只切换条与卡片轨，不复制详情逻辑。 */
+function syncBookView() {
+  const viewBar = $("#view-switch");
+  if (!viewBar) return;                 // 其它三个页面没有读法切换
+  const thread = currentView === "thread";
+  // 读法只属于「典籍长廊」；公案/舆图/探问页不显示这条，避免看起来像全站筛选。
+  viewBar.classList.toggle("hidden", currentPage !== "books");
+  const sectBar = $("#sect-switch");
+  const threadBar = $("#thread-switch");
+  const booksRail = $("#books-scroll");
+  const threadRail = $("#thread-scroll");
+  if (sectBar) sectBar.classList.toggle("hidden", thread);
+  if (threadBar) threadBar.classList.toggle("hidden", !thread);
+  if (booksRail) booksRail.classList.toggle("hidden", thread);
+  if (threadRail) threadRail.classList.toggle("hidden", !thread);
+  viewBar.dataset.view = currentView;
+  viewBar.querySelectorAll(".view-btn").forEach((b) => {
+    const on = b.dataset.view === currentView;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+
+async function setBookView(view) {
+  if (view !== "school" && view !== "thread") return;
+  // 读法切换只属于「典籍长廊」：在其它页签点它，先回到长廊。
+  if (currentPage !== "books") {
+    const tab = document.querySelector('.tab[data-page="books"]');
+    if (tab) tab.click();
+  }
+  if (view === currentView) return;
+  bookOpenSeq++;                    // 作废还在路上的首屏详情加载，避免它稍后把详情重新弹出来
+  threadOpenSeq++;                  // 作废还没返回的问题线首卡自动打开
+  const detail = $("#book-detail");
+  if (detail) detail.classList.add("hidden");
+  if (view === "thread") {
+    currentView = "thread";
+    syncBookView();
+    // 等一帧让 .sect-shell 从 hidden 恢复，否则首次按问题读法时条宽还是 0，
+    // 选中项会停在最左；手机端条子若溢出，选中项还会被挡在屏幕外。
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await ensureThreadData();
+    renderThreadSwitch();
+    renderThreadView();
+    return;
+  }
+  currentView = "school";
+  syncBookView();
+  renderSect();
+}
+
+async function ensureThreadData() {
+  if (threadData) return threadData;
+  try {
+    const r = await fetch(`../../data/index/thought-threads.json?v=${THREAD_VER}`);
+    if (!r.ok) throw new Error(`问题线加载失败 (${r.status})`);
+    threadData = await r.json();
+  } catch (e) {
+    threadData = null;
+  }
+  return threadData;
+}
+
+/** 第二行：六条问题线。沿用 .sect-btn 的观感；副标题只给本数，待补数量放在头部与卡片里。 */
+function renderThreadSwitch() {
+  const bar = $("#thread-switch");
+  if (!bar) return;
+  if (!threadData || !Array.isArray(threadData.threads) || !threadData.threads.length) {
+    bar.innerHTML = `<span class="thread-loading">问题线加载中…</span>`;
+    return;
+  }
+  const threads = threadData.threads;
+  if (!currentThread || !threads.some((t) => t.id === currentThread)) currentThread = threads[0].id;
+  bar.innerHTML = threads.map((t) => {
+    const nodes = Array.isArray(t.nodes) ? t.nodes : [];
+    const have = nodes.filter((n) => !n.gap).length;
+    const active = currentThread === t.id;
+    return `<button class="sect-btn${active ? " active" : ""}" data-thread="${esc(t.id)}" role="tab" aria-selected="${active}">`
+      + `<span class="sect-main">${esc(t.label || t.id)}</span>`
+      + `<span class="sect-sub">${have} 本</span></button>`;
+  }).join("") + `<span class="thread-pad" aria-hidden="true"></span>`;
+  bar.querySelectorAll(".sect-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.thread;
+      if (currentThread === id) return;
+      currentThread = id;
+      renderThreadSwitch();
+      renderThreadView();
+      scrollThreadToTop();
+    });
+  });
+  // 选中项居中：手机端六条问题线放不下时，点了「近代」不能让它停在屏幕外。
+  requestAnimationFrame(() => {
+    let tries = 0;
+    const settle = () => {
+      if (currentView !== "thread") return;
+      if (!bar.clientWidth) {
+        if (tries++ < 6) setTimeout(settle, 60);
+        return;
+      }
+      fitThreadPad(bar);
+      centerThreadBtn(bar.querySelector(".sect-btn.active"));
+    };
+    settle();
+  });
+  // 首屏从 hidden 恢复时，条宽与按钮布局可能晚一帧才稳定；再兜一次，
+  // 若字号/数据变化导致溢出，选中项不会停在条子最右端。
+  setTimeout(() => {
+    if (currentView !== "thread") return;
+    fitThreadPad(bar);
+    centerThreadBtn(bar.querySelector(".sect-btn.active"));
+  }, 420);
+}
+
+/** 末尾垫片：只有真的溢出时才撑开半条宽，最后一条也能滚到正中。 */
+function fitThreadPad(bar) {
+  const pad = bar.querySelector(".thread-pad");
+  if (!pad || !bar.clientWidth) return;
+  const btns = Array.from(bar.querySelectorAll(".sect-btn"));
+  const content = btns.reduce((sum, b) => sum + b.getBoundingClientRect().width, 0);
+  const need = content > bar.clientWidth + 4;
+  pad.style.flexBasis = need ? Math.round(bar.clientWidth / 2) + "px" : "0px";
+}
+
+/** 把问题线切换条的选中按钮滚到条子正中（夹到可滚动范围内）。 */
+function centerThreadBtn(btn) {
+  const bar = $("#thread-switch");
+  if (!bar || !btn) return;
+  const br = bar.getBoundingClientRect();
+  const r = btn.getBoundingClientRect();
+  const target = bar.scrollLeft + (r.left - br.left) - (bar.clientWidth - r.width) / 2;
+  const max = bar.scrollWidth - bar.clientWidth;
+  if (max <= 0) return;
+  bar.scrollTo({ left: Math.max(0, Math.min(target, max)), behavior: "smooth" });
+}
+
+function scrollThreadToTop() {
+  const rail = $("#thread-scroll");
+  if (rail) rail.scrollTo({ left: 0, behavior: "smooth" });
+}
+
+/** 让选中的问题线卡片停在轨道正中；首尾只能贴边，不强求越界居中。 */
+function centerThreadCard(card, behavior = "smooth") {
+  if (!card) return;
+  const rail = card.closest(".thread-rail");
+  if (!rail) return;
+  const max = rail.scrollWidth - rail.clientWidth;
+  if (max <= 1) return;
+  const railLeft = rail.getBoundingClientRect().left;
+  const cardLeft = card.getBoundingClientRect().left;
+  const target = rail.scrollLeft + (cardLeft - railLeft) - (rail.clientWidth - card.offsetWidth) / 2;
+  rail.scrollTo({ left: Math.max(0, Math.min(max, target)), behavior });
+}
+
+/** 竖向滚轮落在横向卡片轨上时，把滚轮转成横滑；到两端后交还页面滚动。 */
+function wireThreadRailWheel(rail) {
+  if (!rail || rail.dataset.wheelBound === "1") return;
+  rail.dataset.wheelBound = "1";
+  rail.addEventListener("wheel", (e) => {
+    if (e.ctrlKey) return;
+    const max = rail.scrollWidth - rail.clientWidth;
+    if (max <= 1) return;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? rail.clientHeight : 1;
+    const delta = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * unit;
+    if (!delta) return;
+    const atStart = rail.scrollLeft <= 0 && delta < 0;
+    const atEnd = rail.scrollLeft >= max - 1 && delta > 0;
+    if (atStart || atEnd) return;   // 让页面继续滚，不在轨道两端把用户困住
+    e.preventDefault();
+    rail.scrollLeft = Math.max(0, Math.min(max, rail.scrollLeft + delta));
+  }, { passive: false });
+}
+
+/** 问题线主视图：一条问题 → 一串跨学派节点 → 缺口显式标「待补」。 */
+function renderThreadView() {
+  const rail = $("#thread-scroll");
+  if (!rail) return;
+  const openSeq = ++threadOpenSeq;   // 本帧的默认首卡；后续切线程/切读法即作废
+  if (!threadData || !Array.isArray(threadData.threads) || !threadData.threads.length) {
+    rail.innerHTML = `<div class="thread-state">问题线正在整理中…</div>`;
+    return;
+  }
+  const threads = threadData.threads;
+  let idx = threads.findIndex((t) => t.id === currentThread);
+  if (idx < 0) idx = 0;
+  currentThread = threads[idx].id;
+  const t = threads[idx];
+  const nodes = Array.isArray(t.nodes) ? t.nodes : [];
+  const have = nodes.filter((n) => !n.gap).length;
+  const gaps = nodes.filter((n) => n.gap).length;
+  const sects = new Set(nodes.filter((n) => !n.gap && n.sect).map((n) => n.sect));
+
+  let html = `<section class="thread-head">
+    <div class="thread-head-top">
+      <div class="thread-kicker">问题线 ${String(idx + 1).padStart(2, "0")} · ${esc(t.label || "")}</div>
+      <div class="thread-stat">
+        <span>已收录 <b>${have}</b> 本</span>${gaps ? `<span>待补 <b>${gaps}</b> 处</span>` : ""}<span>跨 <b>${sects.size}</b> 个学派</span>
+      </div>
+    </div>
+    <h2 class="thread-title">${esc(t.title || t.label || "")}</h2>
+    <p class="thread-question">${esc(t.question || "")}</p>
+    <p class="thread-intro">${esc(t.intro || "")}</p>
+  </section>
+  <div class="thread-rail" role="list">`;
+
+  nodes.forEach((n, i) => {
+    if (n.gap) {
+      html += `<article class="thread-card is-gap" role="listitem">
+        <div class="thread-card-top"><span class="thread-year">${esc(n.year || "待定")}</span><span class="thread-tag">${esc(n.tag ? `${n.tag} · 待补` : "待补")}</span></div>
+        <div class="thread-order">${String(i + 1).padStart(2, "0")}</div>
+        <h3>${esc(n.label || "")}</h3>
+        <p class="thread-gap-note">${esc(n.gapNote || "")}</p>
+        <div class="thread-open is-gap">暂未收录人物档</div>
+      </article>`;
+      return;
+    }
+    html += `<article class="thread-card" role="listitem" tabindex="0" data-book="${esc(n.bookId || "")}" data-sect="${esc(n.sect || "")}">
+      <div class="thread-card-top"><span class="thread-year">${esc(n.year || "")}</span><span class="thread-tag">${esc(n.tag || "")}</span></div>
+      <div class="thread-order">${String(i + 1).padStart(2, "0")}</div>
+      <h3>${esc(n.label || "")}</h3>
+      <p class="thread-stance">${esc(n.stance || "")}</p>
+      ${n.turn ? `<p class="thread-turn"><b>转折</b>${esc(n.turn)}</p>` : ""}
+      <div class="thread-open">打开人物档 <span>→</span></div>
+    </article>`;
+  });
+  html += `</div>`;
+  rail.innerHTML = html;
+  wireThreadRailWheel(rail.querySelector(".thread-rail"));
+
+  rail.querySelectorAll(".thread-card[data-book]").forEach((card) => {
+    const node = nodes.find((n) => n.bookId === card.dataset.book && n.sect === card.dataset.sect);
+    if (!node) return;
+    const open = () => openThreadNode(node, card);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+
+  // 与「按学派」一致：进入问题线就默认展开第一位人物，不用再点一次卡片。
+  // 只展开详情、不滚动页面，先让用户看到这条问题线的全貌；手动点卡自然接管。
+  const firstCard = rail.querySelector(".thread-card[data-book]");
+  if (firstCard) {
+    const firstNode = nodes.find((n) => n.bookId === firstCard.dataset.book && n.sect === firstCard.dataset.sect);
+    if (firstNode) openThreadNode(firstNode, firstCard, { scroll: false, guard: openSeq });
+  }
+}
+
+/** 问题线节点按需取书：先看当前已加载的 bookData，再按节点自己的 sect 取清单。 */
+async function threadBookForNode(node) {
+  if (!node || !node.bookId) return null;
+  const dataSect = node.dataSect || node.sect;
+  const dataMeta = SECT_META[dataSect];
+  const labelMeta = SECT_META[node.sect] || dataMeta;
+  if (!node.sect || !dataMeta) return null;
+  const local = (bookData.books || []).find((b) => b.id === node.bookId);
+  if (local) {
+    local._sect = node.sect;
+    local._sectName = labelMeta.name;
+    return local;
+  }
+  let data = THREAD_SECT_CACHE[dataSect];
+  if (!data) {
+    const ver = dataMeta.data === "thread" ? THREAD_VER : DATA_VER;
+    const r = await fetch(`../../data/${dataMeta.data}/index.json?v=${ver}`);
+    if (!r.ok) throw new Error(`加载 ${labelMeta.name} 清单失败 (${r.status})`);
+    data = await r.json();
+    THREAD_SECT_CACHE[dataSect] = data;
+  }
+  const b = (data.books || []).find((x) => x.id === node.bookId);
+  if (b) {
+    b._sect = node.sect;
+    b._sectName = labelMeta.name;
+  }
+  return b || null;
+}
+
+async function openThreadNode(node, card, opts = {}) {
+  const el = $("#book-detail");
+  if (!el) return;
+  const scroll = opts.scroll !== false;
+  const guard = opts.guard;
+  if (guard == null) threadOpenSeq++;   // 手动点卡：作废尚未返回的默认首卡
+  const rail = $("#thread-scroll");
+  if (rail) {
+    rail.querySelectorAll(".thread-card").forEach((c) => c.classList.remove("active"));
+  }
+  if (card) card.classList.add("active");
+  if (card) requestAnimationFrame(() => centerThreadCard(card));
+  try {
+    const b = await threadBookForNode(node);
+    if (guard != null && guard !== threadOpenSeq) return;
+    if (!b) {
+      el.classList.remove("hidden");
+      el.innerHTML = `<div class="lazy-error">这本人物档暂时没有找到，稍后再试。</div>`;
+      return;
+    }
+    await openBook(b);
+    if (scroll) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
+  } catch (e) {
+    if (guard != null && guard !== threadOpenSeq) return;
+    el.classList.remove("hidden");
+    el.innerHTML = `<div class="lazy-error">人物档加载失败，请稍后重试。</div>`;
+  }
+}
+
 /** 数据就绪后的统一渲染入口（缓存命中与首次加载共用，避免两处重复维护渲染顺序） */
 function renderSect() {
   activeCaseCat = null;
+  syncBookView();      // 学派 / 问题两种读法的显隐；只有思想源流首页有这套切换
   renderEraSwitch();   // 顶部主分类条：诗词鉴赏按体裁、格物按类别、典籍长廊按流派
   renderShelfSwitch(); // 二级条：人物 / 作品集（只在诗词鉴赏、且当前体裁下有总集时展开）
   renderBookFilter();
-  renderBooks();
+  if (currentView === "thread") renderThreadView();
+  else renderBooks();
   renderCases();
   renderQuiz();
   renderArtifacts();
@@ -1060,6 +1401,7 @@ function renderBooks() {
 /** 打开某本书：详情在分片里则先按需加载（卡片字段清单已具备，先给骨架，再渲染）。 */
 async function openBook(b) {
   if (!b) return;
+  const seq = ++bookOpenSeq;
   stopGuideIfAny();                 // 换书即停：朗读/推进不得跨书继续
   const el = $("#book-detail");
   if (b.src && !b.__loaded) {
@@ -1068,9 +1410,13 @@ async function openBook(b) {
     try {
       await ensureBookDetail(b);
     } catch (e) {
+      if (seq !== bookOpenSeq) return;
       el.innerHTML = `<div class="lazy-error">详情加载失败，请稍后重试。</div>`;
       return;
     }
+    // 首屏默认展开的书可能在详情返回前就被「按问题」切换取代：
+    // 序号一变就到此为止，不让它稍后把详情重新弹出来。
+    if (seq !== bookOpenSeq) return;
   }
   renderBookDetail(b);
 }
@@ -1157,19 +1503,48 @@ function renderBookExtras(b) {
 function renderBookDetail(b) {
   const el = $("#book-detail");
   el.classList.remove("hidden");
-  const portraitHtml = b.portrait
-    ? `<img class="detail-portrait${isCollection(b) ? " collection-cover" : ""}" src="../../data/portraits/${b.portrait}" alt="${b.person || b.name}">`
-    : `<div class="detail-icon">${b.icon || ""}</div>`;
-  // 诗词类：书名号里应是作品集（《李太白集》），不是诗人姓名（《李白》）
   const tagTitle = b.collectionName || b.name;
   const bookTagHtml = b.person
-    ? `<span class="book-tag">《${tagTitle}》</span> · `
+    ? `<span class="book-tag">《${tagTitle}》</span>`
     : "";
-  let html = `<div class="detail-head">${portraitHtml}<div class="detail-info">
-    <h2>${b.person || b.name}</h2>
-    <div class="meta">${bookTagHtml}${(b.meta || "").replace(/^[^·]+·\s*/, "")}</div>
-  </div></div>`;
-  if (b.intro) html += `<p style="margin-bottom:10px;">${b.intro}</p>`;
+  const people = Array.isArray(b.people) ? b.people.filter((p) => p && p.name) : [];
+
+  let html;
+  if (people.length > 1) {
+    html = `<div class="detail-multi">
+      <div class="detail-bookline">${bookTagHtml}${b.cardMeta ? `<span>${esc(b.cardMeta)}</span>` : ""}</div>
+      <div class="detail-people">${people.map((p) => {
+        const portrait = p.portrait
+          ? `<img class="detail-portrait person-portrait" src="../../data/portraits/${esc(p.portrait)}" alt="${esc(p.name)}">`
+          : `<div class="detail-portrait person-portrait person-initial">${esc(p.name.slice(0, 1))}</div>`;
+        return `<article class="person-block">
+          <div class="person-head">
+            ${portrait}
+            <div class="person-id">
+              <h2>${esc(p.name)}</h2>
+              ${p.years ? `<div class="meta-line">${esc(p.years)}</div>` : ""}
+            </div>
+          </div>
+          ${p.intro ? `<p class="person-intro">${esc(p.intro)}</p>` : ""}
+        </article>`;
+      }).join("")}</div>
+    </div>`;
+  } else {
+    const portraitHtml = b.portrait
+      ? `<img class="detail-portrait${isCollection(b) ? " collection-cover" : ""}" src="../../data/portraits/${b.portrait}" alt="${b.person || b.name}">`
+      : `<div class="detail-icon">${b.icon || ""}</div>`;
+    // 诗词类：书名号里应是作品集（《李太白集》），不是诗人姓名（《李白》）
+    const singleBookTag = b.person ? `${bookTagHtml} · ` : "";
+    html = `<div class="detail-head">${portraitHtml}<div class="detail-info">
+      <h2>${b.person || b.name}</h2>
+      <div class="meta">${singleBookTag}${(b.meta || "").replace(/^[^·]+·\s*/, "")}</div>
+    </div></div>`;
+  }
+  if (people.length > 1) {
+    // 多人档已经逐人拆开介绍，不再重复展示合并导语。
+  } else if (b.intro) {
+    html += `<p style="margin-bottom:10px;">${b.intro}</p>`;
+  }
   if (b.core) {
     html += `<h4>核心思想</h4><div class="core-box"><p>${b.core}</p>`;
     if (b.kernel) html += `<p class="core-kernel"><span class="core-kernel-tag">思想内核</span>${b.kernel}</p>`;
@@ -2914,6 +3289,11 @@ document.querySelectorAll(".sect-btn").forEach(b => {
   b.addEventListener("click", () => loadSect(b.dataset.s));
 });
 
+// 切换读法：按学派 / 按问题（仅思想源流首页有这条）
+document.querySelectorAll("#view-switch .view-btn").forEach((b) => {
+  b.addEventListener("click", () => setBookView(b.dataset.view));
+});
+
 // 支持按钮：hover 展开（入口位于主站侧栏底部；单独打开本页时也有同一入口）
 const supportBtn = $("#support-btn");
 const supportPop = $("#support-pop");
@@ -2968,6 +3348,13 @@ async function applyDeepLink() {
   if (tab) {
     const tabBtn = document.querySelector(`.tab[data-page="${tab}"]`);
     if (tabBtn) tabBtn.click();
+  }
+  // 2.5 读法：?view=thread&thread=order 直接落到某条问题线
+  const view = params.get("view");
+  const thread = params.get("thread");
+  if (view === "thread" && document.querySelector("#view-switch")) {
+    if (thread) currentThread = thread;
+    await setBookView("thread");
   }
   // 3. 分类胶囊（books / artifacts / 神话 map 的路线联动）
   const cat = params.get("cat");

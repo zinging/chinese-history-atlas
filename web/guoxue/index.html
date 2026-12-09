@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>国学图谱 · Chinese Classics Atlas</title>
-<link rel="stylesheet" href="style.css?v=v129">
+<link rel="stylesheet" href="style.css?v=v138">
 </head>
 <body class="mod-sixiang">
 <div id="global-loader">
@@ -13,6 +13,11 @@
 </div>
 <div id="app">
   <div class="brand">思想源流</div>
+  <div class="sect-row">
+  <div class="view-switch" id="view-switch" role="tablist" aria-label="读法切换">
+    <button class="view-btn active" data-view="school" role="tab" aria-selected="true">按学派</button>
+    <button class="view-btn" data-view="thread" role="tab" aria-selected="false">按问题</button>
+  </div>
   <div class="sect-switch" id="sect-switch" role="tablist" aria-label="流派切换">
     <button class="sect-btn active" data-s="all"><span class="sect-main">全部</span><span class="sect-sub">27部经典</span></button>
     <button class="sect-btn" data-s="rujia"><span class="sect-main">儒 · 孔孟</span><span class="sect-sub">前551-前235 · 5部经典</span></button>
@@ -21,6 +26,8 @@
     <button class="sect-btn" data-s="zhuzi"><span class="sect-main">诸子</span><span class="sect-sub">前770-前221 · 7家代表作</span></button>
     <button class="sect-btn" data-s="lixue"><span class="sect-main">理学 · 心学</span><span class="sect-sub">960-1644 · 6部典籍</span></button>
   </div>
+  <div class="sect-switch thread-switch hidden" id="thread-switch" role="tablist" aria-label="问题线切换"></div>
+</div>
 
   <nav class="tabs-v" id="tabs">
     <button class="tab active" data-page="books">典籍长廊</button>
@@ -32,6 +39,7 @@
   <!-- 模块一：典籍长廊 -->
   <main id="page-books" class="page">
     <div class="books-scroll" id="books-scroll"></div>
+    <div class="thread-scroll hidden" id="thread-scroll"></div>
     <div id="book-detail" class="book-detail hidden"></div>
   </main>
 
@@ -71,7 +79,7 @@
   <footer class="footer" id="footer">内容以《史记》《汉书》《道德经》《庄子》等原典为依据 · 地图为示意 · 人物画像 AI 生成古风</footer>
 </div>
 
-<script src="app.js?v=v299"></script>
+<script src="app.js?v=v308"></script>
 <script src="../split.js?v=gapp45"></script>
 <script src="../guide-highlight.js?v=gh9"></script>
 <script src="../atlas-jump.js?v=gapp45"></script>

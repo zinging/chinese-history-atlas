@@ -1,0 +1,104 @@
+{
+  "books": [
+    {
+      "id": "weijin-xuanxue",
+      "icon": "玄",
+      "name": "魏晋玄学·有无之辨",
+      "meta": "魏晋·玄学补档 · 王弼 226—249 / 郭象 252—312",
+      "portrait": "wangbi.jpg",
+      "person": "王弼、郭象",
+      "cardMeta": "魏晋·玄学补档",
+      "src": "books/weijin-xuanxue.json"
+    },
+    {
+      "id": "daojiao-yangsheng",
+      "icon": "丹",
+      "name": "道教养生·抱朴与陶隐居",
+      "meta": "东晋—梁·道教补档 · 葛洪 283—343 / 陶弘景 456—536",
+      "portrait": "gehong.jpg",
+      "person": "葛洪、陶弘景",
+      "cardMeta": "东晋至梁·道教补档",
+      "src": "books/daojiao-yangsheng.json"
+    },
+    {
+      "id": "mingqing-sanjia",
+      "icon": "天下",
+      "name": "明清之际三大家·天下与君",
+      "meta": "明末清初·实学补档 · 黄宗羲 1610—1695 / 顾炎武 1613—1682 / 王夫之 1619—1692",
+      "portrait": "guyanwu.jpg",
+      "person": "顾炎武、王夫之、黄宗羲",
+      "cardMeta": "明末清初·实学补档",
+      "src": "books/mingqing-sanjia.json"
+    },
+    {
+      "id": "xixue-dongjian",
+      "icon": "西",
+      "name": "西学东渐·几何原本",
+      "meta": "晚明·西学补档 · 利玛窦 1552—1610 / 徐光启 1562—1633",
+      "portrait": "limadou.jpg",
+      "person": "利玛窦、徐光启",
+      "cardMeta": "晚明·西学补档",
+      "src": "books/xixue-dongjian.json"
+    },
+    {
+      "id": "yanfu-tianyan",
+      "icon": "演",
+      "name": "天演论·严复",
+      "meta": "清末·启蒙补档 · 严复 1854—1921",
+      "portrait": "yanfu.jpg",
+      "person": "严复",
+      "cardMeta": "清末·启蒙补档",
+      "src": "books/yanfu-tianyan.json"
+    },
+    {
+      "id": "daizhen-mengzi",
+      "icon": "理",
+      "name": "孟子字义疏证·戴震",
+      "meta": "清中叶·朴学补档 · 戴震 1724—1777",
+      "portrait": "daizhen.jpg",
+      "person": "戴震",
+      "cardMeta": "清中叶·朴学补档",
+      "src": "books/daizhen-mengzi.json"
+    },
+    {
+      "id": "kangliang-bianfa",
+      "icon": "变",
+      "name": "今文经学与变法·康梁",
+      "meta": "清末·维新补档 · 康有为 1858—1927 / 梁启超 1873—1929",
+      "portrait": "kangyouwei.jpg",
+      "person": "康有为、梁启超",
+      "cardMeta": "清末·维新补档",
+      "src": "books/kangliang-bianfa.json"
+    },
+    {
+      "id": "hanli-daotong",
+      "icon": "道",
+      "name": "道统与复性·韩愈李翱",
+      "meta": "中唐·道统补档 · 韩愈 768—824 / 李翱 772—841",
+      "portrait": "hanyu.jpg",
+      "person": "韩愈、李翱",
+      "cardMeta": "中唐·道统补档",
+      "src": "books/hanli-daotong.json"
+    },
+    {
+      "id": "lujiuyuan-xinji",
+      "icon": "心",
+      "name": "象山心学·陆九渊",
+      "meta": "南宋·心学补档 · 陆九渊 1139—1193",
+      "portrait": "lujiuyuan.jpg",
+      "person": "陆九渊",
+      "cardMeta": "南宋·心学补档",
+      "src": "books/lujiuyuan-xinji.json"
+    },
+    {
+      "id": "sengzhao-zhaolun",
+      "icon": "空",
+      "name": "肇论·般若空义",
+      "meta": "东晋·般若补档 · 僧肇 384—414",
+      "portrait": "sengzhao.jpg",
+      "person": "僧肇",
+      "cardMeta": "东晋·般若补档",
+      "src": "books/sengzhao-zhaolun.json"
+    }
+  ]
+}
