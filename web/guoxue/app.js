@@ -1796,17 +1796,76 @@ function bindHorizontalWheel(el) {
   }, { passive: false });
 }
 
+/** 给书籍筛选条套上左右三角，样式沿用顶部流派条的 .sect-arrow。 */
+let bookFilterArrows = null;
+
+function ensureBookFilterArrows() {
+  const bar = $("#book-filter");
+  if (!bar) return null;
+  if (bookFilterArrows) return bookFilterArrows;
+
+  const shell = document.createElement("div");
+  shell.className = "book-filter-shell";
+  bar.parentNode.insertBefore(shell, bar);
+  shell.appendChild(bar);
+
+  const arrow = (dir) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sect-arrow book-filter-arrow " + (dir < 0 ? "sect-arrow-l" : "sect-arrow-r");
+    btn.setAttribute("aria-label", dir < 0 ? "向左查看更多书目" : "向右查看更多书目");
+    btn.setAttribute("aria-controls", "book-filter");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'
+      + (dir < 0 ? "M16 3 L5 12 L16 21 Z" : "M8 3 L19 12 L8 21 Z")
+      + '"/></svg>';
+    btn.addEventListener("click", () => {
+      const step = Math.max(120, Math.round(bar.clientWidth * 0.62));
+      bar.scrollBy({ left: dir * step, behavior: "smooth" });
+    });
+    return btn;
+  };
+
+  const left = arrow(-1);
+  const right = arrow(1);
+  shell.insertBefore(left, bar);
+  shell.appendChild(right);
+
+  const sync = () => {
+    if (!bar.children.length || bar.style.display === "none") {
+      shell.hidden = true;
+      return;
+    }
+    shell.hidden = false;
+    const max = bar.scrollWidth - bar.clientWidth;
+    const scrollable = max > 8;
+    shell.classList.toggle("is-scrollable", scrollable);
+    left.disabled = !scrollable || bar.scrollLeft <= 2;
+    right.disabled = !scrollable || bar.scrollLeft >= max - 2;
+  };
+
+  bar.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  if (typeof ResizeObserver === "function") new ResizeObserver(sync).observe(bar);
+  bookFilterArrows = { shell, bar, left, right, sync };
+  return bookFilterArrows;
+}
+
 /** 书籍筛选条：仅在神兽图鉴/器物图谱页显示，按书筛选图鉴 */
 function renderBookFilter() {
   const bar = $("#book-filter");
   if (!bar) return;
-  if (currentPage !== "artifacts") { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  if (currentPage !== "artifacts") {
+    bar.style.display = "none";
+    bar.innerHTML = "";
+    if (bookFilterArrows) bookFilterArrows.sync();
+    return;
+  }
   let books = bookData.books || [];
   // 顶部分类胶囊选中时，书籍胶囊同步过滤到该分类下的书
   if (currentEra !== "all") {
     books = books.filter((b) => b.category ? b.category === currentEra : b.era === currentEra);
   }
-  if (!books.length) { bar.style.display = "none"; return; }
+  if (!books.length) { bar.style.display = "none"; if (bookFilterArrows) bookFilterArrows.sync(); return; }
   const all = bookData.artifacts || [];
   const rawItems = Array.isArray(all) ? all : [];
   // 全部按钮计数也按顶部分类过滤
@@ -1822,6 +1881,8 @@ function renderBookFilter() {
   bar.innerHTML = html;
   bar.style.display = "flex";
   bindHorizontalWheel(bar);
+  const arrows = ensureBookFilterArrows();
+  if (arrows) arrows.sync();
   bar.querySelectorAll(".book-filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       currentBook = btn.dataset.book;
