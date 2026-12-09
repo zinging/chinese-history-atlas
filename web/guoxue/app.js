@@ -1779,6 +1779,23 @@ async function renderCases() {
 let discIndex = 0;
 let discEra = "__init__";
 
+/** 横向筛选条：鼠标滚轮在条内时转为左右滚动；到两端后把页面滚动还给浏览器。 */
+function bindHorizontalWheel(el) {
+  if (!el || el.dataset.wheelBound === "1") return;
+  el.dataset.wheelBound = "1";
+  el.addEventListener("wheel", (e) => {
+    if (el.scrollWidth <= el.clientWidth + 1) return;
+    const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!delta) return;
+    const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? el.clientWidth : 1;
+    const max = el.scrollWidth - el.clientWidth;
+    const next = Math.max(0, Math.min(max, el.scrollLeft + delta * unit));
+    if (next === el.scrollLeft) return;
+    e.preventDefault();
+    el.scrollLeft = next;
+  }, { passive: false });
+}
+
 /** 书籍筛选条：仅在神兽图鉴/器物图谱页显示，按书筛选图鉴 */
 function renderBookFilter() {
   const bar = $("#book-filter");
@@ -1804,6 +1821,7 @@ function renderBookFilter() {
   }
   bar.innerHTML = html;
   bar.style.display = "flex";
+  bindHorizontalWheel(bar);
   bar.querySelectorAll(".book-filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       currentBook = btn.dataset.book;
