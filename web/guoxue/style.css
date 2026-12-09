@@ -1705,6 +1705,24 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 }
 .artifact-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(139,90,43,.15); }
 .artifact-name { font-size: 17px; font-weight: 700; color: #5a3a1a; }
+.artifact-kind {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid #dec8a2;
+  border-radius: 3px;
+  background: #f4e8d2;
+  color: #79512a;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 2px;
+}
+.artifact-kind.kind-character { border-color: #c5d7e7; background: #e8f0f7; color: #3f5d7a; }
+.artifact-kind.kind-place { border-color: #c9ddc0; background: #eaf2e5; color: #4a6b45; }
+.artifact-kind.kind-immortal { border-color: #dcc5e1; background: #f1e7f4; color: #76527d; }
+.artifact-kind.kind-event { border-color: #e5cbbd; background: #f7e8e0; color: #7a4b3b; }
+.artifact-kind.kind-object { border-color: #e0d09b; background: #f5edcf; color: #795c28; }
 .artifact-from { font-size: 12px; color: var(--muted); }
 .artifact-note { font-size: 14px; color: #4d4234; line-height: 1.7; }
 .artifact-img {

@@ -154,7 +154,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v166";
+const DATA_VER = "v167";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -1850,7 +1850,7 @@ function ensureBookFilterArrows() {
   return bookFilterArrows;
 }
 
-/** 书籍筛选条：仅在神兽图鉴/器物图谱页显示，按书筛选图鉴 */
+/** 书籍筛选条：仅在神话图鉴/器物图谱页显示，按书筛选图鉴 */
 function renderBookFilter() {
   const bar = $("#book-filter");
   if (!bar) return;
@@ -1913,6 +1913,14 @@ function artifactImgHtml(a) {
     + `<img src="${thumb}" data-fallback="${full}" alt="${esc(a.name)}" `
     + `loading="lazy" decoding="async" width="300" height="160" fetchpriority="low"/></div>`;
 }
+const ARTIFACT_KIND_LABEL = {
+  beast: "神兽",
+  character: "人物",
+  place: "方国",
+  object: "器物",
+  immortal: "神仙",
+  event: "异事"
+};
 // 缩略图加载失败时回退到原图。error 事件不冒泡，故用捕获阶段。
 document.addEventListener("error", (e) => {
   const img = e.target;
@@ -1970,7 +1978,7 @@ async function renderArtifacts() {
     const cards = items.map((a) => `
       <div class="artifact-card">
         ${a.image ? artifactImgHtml(a) : ""}
-        <div class="artifact-name">${esc(a.name)}<span class="artifact-from"> · ${esc(a.from || "")}</span></div>
+        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}<span class="artifact-from"> · ${esc(a.from || "")}</span></div>
         <div class="artifact-note">${esc(a.note)}</div>
       </div>`).join("");
     return `
