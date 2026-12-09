@@ -25,9 +25,9 @@
       "icon": "🎓",
       "name": "大学·中庸",
       "meta": "战国·旧题曾参、子思等 · 原《礼记》中的两篇 · 南宋朱熹合编",
-      "portrait": "",
-      "person": "",
-      "cardMeta": "战国·儒家经典 · 朱熹合编",
+      "portrait": "zengzi.jpg",
+      "person": "曾参（旧题）",
+      "cardMeta": "战国·儒家经典 · 旧题曾参",
       "src": "books/daxue-zhongyong.json"
     },
     {
