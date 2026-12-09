@@ -57,7 +57,8 @@
       "portrait": "tiangongkaiwu.jpg",
       "category": "工艺营造",
       "era": "明清",
-      "src": "books/tiangongkaiwu.json"
+      "src": "books/tiangongkaiwu.json",
+      "dynasty": "明"
     },
     {
       "id": "mengxi",
@@ -101,7 +102,8 @@
       "portrait": "bencaogangmu.jpg",
       "category": "医药本草",
       "era": "明清",
-      "src": "books/bencaogangmu.json"
+      "src": "books/bencaogangmu.json",
+      "dynasty": "明"
     },
     {
       "id": "qianjin",
@@ -113,6 +115,18 @@
       "category": "医药本草",
       "era": "唐",
       "src": "books/qianjin.json"
+    },
+    {
+      "id": "wenbing-tiaobian",
+      "icon": "🌿",
+      "name": "温病条辨",
+      "meta": "清·吴鞠通 · 1798 · 三焦辨证",
+      "person": "吴鞠通",
+      "portrait": "wujutong.jpg",
+      "category": "医药本草",
+      "era": "明清",
+      "dynasty": "清",
+      "src": "books/wenbing-tiaobian.json"
     },
     {
       "id": "qimin",
@@ -134,7 +148,19 @@
       "portrait": "nongzheng.jpg",
       "category": "农书",
       "era": "明清",
-      "src": "books/nongzheng.json"
+      "src": "books/nongzheng.json",
+      "dynasty": "明"
+    },
+    {
+      "id": "wangzhen-nongshu",
+      "icon": "🌾",
+      "name": "王祯农书",
+      "meta": "元·王祯 · 1313 · 农器图谱",
+      "person": "王祯",
+      "portrait": "wangzhen.jpg",
+      "category": "农书",
+      "era": "元",
+      "src": "books/wangzhen-nongshu.json"
     },
     {
       "id": "jiuzhang",
@@ -157,6 +183,17 @@
       "category": "算历",
       "era": "汉魏",
       "src": "books/zhoubi.json"
+    },
+    {
+      "id": "shushu-jiuzhang",
+      "icon": "🧮",
+      "name": "数书九章",
+      "meta": "南宋·秦九韶 · 1247 · 宋元数学高峰",
+      "person": "秦九韶",
+      "portrait": "qinjiushao.jpg",
+      "category": "算历",
+      "era": "五代两宋",
+      "src": "books/shushu-jiuzhang.json"
     },
     {
       "id": "shoushili",
@@ -189,7 +226,20 @@
       "portrait": "xuaxiake.jpg",
       "category": "地理博物",
       "era": "明清",
-      "src": "books/xuaxiake.json"
+      "src": "books/xuaxiake.json",
+      "dynasty": "明"
+    },
+    {
+      "id": "haiguo-tuzhi",
+      "icon": "🌍",
+      "name": "海国图志",
+      "meta": "清·魏源 · 1842 · 师夷长技以制夷",
+      "person": "魏源",
+      "portrait": "weiyuan.jpg",
+      "category": "地理博物",
+      "era": "明清",
+      "dynasty": "清",
+      "src": "books/haiguo-tuzhi.json"
     },
     {
       "id": "chajing",
@@ -211,43 +261,56 @@
       "portrait": "yuanye.jpg",
       "category": "生活艺术",
       "era": "明清",
-      "src": "books/yuanye.json"
+      "src": "books/yuanye.json",
+      "dynasty": "明"
+    },
+    {
+      "id": "changwu-zhi",
+      "icon": "🪭",
+      "name": "长物志",
+      "meta": "明·文震亨 · 约1621 · 文房清供与物质文化",
+      "person": "文震亨",
+      "portrait": "wenzhenheng.jpg",
+      "category": "生活艺术",
+      "era": "明清",
+      "dynasty": "明",
+      "src": "books/changwu-zhi.json"
     }
   ],
   "artifacts": {
     "src": "artifacts.json",
-    "count": 59,
+    "count": 74,
     "byGroup": {
       "工艺营造": 16,
-      "医药本草": 13,
-      "农书": 6,
-      "算历": 11,
-      "地理博物": 6,
-      "生活艺术": 7
+      "医药本草": 16,
+      "农书": 9,
+      "算历": 14,
+      "地理博物": 9,
+      "生活艺术": 10
     }
   },
   "discourses": {
     "src": "discourses.json",
-    "count": 14,
+    "count": 19,
     "byGroup": {
       "工艺营造": 4,
-      "算历": 2,
-      "医药本草": 3,
-      "地理博物": 2,
-      "农书": 1,
-      "生活艺术": 2
+      "算历": 3,
+      "医药本草": 4,
+      "地理博物": 3,
+      "农书": 2,
+      "生活艺术": 3
     }
   },
   "cases": {
     "src": "cases.json",
-    "count": 12,
+    "count": 17,
     "byGroup": {
       "gongyi": 2,
-      "yiyao": 2,
-      "nongshu": 2,
-      "suanli": 2,
-      "dili": 2,
-      "shenghuo": 2
+      "yiyao": 3,
+      "nongshu": 3,
+      "suanli": 3,
+      "dili": 3,
+      "shenghuo": 3
     }
   },
   "places": [],

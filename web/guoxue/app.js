@@ -154,7 +154,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v161";
+const DATA_VER = "v163";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -1663,6 +1663,24 @@ function renderBookDetail(b) {
   });
 }
 
+/** 公案/问典回链原典：同一模块走 gewu.html，跨模块（如山海经）走 myth.html。 */
+function bookRefHtml(bookId, bookName, sect) {
+  if (!bookId) return "";
+  const href = sect === "myth"
+    ? `myth.html?tab=books&book=${encodeURIComponent(bookId)}`
+    : `gewu.html?tab=books&book=${encodeURIComponent(bookId)}`;
+  const label = bookName ? `读原典 《${esc(bookName)}》` : "读原典";
+  return `<a class="book-ref-link" href="${href}">${label} →</a>`;
+}
+
+/** 公案年代：既兼容「西汉」也兼容「1103年」，避免渲染成「西元年」「1103年年」。 */
+function caseDateLabel(value) {
+  const s = String(value || "").trim();
+  if (!s) return "";
+  const dynasty = /^(先秦|秦|西汉|东汉|汉|三国|西晋|东晋|南北朝|隋|唐|五代|北宋|南宋|宋|元|明|清)$/;
+  return /年$/.test(s) || dynasty.test(s) ? s : `${s}年`;
+}
+
 let activeCaseCat = null;
 async function renderCases() {
   const list = $("#cases-list");
@@ -1714,13 +1732,15 @@ async function renderCases() {
         <div class="ctx">${q.context || ""}</div>
         <div class="viewpoints">${(q.viewpoints || []).map(v => `<p>• ${v}</p>`).join("")}</div>
       </div>`).join("");
+    const source = bookRefHtml(c.bookId, c.bookName, c.sect);
     return `
     <article class="case-card" data-id="${c.id}">
       <div class="case-head">
         <div class="case-title">⚖️ ${c.name}</div>
-        <div class="case-date">${c.date}年</div>
+        <div class="case-date">${caseDateLabel(c.date)}</div>
       </div>
       <div class="case-summary">${c.summary}</div>
+      ${source ? `<div class="case-source">${source}</div>` : ""}
       <div class="case-section"><b>背景介绍</b><p>${c.background}</p>
         ${c.nameOrigin ? `<p style="color:#8a7a5c;margin-top:8px"><i>名字的由来：</i>${c.nameOrigin}</p>` : ""}
       </div>
@@ -1906,11 +1926,13 @@ async function renderQuiz() {
   const pageTitle = currentSect === "shiwen"
     ? "诗坛问典 · 像侦探一样读诗人"
     : "探问问典 · 像侦探一样读典籍";
+  const source = bookRefHtml(d.bookId, d.bookName, d.sect);
 
   list.innerHTML = `
     <div class="det-wrap">
       <div class="det-card">
         <div class="det-quest">${esc(d.quest)}</div>
+        ${source ? `<div class="det-source">${source}</div>` : ""}
         ${openHtml}
         <div class="det-nav">
           <button class="det-btn" id="disc-prev">◀ 上一题</button>
@@ -3391,6 +3413,11 @@ async function applyDeepLink() {
   // 6. 公案：切到对应分类并高亮定位
   const caseId = params.get("case");
   if (tab === "cases" && caseId) {
+    // 公案是分片按需加载：深链到达时 bookData.cases 可能还是元数据对象，
+    // 必须先等本片加载完，否则 found 为空、卡片也不会切到目标分类。
+    if (!Array.isArray(bookData.cases)) {
+      try { await ensureSection("cases"); } catch { /* 交给下面的 waitFor 兜底 */ }
+    }
     const found = (bookData.cases || []).find((c) => c.id === caseId);
     if (found && found.category) {
       activeCaseCat = found.category;

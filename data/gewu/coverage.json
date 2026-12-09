@@ -1,0 +1,828 @@
+{
+  "generatedAt": "2026-12-09T10:01:01.146Z",
+  "periods": [
+    "先秦",
+    "汉魏",
+    "唐",
+    "五代两宋",
+    "元",
+    "明清"
+  ],
+  "categories": [
+    "工艺营造",
+    "医药本草",
+    "农书",
+    "算历",
+    "地理博物",
+    "生活艺术"
+  ],
+  "definition": "每个格子按「书 / 物 / 案 / 问」计数；书=格物书目，物=器物，案=公案，问=问典。公案按 bookId 所系书目的时代归列，卡片上的事件年代另见正文。",
+  "cells": [
+    {
+      "category": "工艺营造",
+      "period": "先秦",
+      "books": 1,
+      "artifacts": 4,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "工艺营造",
+      "period": "汉魏",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "工艺营造",
+      "period": "唐",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "工艺营造",
+      "period": "五代两宋",
+      "books": 2,
+      "artifacts": 4,
+      "cases": 1,
+      "quizzes": 2,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "工艺营造",
+      "period": "元",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "工艺营造",
+      "period": "明清",
+      "books": 1,
+      "artifacts": 8,
+      "cases": 0,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 1,
+        "artifacts": 8,
+        "cases": 0,
+        "quizzes": 1
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "医药本草",
+      "period": "先秦",
+      "books": 0,
+      "artifacts": 1,
+      "cases": 0,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "医药本草",
+      "period": "汉魏",
+      "books": 2,
+      "artifacts": 5,
+      "cases": 0,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "医药本草",
+      "period": "唐",
+      "books": 1,
+      "artifacts": 4,
+      "cases": 1,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "医药本草",
+      "period": "五代两宋",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "医药本草",
+      "period": "元",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "医药本草",
+      "period": "明清",
+      "books": 2,
+      "artifacts": 6,
+      "cases": 2,
+      "quizzes": 2,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 1,
+        "artifacts": 3,
+        "cases": 1,
+        "quizzes": 1
+      },
+      "qing": {
+        "books": 1,
+        "artifacts": 3,
+        "cases": 1,
+        "quizzes": 1
+      }
+    },
+    {
+      "category": "农书",
+      "period": "先秦",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "农书",
+      "period": "汉魏",
+      "books": 1,
+      "artifacts": 3,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "农书",
+      "period": "唐",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "农书",
+      "period": "五代两宋",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "农书",
+      "period": "元",
+      "books": 1,
+      "artifacts": 3,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "农书",
+      "period": "明清",
+      "books": 1,
+      "artifacts": 3,
+      "cases": 1,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 1,
+        "artifacts": 3,
+        "cases": 1,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "算历",
+      "period": "先秦",
+      "books": 0,
+      "artifacts": 3,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "算历",
+      "period": "汉魏",
+      "books": 2,
+      "artifacts": 3,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "算历",
+      "period": "唐",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "算历",
+      "period": "五代两宋",
+      "books": 1,
+      "artifacts": 4,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "算历",
+      "period": "元",
+      "books": 1,
+      "artifacts": 4,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "算历",
+      "period": "明清",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "地理博物",
+      "period": "先秦",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 1,
+      "crossQuizzes": 1,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "地理博物",
+      "period": "汉魏",
+      "books": 1,
+      "artifacts": 3,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "地理博物",
+      "period": "唐",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "地理博物",
+      "period": "五代两宋",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "地理博物",
+      "period": "元",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "地理博物",
+      "period": "明清",
+      "books": 2,
+      "artifacts": 6,
+      "cases": 2,
+      "quizzes": 2,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 1,
+        "artifacts": 3,
+        "cases": 1,
+        "quizzes": 1
+      },
+      "qing": {
+        "books": 1,
+        "artifacts": 3,
+        "cases": 1,
+        "quizzes": 1
+      }
+    },
+    {
+      "category": "生活艺术",
+      "period": "先秦",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "生活艺术",
+      "period": "汉魏",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "生活艺术",
+      "period": "唐",
+      "books": 1,
+      "artifacts": 3,
+      "cases": 1,
+      "quizzes": 1,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "生活艺术",
+      "period": "五代两宋",
+      "books": 0,
+      "artifacts": 1,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "生活艺术",
+      "period": "元",
+      "books": 0,
+      "artifacts": 0,
+      "cases": 0,
+      "quizzes": 0,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    },
+    {
+      "category": "生活艺术",
+      "period": "明清",
+      "books": 2,
+      "artifacts": 6,
+      "cases": 2,
+      "quizzes": 2,
+      "crossCases": 0,
+      "crossQuizzes": 0,
+      "ming": {
+        "books": 2,
+        "artifacts": 6,
+        "cases": 2,
+        "quizzes": 2
+      },
+      "qing": {
+        "books": 0,
+        "artifacts": 0,
+        "cases": 0,
+        "quizzes": 0
+      }
+    }
+  ],
+  "totals": {
+    "books": 22,
+    "artifacts": 74,
+    "cases": 17,
+    "quizzes": 19,
+    "crossCases": 1,
+    "crossQuizzes": 1
+  },
+  "notes": {
+    "shanhaijing": "《山海经》正档归神话模块（data/myth/index.json 的 shanhaijing）；格物不另建书卡，只在公案/问典保留交叉条目，sect=myth、bookId=shanhaijing，前端跳 myth.html?tab=books&book=shanhaijing。矩阵中带 † 的案/问即此条。",
+    "mingqing": "「明清」在矩阵中合并展示，明清细分另表：明=1368–1644，清=1644–1912；明末清初跨代人物按主要活动年代归入。",
+    "artifacts": "器物归属按器物所系书籍/技术传统入类，不按出土地点。",
+    "cases": "公案归列以 bookId 所系书目时代为准（如《考工记》公案归先秦），不按卡片叙事中的事件年份。"
+  }
+}

@@ -1084,6 +1084,16 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   margin: 8px 0 12px; padding: 10px 14px;
   background: #fbf3e0; border-radius: 10px; font-size: 15px; line-height: 1.7;
 }
+.case-source, .det-source {
+  margin: 2px 0 12px; font-size: 14px;
+}
+.book-ref-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: #8a4b1f; text-decoration: none;
+  border-bottom: 1px dotted #b99a55; padding-bottom: 1px;
+  transition: color .15s, border-color .15s;
+}
+.book-ref-link:hover { color: #b03a2e; border-color: #b03a2e; }
 .case-section {
   margin-top: 12px;
   background: #fbf6ea;

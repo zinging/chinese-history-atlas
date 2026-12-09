@@ -1,9 +1,9 @@
 {
  "v": "1.6.0",
- "sig": "29e1eeef2889eacafb1043d4754326009bf9f2f4",
- "builtAt": "2026-12-09T09:09:46.637Z",
- "docs": 1259,
- "title": 293047,
+ "sig": "90f7b933365efaf540e0392353b1ed8f149d1d13",
+ "builtAt": "2026-12-09T10:05:23.971Z",
+ "docs": 1289,
+ "title": 301617,
  "shards": [
   {
    "m": "emperors",
@@ -32,8 +32,8 @@
   {
    "m": "gewu",
    "f": "body-gewu.json",
-   "n": 102,
-   "bytes": 98431
+   "n": 132,
+   "bytes": 133867
   }
  ]
 }

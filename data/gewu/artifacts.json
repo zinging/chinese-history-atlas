@@ -529,5 +529,149 @@
     "cat": "生活艺术",
     "era": "宋",
     "book": "梦溪笔谈"
+  },
+  {
+    "name": "宋代算筹与《数书九章》抄本",
+    "era": "五代两宋",
+    "cat": "算历",
+    "from": "数书九章",
+    "book": "数书九章",
+    "note": "秦九韶以算筹布列“衍母、衍数、奇数”，把同余式组化成可操作的筹算程序；大衍求一术由此从一道古题变成一般算法。",
+    "image": "../../data/portraits/artifacts/shushu-dayan.jpg"
+  },
+  {
+    "name": "三斜求积测田图",
+    "era": "五代两宋",
+    "cat": "算历",
+    "from": "数书九章",
+    "book": "数书九章",
+    "note": "以绳索在田地上量出三角形三边，再用“三斜求积”术列二次方程开方求面积，是测量与代数结合的典型。",
+    "image": "../../data/portraits/artifacts/sanxie-tuji.jpg"
+  },
+  {
+    "name": "《数书九章》九类算目",
+    "era": "五代两宋",
+    "cat": "算历",
+    "from": "数书九章",
+    "book": "数书九章",
+    "note": "全书九类十八卷：大衍、天时、田域、测望、赋役、钱谷、营建、军旅、市易，把行政与军事问题统一成数学问题。",
+    "image": "../../data/portraits/artifacts/shushu-book.jpg"
+  },
+  {
+    "name": "元代三脚耧车",
+    "era": "元",
+    "cat": "农书",
+    "from": "王祯农书",
+    "book": "王祯农书",
+    "note": "耧车以种斗、三足开沟器与两轮配合，一次完成开沟、下种、覆土；《农器图谱》记其形制与用法。",
+    "image": "../../data/portraits/artifacts/wangzhen-louche.jpg"
+  },
+  {
+    "name": "秧马",
+    "era": "元",
+    "cat": "农书",
+    "from": "王祯农书",
+    "book": "王祯农书",
+    "note": "秧马是水田插秧时乘坐的滑行木具，前端翘起、两侧有扶手，可减轻弯腰劳作的强度。",
+    "image": "../../data/portraits/artifacts/wangzhen-yangma.jpg"
+  },
+  {
+    "name": "《农器图谱》木刻册页",
+    "era": "元",
+    "cat": "农书",
+    "from": "王祯农书",
+    "book": "王祯农书",
+    "note": "《农器图谱》用图文对照记录耒耜、耧车、水车、秧马等百余种农具，是中国古代农具史的图像宝库。",
+    "image": "../../data/portraits/artifacts/wangzhen-nongqi.jpg"
+  },
+  {
+    "name": "银翘散方与药材",
+    "era": "明清",
+    "dynasty": "清",
+    "cat": "医药本草",
+    "from": "温病条辨",
+    "book": "温病条辨",
+    "note": "银翘散用金银花、连翘、薄荷、牛蒡子、桔梗、甘草、竹叶、芦根等，辛凉透表、清热解毒，是温病初起的代表方。",
+    "image": "../../data/portraits/artifacts/wenbing-yinqiao.jpg"
+  },
+  {
+    "name": "温病三焦辨证图",
+    "era": "明清",
+    "dynasty": "清",
+    "cat": "医药本草",
+    "from": "温病条辨",
+    "book": "温病条辨",
+    "note": "上焦肺卫、中焦脾胃、下焦肝肾；吴鞠通以三焦为纲，把病位、传变与治法串成一套体系。",
+    "image": "../../data/portraits/artifacts/wenbing-sanjiao.jpg"
+  },
+  {
+    "name": "安宫牛黄丸",
+    "era": "明清",
+    "dynasty": "清",
+    "cat": "医药本草",
+    "from": "温病条辨",
+    "book": "温病条辨",
+    "note": "温病“三宝”之一，用于热闭心包、神昏谵语；与紫雪丹、至宝丹共同构成温病危重症的急救方。",
+    "image": "../../data/portraits/artifacts/wenbing-anniu.jpg"
+  },
+  {
+    "name": "《海国图志》书案：海图、地球仪与罗盘",
+    "era": "明清",
+    "dynasty": "清",
+    "cat": "地理博物",
+    "from": "海国图志",
+    "book": "海国图志",
+    "note": "魏源以《四洲志》为基础，采辑世界舆图、地志与见闻；海图、地球仪、罗盘并置，象征“知夷”是“师夷”的前提。",
+    "image": "../../data/portraits/artifacts/haiguo-shuan.jpg"
+  },
+  {
+    "name": "早期蒸汽火轮船",
+    "era": "明清",
+    "dynasty": "清",
+    "cat": "地理博物",
+    "from": "海国图志",
+    "book": "海国图志",
+    "note": "《海国图志》辑录火轮船、火炮、枪械等图文，把“船坚炮利”拆成可观察、可仿制的技术对象。",
+    "image": "../../data/portraits/artifacts/haiguo-huolun.jpg"
+  },
+  {
+    "name": "清代海防炮台",
+    "era": "明清",
+    "dynasty": "清",
+    "cat": "地理博物",
+    "from": "海国图志",
+    "book": "海国图志",
+    "note": "《筹海篇》主张守外洋不如守海口、守海口不如守内河；炮台、岸防与内河防线构成近岸防御体系。",
+    "image": "../../data/portraits/artifacts/haiguo-paotai.jpg"
+  },
+  {
+    "name": "明式家具：圈椅、翘头案与香几",
+    "era": "明清",
+    "dynasty": "明",
+    "cat": "生活艺术",
+    "from": "长物志",
+    "book": "长物志",
+    "note": "文震亨论几榻重古制、比例与适用，反对时新巧饰；圈椅、翘头案、香几是文人书斋与庭园的典型家具。",
+    "image": "../../data/portraits/artifacts/changwu-jiaju.jpg"
+  },
+  {
+    "name": "文房清供",
+    "era": "明清",
+    "dynasty": "明",
+    "cat": "生活艺术",
+    "from": "长物志",
+    "book": "长物志",
+    "note": "笔筒、砚台、笔架、墨匣、镇纸、水盂各安其位；文震亨要求“古雅适用”，不以多取胜。",
+    "image": "../../data/portraits/artifacts/changwu-wenfang.jpg"
+  },
+  {
+    "name": "宣德炉与香具",
+    "era": "明清",
+    "dynasty": "明",
+    "cat": "生活艺术",
+    "from": "长物志",
+    "book": "长物志",
+    "note": "铜炉、香盒、香箸与博山炉共同构成文人香事；《长物志》以古、朴、俭为标准，反对繁缛雕饰。",
+    "image": "../../data/portraits/artifacts/changwu-xuandelu.jpg"
   }
 ]
