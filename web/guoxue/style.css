@@ -826,6 +826,29 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   background: #f3e2c0; border-radius: 8px; padding: 2px 12px;
   display: inline-block; margin-bottom: 8px;
 }
+.chapter-title-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.chapter-title-row .title { margin-bottom: 0; }
+.quote-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 42px; padding: 2px 8px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; line-height: 1.5;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.quote-exact { color: #3f6336; background: #eaf2e3; border-color: #c7ddb8; }
+.quote-excerpt { color: #7a5a18; background: #fbf1d8; border-color: #e8d49e; }
+.quote-paraphrase { color: #93483d; background: #f7e8e3; border-color: #e5c3b8; }
+.chapter-source {
+  font-size: 12px; color: #8a7a5c; line-height: 1.75;
+  margin: -2px 0 8px;
+}
+.quote-policy {
+  font-size: 13px; color: #6f6048; line-height: 1.75;
+  background: #fbf3e0; border: 1px dashed #d8c49a;
+  border-radius: 10px; padding: 8px 12px; margin: 4px 0 10px;
+}
 .chapter .title .title-book {
   display: inline-block; font-size: 14px; font-weight: 700; color: #fff;
   background: var(--primary); padding: 2px 10px; border-radius: 4px; margin-right: 8px;

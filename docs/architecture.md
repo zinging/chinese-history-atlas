@@ -62,6 +62,8 @@
 
 为什么不用数据库：站点部署在 GitHub Pages，纯静态托管没有后端。引入 SQLite 需要 wasm 运行时或服务端，会把「零依赖、fork 即部署、离线可用」三个核心特性全部赔进去。JSON 分片拿到了同样的按需加载收益，还保持了可读可改、可 diff、可被 AI 直接读取。
 
+格物新补五书的章节额外带 `quoteStatus`（`exact` / `excerpt` / `paraphrase`）与 `sourceRef`（书、篇目、版本、备注），前端按状态显示「原文 / 节引 / 译述」徽标和出处。旧书未分级时不显示徽标，避免默认冒充逐字原文；字段定义与当前覆盖见 `docs/格物原文分级说明.md`，闸门为 `npm run verify:provenance`。
+
 迁移脚本：`tools/split-gewu.mjs`、`tools/split-sect.mjs`（一次性，已执行）。校验脚本：`tools/validate-data.mjs`。
 
 ## 数据规模（2026-10 实测）

@@ -19,6 +19,7 @@
     "verify:shiwen": "node scripts/verify-shiwen.mjs",
     "verify:gloss": "node scripts/verify-gloss.mjs",
     "verify:quotes": "node scripts/verify-book-quotes.mjs",
+    "verify:provenance": "node scripts/verify-quote-provenance.mjs",
     "verify:thought": "node scripts/verify-thought.mjs",
     "mcp": "node web/tools/history-mcp-server.mjs",
     "mcp:selftest": "node web/tools/history-mcp-server.mjs --selftest",

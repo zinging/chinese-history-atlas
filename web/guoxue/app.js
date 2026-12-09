@@ -154,7 +154,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v163";
+const DATA_VER = "v164";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -1457,10 +1457,31 @@ function renderChapterOriginal(c) {
 
 const CHAPTER_SCROLL_MIN = 360;
 
+const QUOTE_STATUS_META = {
+  exact: { label: "原文", className: "quote-exact", title: "逐字原文" },
+  excerpt: { label: "节引", className: "quote-excerpt", title: "逐字摘引，删去上下文" },
+  paraphrase: { label: "译述", className: "quote-paraphrase", title: "据通行本译述，非逐字原文" }
+};
+
+function quoteBadge(status) {
+  const meta = QUOTE_STATUS_META[status];
+  if (!meta) return "";
+  return `<span class="quote-badge ${meta.className}" title="${esc(meta.title)}">${meta.label}</span>`;
+}
+
+function chapterSourceHtml(c) {
+  const ref = c.sourceRef;
+  if (!ref || !ref.book) return "";
+  const parts = [ref.book, ref.chapter, ref.edition].filter(Boolean).map(esc);
+  return `<div class="chapter-source">出处：${parts.join(" · ")}${ref.note ? `｜${esc(ref.note)}` : ""}</div>`;
+}
+
 // 长章（如《滕王阁序》）原文与译文各自限高、内部上下滚动；
 // 短章保持原来的自然高度，不出现多余滚动条。
-function renderChapterBox(kind, inner, raw) {
-  const label = kind === "original" ? "原文" : "白话译文";
+function renderChapterBox(kind, inner, raw, quoteStatus) {
+  const label = kind === "original"
+    ? (quoteStatus === "excerpt" ? "节引" : quoteStatus === "paraphrase" ? "译述" : "原文")
+    : "白话译文";
   if (String(raw || "").length <= CHAPTER_SCROLL_MIN) {
     return `<div class="${kind}">${inner}</div>`;
   }
@@ -1598,6 +1619,7 @@ function renderBookDetail(b) {
     html += `</div>`;
     if (hasChapters) {
       html += `<div class="entry-panel" data-panel="chapters" style="${defaultTab === "chapters" ? "" : "display:none;"}">`;
+      if (b.quotePolicy) html += `<div class="quote-policy">${esc(b.quotePolicy)}</div>`;
       html += b.chapters.map(c => {
         // 标题格式：典籍类加书名号前缀（《道德经》—— 第一章 · 道可道）；
         // 诗文类 c.title 已自带书名号（《将进酒》 · 约752年），不再加书名号但加诗人名前缀
@@ -1610,9 +1632,10 @@ function renderBookDetail(b) {
         }
         return `
         <div class="chapter">
-          ${titleHtml}
+          <div class="chapter-title-row">${titleHtml}${quoteBadge(c.quoteStatus)}</div>
+          ${chapterSourceHtml(c)}
           ${c.context ? `<div class="context">${c.context}</div>` : ""}
-          ${renderChapterBox("original", renderChapterOriginal(c), c.original)}
+          ${renderChapterBox("original", renderChapterOriginal(c), c.original, c.quoteStatus)}
           ${renderChapterBox("gloss", esc(c.gloss || ""), c.gloss)}
           ${renderChapterNotes(c)}
           ${c.afterword ? `<div class="afterword"><span class="afterword-tag">点评</span>${c.afterword}</div>` : ""}
@@ -3533,3 +3556,5 @@ window.__guideFlyTo = function (lat, lng) {
   if (typeof lat !== 'number' || typeof lng !== 'number') return;
   map.panTo([lat, lng], { animate: true, duration: 1.0 });
 };
+
+
