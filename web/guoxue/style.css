@@ -1794,7 +1794,7 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 }
 .book-filter-shell {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   margin: 0 0 16px;
 }
 .book-filter-shell[hidden] { display: none; }
@@ -1803,7 +1803,11 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   min-width: 0;
   margin: 0;
 }
-.book-filter-shell .book-filter-arrow { display: none; }
+.book-filter-shell .book-filter-arrow {
+  display: none;
+  height: 33px;
+  align-self: flex-start;
+}
 .book-filter-shell.is-scrollable .book-filter-arrow { display: flex; }
 .book-filter::-webkit-scrollbar { height: 4px; }
 .book-filter::-webkit-scrollbar-thumb { background: #c9b48a; border-radius: 2px; }
