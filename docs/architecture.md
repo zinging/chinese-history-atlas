@@ -84,7 +84,7 @@
 | `data/portraits/artifacts/` | 187 | 79.1MB | 格物 82 件器物 + 神话 116 条图鉴，共用同一目录（新书暂复用已有图并标示意图） |
 | `data/portraits/artifacts-thumb/` | 172 | 5.5MB | 上者的缩略图 |
 | `data/portraits/event-gongbi-thumb/` | 141 | 10.1MB | 舆图事件详情卡配图（文件名即 map-events 的 eventId，680px 单份，无原图） |
-| `data/portraits/myth-map/` | 78 | 34.4MB | 古舆图底图（6 张）+ 热点配图（77 张） |
+| `data/portraits/myth-map/` | 78 | 35.5MB | 古舆图底图（6 张）+ 热点配图（77 张） |
 | `data/portraits/myth-map-thumb/` | 69 | 7.4MB | 上者的缩略图 |
 | `data/portraits/people/` | 163 | 2.6MB | 关系图人物 |
 | `data/portraits/`（根） | 152 | 2.1MB | 帝王、诗人、思想家与典籍相关画像 |
