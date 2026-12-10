@@ -1,9 +1,9 @@
 {
  "v": "1.6.0",
- "sig": "e6e40464c6820bcb35046ac707bc8d9a6ceefc12",
- "builtAt": "2026-12-10T06:47:10.963Z",
- "docs": 1289,
- "title": 301617,
+ "sig": "3ddf34549cb728de8e80ab1cff8c86a0950f08f1",
+ "builtAt": "2026-12-10T07:25:28.006Z",
+ "docs": 1291,
+ "title": 299728,
  "shards": [
   {
    "m": "emperors",
@@ -20,8 +20,8 @@
   {
    "m": "myth",
    "f": "body-myth.json",
-   "n": 204,
-   "bytes": 115324
+   "n": 206,
+   "bytes": 122660
   },
   {
    "m": "thought",
@@ -33,7 +33,7 @@
    "m": "gewu",
    "f": "body-gewu.json",
    "n": 132,
-   "bytes": 133572
+   "bytes": 133308
   }
  ]
 }

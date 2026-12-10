@@ -1276,6 +1276,7 @@ function tGetRoute({ module, sect, route, event }) {
           name: p.name,
           year: p.year || h.tag || null,
           event: p.event,
+          hook: h.hook || p.hook || null,
           x: h.x, y: h.y,
           src: h.src || null,
           main_text: mainAll || null,
@@ -1587,7 +1588,7 @@ function buildSearchDocs() {
           const pu = m === 'myth'
             ? gxDeepLink('myth', 'myth', `tab=map&route=${idx}&hotspot=${enc(p.name)}`).url
             : u;
-          add(m, '热点', p.name, JSON.stringify(p), p.note || p.event || p.text || p.story || '', pu);
+          add(m, '热点', p.name, JSON.stringify(p), p.hook || p.note || p.event || p.text || p.story || '', pu);
         }
       });
       // 生平事件：思想源流称「百家纪事」，诗词鉴赏称「生平事件」（正文+原文译文+意义），
@@ -1897,7 +1898,7 @@ const TOOLS = [
       name: { type: 'string', description: '如“九尾狐”“商代后母戊鼎”' },
     } },
     run: (a) => tGetArtifact(a) },
-  { name: 'get_route', description: '获取路线舆图：神话板块返回五条古舆图路线（山海经22/西游17/封神14/聊斋8/太平8，含每个热点的坐标、原著原文+译文、配图与深链）；诗词/思想返回真实地理路线（每个途经点带「该地当年发生了什么」，思想板块另有 38 件百家纪事，诗词板块另有 44 件诗人生平事件）；帝王返回各朝舆图事件。传 route 只取单条路线；传 event 取单个事件详情——帝王的地图事件返回完整正文与逐句 guide（歌词跟随），思想百家纪事与诗词生平事件返回正文、原文译文与意义与影响。',
+  { name: 'get_route', description: '获取路线舆图：神话板块返回五条古舆图路线（山海经22/西游17/封神14/聊斋8/太平8，含每个热点的坐标、原著原文+译文、题眼、配图与深链）；诗词/思想返回真实地理路线（每个途经点带「该地当年发生了什么」，思想板块另有 38 件百家纪事，诗词板块另有 44 件诗人生平事件）；帝王返回各朝舆图事件。传 route 只取单条路线；传 event 取单个事件详情——帝王的地图事件返回完整正文与逐句 guide（歌词跟随），思想百家纪事与诗词生平事件返回正文、原文译文与意义与影响。',
     inputSchema: { type: 'object', properties: {
       module: { type: 'string', enum: ['emperors', 'thought', 'shiwen', 'myth'] },
       sect: { type: 'string', enum: Object.keys(THOUGHT_SECTS) },
@@ -2192,8 +2193,9 @@ async function selftest() {
     '人物 guide 带 kind=person 与类型视角 lens');
   const route = await call({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'get_route', arguments: { module: 'myth', route: 1 } } });
   const routeData = JSON.parse(route.result.content.filter((b) => b.type === 'text').at(-1).text);
-  assert(routeData.point_count === 17 && routeData.points[0].image && routeData.points[0].url,
-    '神话西游路线 17 热点，含图片与深链');
+  assert(routeData.point_count === 17 && routeData.points[0].image && routeData.points[0].url
+    && routeData.points.every((p) => p.hook && p.hook.length >= 15 && p.hook.length <= 25),
+    '神话西游路线 17 热点，含图片、深链与 15–25 字题眼');
   const shj = await call({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'get_route', arguments: { module: 'myth', route: 0 } } });
   const shjData = JSON.parse(shj.result.content.filter((b) => b.type === 'text').at(-1).text);
   const guidedPts = shjData.points.filter((p) => p.guide);

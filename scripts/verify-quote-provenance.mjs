@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * 格物新增五书的「原文可信度分级」闸门。
+ * 格物「原文可信度分级」全量闸门。
  *
- * 只校验带 quotePolicy 的格物书目：每一章都必须有
- * quoteStatus（exact / excerpt / paraphrase）与 sourceRef.book/chapter/edition。
- * 这样以后再加书，不会把「译述」悄悄当「原文」发布。
+ * 22 部格物书目，每一章都必须有
+ * quoteStatus（exact / excerpt / paraphrase）与 sourceRef.book/chapter/edition；
+ * 标为 exact 的正文不得出现省略号，避免把节引冒充逐字原文。
  *
  * 用法：npm run verify:provenance
  */
@@ -15,26 +15,28 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "data", "gewu", "books");
 const VALID = new Set(["exact", "excerpt", "paraphrase"]);
-const TARGET_IDS = ["shushu-jiuzhang", "wangzhen-nongshu", "wenbing-tiaobian", "haiguo-tuzhi", "changwu-zhi"];
 const errors = [];
 let books = 0;
 let chapters = 0;
 const byStatus = { exact: 0, excerpt: 0, paraphrase: 0 };
 
-for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).sort()) {
+const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
+for (const file of files) {
   const book = JSON.parse(fs.readFileSync(path.join(DIR, file), "utf8"));
   const id = book.id || file.replace(/\.json$/, "");
-  const targeted = TARGET_IDS.includes(id);
-  if (!book.quotePolicy) {
-    if (targeted) errors.push(`${id}: 缺少 quotePolicy`);
-    continue;
-  }
+  if (!book.quotePolicy) errors.push(`${id}: 缺少 quotePolicy`);
   books += 1;
   for (const c of book.chapters || []) {
     chapters += 1;
     const status = c.quoteStatus;
-    if (!VALID.has(status)) errors.push(`${id} / ${c.title}: quoteStatus 无效或缺失`);
-    else byStatus[status] += 1;
+    if (!VALID.has(status)) {
+      errors.push(`${id} / ${c.title}: quoteStatus 无效或缺失`);
+    } else {
+      byStatus[status] += 1;
+      if (status === "exact" && /……|…/.test(String(c.original || ""))) {
+        errors.push(`${id} / ${c.title}: 标为 exact，但正文含省略号`);
+      }
+    }
     const ref = c.sourceRef;
     if (!ref || !String(ref.book || "").trim() || !String(ref.chapter || "").trim() || !String(ref.edition || "").trim()) {
       errors.push(`${id} / ${c.title}: sourceRef 缺 book/chapter/edition`);

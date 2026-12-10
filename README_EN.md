@@ -164,8 +164,8 @@ From Qu Yuan to Cao Xueqin, **51 writers** on one rail, plus **6 collections** o
   - **Investiture of the Gods · battlefields (14 sites)**: Zhaoge, Muye, Kunlun, Sishui Pass, the Ten-Thousand Immortals Array — the spatial layout of the Shang-Zhou war;
   - **Liaozhai · night world (8 scenes)**: Lansuo Temple, the Wang mansion in Taiyuan, Mount Lao — following where the fox and ghost stories happen;
   - **Taiping Guangji · strange timespace (8 tales)**: the Yellow Millet Dream, Governor of Nanke, Mawei Station, Pujiu Temple — the scenes of Tang chuanqi;
-  - every hotspot carries **original text, plain translation and the terrain described in the source**;
-- **Inquiry**: 8 open questions handing "why is myth written this way" over to you.
+  - every hotspot carries **a one-line hook, original text, plain translation and the terrain described in the source**;
+- **Inquiry**: 10 open questions handing "why is myth written this way" over to you.
 
 ![Myth & Legend](docs/demo/module-myth.gif)
 

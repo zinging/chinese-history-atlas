@@ -243,6 +243,12 @@ schRoutes.forEach((r, ri) => {
       if (h.name !== pts[hi].name) {
         err(`${label}.hots[${hi}]: 热点「${h.name}」与站点「${pts[hi].name}」不对齐`);
       }
+      const pointHook = textOf(pts[hi].hook);
+      if (!pointHook) {
+        err(`${label}.points[${hi}] / ${pts[hi].name || "(无名)"}: index.json 站点缺 hook（题眼）`);
+      } else if (pointHook !== textOf(h.hook)) {
+        err(`${label}.points[${hi}] / ${pts[hi].name}: index.json 题眼与 schematic 不一致`);
+      }
     });
   }
 });
@@ -259,4 +265,4 @@ const kindText = Object.keys(KIND_LABELS).map((k) => `${KIND_LABELS[k]} ${stats.
 console.log(`神话文本闸门通过：${stats.books} 本 / ${stats.chapters} 章 / ${stats.artifacts} 条图鉴`);
 console.log(`章节：${statusText}`);
 console.log(`图鉴：${kindText}`);
-console.log(`舆图题眼：${stats.hooks} 条（15–25 字，与站点逐一对齐）`);
+console.log(`舆图题眼：${stats.hooks} 条（15–25 字，index.json 与站点逐一对齐）`);
