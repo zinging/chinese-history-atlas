@@ -935,7 +935,7 @@ function tListModules() {
         sects: THOUGHT_SECTS, ...deepLink('index.html?module=' + shellModule('thought')), counts: counts.thought },
       { id: 'shiwen', name: MODULE_LABEL.shiwen, desc: `57 部诗文典籍、197 篇名篇精读、155 条章内名句、89 条篇外名句、${counts.shiwen.routes} 条诗路、${counts.shiwen.events} 件生平事件与品诗问典`,
         ...deepLink('index.html?module=' + shellModule('shiwen')), counts: counts.shiwen },
-      { id: 'gewu', name: MODULE_LABEL.gewu, desc: '22 部科技典籍、74 件器物图谱、工艺公案与格物问典',
+      { id: 'gewu', name: MODULE_LABEL.gewu, desc: '22 部科技典籍、74 件格物图鉴、工艺公案与格物问典',
         ...deepLink('index.html?module=' + shellModule('gewu')), counts: counts.gewu },
       { id: 'myth', name: MODULE_LABEL.myth, desc: '9 部志怪典籍、113 只神兽、五条古舆图路线（山海经/西游/封神/聊斋/太平广记）',
         ...deepLink('index.html?module=' + shellModule('myth')), counts: counts.myth },
@@ -1886,7 +1886,7 @@ const TOOLS = [
       category: { type: 'string' }, book: { type: 'string' },
     } },
     run: (a) => tListCreatures(a) },
-  { name: 'list_artifacts', description: '列出器物图谱（默认格物致知 74 件；module=myth 时等同神兽），可按分类/典籍筛选，带缩略图。',
+  { name: 'list_artifacts', description: '列出格物图鉴（默认格物致知 74 件；module=myth 时等同神兽），可按分类/典籍筛选，带缩略图。',
     inputSchema: { type: 'object', properties: {
       module: { type: 'string', enum: ['gewu', 'myth'], description: '默认 gewu' },
       category: { type: 'string' }, book: { type: 'string' },

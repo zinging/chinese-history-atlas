@@ -63,7 +63,7 @@ description: 中华历史图谱讲解员。用户问中国历史、思想、诗�
 | list_cases / get_case | 八段式悬案：帝王 36、思想 15、诗词 13、格物 17（合计 81 件） |
 | list_books / get_book | 典籍与诗人（思想 27 + 诗词 22 部） |
 | list_creatures | 神兽图鉴（113 只） |
-| list_artifacts / get_artifact | 器物图谱（74 件） |
+| list_artifacts / get_artifact | 格物图鉴（74 件） |
 | get_route | 舆图：帝王事件与路线、思想纪事与路线、诗路、神话古舆图 |
 | get_discourses | 侦探式问典（62 道：思想 13、诗词 22、格物 19、神话 8） |
 | get_quiz | 史论选择题（77 道，可按朝代） |

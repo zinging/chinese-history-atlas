@@ -8,7 +8,7 @@
 |---|---|---|---|
 | `data/portraits/`（根） | 144 | 各朝代皇帝（61）+ 名臣、学者、典籍类人物（83） | `../data/portraits/<文件名>` |
 | `data/portraits/people/` | 163 | 关系图中出现但复用不到根目录像的人物 | `../data/portraits/people/<文件名>` |
-| `data/portraits/artifacts/` | 61 | 格物致知「器物图谱」器物图 | 由 `data/gewu/index.json` 的 `image` 字段给出路径 |
+| `data/portraits/artifacts/` | 61 | 格物致知「格物图鉴」器物图 | 由 `data/gewu/index.json` 的 `image` 字段给出路径 |
 
 三个目录的划分规则：能单独成卡的主体（皇帝、名著作者）放根目录；只在他人关系图里出现的小人物放 `people/`；器物单独成图放 `artifacts/`。
 
@@ -53,7 +53,7 @@
 
 根因是 `personPortrait()` 里那份「这几个名字走根目录」的白名单没列全；重新生成图片时顺手把这三条改对。
 
-器物图谱里「郭守敬简仪」与「元大都四海测验」共用 `artifacts/jianyi.jpg`，前者是仪器、后者是地理测量事件，后者本应另配一张测量点位或舆图。重出图时一并补。
+格物图鉴里「郭守敬简仪」与「元大都四海测验」共用 `artifacts/jianyi.jpg`，前者是仪器、后者是地理测量事件，后者本应另配一张测量点位或舆图。重出图时一并补。
 
 ## 重新生成素材时的注意事项
 

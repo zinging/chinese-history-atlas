@@ -154,7 +154,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v167";
+const DATA_VER = "v168";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -1850,7 +1850,7 @@ function ensureBookFilterArrows() {
   return bookFilterArrows;
 }
 
-/** 书籍筛选条：仅在神话图鉴/器物图谱页显示，按书筛选图鉴 */
+/** 书籍筛选条：仅在神话图鉴/格物图鉴页显示，按书筛选图鉴 */
 function renderBookFilter() {
   const bar = $("#book-filter");
   if (!bar) return;
@@ -1893,7 +1893,7 @@ function renderBookFilter() {
 }
 
 /**
- * 器物图谱（百工图鉴）：卡片图用缩略图、点击放大用原图。
+ * 格物图鉴（百工图鉴）：卡片图用缩略图、点击放大用原图。
  *
  * 原图是 1600–2364px、平均 531KB，而卡片只显示 220×160（2x 屏需 440×320）——
  * 一屏 27 张要传 7.2MB，其中 95% 是浪费。故卡片改用 480px 宽的缩略图
@@ -1919,7 +1919,13 @@ const ARTIFACT_KIND_LABEL = {
   place: "方国",
   object: "器物",
   immortal: "神仙",
-  event: "异事"
+  event: "异事",
+  craft: "工艺",
+  diagram: "图谱",
+  landscape: "地景",
+  formula: "方剂",
+  book: "书影",
+  method: "技法"
 };
 // 缩略图加载失败时回退到原图。error 事件不冒泡，故用捕获阶段。
 document.addEventListener("error", (e) => {
@@ -3531,7 +3537,7 @@ if (supportBtn && supportPop) {
   if (closeBtn) closeBtn.addEventListener("click", hideSupport);
 }
 
-// 器物图谱：点击图片放大（轻量 lightbox）
+// 格物图鉴：点击图片放大（轻量 lightbox）
 document.addEventListener("click", (e) => {
   const box = e.target.closest(".artifact-img[data-full]");
   if (!box) return;

@@ -27,7 +27,7 @@
 | 原则 | 内容层字段 | 交互层入口 |
 |---|---|---|
 | 非应试 | `controversies`、`discourses`（问典） | 探案问史 · 问典 · 开放案卷 |
-| 图文 | `timeline`、`places`、`people`、`portrait` | 帝王世系 · 舆图疆域 · 器物图谱 · 神话舆图 |
+| 图文 | `timeline`、`places`、`people`、`portrait` | 帝王世系 · 舆图疆域 · 格物图鉴 · 神话舆图 |
 | 读者主导 | `open`、`viewpoints` | 侦探案卷 · AI 老师追问框 |
 
 ## AI 讲解员的教学边界
