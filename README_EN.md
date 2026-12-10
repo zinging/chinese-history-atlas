@@ -198,7 +198,7 @@ Real history uses Leaflet: borders, ancient-place equivalents, campaign and voya
 
 **📖 Original text beside plain translation, not conclusions only**
 
-Classics, poems and map hotspots keep the original words, immediately followed by a plain translation (in brown). Every waypoint on the sages' routes is also six layers — what happened → the original line → translation → source → significance → route commentary. You read what the ancients actually said, and immediately understand what it meant in intellectual history. Natural-science chapters also separate **exact text / excerpt / paraphrase**, and the first two pilot books (*Taiping Shenghui Fang*, *Zhufanzhi*) now pin `sourceRef.edition` to a specific critical edition, distinguishing "text checked" from "edition fixed, text pending collation."
+Classics, poems and map hotspots keep the original words, immediately followed by a plain translation (in brown). Every waypoint on the sages' routes is also six layers — what happened → the original line → translation → source → significance → route commentary. You read what the ancients actually said, and immediately understand what it meant in intellectual history. Natural-science chapters also separate **exact text / excerpt / paraphrase**, and the first eight Song-Yuan books now pin `sourceRef.edition` to a specific printed or critical edition: five chapters are excerpted, while nineteen remain paraphrase marked "edition fixed, text pending collation."
 
 **🔍 Fiction separated from history, every clue traceable**
 

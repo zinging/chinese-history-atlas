@@ -1,4 +1,40 @@
 {
+  "chenfu-nongshu": {
+    "edition": "文渊阁《四库全书》本",
+    "type": "四库本",
+    "editor": "宋·陈旉撰",
+    "note": "首批八书版本回填；三章仍为译述，原文待校。"
+  },
+  "shanjia-qinggong": {
+    "edition": "《夷门广牍》本",
+    "type": "明刻本",
+    "editor": "宋·林洪撰",
+    "note": "首批八书版本回填；三章仍为译述，原文待校。"
+  },
+  "ziren-yizhi": {
+    "edition": "《永乐大典》本",
+    "type": "大典本",
+    "editor": "元·薛景石撰",
+    "note": "首批八书版本回填；三章仍为译述，原文待校。"
+  },
+  "yinshan-zhengyao": {
+    "edition": "人民卫生出版社，1986年校点本",
+    "type": "校点本",
+    "editor": "元·忽思慧撰",
+    "note": "首批八书版本回填；《养生避忌》已按校点本节引，另两章仍为译述。"
+  },
+  "daoyi-zhilue": {
+    "edition": "苏继廎《岛夷志略校释》，中华书局，1981年",
+    "type": "校释本",
+    "editor": "元·汪大渊撰；苏继廎校释",
+    "note": "首批八书版本回填；三章仍为译述，原文待校。"
+  },
+  "ruizhutang-jingyanfang": {
+    "edition": "文渊阁《四库全书》本",
+    "type": "四库本",
+    "editor": "元·沙图穆苏撰",
+    "note": "首批八书版本回填；三章仍为译述，原文待校。"
+  },
   "taiping-shenghuifang": {
     "edition": "人民卫生出版社，1958年铅印本",
     "type": "铅印本",
