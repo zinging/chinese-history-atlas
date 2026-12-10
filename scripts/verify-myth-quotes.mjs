@@ -7,7 +7,7 @@
  * - 章节原文是否为可读文言文本（中文占比、无英文占位、无现代叙述词）；
  * - exact / excerpt / paraphrase 的文本形态是否与声明一致；
  * - sourceRef 的书名、篇目是否和章节、书目对得上；
- * - 113 条图鉴是否都有合法 kind，且没有同书重名。
+ * - 116 条图鉴是否都有合法 kind，且没有同书重名。
  *
  * 用法：npm run verify:myth
  */
@@ -174,7 +174,7 @@ for (const file of fs.readdirSync(BOOK_DIR).filter((f) => f.endsWith(".json")).s
   }
 }
 
-if (stats.chapters !== 40) err(`章节总数为 ${stats.chapters}，预期 40 章`);
+if (stats.chapters !== 43) err(`章节总数为 ${stats.chapters}，预期 43 章`);
 
 const artifacts = JSON.parse(fs.readFileSync(ARTIFACTS_PATH, "utf8"));
 const declaredByKind = index.artifacts?.byKind || {};
@@ -216,7 +216,7 @@ if (!Array.isArray(artifacts)) {
 const schematic = JSON.parse(fs.readFileSync(SCHEMATIC_PATH, "utf8"));
 const schRoutes = schematic.routes || [];
 let hookCount = 0;
-if (schRoutes.length !== 5) err(`schematic.routes 为 ${schRoutes.length} 条，预期 5 条`);
+if (schRoutes.length !== 6) err(`schematic.routes 为 ${schRoutes.length} 条，预期 6 条`);
 schRoutes.forEach((r, ri) => {
   const label = `schematic.routes[${ri}]`;
   const hots = r.hots || [];

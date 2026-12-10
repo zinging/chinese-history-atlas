@@ -1128,5 +1128,35 @@
     "image": "../../data/portraits/artifacts/taiping-liwa.jpg",
     "book": "太平广记",
     "kind": "character"
+  },
+  {
+    "name": "女娲补天",
+    "era": "西汉",
+    "cat": "上古神话",
+    "from": "览冥训",
+    "note": "四极废、九州裂，女娲炼五色石补苍天，断鳌足立四极，杀黑龙、积芦灰以止淫水。《淮南子》保存最完整的补天文本。",
+    "image": "../../data/portraits/artifacts/nüwa.jpg",
+    "book": "淮南子",
+    "kind": "immortal"
+  },
+  {
+    "name": "后羿射日",
+    "era": "西汉",
+    "cat": "上古神话",
+    "from": "本经训",
+    "note": "十日并出，焦禾稼、杀草木；尧使羿上射十日，下杀猰貐、凿齿、九婴、大风、封豨、修蛇，万民皆喜。",
+    "image": "../../data/portraits/artifacts/houyi.jpg",
+    "book": "淮南子",
+    "kind": "character"
+  },
+  {
+    "name": "共工触山",
+    "era": "西汉",
+    "cat": "上古神话",
+    "from": "天文训",
+    "note": "共工与颛顼争为帝，怒触不周山，天柱折、地维绝；天倾西北，故日月星辰移；地不满东南，故水潦尘埃归。",
+    "image": "../../data/portraits/artifacts/gonggong.jpg",
+    "book": "淮南子",
+    "kind": "character"
   }
 ]

@@ -275,42 +275,130 @@
       "era": "明清",
       "dynasty": "明",
       "src": "books/changwu-zhi.json"
+    },
+    {
+      "id": "taiping-shenghuifang",
+      "icon": "📜",
+      "name": "太平圣惠方",
+      "meta": "北宋·王怀隐等 · 992 · 第一部官修方书",
+      "person": "王怀隐",
+      "category": "医药本草",
+      "era": "五代两宋",
+      "dynasty": "宋",
+      "src": "books/taiping-shenghuifang.json"
+    },
+    {
+      "id": "chenfu-nongshu",
+      "icon": "🌾",
+      "name": "陈旉农书",
+      "meta": "南宋·陈旉 · 1149 · 第一部江南稻作农书",
+      "person": "陈旉",
+      "category": "农书",
+      "era": "五代两宋",
+      "dynasty": "宋",
+      "src": "books/chenfu-nongshu.json"
+    },
+    {
+      "id": "zhufanzhi",
+      "icon": "🌊",
+      "name": "诸蕃志",
+      "meta": "南宋·赵汝适 · 1225 · 海上丝路的贸易清单",
+      "person": "赵汝适",
+      "category": "地理博物",
+      "era": "五代两宋",
+      "dynasty": "宋",
+      "src": "books/zhufanzhi.json"
+    },
+    {
+      "id": "shanjia-qinggong",
+      "icon": "🍊",
+      "name": "山家清供",
+      "meta": "南宋·林洪 · 两卷 · 山居饮食的清雅谱",
+      "person": "林洪",
+      "category": "生活艺术",
+      "era": "五代两宋",
+      "dynasty": "宋",
+      "src": "books/shanjia-qinggong.json"
+    },
+    {
+      "id": "ziren-yizhi",
+      "icon": "🪚",
+      "name": "梓人遗制",
+      "meta": "元·薛景石 · 约1264 · 木工与织机规范",
+      "person": "薛景石",
+      "category": "工艺营造",
+      "era": "元",
+      "dynasty": "元",
+      "src": "books/ziren-yizhi.json"
+    },
+    {
+      "id": "yinshan-zhengyao",
+      "icon": "🍲",
+      "name": "饮膳正要",
+      "meta": "元·忽思慧 · 1330 · 宫廷饮食与食疗",
+      "person": "忽思慧",
+      "category": "生活艺术",
+      "era": "元",
+      "dynasty": "元",
+      "src": "books/yinshan-zhengyao.json"
+    },
+    {
+      "id": "daoyi-zhilue",
+      "icon": "🧭",
+      "name": "岛夷志略",
+      "meta": "元·汪大渊 · 1349 · 亲历海外百国",
+      "person": "汪大渊",
+      "category": "地理博物",
+      "era": "元",
+      "dynasty": "元",
+      "src": "books/daoyi-zhilue.json"
+    },
+    {
+      "id": "ruizhutang-jingyanfang",
+      "icon": "🌿",
+      "name": "瑞竹堂经验方",
+      "meta": "元·沙图穆苏 · 1323 · 十五卷经验方",
+      "person": "沙图穆苏",
+      "category": "医药本草",
+      "era": "元",
+      "dynasty": "元",
+      "src": "books/ruizhutang-jingyanfang.json"
     }
   ],
   "artifacts": {
     "src": "artifacts.json",
-    "count": 74,
+    "count": 82,
     "byGroup": {
-      "工艺营造": 16,
-      "医药本草": 16,
-      "农书": 9,
+      "工艺营造": 17,
+      "医药本草": 18,
+      "农书": 10,
       "算历": 14,
-      "地理博物": 9,
-      "生活艺术": 10
+      "地理博物": 11,
+      "生活艺术": 12
     }
   },
   "discourses": {
     "src": "discourses.json",
-    "count": 19,
+    "count": 27,
     "byGroup": {
-      "工艺营造": 4,
+      "工艺营造": 5,
       "算历": 3,
-      "医药本草": 4,
-      "地理博物": 3,
-      "农书": 2,
-      "生活艺术": 3
+      "医药本草": 6,
+      "地理博物": 5,
+      "农书": 3,
+      "生活艺术": 5
     }
   },
   "cases": {
     "src": "cases.json",
-    "count": 17,
+    "count": 25,
     "byGroup": {
-      "gongyi": 2,
-      "yiyao": 3,
-      "nongshu": 3,
+      "gongyi": 3,
+      "yiyao": 5,
+      "nongshu": 4,
       "suanli": 3,
-      "dili": 3,
-      "shenghuo": 3
+      "dili": 5,
+      "shenghuo": 5
     }
   },
   "places": [],

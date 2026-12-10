@@ -747,5 +747,85 @@
     "note": "铜炉、香盒、香箸与博山炉共同构成文人香事；《长物志》以古、朴、俭为标准，反对繁缛雕饰。",
     "image": "../../data/portraits/artifacts/changwu-xuandelu.jpg",
     "kind": "object"
+  },
+  {
+    "name": "《太平圣惠方》医方抄本（示意）",
+    "era": "五代两宋",
+    "cat": "医药本草",
+    "from": "太平圣惠方·卷第一",
+    "note": "示意图，非原书插图。北宋官修方书以抄本、刻本文献流传，现存宋刻残卷稀少。",
+    "image": "../../data/portraits/artifacts/boshu.jpg",
+    "book": "太平圣惠方",
+    "kind": "book"
+  },
+  {
+    "name": "曲辕犁（江东犁）",
+    "era": "五代两宋",
+    "cat": "农书",
+    "from": "陈旉农书·地势之宜",
+    "note": "唐代江东犁，宋代江南水田仍用；《陈旉农书》讲水田耕作，曲辕犁是同时代代表性农具。",
+    "image": "../../data/portraits/artifacts/quyuanli.jpg",
+    "book": "陈旉农书",
+    "kind": "object"
+  },
+  {
+    "name": "宋代航海罗盘（示意）",
+    "era": "五代两宋",
+    "cat": "地理博物",
+    "from": "诸蕃志·志国",
+    "note": "示意图。指南针用于航海，是《诸蕃志》所记远洋贸易的技术前提。",
+    "image": "../../data/portraits/artifacts/zhinanzhen.jpg",
+    "book": "诸蕃志",
+    "kind": "object"
+  },
+  {
+    "name": "越窑青瓷碗",
+    "era": "五代两宋",
+    "cat": "生活艺术",
+    "from": "山家清供·蟹酿橙",
+    "note": "宋代越窑青瓷，是《山家清供》所记清雅饮食的器皿背景。",
+    "image": "../../data/portraits/artifacts/yuezhouwan.jpg",
+    "book": "山家清供",
+    "kind": "object"
+  },
+  {
+    "name": "花楼织机（华机子示意）",
+    "era": "元",
+    "cat": "工艺营造",
+    "from": "梓人遗制·织具",
+    "note": "示意图。明代花楼织机；《梓人遗制》所记华机子即提花织机的前身。",
+    "image": "../../data/portraits/artifacts/hualou.jpg",
+    "book": "梓人遗制",
+    "kind": "craft"
+  },
+  {
+    "name": "元代汤瓶与风炉（示意）",
+    "era": "元",
+    "cat": "生活艺术",
+    "from": "饮膳正要·诸般汤煎",
+    "note": "示意图。元代饮食器具，借以见《饮膳正要》的汤饮场景。",
+    "image": "../../data/portraits/artifacts/fenglu.jpg",
+    "book": "饮膳正要",
+    "kind": "object"
+  },
+  {
+    "name": "海图与罗盘（示意）",
+    "era": "元",
+    "cat": "地理博物",
+    "from": "岛夷志略·序",
+    "note": "示意图。汪大渊从泉州出洋，依靠的就是海图、罗盘与针路。",
+    "image": "../../data/portraits/artifacts/haiguo-shuan.jpg",
+    "book": "岛夷志略",
+    "kind": "object"
+  },
+  {
+    "name": "本草药材（示意）",
+    "era": "元",
+    "cat": "医药本草",
+    "from": "瑞竹堂经验方·八珍散",
+    "note": "示意图。药材辨识是方书用药的基础；非原书插图。",
+    "image": "../../data/portraits/artifacts/caobu.jpg",
+    "book": "瑞竹堂经验方",
+    "kind": "formula"
   }
 ]

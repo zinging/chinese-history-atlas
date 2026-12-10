@@ -140,6 +140,22 @@ const total = {
   crossQuizzes: discourses.filter((x) => x.sect && x.sect !== "gewu").length
 };
 
+// 原文可信度与图鉴类型统计：写进文档，避免每次加书后手改数字。
+const bookFiles = fs.readdirSync(`${root}/books`).filter((f) => f.endsWith(".json"));
+const provenance = { books: 0, chapters: 0, exact: 0, excerpt: 0, paraphrase: 0, missing: 0 };
+for (const f of bookFiles) {
+  const b = JSON.parse(fs.readFileSync(`${root}/books/${f}`, "utf8"));
+  if (!b.chapters || !b.chapters.length) continue;
+  provenance.books += 1;
+  for (const c of b.chapters) {
+    provenance.chapters += 1;
+    if (!["exact", "excerpt", "paraphrase"].includes(c.quoteStatus) || !c.sourceRef) provenance.missing += 1;
+    else provenance[c.quoteStatus] += 1;
+  }
+}
+const kindCounts = artifacts.reduce((o, a) => { const k = a.kind || "unknown"; o[k] = (o[k] || 0) + 1; return o; }, {});
+
+
 const out = {
   generatedAt: new Date().toISOString(),
   periods: PERIODS,
@@ -192,7 +208,7 @@ const mTotal = CATS.reduce((o, cat) => {
 const md = `# 格物致知 · 6 类 × 6 时段覆盖矩阵
 
 > 数据源：\`data/gewu/index.json\`、\`artifacts.json\`、\`cases.json\`、\`discourses.json\`；生成脚本：\`scripts/build-gewu-coverage.mjs\`。  
-> 读法：每格为「书 / 物 / 案 / 问」四项计数；书=格物书目，物=器物，案=公案，问=问典。带 \`†\` 的案/问指《山海经》交叉条目，不计入格物 22 部书，但保留在格物公案/问典中。公案按 \`bookId\` 所系书目的时代归列，卡片上的事件年代另见正文。
+> 读法：每格为「书 / 物 / 案 / 问」四项计数；书=格物书目，物=器物，案=公案，问=问典。带 \`†\` 的案/问指《山海经》交叉条目，不计入格物 ${total.books} 部书，但保留在格物公案/问典中。公案按 \`bookId\` 所系书目的时代归列，卡片上的事件年代另见正文。
 
 ## 主矩阵
 
@@ -211,15 +227,26 @@ ${mingQingRows.join("\n")}
 ## 山海经归属（定案）
 
 - **正档**：神话模块。\`data/myth/index.json\` 已收录 \`shanhaijing\`，神话页四个页签（志怪典籍 / 神兽图鉴 / 神话舆图 / 探问异闻）承载其完整内容。
-- **格物侧**：不另设格物书卡，不把 \`data/gewu/books/shanhaijing.json\` 当作第 22 部之外的第 23 部；该孤儿文件已移除，避免“同一本书两个详情页”。
+- **格物侧**：不另设格物书卡，不把 \`data/gewu/books/shanhaijing.json\` 当作第 ${total.books} 部之外的第 ${total.books + 1} 部；该孤儿文件已移除，避免“同一本书两个详情页”。
 - **交叉引用**：格物公案/问典各保留一条山海经条目，字段为 \`bookId:"shanhaijing"\`、\`sect:"myth"\`，前端“读原典”跳 \`myth.html?tab=books&book=shanhaijing\`。
 - **矩阵口径**：主矩阵的案/问列保留这两条并标 \`†\`；书列不计，器物列不计。这样既不丢掉“山海经里的地理博物问题”，也不与神话正档重复。
 
 ## 读数提示
 
 - 主矩阵反映的是“每类在每个时段有没有书、物、案、问”，不是数量越多越好；空格本身就是下一步补写的候选。
+- ${total.artifacts} 件图鉴均已标注 \`kind\`（器物/工艺/图谱/地景/方剂/书影/事件/技法），页签统一为「格物图鉴」，卡片标题旁显示类型徽章。
 - 明清合计 8 部书（明 6 / 清 2）、器物 29 件（明 23 / 清 6），是六时段中最密的一段；先秦目前只有 1 部书，是结构上的稀薄区。
-- 公案 17 条、问典 19 条；新增五书各 1 案 1 问，已全部带 \`bookId\`，可从公案/问典回跳原典。
+- 公案 ${total.cases} 条、问典 ${total.quizzes} 条；新增八书各 1 案 1 问，已全部带 \`bookId\`，可从公案/问典回跳原典。
+
+## 原文可信度补齐（2026-12-10）
+
+- ${provenance.books} 部书、${provenance.chapters} 章均已补 \`quoteStatus\` 与 \`sourceRef\`：原文 ${provenance.exact} / 节引 ${provenance.excerpt} / 译述 ${provenance.paraphrase}；缺字段 ${provenance.missing} 章。
+- \`scripts/verify-quote-provenance.mjs\` 全量检查 \`quotePolicy\`、\`quoteStatus\`、\`sourceRef\`，并硬性要求标为 \`exact\` 的正文不得含省略号。
+- 新补八书以「译述」为主，逐章在 \`sourceRef.note\` 注明“据通行本译述，非逐字原文”；不把译述冒充逐字原文。
+
+## 图鉴类型分布
+
+- 器物 ${kindCounts.object || 0} · 工艺 ${kindCounts.craft || 0} · 图谱 ${kindCounts.diagram || 0} · 地景 ${kindCounts.landscape || 0} · 方剂 ${kindCounts.formula || 0} · 书影 ${kindCounts.book || 0} · 事件 ${kindCounts.event || 0} · 技法 ${kindCounts.method || 0}。
 `;
 fs.writeFileSync("docs/格物致知覆盖矩阵.md", md);
 
