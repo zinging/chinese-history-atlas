@@ -19,6 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BOOK_DIR = path.join(ROOT, "data", "myth", "books");
 const INDEX_PATH = path.join(ROOT, "data", "myth", "index.json");
 const ARTIFACTS_PATH = path.join(ROOT, "data", "myth", "artifacts.json");
+const SCHEMATIC_PATH = path.join(ROOT, "data", "myth", "schematic.json");
 
 const STATUS_VALUES = ["exact", "excerpt", "paraphrase"];
 const STATUS_LABELS = {
@@ -209,6 +210,44 @@ if (!Array.isArray(artifacts)) {
   }
 }
 
+// 舆图热点：题眼（hook）与站点逐一对齐。
+// 舆图卡片只承担「认地方」，原文与译文在下方路线详情；题眼是这一站的编辑评点，
+// 既不能缺，也不能与路线站名错位——两套数据靠数组下标隐式对齐，最容易在扩写时走散。
+const schematic = JSON.parse(fs.readFileSync(SCHEMATIC_PATH, "utf8"));
+const schRoutes = schematic.routes || [];
+let hookCount = 0;
+if (schRoutes.length !== 5) err(`schematic.routes 为 ${schRoutes.length} 条，预期 5 条`);
+schRoutes.forEach((r, ri) => {
+  const label = `schematic.routes[${ri}]`;
+  const hots = r.hots || [];
+  const seenHook = new Set();
+  hots.forEach((h, hi) => {
+    const tag = `${label}.hots[${hi}] / ${h.name || "(无名)"}`;
+    const hook = textOf(h.hook);
+    if (!hook) {
+      err(`${tag}: 缺 hook（题眼）`);
+    } else {
+      hookCount += 1;
+      if (hook.length < 15 || hook.length > 25) {
+        err(`${tag}: hook 长 ${hook.length} 字，应在 15–25 字`);
+      }
+      if (seenHook.has(hook)) err(`${tag}: 同路线题眼重复`);
+      seenHook.add(hook);
+    }
+  });
+  const pts = index.routes?.[ri]?.points || [];
+  if (pts.length !== hots.length) {
+    err(`${label}: 热点 ${hots.length} 个，index.json 站点 ${pts.length} 个`);
+  } else {
+    hots.forEach((h, hi) => {
+      if (h.name !== pts[hi].name) {
+        err(`${label}.hots[${hi}]: 热点「${h.name}」与站点「${pts[hi].name}」不对齐`);
+      }
+    });
+  }
+});
+stats.hooks = hookCount;
+
 if (errors.length) {
   console.error(`神话文本闸门失败：${errors.length} 项`);
   for (const e of errors.slice(0, 60)) console.error(" - " + e);
@@ -220,3 +259,4 @@ const kindText = Object.keys(KIND_LABELS).map((k) => `${KIND_LABELS[k]} ${stats.
 console.log(`神话文本闸门通过：${stats.books} 本 / ${stats.chapters} 章 / ${stats.artifacts} 条图鉴`);
 console.log(`章节：${statusText}`);
 console.log(`图鉴：${kindText}`);
+console.log(`舆图题眼：${stats.hooks} 条（15–25 字，与站点逐一对齐）`);

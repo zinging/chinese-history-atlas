@@ -2559,3 +2559,100 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   .thread-stance { font-size: 13.5px; }
   .thread-turn { font-size: 12px; }
 }
+
+/* ==================================================================
+   神话舆图（第 46 层）：路线平铺条 + 舆图卡片改「图签」
+   这一页只有 5 条路线，全部摊在按钮行里，不做「目录 / 返回」两态；
+   卡片只负责认地方（图、名、所属路线、站序、出处），
+   原文与译文收在下方路线详情一处，避免同一段话上下各说一遍。
+   ================================================================== */
+#map-route-btns.route-flat { display: block; margin: 12px 0; }
+.route-flat-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.route-btn.route-flat-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 13px 7px 11px;
+  border-radius: 8px; text-align: left;
+  background: #fbf4e4; border: 1px solid #d9c08a; color: #5b4426;
+  transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+.route-btn.route-flat-btn:hover { transform: translateY(-1px); background: #f6ead2; border-color: #b9905b; }
+.route-flat-btn .rf-no {
+  flex: 0 0 auto; padding-right: 9px;
+  font-size: 15px; font-weight: 700; line-height: 1; color: #a8352a;
+  border-right: 1px solid rgba(160, 120, 70, .35);
+}
+.route-flat-btn .rf-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.route-flat-btn .route-card-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.route-flat-btn .route-card-meta { font-size: 11px; line-height: 1.2; color: #8a7350; white-space: nowrap; }
+.route-btn.route-flat-btn.on,
+.route-btn.route-flat-btn.on:hover {
+  background: var(--primary); border-color: var(--primary); color: #fff;
+  box-shadow: 0 3px 10px rgba(140, 30, 20, .22);
+}
+.route-flat-btn.on .rf-no { color: #ffd9c2; border-right-color: rgba(255, 255, 255, .4); }
+.route-flat-btn.on .route-card-meta { color: rgba(255, 255, 255, .78); }
+
+/* 舆图卡片：图签式，正文不在这里 */
+/* 卡片要压过地图右上角的图例（.map-legend 是 800），否则关闭键会被图例盖住；
+   手机上卡片是 fixed 浮层，z-index 1200 已经够高，不改动。 */
+@media (min-width: 761px) {
+  .sch-detail { z-index: 900; }
+  /* 图别占满整张卡：留出名字与按钮的呼吸位，也让卡片不必内部滚动 */
+  .sch-detail img { max-height: 320px; }
+}
+.sch-detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sch-detail-head h4 { margin: 0; }
+.sch-detail-seq {
+  flex: 0 0 auto; padding: 1px 7px;
+  font-size: 11px; font-weight: 600; letter-spacing: .02em; color: #8a5a2e;
+  background: #f3e4c8; border: 1px solid #dcc397; border-radius: 999px;
+}
+.sch-detail-kicker {
+  margin: 2px 0 6px !important; font-size: 11.5px !important; letter-spacing: .08em;
+  color: #8c6a3f !important;
+}
+.sch-detail-hook {
+  margin: 4px 0 8px !important; padding-left: 9px;
+  font-size: 13px !important; line-height: 1.75 !important; color: #3f3020 !important;
+  border-left: 2px solid #c9a06a;
+}
+.sch-detail-nav {
+  display: flex; gap: 6px; margin-top: 10px; padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.sch-nav-btn {
+  flex: 1 1 auto; min-width: 0; padding: 6px 5px;
+  font-size: 12px; color: #6b4a22; white-space: nowrap;
+  background: #fffdf6; border: 1px solid #d9c08a; border-radius: 6px; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.sch-nav-btn:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: #fff; }
+.sch-nav-btn:disabled { opacity: .38; cursor: default; }
+.sch-nav-btn.sch-nav-read { flex: 0 0 auto; min-width: 92px; padding-inline: 12px; background: #fbf4e4; font-weight: 700; letter-spacing: .02em; }
+.sch-nav-btn.sch-nav-read:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* 点中的点位放大一圈，跟卡片对得上 */
+.sch-hotspot.active {
+  transform: scale(1.55);
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, .28), 0 0 0 7px rgba(192, 57, 43, .12);
+  z-index: 12;
+}
+/* 「读原文 ↓」的落点闪一下：滚过去能一眼认出是哪一站 */
+#route-detail li.stop-flash { animation: stopFlash 2.4s ease-out; }
+@keyframes stopFlash {
+  0%, 55% { background: #fdf0d8; box-shadow: inset 4px 0 0 var(--primary); }
+  100% { background: transparent; box-shadow: inset 4px 0 0 transparent; }
+}
+
+@media (max-width: 760px) {
+  /* 手机上 5 枚签横着滑，不占三行把舆图挤下去 */
+  .route-flat-bar {
+    flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .route-flat-bar::-webkit-scrollbar { display: none; }
+  .route-flat-btn { flex: 0 0 auto; }
+  .route-flat-btn .route-card-name { font-size: 13px; }
+}
+
