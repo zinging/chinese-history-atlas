@@ -5,6 +5,9 @@ const index = JSON.parse(fs.readFileSync(`${root}/index.json`, "utf8"));
 const artifacts = JSON.parse(fs.readFileSync(`${root}/artifacts.json`, "utf8"));
 const cases = JSON.parse(fs.readFileSync(`${root}/cases.json`, "utf8"));
 const discourses = JSON.parse(fs.readFileSync(`${root}/discourses.json`, "utf8"));
+const editions = fs.existsSync(`${root}/editions.json`)
+  ? JSON.parse(fs.readFileSync(`${root}/editions.json`, "utf8"))
+  : {};
 
 const PERIODS = ["先秦", "汉魏", "唐", "五代两宋", "元", "明清"];
 const CATS = index.categories || [
@@ -155,6 +158,20 @@ for (const f of bookFiles) {
 }
 const kindCounts = artifacts.reduce((o, a) => { const k = a.kind || "unknown"; o[k] = (o[k] || 0) + 1; return o; }, {});
 
+// 版本回填试点：editions.json 登记了整理本的书，统计已校/待校章数。
+const editionStats = { books: 0, textChecked: 0, metadataOnly: 0 };
+for (const id of Object.keys(editions)) {
+  const b = JSON.parse(fs.readFileSync(`${root}/books/${id}.json`, "utf8"));
+  editionStats.books += 1;
+  for (const c of b.chapters || []) {
+    if (c.sourceRef?.status === "text-checked") editionStats.textChecked += 1;
+    else if (c.sourceRef?.status === "metadata-only") editionStats.metadataOnly += 1;
+  }
+}
+const editionList = Object.entries(editions)
+  .map(([id, e]) => `《${bookIndex.get(id)?.name || id}》${e.edition}`)
+  .join("；");
+
 
 const out = {
   generatedAt: new Date().toISOString(),
@@ -238,11 +255,12 @@ ${mingQingRows.join("\n")}
 - 明清合计 8 部书（明 6 / 清 2）、器物 29 件（明 23 / 清 6），是六时段中最密的一段；先秦目前只有 1 部书，是结构上的稀薄区。
 - 公案 ${total.cases} 条、问典 ${total.quizzes} 条；新增八书各 1 案 1 问，已全部带 \`bookId\`，可从公案/问典回跳原典。
 
-## 原文可信度补齐（2026-12-10）
+## 原文可信度与版本回填（2026-12-10）
 
 - ${provenance.books} 部书、${provenance.chapters} 章均已补 \`quoteStatus\` 与 \`sourceRef\`：原文 ${provenance.exact} / 节引 ${provenance.excerpt} / 译述 ${provenance.paraphrase}；缺字段 ${provenance.missing} 章。
-- \`scripts/verify-quote-provenance.mjs\` 全量检查 \`quotePolicy\`、\`quoteStatus\`、\`sourceRef\`，并硬性要求标为 \`exact\` 的正文不得含省略号。
-- 新补八书以「译述」为主，逐章在 \`sourceRef.note\` 注明“据通行本译述，非逐字原文”；不把译述冒充逐字原文。
+- 首批版本回填 ${editionStats.books} 部：${editionList}。其中已逐字核对 ${editionStats.textChecked} 章（标 \`excerpt\`），版本已定、原文待校 ${editionStats.metadataOnly} 章（仍标 \`paraphrase\`）。
+- \`scripts/verify-quote-provenance.mjs\` 已从字段闸门升级为版本闸门：试点书的 \`sourceRef.edition\` 必须与 \`data/gewu/editions.json\` 登记完全一致；\`text-checked\` 不得再写“译述/非逐字”，\`metadata-only\` 不得升为 \`excerpt/exact\`。
+- 其余六部新书仍用“通行本”口径，尚未进入版本闸门；需逐部锁定整理本、补篇卷依据后再纳入。
 
 ## 图鉴类型分布
 

@@ -154,18 +154,19 @@ From Qu Yuan to Cao Xueqin, **51 writers** on one rail, plus **6 collections** o
 
 `Classics of the Strange` · `Bestiary` · `Mythic Maps` · `Inquiry`
 
-**9 classics of the supernatural** in four categories — ancient myth (*Shanhaijing*, *Soushenji*), epic fantasy (*Journey to the West*, *Investiture of the Gods*, *Flowers in the Mirror*), ghost and fox tales (*Liaozhai*, *Zi Buyu*, *Yuewei Caotang Biji*), and the story compendium *Taiping Guangji*.
+**10 classics of the supernatural** in four categories — ancient myth (*Shanhaijing*, *Soushenji*, *Huainanzi*), epic fantasy (*Journey to the West*, *Investiture of the Gods*, *Flowers in the Mirror*), ghost and fox tales (*Liaozhai*, *Zi Buyu*, *Yuewei Caotang Biji*), and the story compendium *Taiping Guangji*.
 
 - **Classics of the Strange**: each book told through its author's situation, original text and plain translation paragraph by paragraph, translation in a distinct brown;
 - **Bestiary**: **116 beasts and spirits** catalogued by book in one gongbi style — from the nine-tailed fox, Yinglong, Baize and Luwu to every demon on the pilgrimage road;
-- **Mythic Maps**: **5 purely top-down gongbi ancient maps with 69 hotspots**, all drawn strictly to the bearings and terrain described in the original texts — not labels pasted onto a modern map:
+- **Mythic Maps**: **6 purely top-down gongbi ancient maps with 77 hotspots**, all drawn strictly to the bearings and terrain described in the original texts — not labels pasted onto a modern map:
   - **Shanhaijing · imagined world (22 stops)**: Zhaoyao Mountain, Kunlun, Buzhou, Changliu, the One-Eyed Kingdom, the Long-Arm Kingdom — each mountain and strange land sits where the text puts it;
   - **Journey to the West · the pilgrimage (17 trials)**: Gao Village, Flowing Sands River, Fire Mountains, the Women's Kingdom, Little Thunderclap, Lion-Camel Ridge — in westward order;
   - **Investiture of the Gods · battlefields (14 sites)**: Zhaoge, Muye, Kunlun, Sishui Pass, the Ten-Thousand Immortals Array — the spatial layout of the Shang-Zhou war;
   - **Liaozhai · night world (8 scenes)**: Lansuo Temple, the Wang mansion in Taiyuan, Mount Lao — following where the fox and ghost stories happen;
   - **Taiping Guangji · strange timespace (8 tales)**: the Yellow Millet Dream, Governor of Nanke, Mawei Station, Pujiu Temple — the scenes of Tang chuanqi;
+  - **Flowers in the Mirror · overseas kingdoms (8 states)**: the Gentleman's Kingdom, Women's Kingdom, Two-Faced Kingdom, No-Intestine Kingdom, Black-Tooth Kingdom, Winged-People Kingdom, Chest-Hole Kingdom and Long-Arm Kingdom — the satirical geography of Li Ruzhen's voyage;
   - every hotspot carries **a one-line hook, original text, plain translation and the terrain described in the source**;
-- **Inquiry**: 10 open questions handing "why is myth written this way" over to you.
+- **Inquiry**: 11 open questions handing "why is myth written this way" over to you.
 
 ![Myth & Legend](docs/demo/module-myth.gif)
 
@@ -197,7 +198,7 @@ Real history uses Leaflet: borders, ancient-place equivalents, campaign and voya
 
 **📖 Original text beside plain translation, not conclusions only**
 
-Classics, poems and map hotspots keep the original words, immediately followed by a plain translation (in brown). Every waypoint on the sages' routes is also six layers — what happened → the original line → translation → source → significance → route commentary. You read what the ancients actually said, and immediately understand what it meant in intellectual history.
+Classics, poems and map hotspots keep the original words, immediately followed by a plain translation (in brown). Every waypoint on the sages' routes is also six layers — what happened → the original line → translation → source → significance → route commentary. You read what the ancients actually said, and immediately understand what it meant in intellectual history. Natural-science chapters also separate **exact text / excerpt / paraphrase**, and the first two pilot books (*Taiping Shenghui Fang*, *Zhufanzhi*) now pin `sourceRef.edition` to a specific critical edition, distinguishing "text checked" from "edition fixed, text pending collation."
 
 **🔍 Fiction separated from history, every clue traceable**
 
@@ -284,7 +285,7 @@ chinese-history-atlas/
 │   ├── rujia/ daojia/ foxue/ zhuzi/ lixue/   # Five schools of thought
 │   ├── shiwen/            # 51 writers + 6 collections (index + sharded books/)
 │   ├── gewu/              # 30 classics · artifacts · craft cases · inquiry
-│   ├── myth/              # 9 classics · bestiary · map routes · inquiry
+│   ├── myth/              # 10 classics · bestiary · map routes · inquiry
 │   ├── boundaries/        # Dynasty territory GeoJSON
 │   ├── portraits/         # Portraits, artifact/beast illustrations, ancient maps (with thumbnails)
 │   ├── search/            # Site-search shards (derived from search-index.json: manifest + titles + 5 body shards)
