@@ -198,7 +198,7 @@ Real history uses Leaflet: borders, ancient-place equivalents, campaign and voya
 
 **📖 Original text beside plain translation, not conclusions only**
 
-Classics, poems and map hotspots keep the original words, immediately followed by a plain translation (in brown). Every waypoint on the sages' routes is also six layers — what happened → the original line → translation → source → significance → route commentary. You read what the ancients actually said, and immediately understand what it meant in intellectual history. Natural-science chapters also separate **exact text / excerpt / paraphrase**, and the first eight Song-Yuan books now pin `sourceRef.edition` to a specific printed or critical edition: seven chapters are excerpted, while seventeen remain paraphrase marked "edition fixed, text pending collation."
+Classics, poems and map hotspots keep the original words, immediately followed by a plain translation (in brown). Every waypoint on the sages' routes is also six layers — what happened → the original line → translation → source → significance → route commentary. You read what the ancients actually said, and immediately understand what it meant in intellectual history. Natural-science chapters also separate **exact text / excerpt / paraphrase**, and the first thirteen core books now pin `sourceRef.edition` to a specific printed or critical edition: twenty-two chapters are excerpted, while seventeen remain paraphrase marked "edition fixed, text pending collation."
 
 **🔍 Fiction separated from history, every clue traceable**
 
@@ -206,20 +206,20 @@ Timeline entries and detective clues cite the *Old/New Book of Tang*, *History o
 
 **🔎 Site-wide search that lands on the exact line**
 
-A magnifier sits at the top right; hover or click and it becomes an input. It searches 1337 entries (177 emperors, 251 map events, 62 unsolved cases, 53 case files, 124 classics, 82 artifacts, 116 beasts, 92 quiz questions, 72 life events, 43 routes, 227 hotspots…) together with body sentences, and groups the results as *entries* and *body hits*. Selecting a result does not merely open a page — it scrolls to the matched sentence and highlights it: body hits jump to the sentence, entries land on their card, map events open in the popup, route places switch to the voyage that contains them, and quiz entries open the named question. The index is the same build artefact the MCP search uses (`npm run build:search`, with a content-signature check); the front end pulls it in five on-demand shards, about 1.1MB total.
+A magnifier sits at the top right; hover or click and it becomes an input. It searches 1345 entries (177 emperors, 251 map events, 62 unsolved cases, 53 case files, 124 classics, 90 artifacts, 116 beasts, 92 quiz questions, 72 life events, 43 routes, 227 hotspots…) together with body sentences, and groups the results as *entries* and *body hits*. Selecting a result does not merely open a page — it scrolls to the matched sentence and highlights it: body hits jump to the sentence, entries land on their card, map events open in the popup, route places switch to the voyage that contains them, and quiz entries open the named question. The index is the same build artefact the MCP search uses (`npm run build:search`, with a content-signature check); the front end pulls it in five on-demand shards, about 1.1MB total.
 
-**🖼️ 1019 original artworks, 1260 image files — one style, not a template skin**
+**🖼️ 1035 original artworks, 1276 image files — one style, not a template skin**
 
-One consistent visual language throughout: rice-paper beige, vermilion seals, gongbi fine-brush colour. **1019 original illustrations**, all generated in the same style:
+One consistent visual language throughout: rice-paper beige, vermilion seals, gongbi fine-brush colour. **1035 original illustrations**, all generated in the same style:
 
 - **550 portraits of people and classics**: 341 relationship-graph portraits (ministers, consorts, rivals) under `people/`, plus 209 paintings of emperors, poets, thinkers and classics-adjacent images in the root folder (30 of them Qin and Han emperors, added last);
-- **198 artifacts and beasts**: 116 beasts and spirits + 82 representative objects;
+- **206 artifacts and beasts**: 116 beasts and spirits + 90 representative objects;
 - **141 map-event paintings**: gongbi scenes of major events across the dynasties;
 - **74 ancient maps**: 5 top-down base maps + 69 hotspots from the original texts;
 - **38 illustrations of the Hundred Schools chronicles**: key events of thought spreading and schools forming;
 - **44 life-event illustrations**: gongbi scenes of key moments in the poets' lives.
 
-Another **241 thumbnails** (172 artifacts + 69 map hotspots) keep lists and cards fast, bringing the total to **1260 image files**. The ancient maps are checked point by point against the bearings and terrain described in the sources.
+Another **257 thumbnails** (188 artifacts + 69 map hotspots) keep lists and cards fast, bringing the total to **1276 image files**. The ancient maps are checked point by point against the bearings and terrain described in the sources.
 
 **⚡ Zero dependencies, instant open, works offline**
 
@@ -238,9 +238,9 @@ A built-in zero-dependency MCP server (v1.6.0, 15 read-only tools) plugs into Do
 | 🏮 Emperor Lineage | 13 dynasties · 133 emperors · 930 timeline entries · 263 major events · 213 map events · 172 figures · 52 cases · 77 critical-choice questions · 57 campaign/voyage routes · 114 ancient places |
 | 📚 Thought Origins | 5 schools · 27 classics · 63 close readings · 15 cases · 13 inquiry prompts · 24 sage routes (82 waypoints, each with original line / translation / source / significance) · 38 Hundred Schools chronicles · 51 ancient places |
 | 🎋 Poetry Appreciation | 51 writers + 6 collections · 197 close readings · 155 inline-annotated lines + 89 extras · 438 milestones · 13 poetry cases · 13 routes · 72 life events · 3 inquiry prompts |
-| 🧭 Natural Sciences | 30 classics (6 categories) · 82 artifacts · 25 craft cases · 27 inquiry prompts |
+| 🧭 Natural Sciences | 30 classics (6 categories) · 90 artifacts · 25 craft cases · 27 inquiry prompts |
 | 🐉 Myth & Legend | 10 classics (4 categories) · 116 beasts · 6 ancient maps with 77 hotspots · 11 inquiry prompts |
-| **Site total** | **84 eight-section case files · 58 inquiry questions · 77 critical-choice questions · 1019 original gongbi artworks (1260 image files including thumbnails)** |
+| **Site total** | **84 eight-section case files · 58 inquiry questions · 77 critical-choice questions · 1035 original gongbi artworks (1276 image files including thumbnails)** |
 
 *Territory outlines are simplified hand-drawn sketches after Tan Qixiang's Historical Atlas of China; portraits follow the ceremonial dress codes and the physical descriptions in the standard histories but remain stylized gongbi images, not historical likenesses; the mythic maps are drawn strictly to the bearings and terrain in the original texts.*
 
@@ -268,7 +268,7 @@ The project ships a **zero-dependency MCP server** (`web/tools/history-mcp-serve
 - **Starts the server itself**: the MCP probes first and, if nothing is running, launches the site in the background (detached, ready in about 0.8s) and returns a clickable address — no disk scanning, no path guessing.
 - **Fetches the site itself**: when no local site is found, it starts a **background** clone from Gitee into your home directory (about 150MB) and `session_start` **returns immediately**, telling the AI "text search is already usable" — the conversation is never blocked by the install. It starts the server once the clone finishes. This step needs **`git` on PATH**; if it is missing the tool says so precisely and degrades to "text search only" (the plugin carries its own index, so search still works, minus images and deep links).
 - **Illustrations included**: single-object results (emperor / classic / artifact / event) attach a base64 image block; list results do not (dozens would blow up the response) — use the detail call for one item.
-- **Millisecond search**: a built-in uni/bi-gram inverted index over **1337 documents** — about 230ms to build once, then 1–2ms per query. "Tumu Crisis", "Lansuo Temple", "Gao Village", "Kunlun Mound", "Ehu Debate" all land directly on the right event or hotspot.
+- **Millisecond search**: a built-in uni/bi-gram inverted index over **1345 documents** — about 230ms to build once, then 1–2ms per query. "Tumu Crisis", "Lansuo Temple", "Gao Village", "Kunlun Mound", "Ehu Debate" all land directly on the right event or hotspot.
 - **Bundled image subset**: the plugin carries **547 narration images** (152 portraits · 172 artifact thumbnails · 141 map events · 38 Hundred Schools · 44 life events), so "ask who and see who" works before the site is fetched; once the site is ready it switches to the originals and adds the remaining **713** (334 figures · 172 artifact originals · 74 ancient maps · 69 hotspot thumbnails · 30 Qin and Han imperial portraits).
 - Full configuration: [`docs/AI集成-本地MCP配置.md`](docs/AI集成-本地MCP配置.md); self-test with `npm run mcp:selftest`.
 

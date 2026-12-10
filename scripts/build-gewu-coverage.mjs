@@ -260,7 +260,7 @@ ${mingQingRows.join("\n")}
 - ${provenance.books} 部书、${provenance.chapters} 章均已补 \`quoteStatus\` 与 \`sourceRef\`：原文 ${provenance.exact} / 节引 ${provenance.excerpt} / 译述 ${provenance.paraphrase}；缺字段 ${provenance.missing} 章。
 - 首批版本回填 ${editionStats.books} 部：${editionList}。其中已按底本节引 ${editionStats.textChecked} 章（标 \`excerpt\`），版本已定、原文待校 ${editionStats.metadataOnly} 章（仍标 \`paraphrase\`）。
 - \`scripts/verify-quote-provenance.mjs\` 已从字段闸门升级为版本闸门：试点书的 \`sourceRef.edition\` 必须与 \`data/gewu/editions.json\` 登记完全一致；\`text-checked\` 不得再写“译述/非逐字”，\`metadata-only\` 不得升为 \`excerpt/exact\`。
-- 旧 22 部书仍用“通行本”口径，尚未进入版本闸门；需逐部锁定底本、补篇卷依据后再纳入。
+- 其余 ${30 - editionStats.books} 部书仍用“通行本”口径，尚未进入版本闸门；需逐部锁定底本、补篇卷依据后再纳入。
 
 ## 图鉴类型分布
 
