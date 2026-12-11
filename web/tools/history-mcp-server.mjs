@@ -2293,12 +2293,17 @@ async function selftest() {
   }
   const listImg = imgOf(await call({ jsonrpc: '2.0', id: 42, method: 'tools/call', params: { name: 'list_creatures', arguments: {} } }));
   assert(listImg.length === 0, '列表类结果不附图（避免几十张图撑爆返回体）');
-  // 图鉴证据链：section / book / text-checked 三条路径都要能从 MCP 透明返回
-  const secArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 43, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '明代榨糖石碾' } } })));
-  assert(secArt.sourceRef?.scope === 'section' && secArt.sourceRef.chapter === '甘嗜·卷六'
+  // 图鉴证据链：section / chapterIndex / book / text-checked 四条路径都要能从 MCP 透明返回
+  const secArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 43, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '宋代斗拱（材分制）' } } })));
+  assert(secArt.sourceRef?.scope === 'section' && secArt.sourceRef.chapter === '大木作·卷四-五'
     && secArt.sourceRef.status === 'metadata-only' && secArt.imageBasis?.type === 'object-schematic',
     'get_artifact 返回 section 级 sourceRef 与器形示意');
-  const bookArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 44, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '商代后母戊鼎' } } })));
+  const idxArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 46, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '明代榨糖石碾' } } })));
+  assert(idxArt.sourceRef?.scope === 'chapter' && idxArt.sourceRef.chapter === '甘嗜·卷六'
+    && idxArt.sourceRef.chapterKind === 'index' && idxArt.sourceRef.status === 'metadata-only'
+    && idxArt.imageBasis?.type === 'object-schematic',
+    'get_artifact 返回 chapterIndex 篇目级 sourceRef 与器形示意');
+  const bookArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 44, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '马王堆帛书《五十二病方》' } } })));
   assert(bookArt.sourceRef?.scope === 'book' && bookArt.sourceRef.chapter === '全书'
     && /未定位到具体篇卷/.test(bookArt.imageBasis?.note || ''),
     'get_artifact 返回 book 级 sourceRef 与篇卷未定位边界');

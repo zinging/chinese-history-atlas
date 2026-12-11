@@ -119,6 +119,18 @@ for (const artifact of artifacts) {
   }
 
   const chapter = (book.chapters || []).find((c) => c.title === ref.chapter);
+  // chapterIndex 只登记真实篇目，不冒充已收原文；用于图鉴把 section 精化到 chapter。
+  const indexedChapter = (book.chapterIndex || []).find((c) => c.title === ref.chapter);
+  const chapterEntry = chapter || indexedChapter;
+  if (ref.chapterKind && ref.chapterKind !== "index") {
+    errors.push(`${label}: sourceRef.chapterKind 只允许 "index"`);
+  }
+  if (ref.chapterKind === "index" && !indexedChapter) {
+    errors.push(`${label}: sourceRef.chapterKind=index，但 "${ref.chapter}" 不在《${expectedName || bookId}》的 chapterIndex 中`);
+  }
+  if (indexedChapter && !chapter && ref.chapterKind !== "index") {
+    errors.push(`${label}: "${ref.chapter}" 只在 chapterIndex 中，sourceRef.chapterKind 必须标 index`);
+  }
   if (scope === "book") {
     if (ref.chapter !== "全书") {
       errors.push(`${label}: book 级 sourceRef.chapter 必须是“全书”`);
@@ -138,17 +150,19 @@ for (const artifact of artifacts) {
     if (ref.status !== "metadata-only") {
       errors.push(`${label}: section 级只能标 metadata-only，不得声称已逐字校对`);
     }
-  } else if (!chapter) {
-    errors.push(`${label}: chapter "${ref.chapter}" 在《${expectedName || bookId}》的 chapters 中找不到`);
+  } else if (!chapterEntry) {
+    errors.push(`${label}: chapter "${ref.chapter}" 在《${expectedName || bookId}》的 chapters / chapterIndex 中找不到`);
   } else {
-    const chapterStatus = chapter.sourceRef?.status;
-    if (VALID_STATUS.has(chapterStatus)) {
-      if (chapterStatus !== ref.status) {
-        errors.push(`${label}: sourceRef.status "${ref.status}" 与章节登记的 "${chapterStatus}" 不一致`);
+    const chapterStatus = chapterEntry.sourceRef?.status || chapterEntry.status;
+    if (ref.status === "text-checked") {
+      if (chapterStatus !== "text-checked") {
+        errors.push(`${label}: 对应章节未登记 text-checked，图鉴不得自行升为 text-checked`);
       }
-    } else if (ref.status !== "metadata-only") {
-      errors.push(`${label}: 对应章节没有 text-checked 登记，图鉴不得自行升为 ${ref.status}`);
+    } else if (ref.status === "metadata-only" && chapterStatus === undefined) {
+      // 章节没有登记状态时，图鉴只能保守地标 metadata-only；这是允许的。
     }
+    // 章节已 text-checked 时，图鉴仍可只做 metadata-only：
+    // 图鉴可能只是器形/场景示意，不应被章节的文本状态反向强制升格。
   }
 
   const editionRule = editions[bookId];
@@ -173,9 +187,9 @@ for (const artifact of artifacts) {
       errors.push(`${label}: text-checked 必须提供可复核的 quote`);
     } else if (/……|…/.test(String(ref.quote))) {
       errors.push(`${label}: text-checked 的 quote 不得含省略号，必须是连续原文`);
-    } else if (chapter) {
+    } else if (chapterEntry) {
       const q = normalize(ref.quote);
-      const original = normalize(chapter.original);
+      const original = normalize(chapterEntry.original);
       if (q.length < 6) {
         errors.push(`${label}: quote 太短，无法作为复核依据`);
       } else if (!original.includes(q)) {

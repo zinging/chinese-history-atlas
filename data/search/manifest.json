@@ -1,7 +1,7 @@
 {
  "v": "1.6.0",
- "sig": "4a3acb25d09af59f89feafb9bdd837598ede35ab",
- "builtAt": "2026-12-11T05:20:33.238Z",
+ "sig": "220d78e733a65ef94c966fe215b0e100dbc77072",
+ "builtAt": "2026-12-11T05:41:31.688Z",
  "docs": 1349,
  "title": 314712,
  "shards": [
@@ -33,7 +33,7 @@
    "m": "gewu",
    "f": "body-gewu.json",
    "n": 176,
-   "bytes": 187685
+   "bytes": 188317
   }
  ]
 }

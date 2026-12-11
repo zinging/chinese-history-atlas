@@ -154,7 +154,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v181";
+const DATA_VER = "v182";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -1925,7 +1925,7 @@ function artifactBasisHtml(a) {
   const title = [basis.note, ref.edition].filter(Boolean).join(" ｜ ");
   const locus = ref.scope === "book" ? "书目级" : ref.chapter;
   const pending = ref.status === "metadata-only"
-    ? (ref.scope === "book" ? "" : ref.scope === "section" ? "篇卷待校" : "原文待校")
+    ? (ref.scope === "book" ? "" : ref.scope === "section" ? "篇卷待校" : ref.chapterKind === "index" ? "篇目待校" : "原文待校")
     : "";
   return `<div class="artifact-basis" title="${esc(title)}">`
     + `<span class="artifact-basis-label">${esc(basis.label || "图像依据")}</span>`
@@ -1933,6 +1933,20 @@ function artifactBasisHtml(a) {
     + (pending ? `<span class="artifact-basis-pending"> · ${esc(pending)}</span>` : "")
     + `</div>`;
 }
+/**
+ * 图鉴卡片已按书分组，书名不再重复显示。
+ * 但 from 里可能带篇卷/子目（如「天工开物·甘嗜」），去掉书名前缀后保留「甘嗜」。
+ */
+function artifactLocus(a, groupBook) {
+  const from = String(a.from || "").trim();
+  const book = String(a.book || groupBook || "").trim();
+  if (!from) return "";
+  if (!book || from === book) return "";
+  if (from.startsWith(book + "·")) return from.slice(book.length + 1).trim();
+  if (from.startsWith(book)) return from.slice(book.length).replace(/^[·\s]+/, "").trim();
+  return from;
+}
+
 const ARTIFACT_KIND_LABEL = {
   beast: "神兽",
   character: "人物",
@@ -2001,13 +2015,16 @@ async function renderArtifacts() {
   grid.innerHTML = sortedKeys.map((bookName) => {
     const items = groups[bookName];
     const meta = bookMeta[bookName] || {};
-    const cards = items.map((a) => `
+    const cards = items.map((a) => {
+      const locus = artifactLocus(a, bookName);
+      return `
       <div class="artifact-card">
         ${a.image ? artifactImgHtml(a) : ""}
-        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}<span class="artifact-from"> · ${esc(a.from || "")}</span></div>
+        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}</div>
         <div class="artifact-note">${esc(a.note)}</div>
         ${artifactBasisHtml(a)}
-      </div>`).join("");
+      </div>`;
+    }).join("");
     return `
       <div class="artifact-group">
         <div class="artifact-group-head">

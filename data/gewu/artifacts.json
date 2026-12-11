@@ -10,15 +10,16 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "kaogongji",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "攻金之工",
       "edition": "孙诒让《周礼正义》，中华书局，1987年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "商代青铜器实物，非原书插图；未定位到具体篇卷。"
+      "note": "商代青铜器实物，非原书插图；篇目按《考工记·攻金之工》登记，仅作章节背景。"
     }
   },
   {
@@ -32,15 +33,16 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "kaogongji",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "攻金之工",
       "edition": "孙诒让《周礼正义》，中华书局，1987年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "战国青铜器实物，非原书插图；未定位到具体篇卷。"
+      "note": "战国青铜器实物，非原书插图；篇目按《考工记·攻金之工》登记，仅作章节背景。"
     }
   },
   {
@@ -121,10 +123,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "甘嗜·卷六",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -143,10 +146,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "作咸·卷五",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -165,10 +169,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "曲糵·卷十七",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -187,10 +192,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "杀青·卷十三",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -209,10 +215,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "冶铸·卷八",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -253,15 +260,15 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "neijing",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "灵枢·经脉",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "宋代针灸铜人，非原书插图；未定位到具体篇卷。"
+      "note": "宋代针灸铜人，非原书插图；篇目按《黄帝内经·灵枢·经脉》登记，仅作章节背景。"
     }
   },
   {
@@ -319,15 +326,15 @@
     "kind": "event",
     "sourceRef": {
       "bookId": "bencaogangmu",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "序·采药分六气岁物",
       "edition": "刘衡如校点《本草纲目》，人民卫生出版社，1982年",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "后世想象图，非原书插图；未定位到具体篇卷。"
+      "note": "后世想象图，非原书插图；篇目按《本草纲目·序·采药分六气岁物》登记，仅作章节背景。"
     }
   },
   {
@@ -341,15 +348,15 @@
     "kind": "book",
     "sourceRef": {
       "bookId": "bencaogangmu",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "序·采药分六气岁物",
       "edition": "刘衡如校点《本草纲目》，人民卫生出版社，1982年",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "现代示意，非原书书影；未定位到具体篇卷。"
+      "note": "现代示意，非原书书影；篇目按《本草纲目·序·采药分六气岁物》登记，仅作章节背景。"
     }
   },
   {
@@ -363,15 +370,15 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "qimin",
-      "scope": "section",
-      "chapter": "耕田收种种谷·卷一",
+      "scope": "chapter",
+      "chapter": "种谷",
       "edition": "缪启愉《齐民要术校释》，中国农业出版社，1998年",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《齐民要术·耕田收种种谷·卷一》相关记载绘形制示意，非原书插图。"
+      "note": "据《齐民要术·种谷》相关记载绘形制示意，非原书插图。"
     }
   },
   {
@@ -385,15 +392,15 @@
     "kind": "event",
     "sourceRef": {
       "bookId": "qimin",
-      "scope": "section",
-      "chapter": "耕田收种种谷·卷一",
+      "scope": "chapter",
+      "chapter": "耕田",
       "edition": "缪启愉《齐民要术校释》，中国农业出版社，1998年",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "《齐民要术·耕田收种种谷·卷一》相关图像为现代示意，非原书插图。"
+      "note": "《齐民要术·耕田》相关图像为现代示意，非原书插图。"
     }
   },
   {
@@ -429,15 +436,15 @@
     "kind": "event",
     "sourceRef": {
       "bookId": "nongzheng",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "农本·徐光启自序",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "史事场景，非原书插图；未定位到具体篇卷。"
+      "note": "史事场景，非原书插图；篇目按《农政全书·农本·徐光启自序》登记，仅作章节背景。"
     }
   },
   {
@@ -451,15 +458,15 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "jiuzhang",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "方程",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《九章算术》筹算背景绘形制示意，非原书插图；未定位到具体篇卷。"
+      "note": "据《九章算术》筹算背景绘形制示意，非原书插图；篇目按《九章算术·方程》登记，仅作章节背景。"
     }
   },
   {
@@ -517,10 +524,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "shoushili",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "浑象",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -627,7 +635,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "chajing",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "四之器",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
@@ -649,7 +657,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "chajing",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "四之器",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
@@ -671,15 +679,15 @@
     "kind": "landscape",
     "sourceRef": {
       "bookId": "yuanye",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "掇山·选石",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "后世园林实例，非原书插图；未定位到具体篇卷。"
+      "note": "后世园林实例，非原书插图；篇目按《园冶·掇山·选石》登记，仅作章节背景。"
     }
   },
   {
@@ -693,15 +701,15 @@
     "kind": "landscape",
     "sourceRef": {
       "bookId": "yuanye",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "园说·相地",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "造园实践实例，非原书插图；未定位到具体篇卷。"
+      "note": "造园实践实例，非原书插图；篇目按《园冶·园说·相地》登记，仅作章节背景。"
     }
   },
   {
@@ -715,10 +723,11 @@
     "kind": "formula",
     "sourceRef": {
       "bookId": "shanghan",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "辨太阳病脉证并治中",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
@@ -781,10 +790,11 @@
     "kind": "method",
     "sourceRef": {
       "bookId": "qianjin",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "七窍病·卷六",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
@@ -803,10 +813,11 @@
     "kind": "formula",
     "sourceRef": {
       "bookId": "qianjin",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "诸风",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
@@ -957,15 +968,16 @@
     "kind": "method",
     "sourceRef": {
       "bookId": "kaogongji",
-      "scope": "section",
-      "chapter": "金工/筑氏冶氏桃氏",
+      "scope": "chapter",
+      "chapter": "攻金之工",
       "edition": "孙诒让《周礼正义》，中华书局，1987年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "《考工记·金工/筑氏冶氏桃氏》相关图像为现代示意，非原书插图。"
+      "note": "《考工记·攻金之工》相关图像为现代示意，非原书插图。"
     }
   },
   {
@@ -1002,10 +1014,11 @@
     "kind": "craft",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "杀青·卷十三",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -1024,10 +1037,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "陶埏·卷七",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -1046,7 +1060,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "chajing",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "四之器",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
@@ -1068,10 +1082,11 @@
     "kind": "craft",
     "sourceRef": {
       "bookId": "zaofashi",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "彩画作制度·卷十四",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -1090,15 +1105,16 @@
     "kind": "diagram",
     "sourceRef": {
       "bookId": "neijing",
-      "scope": "section",
-      "chapter": "灵枢/九针十二原",
+      "scope": "chapter",
+      "chapter": "灵枢·九针十二原",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《黄帝内经·灵枢/九针十二原》九针形制绘示意，非原书插图。"
+      "note": "据《黄帝内经·灵枢·九针十二原》九针形制绘示意，非原书插图。"
     }
   },
   {
@@ -1156,15 +1172,15 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "nongzheng",
-      "scope": "section",
-      "chapter": "水利·卷十二-二十一",
+      "scope": "chapter",
+      "chapter": "水利·泰西水法",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《农政全书·水利·卷十二-二十一》相关记载绘形制示意，非原书插图。"
+      "note": "据《农政全书·水利·泰西水法》相关记载绘形制示意，非原书插图。"
     }
   },
   {
@@ -1222,10 +1238,11 @@
     "kind": "method",
     "sourceRef": {
       "bookId": "yuanye",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "借景",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
@@ -1312,15 +1329,15 @@
     "kind": "book",
     "sourceRef": {
       "bookId": "shushu-jiuzhang",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "序·数术何为",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "文献场景示意，非原书书影；未定位到具体篇卷。"
+      "note": "文献场景示意，非原书书影；篇目按《数书九章·序·数术何为》登记，仅作章节背景。"
     }
   },
   {
@@ -1356,7 +1373,7 @@
     "kind": "book",
     "sourceRef": {
       "bookId": "shushu-jiuzhang",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "序·数术何为",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
@@ -1378,7 +1395,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "wangzhen-nongshu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "农器图谱·耧车",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
@@ -1400,15 +1417,16 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "wangzhen-nongshu",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "农器图谱·耒耜",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《王祯农书》农器图谱相关记载绘形制示意，非原书插图；未定位到具体篇卷。"
+      "note": "据《王祯农书》农器图谱相关记载绘形制示意，非原书插图；篇目按《王祯农书·农器图谱·耒耜》登记，仅作章节背景。"
     }
   },
   {
@@ -1422,10 +1440,11 @@
     "kind": "book",
     "sourceRef": {
       "bookId": "wangzhen-nongshu",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "农器图谱·耒耜",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
@@ -1468,10 +1487,11 @@
     "kind": "diagram",
     "sourceRef": {
       "bookId": "wenbing-tiaobian",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "治法总则·三焦治法",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
@@ -1491,10 +1511,11 @@
     "kind": "formula",
     "sourceRef": {
       "bookId": "wenbing-tiaobian",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "上焦篇·清宫汤",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "non-original",
@@ -1514,15 +1535,15 @@
     "kind": "book",
     "sourceRef": {
       "bookId": "haiguo-tuzhi",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "原叙·师夷长技",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "现代场景示意，非原书书影；未定位到具体篇卷。"
+      "note": "现代场景示意，非原书书影；篇目按《海国图志·原叙·师夷长技》登记，仅作章节背景。"
     }
   },
   {
@@ -1560,7 +1581,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "haiguo-tuzhi",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "筹海篇·议守",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only"
@@ -1583,10 +1604,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "changwu-zhi",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "几榻志",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -1606,10 +1628,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "changwu-zhi",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "器具志",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -1629,10 +1652,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "changwu-zhi",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "香茗志",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -1651,15 +1675,15 @@
     "kind": "book",
     "sourceRef": {
       "bookId": "taiping-shenghuifang",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "卷第一·叙为医",
       "edition": "人民卫生出版社，1958年铅印本",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "现代示意，非原书书影；未定位到具体篇卷。"
+      "note": "现代示意，非原书书影；篇目按《太平圣惠方·卷第一·叙为医》登记，仅作章节背景。"
     }
   },
   {
@@ -1673,7 +1697,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "taiping-shenghuifang",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "卷第一·叙为医",
       "edition": "人民卫生出版社，1958年铅印本",
       "status": "metadata-only"
@@ -1783,7 +1807,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "zhufanzhi",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "志国·三佛齐",
       "edition": "冯承钧《诸蕃志校注》，中华书局，1956年",
       "status": "metadata-only"
@@ -1828,15 +1852,15 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "shanjia-qinggong",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "蟹酿橙",
       "edition": "《夷门广牍》本",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《山家清供》山家食风绘器形示意，非原书器物；未定位到具体篇卷。"
+      "note": "据《山家清供》山家食风绘器形示意，非原书器物；篇目按《山家清供·蟹酿橙》登记，仅作章节背景。"
     }
   },
   {
@@ -1938,10 +1962,11 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "yinshan-zhengyao",
-      "scope": "section",
+      "scope": "chapter",
       "chapter": "诸般汤煎",
       "edition": "人民卫生出版社，1986年校点本",
-      "status": "metadata-only"
+      "status": "metadata-only",
+      "chapterKind": "index"
     },
     "imageBasis": {
       "type": "object-schematic",
@@ -2049,15 +2074,15 @@
     "kind": "formula",
     "sourceRef": {
       "bookId": "ruizhutang-jingyanfang",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "调补·八珍散",
       "edition": "文渊阁《四库全书》本",
       "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "现代配药场景示意，非原书插图；未定位到具体篇卷。"
+      "note": "现代配药场景示意，非原书插图；篇目按《瑞竹堂经验方·调补·八珍散》登记，仅作章节背景。"
     }
   },
   {
