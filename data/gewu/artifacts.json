@@ -13,13 +13,12 @@
       "scope": "chapter",
       "chapter": "攻金之工",
       "edition": "孙诒让《周礼正义》，中华书局，1987年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "商代青铜器实物，非原书插图；篇目按《考工记·攻金之工》登记，仅作章节背景。"
+      "note": "商代青铜器实物，非原书插图；据《考工记·攻金之工》作技术背景。"
     }
   },
   {
@@ -36,13 +35,12 @@
       "scope": "chapter",
       "chapter": "攻金之工",
       "edition": "孙诒让《周礼正义》，中华书局，1987年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "战国青铜器实物，非原书插图；篇目按《考工记·攻金之工》登记，仅作章节背景。"
+      "note": "战国青铜器实物，非原书插图；据《考工记·攻金之工》作技术背景。"
     }
   },
   {
@@ -971,13 +969,13 @@
       "scope": "chapter",
       "chapter": "攻金之工",
       "edition": "孙诒让《周礼正义》，中华书局，1987年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "text-checked",
+      "quote": "金有六齐：六分其金而锡居一，谓之钟鼎之齐。"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "《考工记·攻金之工》相关图像为现代示意，非原书插图。"
+      "note": "《考工记·攻金之工》六齐配比的现代示意，非原书插图。"
     }
   },
   {
