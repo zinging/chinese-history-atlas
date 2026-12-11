@@ -514,22 +514,21 @@
     "era": "元",
     "cat": "算历",
     "from": "授时历",
-    "note": "取消传统浑仪多重圆环重叠，改用独立环组，观测精度大幅提高，比丹麦第谷同类仪器早300年。",
+    "note": "取消传统浑仪多重圆环重叠，改用独立环组，观测精度大幅提高；《授时历·历议》浑象子目，非独立篇。",
     "image": "../../data/portraits/artifacts/jianyi.jpg",
     "book": "授时历",
     "kind": "object",
     "sourceRef": {
       "bookId": "shoushili",
-      "scope": "chapter",
+      "scope": "section",
       "chapter": "浑象",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《授时历·浑象》相关记载绘形制示意，非原书插图。"
+      "note": "《授时历·历议·浑象》相关记载绘形制示意，非原书插图；浑象为历议子目，非独立篇。"
     }
   },
   {
@@ -1408,21 +1407,20 @@
     "cat": "农书",
     "from": "王祯农书",
     "book": "王祯农书",
-    "note": "秧马为水田插秧乘坐的木制农具；《王祯农书·农器图谱》记其形制，具体子目未单列。",
+    "note": "秧马为水田插秧乘坐的木制农具；《王祯农书·农器图谱》记其形制，具体子目未单列，未定位到具体篇卷。",
     "image": "../../data/portraits/artifacts/wangzhen-yangma.jpg",
     "kind": "object",
     "sourceRef": {
       "bookId": "wangzhen-nongshu",
-      "scope": "chapter",
-      "chapter": "农器图谱·耒耜",
+      "scope": "book",
+      "chapter": "全书",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《王祯农书》农器图谱相关记载绘形制示意，非原书插图；篇目按《王祯农书·农器图谱·耒耜》登记，仅作章节背景。"
+      "note": "据《王祯农书》农器图谱相关记载绘形制示意，非原书插图；具体门未单列，未定位到具体篇卷。"
     }
   },
   {
@@ -1431,21 +1429,20 @@
     "cat": "农书",
     "from": "王祯农书",
     "book": "王祯农书",
-    "note": "《农器图谱》用图文对照记录耒耜、耧车、水车、秧马等百余种农具，是中国古代农具史的图像宝库。",
+    "note": "《农器图谱》用图文对照记录耒耜、耧车、水车、秧马等百余种农具，是中国古代农具史的图像宝库；本图非原书书影，未定位到具体篇卷。",
     "image": "../../data/portraits/artifacts/wangzhen-nongqi.jpg",
     "kind": "book",
     "sourceRef": {
       "bookId": "wangzhen-nongshu",
-      "scope": "chapter",
-      "chapter": "农器图谱·耒耜",
+      "scope": "book",
+      "chapter": "全书",
       "edition": "通行本（整理本待定）",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "metadata-only"
     },
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "《王祯农书·农器图谱·耒耜》相关图像为现代示意，非原书书影。"
+      "note": "《王祯农书·农器图谱》相关图像为现代示意，非原书书影；未定位到具体篇卷。"
     }
   },
   {
@@ -1508,7 +1505,7 @@
     "sourceRef": {
       "bookId": "wenbing-tiaobian",
       "scope": "chapter",
-      "chapter": "上焦篇·清宫汤",
+      "chapter": "上焦篇·清宫汤条",
       "edition": "通行本（整理本待定）",
       "status": "metadata-only",
       "chapterKind": "index"
@@ -1516,7 +1513,7 @@
     "imageBasis": {
       "type": "non-original",
       "label": "非原书插图",
-      "note": "《温病条辨·上焦篇·清宫汤》相关图像为现代示意，非原书插图。"
+      "note": "《温病条辨·上焦篇·清宫汤条》相关图像为现代示意，非原书插图；清宫汤为方证条，非独立篇。"
     }
   },
   {
