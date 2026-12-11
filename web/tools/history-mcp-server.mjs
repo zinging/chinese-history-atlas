@@ -2298,8 +2298,8 @@ async function selftest() {
   assert(secArt.sourceRef?.scope === 'section' && secArt.sourceRef.chapter === '大木作·卷四-五'
     && secArt.sourceRef.status === 'metadata-only' && secArt.imageBasis?.type === 'object-schematic',
     'get_artifact 返回 section 级 sourceRef 与器形示意');
-  const idxArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 46, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '明代榨糖石碾' } } })));
-  assert(idxArt.sourceRef?.scope === 'chapter' && idxArt.sourceRef.chapter === '甘嗜·卷六'
+  const idxArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 46, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '明式家具：圈椅、翘头案与香几' } } })));
+  assert(idxArt.sourceRef?.scope === 'chapter' && idxArt.sourceRef.chapter === '几榻志'
     && idxArt.sourceRef.chapterKind === 'index' && idxArt.sourceRef.status === 'metadata-only'
     && idxArt.imageBasis?.type === 'object-schematic',
     'get_artifact 返回 chapterIndex 篇目级 sourceRef 与器形示意');

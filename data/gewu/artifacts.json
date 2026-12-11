@@ -115,7 +115,7 @@
     "era": "明清",
     "cat": "工艺营造",
     "from": "天工开物",
-    "note": "《甘嗜》卷：上下两石碾轴，牛拽转榨甘蔗汁，煮成红糖。",
+    "note": "《甘嗜》卷：上下两石碾轴，牛拽转榨甘蔗汁，煮成红糖；本图为形制示意，非原书插图。",
     "image": "../../data/portraits/artifacts/zhenianian.jpg",
     "book": "天工开物",
     "kind": "object",
@@ -124,21 +124,20 @@
       "scope": "chapter",
       "chapter": "甘嗜·卷六",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《天工开物·甘嗜·卷六》相关记载绘形制示意，非原书插图。"
+      "note": "《甘嗜》卷：石碾榨甘蔗汁，煮成红糖；本图为形制示意，非原书插图。"
     }
   },
   {
-    "name": "宋应星图中的井盐架",
+    "name": "明代卓筒井井盐架",
     "era": "明清",
     "cat": "工艺营造",
     "from": "天工开物",
-    "note": "《作咸》卷：四川卓筒井，凿地如碗大，深数十丈，竹筒汲卤水熬盐。",
+    "note": "《作咸》卷：四川卓筒井，凿地如碗大，深数十丈，竹筒汲卤水熬盐；本图为形制示意，非原书插图。",
     "image": "../../data/portraits/artifacts/zhuotongjing.jpg",
     "book": "天工开物",
     "kind": "object",
@@ -147,21 +146,21 @@
       "scope": "chapter",
       "chapter": "作咸·卷五",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "text-checked",
+      "quote": "凡蜀中石山去河不远者，多可造井取盐。"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《天工开物·作咸·卷五》相关记载绘形制示意，非原书插图。"
+      "note": "《作咸》卷：四川卓筒井，凿地如碗大，深数十丈，竹筒汲卤熬盐；本图为形制示意，非原书插图。"
     }
   },
   {
-    "name": "明代曲蘖酿酒器",
+    "name": "明代曲糵酿酒器",
     "era": "明清",
     "cat": "工艺营造",
     "from": "天工开物",
-    "note": "《曲蘖》卷原版木刻图：酒曲摊在竹匾里，置于木架上通风干燥，地上铺席拌曲。宋应星记『凡曲者，霉菌之母』，比欧洲微生物学早两百年。",
+    "note": "《曲糵》卷：酒曲摊在竹匾里，置于木架上通风干燥，地上铺席拌曲；本图为形制示意，非原书插图。",
     "image": "../../data/portraits/artifacts/qunie.jpg",
     "book": "天工开物",
     "kind": "object",
@@ -170,13 +169,12 @@
       "scope": "chapter",
       "chapter": "曲糵·卷十七",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "metadata-only"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《天工开物·曲糵·卷十七》相关记载绘形制示意，非原书插图。"
+      "note": "《曲糵》卷：酒曲摊在竹匾中通风干燥；本图为形制示意，非原书插图。"
     }
   },
   {
@@ -184,7 +182,7 @@
     "era": "明清",
     "cat": "工艺营造",
     "from": "天工开物",
-    "note": "《杀青》卷原版木刻图：斩竹漂塘（右侧工人在塘中洗竹料）+ 煮楻足火（左侧大甑蒸煮竹料），是《天工开物》原书插图。",
+    "note": "《杀青》卷：斩竹漂塘（右侧工人在塘中洗竹料）、煮楻足火（左侧大甑蒸煮竹料）；本图据工序绘形，非原书插图。",
     "image": "../../data/portraits/artifacts/zhizao.jpg",
     "book": "天工开物",
     "kind": "object",
@@ -193,13 +191,13 @@
       "scope": "chapter",
       "chapter": "杀青·卷十三",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "text-checked",
+      "quote": "凡抄纸槽，上合方斗，尺寸阔狭，槽视帘，帘视纸。"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《天工开物·杀青·卷十三》相关记载绘形制示意，非原书插图。"
+      "note": "《杀青》卷：抄纸槽上合方斗，槽视帘，帘视纸；本图为形制示意，非原书插图。"
     }
   },
   {
@@ -207,7 +205,7 @@
     "era": "明清",
     "cat": "工艺营造",
     "from": "天工开物",
-    "note": "《冶铸》卷原版木刻图《塑钟模图》：工人在蜡模上刻纹路，旁置牛油黄蜡料。这是世界上最早以版画形式记录失蜡法的图像。",
+    "note": "《冶铸》卷：以牛油、黄蜡作模，在蜡模上雕刻书文、物象，再失蜡浇铸；本图为形制示意，非原书插图。",
     "image": "../../data/portraits/artifacts/zhuzhong.jpg",
     "book": "天工开物",
     "kind": "object",
@@ -216,13 +214,13 @@
       "scope": "chapter",
       "chapter": "冶铸·卷八",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "text-checked",
+      "quote": "油蜡墁定，然后雕镂书文、物象，丝发成就。"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《天工开物·冶铸·卷八》相关记载绘形制示意，非原书插图。"
+      "note": "《冶铸》卷：失蜡法以牛油、黄蜡作模，雕刻书文、物象；本图为形制示意，非原书插图。"
     }
   },
   {
@@ -1006,7 +1004,7 @@
     "era": "明清",
     "cat": "工艺营造",
     "from": "天工开物",
-    "note": "《杀青》卷：竹纸五步——煮篾、漂白、抄纸、压榨、烘干，明代福建竹纸行销全国。",
+    "note": "《杀青》卷：竹纸五步——煮篾、漂白、抄纸、压榨、烘干，明代福建竹纸行销全国；本图为形制示意，非原书插图。",
     "image": "../../data/portraits/artifacts/zhizhi.jpg",
     "book": "天工开物",
     "kind": "craft",
@@ -1015,13 +1013,13 @@
       "scope": "chapter",
       "chapter": "杀青·卷十三",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "text-checked",
+      "quote": "凡造竹纸，事出南方，而闽省独专其盛。"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《天工开物·杀青·卷十三》相关记载绘形制示意，非原书插图。"
+      "note": "《杀青》卷：竹纸经煮篾、漂白、抄纸、压榨、烘干而成；本图为形制示意，非原书插图。"
     }
   },
   {
@@ -1029,7 +1027,7 @@
     "era": "明清",
     "cat": "工艺营造",
     "from": "天工开物",
-    "note": "《陶埏》卷：'共计一坯之力，过手七十二，方克成器'，记录御窑厂分工流程。",
+    "note": "《陶埏》卷：“共计一坯之力，过手七十二，方克成器”，记一坯成器所需的分工工序；本图为形制示意，非原书插图。",
     "image": "../../data/portraits/artifacts/qinghua.jpg",
     "book": "天工开物",
     "kind": "object",
@@ -1038,13 +1036,13 @@
       "scope": "chapter",
       "chapter": "陶埏·卷七",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
-      "status": "metadata-only",
-      "chapterKind": "index"
+      "status": "text-checked",
+      "quote": "共计一坯之力，过手七十二，方克成器。"
     },
     "imageBasis": {
       "type": "object-schematic",
       "label": "器形示意",
-      "note": "据《天工开物·陶埏·卷七》相关记载绘形制示意，非原书插图。"
+      "note": "《陶埏》卷：“共计一坯之力，过手七十二，方克成器”；本图为形制示意，非原书插图。"
     }
   },
   {
