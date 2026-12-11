@@ -154,7 +154,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v178";
+const DATA_VER = "v179";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -1913,6 +1913,22 @@ function artifactImgHtml(a) {
     + `<img src="${thumb}" data-fallback="${full}" alt="${esc(a.name)}" `
     + `loading="lazy" decoding="async" width="300" height="160" fetchpriority="low"/></div>`;
 }
+/**
+ * 图鉴证据行：只在条目已有 imageBasis 时出现。
+ * sourceRef 负责“哪本书、哪一篇、哪个整理本”，imageBasis 负责“图像凭什么画”。
+ * 旧条目尚未接入时保持原卡片，不显示空行。
+ */
+function artifactBasisHtml(a) {
+  const basis = a.imageBasis;
+  if (!basis) return "";
+  const ref = a.sourceRef || {};
+  const title = [basis.note, ref.edition].filter(Boolean).join(" ｜ ");
+  return `<div class="artifact-basis" title="${esc(title)}">`
+    + `<span class="artifact-basis-label">${esc(basis.label || "图像依据")}</span>`
+    + (ref.chapter ? `<span class="artifact-basis-ref"> · ${esc(ref.chapter)}</span>` : "")
+    + (ref.status === "metadata-only" ? `<span class="artifact-basis-pending"> · 原文待校</span>` : "")
+    + `</div>`;
+}
 const ARTIFACT_KIND_LABEL = {
   beast: "神兽",
   character: "人物",
@@ -1986,6 +2002,7 @@ async function renderArtifacts() {
         ${a.image ? artifactImgHtml(a) : ""}
         <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}<span class="artifact-from"> · ${esc(a.from || "")}</span></div>
         <div class="artifact-note">${esc(a.note)}</div>
+        ${artifactBasisHtml(a)}
       </div>`).join("");
     return `
       <div class="artifact-group">

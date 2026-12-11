@@ -1731,6 +1731,17 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 .artifact-kind.kind-method { border-color: #bcd8d4; background: #e6f2ef; color: #35655f; }
 .artifact-from { font-size: 12px; color: var(--muted); }
 .artifact-note { font-size: 14px; color: #4d4234; line-height: 1.7; }
+.artifact-basis {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(139, 90, 43, .22);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #7a6a55;
+}
+.artifact-basis-label { color: #8b5a2b; font-weight: 600; }
+.artifact-basis-ref { color: var(--muted); }
+.artifact-basis-pending { color: #a05a2c; }
 .artifact-img {
   margin: -4px -4px 4px;
   border-radius: 4px;

@@ -1094,6 +1094,9 @@ function artifactLike(module, a) {
   const base = {
     name: a.name, era: a.era || null, cat: a.cat || null,
     from: a.from || null, book: a.book || null, note: a.note,
+    ...(a.kind ? { kind: a.kind } : {}),
+    ...(a.sourceRef ? { sourceRef: a.sourceRef } : {}),
+    ...(a.imageBasis ? { imageBasis: a.imageBasis } : {}),
   };
   if (module === 'myth') {
     return { ...base, image: portraitHref(a.image, { thumb: true, thumbDir: 'artifacts-thumb' }),
@@ -1886,13 +1889,13 @@ const TOOLS = [
       category: { type: 'string' }, book: { type: 'string' },
     } },
     run: (a) => tListCreatures(a) },
-  { name: 'list_artifacts', description: '列出格物图鉴（默认格物致知 82 件；module=myth 时等同神兽），可按分类/典籍筛选，带缩略图。',
+  { name: 'list_artifacts', description: '列出格物图鉴（默认格物致知 94 件；module=myth 时等同神兽），可按分类/典籍筛选，带缩略图与已接入的篇卷/版本证据。',
     inputSchema: { type: 'object', properties: {
       module: { type: 'string', enum: ['gewu', 'myth'], description: '默认 gewu' },
       category: { type: 'string' }, book: { type: 'string' },
     } },
     run: (a) => tListArtifacts(a) },
-  { name: 'get_artifact', description: '按名称获取一件器物或神兽的详情（出处、原文与解读、缩略图与原图）。',
+  { name: 'get_artifact', description: '按名称获取一件器物或神兽的详情（出处、篇卷/版本依据、图像依据、缩略图与原图）。',
     inputSchema: { type: 'object', required: ['name'], properties: {
       module: { type: 'string', enum: ['gewu', 'myth'], description: '默认 gewu' },
       name: { type: 'string', description: '如“九尾狐”“商代后母戊鼎”' },

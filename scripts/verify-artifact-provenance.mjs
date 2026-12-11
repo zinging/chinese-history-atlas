@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+/**
+ * 格物图鉴「证据链」闸门。
+ *
+ * 目标：图鉴不只要“有图有说明”，还要能回答三个问题：
+ * 1. 这条图鉴出自哪部书的哪一篇？
+ * 2. 用的是哪个整理本 / 刊本？
+ * 3. 图像是据原文复原、据译述复原，还是只是器形 / 书影示意？
+ *
+ * 当前处于样板模式：至少 10 条图鉴接入 sourceRef + imageBasis，
+ * 其余旧条目允许暂时缺省；全量接入后用 --strict 跑全量。
+ *
+ * 用法：
+ *   npm run verify:artifacts
+ *   npm run verify:artifacts:strict
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ARTIFACTS_PATH = process.env.ARTIFACTS_PATH
+  ? path.resolve(process.env.ARTIFACTS_PATH)
+  : path.join(ROOT, "data", "gewu", "artifacts.json");
+const INDEX_PATH = path.join(ROOT, "data", "gewu", "index.json");
+const BOOKS_DIR = path.join(ROOT, "data", "gewu", "books");
+const EDITIONS_PATH = path.join(ROOT, "data", "gewu", "editions.json");
+const STRICT = process.argv.includes("--strict");
+const MIN_SAMPLE = 10;
+const SAMPLE_BOOKS = new Set([
+  "chenfu-nongshu",
+  "shanjia-qinggong",
+  "ziren-yizhi",
+  "yinshan-zhengyao",
+  "daoyi-zhilue",
+  "ruizhutang-jingyanfang",
+  "taiping-shenghuifang",
+  "zhufanzhi",
+]);
+const HIGH_FREQ_BOOKS = new Set(["kaogongji", "tiangongkaiwu", "bencaogangmu", "qimin", "mengxi"]);
+
+const VALID_STATUS = new Set(["text-checked", "metadata-only"]);
+const BASIS_TYPES = new Map([
+  ["text-reconstruction", "据原书节引复原"],
+  ["paraphrase-reconstruction", "据章节译述复原"],
+  ["object-schematic", "器形示意"],
+  ["book-facsimile", "书影示意"],
+  ["non-original", "非原书插图"],
+]);
+
+const errors = [];
+const artifacts = JSON.parse(fs.readFileSync(ARTIFACTS_PATH, "utf8"));
+const index = JSON.parse(fs.readFileSync(INDEX_PATH, "utf8"));
+const editions = fs.existsSync(EDITIONS_PATH)
+  ? JSON.parse(fs.readFileSync(EDITIONS_PATH, "utf8"))
+  : {};
+const bookNames = new Map((index.books || []).map((b) => [b.id, b.name]));
+
+const books = new Map();
+for (const file of fs.readdirSync(BOOKS_DIR).filter((f) => f.endsWith(".json"))) {
+  const book = JSON.parse(fs.readFileSync(path.join(BOOKS_DIR, file), "utf8"));
+  books.set(book.id || file.replace(/\.json$/, ""), book);
+}
+
+function normalize(text) {
+  return String(text || "").replace(/[\s，。；：、！？“”‘’《》〈〉…—（）()·,.;:!?"'<>]/g, "");
+}
+
+let referenced = 0;
+let textChecked = 0;
+let metadataOnly = 0;
+const basisCount = {};
+const coveredBooks = new Set();
+
+for (const artifact of artifacts) {
+  const hasRef = !!artifact.sourceRef;
+  const hasBasis = !!artifact.imageBasis;
+  if (!hasRef && !hasBasis) continue;
+
+  referenced += 1;
+  const label = artifact.name || "(未命名图鉴)";
+
+  if (!hasRef || !hasBasis) {
+    errors.push(`${label}: sourceRef 与 imageBasis 必须同时存在`);
+    continue;
+  }
+
+  const ref = artifact.sourceRef;
+  const basis = artifact.imageBasis;
+
+  if (!String(ref.bookId || "").trim()) errors.push(`${label}: sourceRef 缺 bookId`);
+  if (!String(ref.chapter || "").trim()) errors.push(`${label}: sourceRef 缺 chapter`);
+  if (!String(ref.edition || "").trim()) errors.push(`${label}: sourceRef 缺 edition`);
+  if (!VALID_STATUS.has(ref.status)) {
+    errors.push(`${label}: sourceRef.status 必须是 text-checked / metadata-only`);
+  }
+
+  const bookId = String(ref.bookId || "").trim();
+  const book = books.get(bookId);
+  const expectedName = bookNames.get(bookId);
+  if (!book) {
+    errors.push(`${label}: bookId "${bookId}" 不在 data/gewu/books 中`);
+    continue;
+  }
+  coveredBooks.add(bookId);
+  if (!expectedName) {
+    errors.push(`${label}: bookId "${bookId}" 不在 data/gewu/index.json 中`);
+  } else if (artifact.book !== expectedName) {
+    errors.push(`${label}: artifact.book "${artifact.book || ""}" 与 bookId "${bookId}" 的书名 "${expectedName}" 不一致`);
+  }
+
+  const chapter = (book.chapters || []).find((c) => c.title === ref.chapter);
+  if (!chapter) {
+    errors.push(`${label}: chapter "${ref.chapter}" 在《${expectedName || bookId}》的 chapters 中找不到`);
+  } else {
+    if (!VALID_STATUS.has(chapter.sourceRef?.status)) {
+      errors.push(`${label}: 对应章节缺合法的 sourceRef.status`);
+    } else if (chapter.sourceRef.status !== ref.status) {
+      errors.push(`${label}: sourceRef.status "${ref.status}" 与章节登记的 "${chapter.sourceRef.status}" 不一致`);
+    }
+  }
+
+  const editionRule = editions[bookId];
+  if (editionRule) {
+    if (ref.edition !== editionRule.edition) {
+      errors.push(`${label}: edition "${ref.edition}" 与 editions.json 登记的 "${editionRule.edition}" 不一致`);
+    }
+  } else if (!String(ref.edition || "").trim()) {
+    errors.push(`${label}: 未登记版本的书也必须写明 edition`);
+  }
+
+  if (ref.status === "text-checked") {
+    textChecked += 1;
+    if (!String(ref.quote || "").trim()) {
+      errors.push(`${label}: text-checked 必须提供可复核的 quote`);
+    } else if (/……|…/.test(String(ref.quote))) {
+      errors.push(`${label}: text-checked 的 quote 不得含省略号，必须是连续原文`);
+    } else if (chapter) {
+      const q = normalize(ref.quote);
+      const original = normalize(chapter.original);
+      if (q.length < 6) {
+        errors.push(`${label}: quote 太短，无法作为复核依据`);
+      } else if (!original.includes(q)) {
+        errors.push(`${label}: quote 不是该章节 original 的连续子串`);
+      }
+    }
+  } else if (ref.status === "metadata-only") {
+    metadataOnly += 1;
+    if (String(ref.quote || "").trim()) {
+      errors.push(`${label}: metadata-only 不得填写 quote，避免把译述冒充逐字原文`);
+    }
+  }
+
+  if (!BASIS_TYPES.has(basis.type)) {
+    errors.push(`${label}: imageBasis.type "${basis.type}" 不在允许范围内`);
+  } else {
+    basisCount[basis.type] = (basisCount[basis.type] || 0) + 1;
+    const expectedLabel = BASIS_TYPES.get(basis.type);
+    if (basis.label !== expectedLabel) {
+      errors.push(`${label}: imageBasis.label 应为 "${expectedLabel}"`);
+    }
+  }
+  if (!String(basis.note || "").trim()) {
+    errors.push(`${label}: imageBasis.note 不能为空`);
+  }
+
+  const basisNote = String(basis.note || "");
+  if (basis.type === "text-reconstruction") {
+    if (ref.status !== "text-checked") {
+      errors.push(`${label}: text-reconstruction 只能用于 text-checked 条目`);
+    }
+    if (!/节引|原文/.test(basisNote)) {
+      errors.push(`${label}: text-reconstruction 的 note 必须说明“节引/原文”`);
+    }
+    if (!/非原书/.test(basisNote)) {
+      errors.push(`${label}: text-reconstruction 的 note 必须说明“非原书”`);
+    }
+  }
+  if (basis.type === "paraphrase-reconstruction") {
+    if (ref.status !== "metadata-only") {
+      errors.push(`${label}: paraphrase-reconstruction 只能用于 metadata-only 条目`);
+    }
+    if (!/译述/.test(basisNote) || !/待校/.test(basisNote)) {
+      errors.push(`${label}: paraphrase-reconstruction 的 note 必须写明“译述”与“待校”`);
+    }
+    if (!/非原书/.test(basisNote)) {
+      errors.push(`${label}: paraphrase-reconstruction 的 note 必须说明“非原书”`);
+    }
+  }
+  if (basis.type === "book-facsimile") {
+    if (ref.status !== "text-checked") {
+      errors.push(`${label}: book-facsimile 只能用于 text-checked 条目`);
+    }
+    if (!/书影/.test(basisNote)) {
+      errors.push(`${label}: book-facsimile 的 note 必须说明“书影”`);
+    }
+  }
+  if (["object-schematic", "non-original"].includes(basis.type)) {
+    if (!/示意|非原书/.test(basisNote)) {
+      errors.push(`${label}: ${basis.type} 的 note 必须说明“示意/非原书”`);
+    }
+  }
+}
+
+if (STRICT && referenced !== artifacts.length) {
+  errors.push(`全量模式要求 ${artifacts.length} 条图鉴全部接入，当前只有 ${referenced} 条`);
+}
+if (!STRICT && referenced < MIN_SAMPLE) {
+  errors.push(`样板模式要求至少 ${MIN_SAMPLE} 条图鉴接入，当前只有 ${referenced} 条`);
+}
+if (!STRICT) {
+  for (const bookId of SAMPLE_BOOKS) {
+    if (!coveredBooks.has(bookId)) errors.push(`样板模式缺书：${bookId} 还没有图鉴接入证据链`);
+  }
+  const highFreqCovered = [...HIGH_FREQ_BOOKS].filter((bookId) => coveredBooks.has(bookId));
+  if (highFreqCovered.length < 2) {
+    errors.push(`样板模式要求高频五书至少 2 部接入，当前只有 ${highFreqCovered.length} 部`);
+  }
+  if (!textChecked || !metadataOnly) {
+    errors.push("样板模式必须同时覆盖 text-checked 与 metadata-only，不能只跑通一条路径");
+  }
+}
+
+if (errors.length) {
+  console.error(`图鉴证据链校验失败：${errors.length} 项`);
+  for (const error of errors.slice(0, 60)) console.error(` - ${error}`);
+  process.exit(1);
+}
+
+const mode = STRICT ? "全量模式" : "样板模式";
+const gap = artifacts.length - referenced;
+console.log(`图鉴证据链校验通过（${mode}）：${referenced}/${artifacts.length} 件已接入；text-checked ${textChecked} / metadata-only ${metadataOnly}。`);
+console.log(`图像依据：${Object.entries(basisCount).map(([k, v]) => `${k} ${v}`).join(" / ")}。`);
+if (!STRICT) console.log(`尚有 ${gap} 件旧图鉴未接入；全量铺完后用 npm run verify:artifacts:strict。`);

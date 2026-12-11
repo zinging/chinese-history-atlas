@@ -20,6 +20,8 @@
     "verify:gloss": "node scripts/verify-gloss.mjs",
     "verify:quotes": "node scripts/verify-book-quotes.mjs",
     "verify:provenance": "node scripts/verify-quote-provenance.mjs",
+    "verify:artifacts": "node scripts/verify-artifact-provenance.mjs",
+    "verify:artifacts:strict": "node scripts/verify-artifact-provenance.mjs --strict",
     "verify:myth": "node scripts/verify-myth-quotes.mjs",
     "verify:thought": "node scripts/verify-thought.mjs",
     "mcp": "node web/tools/history-mcp-server.mjs",

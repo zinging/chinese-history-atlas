@@ -47,7 +47,19 @@
     "note": "《乃服》卷：花楼高达一丈五尺，提花工坐花楼之上，织工在下，两人合作织锦缎。",
     "image": "../../data/portraits/artifacts/hualou.jpg",
     "book": "天工开物",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "chapter": "乃服·花机图",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "text-checked",
+      "quote": "花机式：通身度长一丈六尺，隆起花楼，中托衢盘，下垂衢脚。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原书节引复原",
+      "note": "据《天工开物·乃服·花机图》节引复原，非原书插图。"
+    }
   },
   {
     "name": "明代榨糖石碾",
@@ -444,10 +456,22 @@
     "era": "先秦",
     "cat": "工艺营造",
     "from": "考工记",
-    "note": "'方九里，旁三门。国中九经九纬，经涂九轨'——中国古代都城中轴线规划的源头。",
+    "note": "“方九里，旁三门。国中九经九纬，经涂九轨”——中国古代都城中轴线规划的源头。",
     "image": "../../data/portraits/artifacts/yingguo.jpg",
     "book": "考工记",
-    "kind": "diagram"
+    "kind": "diagram",
+    "sourceRef": {
+      "bookId": "kaogongji",
+      "chapter": "匠人营国",
+      "edition": "孙诒让《周礼正义》，中华书局，1987年",
+      "status": "text-checked",
+      "quote": "匠人营国，方九里，旁三门。国中九经九纬，经涂九轨。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原书节引复原",
+      "note": "据《考工记·匠人营国》节引绘示意图，非原书插图。"
+    }
   },
   {
     "name": "竹纸造法",
@@ -773,10 +797,21 @@
     "era": "五代两宋",
     "cat": "医药本草",
     "from": "太平圣惠方·卷第九十六·食治",
-    "note": "示意图，非原书插图。宋代食治以粥、羹、汤液调养，药食同用；据《太平圣惠方》卷九十六食治诸方复原，不构成用药建议。",
+    "note": "宋代食治以粥、羹、汤液调养，药食同用；不构成用药建议。",
     "image": "../../data/portraits/artifacts/gewu-taiping-shizhi.jpg",
     "book": "太平圣惠方",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "taiping-shenghuifang",
+      "chapter": "卷第九十六·食治",
+      "edition": "人民卫生出版社，1958年铅印本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《太平圣惠方》卷九十六《食治》译述复原，非原书插图；原文待校，不构成用药建议。"
+    }
   },
   {
     "name": "曲辕犁（江东犁）",
@@ -803,10 +838,21 @@
     "era": "宋",
     "cat": "农书",
     "from": "陈旉农书·地势之宜篇",
-    "note": "示意图，非原书插图。陂塘蓄水、圩岸御水，是宋代江南水田农业的基础；据《陈旉农书·地势之宜篇》复原，不指认具体地点。",
+    "note": "陂塘蓄水、圩岸御水，是宋代江南水田农业的基础；不指认具体地点。",
     "image": "../../data/portraits/artifacts/gewu-chenfu-beitang.jpg",
     "book": "陈旉农书",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "chenfu-nongshu",
+      "chapter": "地势之宜篇",
+      "edition": "文渊阁《四库全书》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《陈旉农书·地势之宜篇》译述复原，非原书插图；原文待校，不指认具体地点。"
+    }
   },
   {
     "name": "宋代航海罗盘（示意）",
@@ -823,10 +869,22 @@
     "era": "宋",
     "cat": "地理博物",
     "from": "诸蕃志·志物·乳香",
-    "note": "示意图，非原书插图。乳香由乳香树皮割口渗出的树脂凝结而成，是宋代海上香药贸易的大宗；此图按《诸蕃志》乳香条与采香工序复原。",
+    "note": "乳香由乳香树皮割口渗出的树脂凝结而成，是宋代海上香药贸易的大宗。",
     "image": "../../data/portraits/artifacts/gewu-zhufan-ruxiang.jpg",
     "book": "诸蕃志",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "zhufanzhi",
+      "chapter": "志物·乳香",
+      "edition": "冯承钧《诸蕃志校注》，中华书局，1956年",
+      "status": "text-checked",
+      "quote": "乳香，一名薰陆香，出大食之麻啰拔、施曷、奴发三国深山穷谷中。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原书节引复原",
+      "note": "据《诸蕃志·志物·乳香》节引复原，非原书插图。"
+    }
   },
   {
     "name": "越窑青瓷碗",
@@ -853,10 +911,21 @@
     "era": "五代两宋",
     "cat": "生活艺术",
     "from": "山家清供·蟹酿橙",
-    "note": "示意图，非原书插图。蟹酿橙以橙盅酿蟹肉、蟹黄，蒸熟后橙香与蟹鲜相合；据《山家清供》蟹酿橙条复原。",
+    "note": "蟹酿橙以橙盅酿蟹肉、蟹黄，蒸熟后橙香与蟹鲜相合。",
     "image": "../../data/portraits/artifacts/gewu-shanjia-xieniangcheng.jpg",
     "book": "山家清供",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "shanjia-qinggong",
+      "chapter": "蟹酿橙",
+      "edition": "《夷门广牍》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《山家清供·蟹酿橙》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "花楼织机（华机子示意）",
@@ -873,10 +942,21 @@
     "era": "元",
     "cat": "工艺营造",
     "from": "梓人遗制·车制·五明坐车子",
-    "note": "示意图，非原书插图。五明坐车子为元代安车，车厢设门、直棂窗与栏槛，可坐可卧；此图按《梓人遗制》车制条目复原。",
+    "note": "五明坐车子为元代安车，车厢设门、直棂窗与栏槛，可坐可卧。",
     "image": "../../data/portraits/artifacts/gewu-ziren-wumingche.jpg",
     "book": "梓人遗制",
-    "kind": "craft"
+    "kind": "craft",
+    "sourceRef": {
+      "bookId": "ziren-yizhi",
+      "chapter": "车制·五明坐车子",
+      "edition": "《永乐大典》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《梓人遗制·车制·五明坐车子》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "元代汤瓶与风炉（示意）",
@@ -893,10 +973,22 @@
     "era": "元",
     "cat": "生活艺术",
     "from": "饮膳正要·聚珍异馔",
-    "note": "示意图，非原书插图。马思答吉汤以羊肉、草果、官桂、回回豆子、香粳米、马思答吉、芫荽同煮，是元代宫廷食疗汤品；此图按原书食谱复原。",
+    "note": "马思答吉汤以羊肉、草果、官桂、回回豆子、香粳米、马思答吉、芫荽同煮，是元代宫廷食疗汤品。",
     "image": "../../data/portraits/artifacts/gewu-yinshan-masidaji.jpg",
     "book": "饮膳正要",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "yinshan-zhengyao",
+      "chapter": "聚珍异馔·马思答吉汤",
+      "edition": "人民卫生出版社，1986年校点本",
+      "status": "text-checked",
+      "quote": "马思答吉汤：补益，温中，顺气。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原书节引复原",
+      "note": "据《饮膳正要·聚珍异馔·马思答吉汤》节引复原，非原书插图。"
+    }
   },
   {
     "name": "海图与罗盘（示意）",
@@ -923,10 +1015,21 @@
     "era": "元",
     "cat": "地理博物",
     "from": "岛夷志略·琉球",
-    "note": "示意图，非原书插图。元代琉球以海岛为居，舟楫往来；据《岛夷志略》琉球条复原，不指认具体岛屿。",
+    "note": "元代琉球以海岛为居，舟楫往来；不指认具体岛屿。",
     "image": "../../data/portraits/artifacts/gewu-daoyi-liuqiu.jpg",
     "book": "岛夷志略",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "daoyi-zhilue",
+      "chapter": "琉球",
+      "edition": "苏继廎《岛夷志略校释》，中华书局，1981年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《岛夷志略·琉球》译述复原，非原书插图；原文待校，不指认具体岛屿。"
+    }
   },
   {
     "name": "本草药材（示意）",
@@ -943,9 +1046,20 @@
     "era": "元",
     "cat": "医药本草",
     "from": "瑞竹堂经验方·调补·八珍散",
-    "note": "示意图，非原书插图。八珍散由当归、川芎、白芍、熟地黄、人参、白术、茯苓、甘草组成，为气血双补名方；此图以八味药材与药末示意，不构成用药建议。",
+    "note": "八珍散由当归、川芎、白芍、熟地黄、人参、白术、茯苓、甘草组成，为气血双补名方；不构成用药建议。",
     "image": "../../data/portraits/artifacts/gewu-ruizhu-bazhensan.jpg",
     "book": "瑞竹堂经验方",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "ruizhutang-jingyanfang",
+      "chapter": "调补·八珍散",
+      "edition": "文渊阁《四库全书》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《瑞竹堂经验方·调补·八珍散》译述复原，以八味药材与药末示意，非原书插图；原文待校，不构成用药建议。"
+    }
   }
 ]
