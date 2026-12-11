@@ -769,6 +769,16 @@
     "kind": "object"
   },
   {
+    "name": "食治药粥",
+    "era": "五代两宋",
+    "cat": "医药本草",
+    "from": "太平圣惠方·卷第九十六·食治",
+    "note": "示意图，非原书插图。宋代食治以粥、羹、汤液调养，药食同用；据《太平圣惠方》卷九十六食治诸方复原，不构成用药建议。",
+    "image": "../../data/portraits/artifacts/gewu-taiping-shizhi.jpg",
+    "book": "太平圣惠方",
+    "kind": "object"
+  },
+  {
     "name": "曲辕犁（江东犁）",
     "era": "五代两宋",
     "cat": "农书",
@@ -787,6 +797,16 @@
     "image": "../../data/portraits/artifacts/gewu-chenfu-yangma.jpg",
     "book": "陈旉农书",
     "kind": "object"
+  },
+  {
+    "name": "陂塘圩岸",
+    "era": "宋",
+    "cat": "农书",
+    "from": "陈旉农书·地势之宜篇",
+    "note": "示意图，非原书插图。陂塘蓄水、圩岸御水，是宋代江南水田农业的基础；据《陈旉农书·地势之宜篇》复原，不指认具体地点。",
+    "image": "../../data/portraits/artifacts/gewu-chenfu-beitang.jpg",
+    "book": "陈旉农书",
+    "kind": "landscape"
   },
   {
     "name": "宋代航海罗盘（示意）",
@@ -825,6 +845,16 @@
     "from": "山家清供·梅花汤饼",
     "note": "示意图，非原书插图。梅花汤饼以梅花瓣入面、切作薄片煮汤，是宋代山家清供里的清雅吃法；此图按原书记载复原。",
     "image": "../../data/portraits/artifacts/gewu-shanjia-meihuabing.jpg",
+    "book": "山家清供",
+    "kind": "object"
+  },
+  {
+    "name": "蟹酿橙",
+    "era": "五代两宋",
+    "cat": "生活艺术",
+    "from": "山家清供·蟹酿橙",
+    "note": "示意图，非原书插图。蟹酿橙以橙盅酿蟹肉、蟹黄，蒸熟后橙香与蟹鲜相合；据《山家清供》蟹酿橙条复原。",
+    "image": "../../data/portraits/artifacts/gewu-shanjia-xieniangcheng.jpg",
     "book": "山家清供",
     "kind": "object"
   },
@@ -887,6 +917,16 @@
     "image": "../../data/portraits/artifacts/gewu-daoyi-sanyu.jpg",
     "book": "岛夷志略",
     "kind": "object"
+  },
+  {
+    "name": "琉球独木舟",
+    "era": "元",
+    "cat": "地理博物",
+    "from": "岛夷志略·琉球",
+    "note": "示意图，非原书插图。元代琉球以海岛为居，舟楫往来；据《岛夷志略》琉球条复原，不指认具体岛屿。",
+    "image": "../../data/portraits/artifacts/gewu-daoyi-liuqiu.jpg",
+    "book": "岛夷志略",
+    "kind": "landscape"
   },
   {
     "name": "本草药材（示意）",
