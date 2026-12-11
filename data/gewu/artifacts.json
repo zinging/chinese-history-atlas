@@ -4,20 +4,44 @@
     "era": "先秦",
     "cat": "工艺营造",
     "from": "考工记",
-    "note": "832kg 青铜方鼎，《考工记》'轮人舆人'记青铜配比：六分其金而锡居一，谓之钟鼎之齐。",
+    "note": "商代后母戊鼎为传世青铜器，非《考工记》原书插图；仅以《考工记》金工六齐作技术背景。",
     "image": "../../data/portraits/artifacts/housimu.jpg",
     "book": "考工记",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "kaogongji",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "孙诒让《周礼正义》，中华书局，1987年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "商代青铜器实物，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "战国错金银铜方案",
     "era": "先秦",
     "cat": "工艺营造",
     "from": "考工记",
-    "note": "青铜方案底座，错金银龙凤纹，体现《考工记》'刮摩之工'精密工艺。",
+    "note": "战国错金银铜方案为考古实物，非《考工记》原书插图；仅以“刮摩之工”作工艺背景。",
     "image": "../../data/portraits/artifacts/cuofang.jpg",
     "book": "考工记",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "kaogongji",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "孙诒让《周礼正义》，中华书局，1987年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "战国青铜器实物，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "宋代斗拱（材分制）",
@@ -27,7 +51,19 @@
     "note": "李诫定'材分制'：以单材高15分、宽10分为基本模数，整座建筑按倍数放大。",
     "image": "../../data/portraits/artifacts/dougong.jpg",
     "book": "营造法式",
-    "kind": "craft"
+    "kind": "craft",
+    "sourceRef": {
+      "bookId": "zaofashi",
+      "scope": "section",
+      "chapter": "大木作·卷四-五",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《营造法式·大木作·卷四-五》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "宋代殿堂大木作",
@@ -37,7 +73,19 @@
     "note": "《营造法式》34卷中6卷是图样，绘平面、剖面、斗拱详样。",
     "image": "../../data/portraits/artifacts/damuzao.jpg",
     "book": "营造法式",
-    "kind": "craft"
+    "kind": "craft",
+    "sourceRef": {
+      "bookId": "zaofashi",
+      "scope": "section",
+      "chapter": "大木作·卷四-五",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《营造法式·大木作·卷四-五》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "明代花楼织机",
@@ -50,6 +98,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "tiangongkaiwu",
+      "scope": "chapter",
       "chapter": "乃服·花机图",
       "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
       "status": "text-checked",
@@ -69,7 +118,19 @@
     "note": "《甘嗜》卷：上下两石碾轴，牛拽转榨甘蔗汁，煮成红糖。",
     "image": "../../data/portraits/artifacts/zhenianian.jpg",
     "book": "天工开物",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "scope": "section",
+      "chapter": "甘嗜·卷六",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《天工开物·甘嗜·卷六》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "宋应星图中的井盐架",
@@ -79,7 +140,19 @@
     "note": "《作咸》卷：四川卓筒井，凿地如碗大，深数十丈，竹筒汲卤水熬盐。",
     "image": "../../data/portraits/artifacts/zhuotongjing.jpg",
     "book": "天工开物",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "scope": "section",
+      "chapter": "作咸·卷五",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《天工开物·作咸·卷五》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "明代曲蘖酿酒器",
@@ -89,7 +162,19 @@
     "note": "《曲蘖》卷原版木刻图：酒曲摊在竹匾里，置于木架上通风干燥，地上铺席拌曲。宋应星记『凡曲者，霉菌之母』，比欧洲微生物学早两百年。",
     "image": "../../data/portraits/artifacts/qunie.jpg",
     "book": "天工开物",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "scope": "section",
+      "chapter": "曲糵·卷十七",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《天工开物·曲糵·卷十七》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "明代竹纸造纸槽",
@@ -99,7 +184,19 @@
     "note": "《杀青》卷原版木刻图：斩竹漂塘（右侧工人在塘中洗竹料）+ 煮楻足火（左侧大甑蒸煮竹料），是《天工开物》原书插图。",
     "image": "../../data/portraits/artifacts/zhizao.jpg",
     "book": "天工开物",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "scope": "section",
+      "chapter": "杀青·卷十三",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《天工开物·杀青·卷十三》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "明代铸钟镬（失蜡法）",
@@ -109,37 +206,85 @@
     "note": "《冶铸》卷原版木刻图《塑钟模图》：工人在蜡模上刻纹路，旁置牛油黄蜡料。这是世界上最早以版画形式记录失蜡法的图像。",
     "image": "../../data/portraits/artifacts/zhuzhong.jpg",
     "book": "天工开物",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "scope": "section",
+      "chapter": "冶铸·卷八",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《天工开物·冶铸·卷八》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "马王堆帛书《五十二病方》",
     "era": "汉魏",
     "cat": "医药本草",
     "from": "黄帝内经",
-    "note": "与《内经》同时代的医方帛书，存103方，是现存最早中医方书实物。",
+    "note": "马王堆帛书《五十二病方》为出土医方实物，非《黄帝内经》原书插图；仅作同时代医方背景。",
     "image": "../../data/portraits/artifacts/boshu.jpg",
     "book": "黄帝内经",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "neijing",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "出土帛书实物，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "汉代针灸铜人",
     "era": "汉魏",
     "cat": "医药本草",
     "from": "黄帝内经",
-    "note": "按《灵枢·经脉》绘制的经络穴位，宋代铸铜人教学。",
+    "note": "针灸铜人为宋代教学器物，非《黄帝内经》原书插图；据《灵枢·经脉》经络背景示意。",
     "image": "../../data/portraits/artifacts/zhenjiu.jpg",
     "book": "黄帝内经",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "neijing",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "宋代针灸铜人，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "张仲景《伤寒论》桂枝汤",
     "era": "汉魏",
     "cat": "医药本草",
     "from": "伤寒杂病论",
-    "note": "群方之祖：桂枝、芍药、生姜、大枣、甘草，解肌发表。",
+    "note": "群方之祖：桂枝、芍药、生姜、大枣、甘草，解肌发表；不构成用药建议。",
     "image": "../../data/portraits/artifacts/guizhitang.jpg",
     "book": "伤寒杂病论",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "shanghan",
+      "scope": "chapter",
+      "chapter": "辨太阳病脉证并治·桂枝汤",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《伤寒杂病论·辨太阳病脉证并治·桂枝汤》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "孙思邈《大医精诚》刻石",
@@ -149,27 +294,63 @@
     "note": "中国最早医德宣言：'凡大医治病，必当安神定志，无欲无求，先发大慈恻隐之心。'",
     "image": "../../data/portraits/artifacts/dajingcheng.jpg",
     "book": "千金要方",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "qianjin",
+      "scope": "chapter",
+      "chapter": "大医精诚",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《千金要方·大医精诚》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "李时珍采药图（武当山）",
     "era": "明清",
     "cat": "医药本草",
     "from": "本草纲目",
-    "note": "27年走遍湖广、江西、江苏、安徽，亲口尝曼陀罗验证麻醉。",
+    "note": "李时珍采药为后世想象图，非《本草纲目》原书插图；仅作人物与采药背景。",
     "image": "../../data/portraits/artifacts/lishizhen.jpg",
     "book": "本草纲目",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "bencaogangmu",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "刘衡如校点《本草纲目》，人民卫生出版社，1982年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "后世想象图，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "《本草纲目》金陵版木刻",
     "era": "明清",
     "cat": "医药本草",
     "from": "本草纲目",
-    "note": "1596年南京胡承龙刻本，52卷，1109种药，附图1109幅。",
+    "note": "《本草纲目》金陵版为1596年南京胡承龙刻本；此图为现代示意，非原书书影。",
     "image": "../../data/portraits/artifacts/jinlingban.jpg",
     "book": "本草纲目",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "bencaogangmu",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "刘衡如校点《本草纲目》，人民卫生出版社，1982年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "现代示意，非原书书影；未定位到具体篇卷。"
+    }
   },
   {
     "name": "汉代耧车",
@@ -179,7 +360,19 @@
     "note": "三脚条播器，赵过发明，《齐民要术》记其播种均匀，一人一牛日种一顷。",
     "image": "../../data/portraits/artifacts/louche.jpg",
     "book": "齐民要术",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "qimin",
+      "scope": "section",
+      "chapter": "耕田收种种谷·卷一",
+      "edition": "缪启愉《齐民要术校释》，中国农业出版社，1998年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《齐民要术·耕田收种种谷·卷一》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "北魏贾思勰绿肥田",
@@ -189,7 +382,19 @@
     "note": "绿豆根瘤固氮，下茬种谷子特别旺——比西方轮作制早1200年。",
     "image": "../../data/portraits/artifacts/lvfeitian.jpg",
     "book": "齐民要术",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "qimin",
+      "scope": "section",
+      "chapter": "耕田收种种谷·卷一",
+      "edition": "缪启愉《齐民要术校释》，中国农业出版社，1998年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《齐民要术·耕田收种种谷·卷一》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "明代曲辕犁",
@@ -199,27 +404,63 @@
     "note": "江东犁，曲辕比直辕灵活，一牛可拉，江南水田标准农具。",
     "image": "../../data/portraits/artifacts/quyuanli.jpg",
     "book": "农政全书",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "nongzheng",
+      "scope": "section",
+      "chapter": "农器·卷二十二-二十八",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《农政全书·农器·卷二十二-二十八》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "徐光启天津试种稻田",
     "era": "明清",
     "cat": "农书",
     "from": "农政全书",
-    "note": "他在天津买地，把南方稻作技术引入北方，还合译《泰西水法》介绍欧洲水泵。",
+    "note": "徐光启天津试种稻田为史事场景，非《农政全书》原书插图；仅作农政实践背景。",
     "image": "../../data/portraits/artifacts/tiantian.jpg",
     "book": "农政全书",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "nongzheng",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "史事场景，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "汉代算筹",
     "era": "汉魏",
     "cat": "算历",
     "from": "九章算术",
-    "note": "竹制小棍，长6寸，摆成方阵做四则运算和方程消元。",
+    "note": "算筹为《九章算术》运算工具，非原书插图；仅作筹算背景。",
     "image": "../../data/portraits/artifacts/chousuan.jpg",
     "book": "九章算术",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "jiuzhang",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《九章算术》筹算背景绘形制示意，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "刘徽割圆术",
@@ -229,7 +470,19 @@
     "note": "从圆内接正六边形一直算到3072边形，得π≈3.1416。",
     "image": "../../data/portraits/artifacts/geyuan.jpg",
     "book": "九章算术",
-    "kind": "diagram"
+    "kind": "diagram",
+    "sourceRef": {
+      "bookId": "jiuzhang",
+      "scope": "chapter",
+      "chapter": "方田·割圆",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《九章算术·方田·割圆》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "周髀髀表（八尺表）",
@@ -239,7 +492,19 @@
     "note": "立八尺表测日影，'夏至影长一尺六寸'是中国最早的天文测量法。",
     "image": "../../data/portraits/artifacts/biao.jpg",
     "book": "周髀算经",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "zhoubi",
+      "scope": "chapter",
+      "chapter": "卷上·髀表测影",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《周髀算经·卷上·髀表测影》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "郭守敬简仪",
@@ -249,7 +514,19 @@
     "note": "取消传统浑仪多重圆环重叠，改用独立环组，观测精度大幅提高，比丹麦第谷同类仪器早300年。",
     "image": "../../data/portraits/artifacts/jianyi.jpg",
     "book": "授时历",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "shoushili",
+      "scope": "section",
+      "chapter": "浑象",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《授时历·浑象》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "元大都四海测验",
@@ -259,7 +536,19 @@
     "note": "在全国27个测点同时测北极出地高度，最北到北海（西伯利亚），最南到南海。",
     "image": "../../data/portraits/artifacts/sihai.jpg",
     "book": "授时历",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "shoushili",
+      "scope": "chapter",
+      "chapter": "测验·四海测验",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《授时历·测验·四海测验》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "郦道元笔下三峡",
@@ -269,7 +558,19 @@
     "note": "'自三峡七百里中，两岸连山，略无阙处'——李白《早发白帝城》化用此段。",
     "image": "../../data/portraits/artifacts/sanxia.jpg",
     "book": "水经注",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "shuijingzhu",
+      "scope": "chapter",
+      "chapter": "江水·三峡",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《水经注·江水·三峡》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "徐霞客桂林溶洞",
@@ -279,7 +580,19 @@
     "note": "系统考察100多个溶洞，记录石钟乳、石笋、石柱成因，世界最早的喀斯特学。",
     "image": "../../data/portraits/artifacts/karst.jpg",
     "book": "徐霞客游记",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "xuaxiake",
+      "scope": "chapter",
+      "chapter": "粤西游日记·桂林溶洞",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《徐霞客游记·粤西游日记·桂林溶洞》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "腾冲火山地热",
@@ -289,7 +602,19 @@
     "note": "他是第一个记录腾冲火山和硫磺塘温泉的中国人。",
     "image": "../../data/portraits/artifacts/tengchong.jpg",
     "book": "徐霞客游记",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "xuaxiake",
+      "scope": "section",
+      "chapter": "滇游日记",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《徐霞客游记·滇游日记》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "唐代越州青瓷碗",
@@ -299,7 +624,19 @@
     "note": "陆羽列越州瓷为第一：'碗，越州上，鼎州次……邢瓷白而茶色丹，越瓷青而茶色绿。'",
     "image": "../../data/portraits/artifacts/yuezhouwan.jpg",
     "book": "茶经",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "chajing",
+      "scope": "section",
+      "chapter": "四之器",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《茶经·四之器》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "陆羽风炉（象古鼎）",
@@ -309,47 +646,107 @@
     "note": "铜铁铸成古鼎形，铸'伊公羹、陆氏茶'六字，配灰承、炭檛24器。",
     "image": "../../data/portraits/artifacts/fenglu.jpg",
     "book": "茶经",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "chajing",
+      "scope": "section",
+      "chapter": "四之器",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《茶经·四之器》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "苏州留园冠云峰",
     "era": "明清",
     "cat": "生活艺术",
     "from": "园冶",
-    "note": "太湖石'瘦漏透皱'四字诀的代表作，高6.5米，江南园林之最。",
+    "note": "留园冠云峰为后世园林实例，非《园冶》原书插图；仅作太湖石审美背景。",
     "image": "../../data/portraits/artifacts/guanyunfeng.jpg",
     "book": "园冶",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "yuanye",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "后世园林实例，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "计成影园",
     "era": "明清",
     "cat": "生活艺术",
     "from": "园冶",
-    "note": "计成在扬州为郑元勋造影园，'虽由人作，宛自天开'的实践样本。",
+    "note": "计成影园为造园实践实例，非《园冶》原书插图；仅作“虽由人作，宛自天开”背景。",
     "image": "../../data/portraits/artifacts/yingyuan.jpg",
     "book": "园冶",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "yuanye",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "造园实践实例，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "麻黄汤（群方之二）",
     "era": "汉魏",
     "cat": "医药本草",
     "from": "伤寒杂病论",
-    "note": "麻黄、桂枝、杏仁、甘草，发汗解表，治太阳伤寒表实证。",
+    "note": "麻黄、桂枝、杏仁、甘草，发汗解表，治太阳伤寒表实证；不构成用药建议。",
     "image": "../../data/portraits/artifacts/mahuangtang.jpg",
     "book": "伤寒杂病论",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "shanghan",
+      "scope": "section",
+      "chapter": "辨太阳病脉证并治中",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《伤寒杂病论·辨太阳病脉证并治中》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "白虎汤",
     "era": "汉魏",
     "cat": "医药本草",
     "from": "伤寒杂病论",
-    "note": "石膏、知母、粳米、甘草，清热生津，治阳明经大热。",
+    "note": "石膏、知母、粳米、甘草，清热生津，治阳明经大热；不构成用药建议。",
     "image": "../../data/portraits/artifacts/baihutang.jpg",
     "book": "伤寒杂病论",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "shanghan",
+      "scope": "chapter",
+      "chapter": "辨阳明病脉证并治·白虎汤",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《伤寒杂病论·辨阳明病脉证并治·白虎汤》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "阿是穴（孙思邈痛点取穴）",
@@ -359,7 +756,19 @@
     "note": "'有痛处，即按之，随而得穴'——开创以痛点为准的取穴法，后世针灸临床沿用至今。",
     "image": "../../data/portraits/artifacts/ashixue.jpg",
     "book": "千金要方",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "qianjin",
+      "scope": "section",
+      "chapter": "针灸·卷二十九-三十",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《千金要方·针灸·卷二十九-三十》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "金针拨障术（白内障手术）",
@@ -369,17 +778,41 @@
     "note": "孙思邈记载用金针拨除白内障混浊，是世界最早的眼科手术记录之一。",
     "image": "../../data/portraits/artifacts/jinzhen.jpg",
     "book": "千金要方",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "qianjin",
+      "scope": "section",
+      "chapter": "七窍病·卷六",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《千金要方·七窍病·卷六》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "独活寄生汤",
     "era": "唐",
     "cat": "医药本草",
     "from": "千金要方",
-    "note": "治痹证日久、肝肾两亏的名方，15味药，后世治疗风湿类疾病的基础方。",
+    "note": "治痹证日久、肝肾两亏的名方，15味药，后世治疗风湿类疾病的基础方；不构成用药建议。",
     "image": "../../data/portraits/artifacts/duhuo.jpg",
     "book": "千金要方",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "qianjin",
+      "scope": "section",
+      "chapter": "诸风",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《千金要方·诸风》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "勾股圆方图",
@@ -389,7 +822,19 @@
     "note": "'勾三股四弦五'的最早完整证明，赵爽注《周髀》时补绘弦图。",
     "image": "../../data/portraits/artifacts/gougu.jpg",
     "book": "周髀算经",
-    "kind": "diagram"
+    "kind": "diagram",
+    "sourceRef": {
+      "bookId": "zhoubi",
+      "scope": "chapter",
+      "chapter": "卷上·勾股圆方",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《周髀算经·卷上·勾股圆方》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "七衡六间图",
@@ -399,7 +844,19 @@
     "note": "以北极为中心的七个同心圆，描述太阳在二至二分之间的轨道。",
     "image": "../../data/portraits/artifacts/qiheng.jpg",
     "book": "周髀算经",
-    "kind": "diagram"
+    "kind": "diagram",
+    "sourceRef": {
+      "bookId": "zhoubi",
+      "scope": "chapter",
+      "chapter": "卷下·七衡六间",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《周髀算经·卷下·七衡六间》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "招差法（三次内插）",
@@ -409,7 +866,19 @@
     "note": "郭守敬用三次内插公式推算日月运行，比牛顿提出有限差分法早近400年。",
     "image": "../../data/portraits/artifacts/zhaochafa.jpg",
     "book": "授时历",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "shoushili",
+      "scope": "chapter",
+      "chapter": "历经·步日躔",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《授时历·历经·步日躔》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "365.2425日（回归年长度）",
@@ -419,7 +888,19 @@
     "note": "与现行公历（格里高利历）数值相同，但早300年；郭守敬通过4年实测确定。",
     "image": "../../data/portraits/artifacts/guanxingtai.jpg",
     "book": "授时历",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "shoushili",
+      "scope": "chapter",
+      "chapter": "历议·回归年",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《授时历·历议·回归年》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "壶口瀑布",
@@ -429,7 +910,19 @@
     "note": "《河水注》记'禹治水，壶口始'，描述黄河孟门山激流穿峡的壮观。",
     "image": "../../data/portraits/artifacts/hukou.jpg",
     "book": "水经注",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "shuijingzhu",
+      "scope": "chapter",
+      "chapter": "河水·龙门",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《水经注·河水·龙门》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "渭水长安",
@@ -439,7 +932,19 @@
     "note": "记录汉长安城十二座城门、八街九陌的水系与布局，是研究唐代长安的一手文献。",
     "image": "../../data/portraits/artifacts/changan.jpg",
     "book": "水经注",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "shuijingzhu",
+      "scope": "chapter",
+      "chapter": "渭水·咸阳",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《水经注·渭水·咸阳》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "六齐（青铜六种配比）",
@@ -449,7 +954,19 @@
     "note": "'金有六齐：六分其金而锡居一，谓之钟鼎之齐'——世界最早的青铜合金配方表。",
     "image": "../../data/portraits/artifacts/liuqi.jpg",
     "book": "考工记",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "kaogongji",
+      "scope": "section",
+      "chapter": "金工/筑氏冶氏桃氏",
+      "edition": "孙诒让《周礼正义》，中华书局，1987年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《考工记·金工/筑氏冶氏桃氏》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "匠人营国（都城规划）",
@@ -462,6 +979,7 @@
     "kind": "diagram",
     "sourceRef": {
       "bookId": "kaogongji",
+      "scope": "chapter",
       "chapter": "匠人营国",
       "edition": "孙诒让《周礼正义》，中华书局，1987年",
       "status": "text-checked",
@@ -481,7 +999,19 @@
     "note": "《杀青》卷：竹纸五步——煮篾、漂白、抄纸、压榨、烘干，明代福建竹纸行销全国。",
     "image": "../../data/portraits/artifacts/zhizhi.jpg",
     "book": "天工开物",
-    "kind": "craft"
+    "kind": "craft",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "scope": "section",
+      "chapter": "杀青·卷十三",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《天工开物·杀青·卷十三》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "景德镇青花瓷",
@@ -491,7 +1021,19 @@
     "note": "《陶埏》卷：'共计一坯之力，过手七十二，方克成器'，记录御窑厂分工流程。",
     "image": "../../data/portraits/artifacts/qinghua.jpg",
     "book": "天工开物",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "tiangongkaiwu",
+      "scope": "section",
+      "chapter": "陶埏·卷七",
+      "edition": "潘吉星《天工开物译注》，上海古籍出版社，2008年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《天工开物·陶埏·卷七》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "风炉二十四器",
@@ -501,7 +1043,19 @@
     "note": "《四之器》列24件茶具：风炉、灰承、炭檛、火筴、鍑、交床、夹、纸囊、碾、罗合……一套完整的煎茶系统。",
     "image": "../../data/portraits/artifacts/ersishiqi.jpg",
     "book": "茶经",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "chajing",
+      "scope": "section",
+      "chapter": "四之器",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《茶经·四之器》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "from": "营造法式",
@@ -511,7 +1065,19 @@
     "cat": "工艺营造",
     "era": "宋",
     "book": "营造法式",
-    "kind": "craft"
+    "kind": "craft",
+    "sourceRef": {
+      "bookId": "zaofashi",
+      "scope": "section",
+      "chapter": "彩画作制度·卷十四",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《营造法式·彩画作制度·卷十四》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "from": "黄帝内经",
@@ -521,7 +1087,19 @@
     "cat": "医药本草",
     "era": "先秦汉",
     "book": "黄帝内经",
-    "kind": "diagram"
+    "kind": "diagram",
+    "sourceRef": {
+      "bookId": "neijing",
+      "scope": "section",
+      "chapter": "灵枢/九针十二原",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《黄帝内经·灵枢/九针十二原》九针形制绘示意，非原书插图。"
+    }
   },
   {
     "from": "本草纲目",
@@ -531,7 +1109,19 @@
     "cat": "医药本草",
     "era": "明",
     "book": "本草纲目",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "bencaogangmu",
+      "scope": "section",
+      "chapter": "草部·卷七-十四",
+      "edition": "刘衡如校点《本草纲目》，人民卫生出版社，1982年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《本草纲目·草部·卷七-十四》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "from": "齐民要术",
@@ -541,7 +1131,19 @@
     "cat": "农书",
     "era": "北魏",
     "book": "齐民要术",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "qimin",
+      "scope": "section",
+      "chapter": "园篱栽树枣桃李梅杏桑柘榆柳·卷四",
+      "edition": "缪启愉《齐民要术校释》，中国农业出版社，1998年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《齐民要术·园篱栽树枣桃李梅杏桑柘榆柳·卷四》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "from": "农政全书",
@@ -551,7 +1153,19 @@
     "cat": "农书",
     "era": "明",
     "book": "农政全书",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "nongzheng",
+      "scope": "section",
+      "chapter": "水利·卷十二-二十一",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《农政全书·水利·卷十二-二十一》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "from": "九章算术",
@@ -561,7 +1175,19 @@
     "cat": "算历",
     "era": "汉",
     "book": "九章算术",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "jiuzhang",
+      "scope": "chapter",
+      "chapter": "方程",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《九章算术·方程》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "from": "徐霞客游记",
@@ -571,7 +1197,19 @@
     "cat": "地理博物",
     "era": "明",
     "book": "徐霞客游记",
-    "kind": "landscape"
+    "kind": "landscape",
+    "sourceRef": {
+      "bookId": "xuaxiake",
+      "scope": "chapter",
+      "chapter": "游黄山日记",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《徐霞客游记·游黄山日记》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "from": "园冶",
@@ -581,7 +1219,19 @@
     "cat": "生活艺术",
     "era": "明",
     "book": "园冶",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "yuanye",
+      "scope": "section",
+      "chapter": "借景",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《园冶·借景》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "from": "梦溪笔谈",
@@ -591,7 +1241,20 @@
     "cat": "工艺营造",
     "era": "宋",
     "book": "梦溪笔谈",
-    "kind": "craft"
+    "kind": "craft",
+    "sourceRef": {
+      "bookId": "mengxi",
+      "scope": "chapter",
+      "chapter": "技艺·毕昇活字",
+      "edition": "胡道静《梦溪笔谈校证》，上海古籍出版社，1987年",
+      "status": "text-checked",
+      "quote": "庆历中，有布衣毕昇，又为活板。其法：用胶泥刻字，薄如钱唇，每字为一印，火烧令坚。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原书节引复原",
+      "note": "据《梦溪笔谈·技艺·毕昇活字》节引复原，非原书插图。"
+    }
   },
   {
     "from": "梦溪笔谈",
@@ -601,7 +1264,20 @@
     "cat": "算历",
     "era": "宋",
     "book": "梦溪笔谈",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "mengxi",
+      "scope": "chapter",
+      "chapter": "象数·磁石指南",
+      "edition": "胡道静《梦溪笔谈校证》，上海古籍出版社，1987年",
+      "status": "text-checked",
+      "quote": "方家以磁石磨针锋，则能指南，然常微偏东，不全南也。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原书节引复原",
+      "note": "据《梦溪笔谈·象数·磁石指南》节引复原，非原书插图。"
+    }
   },
   {
     "from": "梦溪笔谈",
@@ -611,7 +1287,19 @@
     "cat": "生活艺术",
     "era": "宋",
     "book": "梦溪笔谈",
-    "kind": "method"
+    "kind": "method",
+    "sourceRef": {
+      "bookId": "mengxi",
+      "scope": "section",
+      "chapter": "书画·卷十五-十六",
+      "edition": "胡道静《梦溪笔谈校证》，上海古籍出版社，1987年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《梦溪笔谈·书画·卷十五-十六》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "宋代算筹与《数书九章》抄本",
@@ -619,9 +1307,21 @@
     "cat": "算历",
     "from": "数书九章",
     "book": "数书九章",
-    "note": "秦九韶以算筹布列“衍母、衍数、奇数”，把同余式组化成可操作的筹算程序；大衍求一术由此从一道古题变成一般算法。",
+    "note": "宋代算筹与《数书九章》抄本为文献场景示意，非原书书影。",
     "image": "../../data/portraits/artifacts/shushu-dayan.jpg",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "shushu-jiuzhang",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "文献场景示意，非原书书影；未定位到具体篇卷。"
+    }
   },
   {
     "name": "三斜求积测田图",
@@ -631,7 +1331,19 @@
     "book": "数书九章",
     "note": "以绳索在田地上量出三角形三边，再用“三斜求积”术列二次方程开方求面积，是测量与代数结合的典型。",
     "image": "../../data/portraits/artifacts/sanxie-tuji.jpg",
-    "kind": "diagram"
+    "kind": "diagram",
+    "sourceRef": {
+      "bookId": "shushu-jiuzhang",
+      "scope": "chapter",
+      "chapter": "田域类·三斜求积",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《数书九章·田域类·三斜求积》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "《数书九章》九类算目",
@@ -641,7 +1353,19 @@
     "book": "数书九章",
     "note": "全书九类十八卷：大衍、天时、田域、测望、赋役、钱谷、营建、军旅、市易，把行政与军事问题统一成数学问题。",
     "image": "../../data/portraits/artifacts/shushu-book.jpg",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "shushu-jiuzhang",
+      "scope": "section",
+      "chapter": "序·数术何为",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《数书九章·序·数术何为》相关图像为现代结构示意，非原书插图。"
+    }
   },
   {
     "name": "元代三脚耧车",
@@ -651,7 +1375,19 @@
     "book": "王祯农书",
     "note": "耧车以种斗、三足开沟器与两轮配合，一次完成开沟、下种、覆土；《农器图谱》记其形制与用法。",
     "image": "../../data/portraits/artifacts/wangzhen-louche.jpg",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "wangzhen-nongshu",
+      "scope": "section",
+      "chapter": "农器图谱·耧车",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《王祯农书·农器图谱·耧车》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "秧马",
@@ -659,9 +1395,21 @@
     "cat": "农书",
     "from": "王祯农书",
     "book": "王祯农书",
-    "note": "秧马是水田插秧时乘坐的滑行木具，前端翘起、两侧有扶手，可减轻弯腰劳作的强度。",
+    "note": "秧马为水田插秧乘坐的木制农具；《王祯农书·农器图谱》记其形制，具体子目未单列。",
     "image": "../../data/portraits/artifacts/wangzhen-yangma.jpg",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "wangzhen-nongshu",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《王祯农书》农器图谱相关记载绘形制示意，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "《农器图谱》木刻册页",
@@ -671,7 +1419,19 @@
     "book": "王祯农书",
     "note": "《农器图谱》用图文对照记录耒耜、耧车、水车、秧马等百余种农具，是中国古代农具史的图像宝库。",
     "image": "../../data/portraits/artifacts/wangzhen-nongqi.jpg",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "wangzhen-nongshu",
+      "scope": "section",
+      "chapter": "农器图谱·耒耜",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《王祯农书·农器图谱·耒耜》相关图像为现代示意，非原书书影。"
+    }
   },
   {
     "name": "银翘散方与药材",
@@ -680,9 +1440,21 @@
     "cat": "医药本草",
     "from": "温病条辨",
     "book": "温病条辨",
-    "note": "银翘散用金银花、连翘、薄荷、牛蒡子、桔梗、甘草、竹叶、芦根等，辛凉透表、清热解毒，是温病初起的代表方。",
+    "note": "银翘散用金银花、连翘、薄荷、牛蒡子、桔梗、甘草、竹叶、芦根等，辛凉透表、清热解毒，是温病初起的代表方；不构成用药建议。",
     "image": "../../data/portraits/artifacts/wenbing-yinqiao.jpg",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "wenbing-tiaobian",
+      "scope": "chapter",
+      "chapter": "上焦篇·银翘散",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《温病条辨·上焦篇·银翘散》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "温病三焦辨证图",
@@ -693,7 +1465,19 @@
     "book": "温病条辨",
     "note": "上焦肺卫、中焦脾胃、下焦肝肾；吴鞠通以三焦为纲，把病位、传变与治法串成一套体系。",
     "image": "../../data/portraits/artifacts/wenbing-sanjiao.jpg",
-    "kind": "diagram"
+    "kind": "diagram",
+    "sourceRef": {
+      "bookId": "wenbing-tiaobian",
+      "scope": "section",
+      "chapter": "治法总则·三焦治法",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《温病条辨·治法总则·三焦治法》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "安宫牛黄丸",
@@ -702,9 +1486,21 @@
     "cat": "医药本草",
     "from": "温病条辨",
     "book": "温病条辨",
-    "note": "温病“三宝”之一，用于热闭心包、神昏谵语；与紫雪丹、至宝丹共同构成温病危重症的急救方。",
+    "note": "温病“三宝”之一，用于热闭心包、神昏谵语；与紫雪丹、至宝丹共同构成温病危重症的急救方；不构成用药建议。",
     "image": "../../data/portraits/artifacts/wenbing-anniu.jpg",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "wenbing-tiaobian",
+      "scope": "section",
+      "chapter": "上焦篇·清宫汤",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "《温病条辨·上焦篇·清宫汤》相关图像为现代示意，非原书插图。"
+    }
   },
   {
     "name": "《海国图志》书案：海图、地球仪与罗盘",
@@ -713,9 +1509,21 @@
     "cat": "地理博物",
     "from": "海国图志",
     "book": "海国图志",
-    "note": "魏源以《四洲志》为基础，采辑世界舆图、地志与见闻；海图、地球仪、罗盘并置，象征“知夷”是“师夷”的前提。",
+    "note": "《海国图志》书案为现代场景示意，非原书书影；未定位到具体篇卷。",
     "image": "../../data/portraits/artifacts/haiguo-shuan.jpg",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "haiguo-tuzhi",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "现代场景示意，非原书书影；未定位到具体篇卷。"
+    }
   },
   {
     "name": "早期蒸汽火轮船",
@@ -726,7 +1534,19 @@
     "book": "海国图志",
     "note": "《海国图志》辑录火轮船、火炮、枪械等图文，把“船坚炮利”拆成可观察、可仿制的技术对象。",
     "image": "../../data/portraits/artifacts/haiguo-huolun.jpg",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "haiguo-tuzhi",
+      "scope": "section",
+      "chapter": "夷情与船炮",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《海国图志·夷情与船炮》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "清代海防炮台",
@@ -737,7 +1557,19 @@
     "book": "海国图志",
     "note": "《筹海篇》主张守外洋不如守海口、守海口不如守内河；炮台、岸防与内河防线构成近岸防御体系。",
     "image": "../../data/portraits/artifacts/haiguo-paotai.jpg",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "haiguo-tuzhi",
+      "scope": "section",
+      "chapter": "筹海篇·议守",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《海国图志·筹海篇·议守》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "明式家具：圈椅、翘头案与香几",
@@ -748,7 +1580,19 @@
     "book": "长物志",
     "note": "文震亨论几榻重古制、比例与适用，反对时新巧饰；圈椅、翘头案、香几是文人书斋与庭园的典型家具。",
     "image": "../../data/portraits/artifacts/changwu-jiaju.jpg",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "changwu-zhi",
+      "scope": "section",
+      "chapter": "几榻志",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《长物志·几榻志》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "文房清供",
@@ -759,7 +1603,19 @@
     "book": "长物志",
     "note": "笔筒、砚台、笔架、墨匣、镇纸、水盂各安其位；文震亨要求“古雅适用”，不以多取胜。",
     "image": "../../data/portraits/artifacts/changwu-wenfang.jpg",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "changwu-zhi",
+      "scope": "section",
+      "chapter": "器具志",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《长物志·器具志》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "宣德炉与香具",
@@ -770,27 +1626,63 @@
     "book": "长物志",
     "note": "铜炉、香盒、香箸与博山炉共同构成文人香事；《长物志》以古、朴、俭为标准，反对繁缛雕饰。",
     "image": "../../data/portraits/artifacts/changwu-xuandelu.jpg",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "changwu-zhi",
+      "scope": "section",
+      "chapter": "香茗志",
+      "edition": "通行本（整理本待定）",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《长物志·香茗志》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "《太平圣惠方》医方抄本（示意）",
     "era": "五代两宋",
     "cat": "医药本草",
     "from": "太平圣惠方·卷第一",
-    "note": "示意图，非原书影。北宋官修方书以抄本、刻本文献流传，现存宋刻残卷稀少；此图以合拢卷轴、药匣与配药器具示意，不摹写具体宋刻页面。",
+    "note": "北宋官修方书以抄本、刻本文献流传；此图为现代示意，非原书书影。",
     "image": "../../data/portraits/artifacts/gewu-taiping-yifang.jpg",
     "book": "太平圣惠方",
-    "kind": "book"
+    "kind": "book",
+    "sourceRef": {
+      "bookId": "taiping-shenghuifang",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "人民卫生出版社，1958年铅印本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "现代示意，非原书书影；未定位到具体篇卷。"
+    }
   },
   {
     "name": "宋代药碾、戥秤与药囊",
     "era": "五代两宋",
     "cat": "医药本草",
     "from": "太平圣惠方·卷第一·叙为医",
-    "note": "示意图，非原书插图。北宋官修方书重视修制、称量与保存；此图以铁药碾、铜戥秤、药臼与纸药囊复原宋代配药场景。",
+    "note": "北宋官修方书重视修制、称量与保存；此图以铁药碾、铜戥秤、药臼与纸药囊复原宋代配药场景。",
     "image": "../../data/portraits/artifacts/gewu-taiping-yaonian.jpg",
     "book": "太平圣惠方",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "taiping-shenghuifang",
+      "scope": "section",
+      "chapter": "卷第一·叙为医",
+      "edition": "人民卫生出版社，1958年铅印本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《太平圣惠方·卷第一·叙为医》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "食治药粥",
@@ -803,6 +1695,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "taiping-shenghuifang",
+      "scope": "chapter",
       "chapter": "卷第九十六·食治",
       "edition": "人民卫生出版社，1958年铅印本",
       "status": "metadata-only"
@@ -818,20 +1711,44 @@
     "era": "五代两宋",
     "cat": "农书",
     "from": "陈旉农书·地势之宜",
-    "note": "示意图，非原书插图。江东犁为唐宋以后江南水田的曲辕犁，短辕、犁评可调深浅；此图按《陈旉农书》所记水田耕犁形制复原，与《农政全书》所载明代曲辕犁并非同一图。",
+    "note": "江东犁为唐宋以后江南水田的曲辕犁，短辕、犁评可调深浅；此图按《陈旉农书》所记水田耕犁形制复原，与《农政全书》所载明代曲辕犁并非同一图。",
     "image": "../../data/portraits/artifacts/gewu-chenfu-jiangdongli.jpg",
     "book": "陈旉农书",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "chenfu-nongshu",
+      "scope": "chapter",
+      "chapter": "地势之宜篇",
+      "edition": "文渊阁《四库全书》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《陈旉农书·地势之宜篇》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "秧马与秧田",
     "era": "宋",
     "cat": "农书",
     "from": "陈旉农书·善其根苗篇",
-    "note": "示意图，非原书插图。秧马是宋代水田拔秧、移栽时乘坐的木制农具；此图按《陈旉农书》育秧、移栽记载复原。",
+    "note": "秧马是宋代水田拔秧、移栽时乘坐的木制农具；此图按《陈旉农书》育秧、移栽记载复原。",
     "image": "../../data/portraits/artifacts/gewu-chenfu-yangma.jpg",
     "book": "陈旉农书",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "chenfu-nongshu",
+      "scope": "chapter",
+      "chapter": "善其根苗篇",
+      "edition": "文渊阁《四库全书》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《陈旉农书·善其根苗篇》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "陂塘圩岸",
@@ -844,6 +1761,7 @@
     "kind": "landscape",
     "sourceRef": {
       "bookId": "chenfu-nongshu",
+      "scope": "chapter",
       "chapter": "地势之宜篇",
       "edition": "文渊阁《四库全书》本",
       "status": "metadata-only"
@@ -859,10 +1777,22 @@
     "era": "五代两宋",
     "cat": "地理博物",
     "from": "诸蕃志·志国",
-    "note": "示意图，非原书插图。宋代海船已用水浮罗盘辅以针路，罗盘与海图共同用于跨洋航行；此图以黑漆水盘、磁针与针路海图示意。",
+    "note": "宋代海船已用水浮罗盘辅以针路，罗盘与海图共同用于跨洋航行；此图以黑漆水盘、磁针与针路海图示意。",
     "image": "../../data/portraits/artifacts/gewu-zhufan-luopan.jpg",
     "book": "诸蕃志",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "zhufanzhi",
+      "scope": "section",
+      "chapter": "志国·三佛齐",
+      "edition": "冯承钧《诸蕃志校注》，中华书局，1956年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《诸蕃志·志国·三佛齐》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "乳香树与采香",
@@ -875,6 +1805,7 @@
     "kind": "landscape",
     "sourceRef": {
       "bookId": "zhufanzhi",
+      "scope": "chapter",
       "chapter": "志物·乳香",
       "edition": "冯承钧《诸蕃志校注》，中华书局，1956年",
       "status": "text-checked",
@@ -891,20 +1822,44 @@
     "era": "五代两宋",
     "cat": "生活艺术",
     "from": "山家清供·蟹酿橙",
-    "note": "示意图，非原书器物。越窑青瓷为宋人山家饮食常用器；此图以莲瓣纹青瓷碗盛山蔬，表现《山家清供》的清简食风，与《茶经》所记越州青瓷不是同一件器物。",
+    "note": "越窑青瓷碗为宋人饮食器，非《山家清供》原书器物；仅作山家食风背景。",
     "image": "../../data/portraits/artifacts/gewu-shanjia-qingciwan.jpg",
     "book": "山家清供",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "shanjia-qinggong",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "《夷门广牍》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《山家清供》山家食风绘器形示意，非原书器物；未定位到具体篇卷。"
+    }
   },
   {
     "name": "梅花汤饼",
     "era": "宋",
     "cat": "生活艺术",
     "from": "山家清供·梅花汤饼",
-    "note": "示意图，非原书插图。梅花汤饼以梅花瓣入面、切作薄片煮汤，是宋代山家清供里的清雅吃法；此图按原书记载复原。",
+    "note": "梅花汤饼以梅花瓣入面、切作薄片煮汤，是宋代山家清供里的清雅吃法；此图按原书记载复原。",
     "image": "../../data/portraits/artifacts/gewu-shanjia-meihuabing.jpg",
     "book": "山家清供",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "shanjia-qinggong",
+      "scope": "chapter",
+      "chapter": "梅花汤饼",
+      "edition": "《夷门广牍》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《山家清供·梅花汤饼》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "蟹酿橙",
@@ -917,6 +1872,7 @@
     "kind": "object",
     "sourceRef": {
       "bookId": "shanjia-qinggong",
+      "scope": "chapter",
       "chapter": "蟹酿橙",
       "edition": "《夷门广牍》本",
       "status": "metadata-only"
@@ -932,10 +1888,22 @@
     "era": "元",
     "cat": "工艺营造",
     "from": "梓人遗制·织具",
-    "note": "示意图，非原书插图。华机子为元代花楼织机，花楼提经、衢盘分绞；此图按《梓人遗制》织具条目复原，与《天工开物》明代花机图不同。",
+    "note": "华机子为元代花楼织机，花楼提经、衢盘分绞；此图按《梓人遗制》织具条目复原，与《天工开物》明代花机图不同。",
     "image": "../../data/portraits/artifacts/gewu-ziren-huajizi.jpg",
     "book": "梓人遗制",
-    "kind": "craft"
+    "kind": "craft",
+    "sourceRef": {
+      "bookId": "ziren-yizhi",
+      "scope": "chapter",
+      "chapter": "织具·华机子",
+      "edition": "《永乐大典》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《梓人遗制·织具·华机子》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "五明坐车子",
@@ -948,6 +1916,7 @@
     "kind": "craft",
     "sourceRef": {
       "bookId": "ziren-yizhi",
+      "scope": "chapter",
       "chapter": "车制·五明坐车子",
       "edition": "《永乐大典》本",
       "status": "metadata-only"
@@ -963,22 +1932,35 @@
     "era": "元",
     "cat": "生活艺术",
     "from": "饮膳正要·诸般汤煎",
-    "note": "示意图，非原书插图。元代宫廷饮膳以铜汤瓶煎汤、风炉候火；此图以汤瓶、风炉与茶盏示意《饮膳正要》诸般汤煎的器用，与《茶经》陆羽风炉不是同一器。",
+    "note": "元代宫廷饮膳以铜汤瓶煎汤、风炉候火；此图以汤瓶、风炉与茶盏示意《饮膳正要》诸般汤煎的器用，与《茶经》陆羽风炉不是同一器。",
     "image": "../../data/portraits/artifacts/gewu-yinshan-tangping.jpg",
     "book": "饮膳正要",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "yinshan-zhengyao",
+      "scope": "section",
+      "chapter": "诸般汤煎",
+      "edition": "人民卫生出版社，1986年校点本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "object-schematic",
+      "label": "器形示意",
+      "note": "据《饮膳正要·诸般汤煎》相关记载绘形制示意，非原书插图。"
+    }
   },
   {
     "name": "马思答吉汤",
     "era": "元",
     "cat": "生活艺术",
     "from": "饮膳正要·聚珍异馔",
-    "note": "马思答吉汤以羊肉、草果、官桂、回回豆子、香粳米、马思答吉、芫荽同煮，是元代宫廷食疗汤品。",
+    "note": "马思答吉汤以羊肉、草果、官桂、回回豆子、香粳米、马思答吉、芫荽同煮，是元代宫廷食疗汤品；不构成用药建议。",
     "image": "../../data/portraits/artifacts/gewu-yinshan-masidaji.jpg",
     "book": "饮膳正要",
     "kind": "formula",
     "sourceRef": {
       "bookId": "yinshan-zhengyao",
+      "scope": "chapter",
       "chapter": "聚珍异馔·马思答吉汤",
       "edition": "人民卫生出版社，1986年校点本",
       "status": "text-checked",
@@ -995,20 +1977,44 @@
     "era": "元",
     "cat": "地理博物",
     "from": "岛夷志略·序",
-    "note": "示意图，非原书插图。元代泉州海舶远航东西洋，舟师以罗盘、针路与海图定位；此图以福船、水浮罗盘与针路海图示意《岛夷志略》的航海背景。",
+    "note": "元代泉州海舶远航东西洋，舟师以罗盘、针路与海图定位；此图以福船、水浮罗盘与针路海图示意《岛夷志略》的航海背景。",
     "image": "../../data/portraits/artifacts/gewu-daoyi-haichuan.jpg",
     "book": "岛夷志略",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "daoyi-zhilue",
+      "scope": "chapter",
+      "chapter": "序·岛夷",
+      "edition": "苏继廎《岛夷志略校释》，中华书局，1981年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《岛夷志略·序·岛夷》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "三屿贸易货品",
     "era": "元",
     "cat": "地理博物",
     "from": "岛夷志略·三屿·麻逸",
-    "note": "示意图，非原书插图。三屿、麻逸以瓷器、铁器、布帛交易当地土产；此图按《岛夷志略》相关条目复原海贸货品，不表示单一遗址出土组合。",
+    "note": "三屿、麻逸以瓷器、铁器、布帛交易当地土产；此图按《岛夷志略》相关条目复原海贸货品，不表示单一遗址出土组合。",
     "image": "../../data/portraits/artifacts/gewu-daoyi-sanyu.jpg",
     "book": "岛夷志略",
-    "kind": "object"
+    "kind": "object",
+    "sourceRef": {
+      "bookId": "daoyi-zhilue",
+      "scope": "chapter",
+      "chapter": "三屿·麻逸",
+      "edition": "苏继廎《岛夷志略校释》，中华书局，1981年",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据章节译述复原",
+      "note": "据《岛夷志略·三屿·麻逸》译述复原，非原书插图；原文待校。"
+    }
   },
   {
     "name": "琉球独木舟",
@@ -1021,6 +2027,7 @@
     "kind": "landscape",
     "sourceRef": {
       "bookId": "daoyi-zhilue",
+      "scope": "chapter",
       "chapter": "琉球",
       "edition": "苏继廎《岛夷志略校释》，中华书局，1981年",
       "status": "metadata-only"
@@ -1036,10 +2043,22 @@
     "era": "元",
     "cat": "医药本草",
     "from": "瑞竹堂经验方·八珍散",
-    "note": "示意图，非原书插图。元代方书配药常用药柜、药碾与戥秤；此图以竹药柜与当归、川芎等药材示意《瑞竹堂经验方》的制剂场景，与《本草纲目》草部图不是同一图。",
+    "note": "元代方书配药场景为现代示意，非《瑞竹堂经验方》原书插图。",
     "image": "../../data/portraits/artifacts/gewu-ruizhu-yaocai.jpg",
     "book": "瑞竹堂经验方",
-    "kind": "formula"
+    "kind": "formula",
+    "sourceRef": {
+      "bookId": "ruizhutang-jingyanfang",
+      "scope": "book",
+      "chapter": "全书",
+      "edition": "文渊阁《四库全书》本",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "non-original",
+      "label": "非原书插图",
+      "note": "现代配药场景示意，非原书插图；未定位到具体篇卷。"
+    }
   },
   {
     "name": "八珍散",
@@ -1052,6 +2071,7 @@
     "kind": "formula",
     "sourceRef": {
       "bookId": "ruizhutang-jingyanfang",
+      "scope": "chapter",
       "chapter": "调补·八珍散",
       "edition": "文渊阁《四库全书》本",
       "status": "metadata-only"

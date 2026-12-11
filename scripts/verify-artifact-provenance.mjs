@@ -7,12 +7,13 @@
  * 2. 用的是哪个整理本 / 刊本？
  * 3. 图像是据原文复原、据译述复原，还是只是器形 / 书影示意？
  *
- * 当前处于样板模式：至少 10 条图鉴接入 sourceRef + imageBasis，
- * 其余旧条目允许暂时缺省；全量接入后用 --strict 跑全量。
+ * 当前 94 条已全量接入。npm run verify:artifacts 默认走 --strict；
+ * npm run verify:artifacts:sample 保留样板模式（至少 10 条）。
  *
  * 用法：
- *   npm run verify:artifacts
- *   npm run verify:artifacts:strict
+ *   npm run verify:artifacts        # 全量
+ *   npm run verify:artifacts:sample # 样板
+ *   npm run verify:artifacts:strict # 全量（显式）
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -40,6 +41,7 @@ const SAMPLE_BOOKS = new Set([
 const HIGH_FREQ_BOOKS = new Set(["kaogongji", "tiangongkaiwu", "bencaogangmu", "qimin", "mengxi"]);
 
 const VALID_STATUS = new Set(["text-checked", "metadata-only"]);
+const VALID_SCOPES = new Set(["chapter", "section", "book"]);
 const BASIS_TYPES = new Map([
   ["text-reconstruction", "据原书节引复原"],
   ["paraphrase-reconstruction", "据章节译述复原"],
@@ -70,6 +72,7 @@ let referenced = 0;
 let textChecked = 0;
 let metadataOnly = 0;
 const basisCount = {};
+const scopeCount = { chapter: 0, section: 0, book: 0 };
 const coveredBooks = new Set();
 
 for (const artifact of artifacts) {
@@ -94,6 +97,12 @@ for (const artifact of artifacts) {
   if (!VALID_STATUS.has(ref.status)) {
     errors.push(`${label}: sourceRef.status 必须是 text-checked / metadata-only`);
   }
+  const scope = ref.scope || "chapter";
+  if (!VALID_SCOPES.has(scope)) {
+    errors.push(`${label}: sourceRef.scope 必须是 chapter / section / book`);
+  } else {
+    scopeCount[scope] += 1;
+  }
 
   const bookId = String(ref.bookId || "").trim();
   const book = books.get(bookId);
@@ -110,13 +119,35 @@ for (const artifact of artifacts) {
   }
 
   const chapter = (book.chapters || []).find((c) => c.title === ref.chapter);
-  if (!chapter) {
+  if (scope === "book") {
+    if (ref.chapter !== "全书") {
+      errors.push(`${label}: book 级 sourceRef.chapter 必须是“全书”`);
+    }
+    if (ref.status !== "metadata-only") {
+      errors.push(`${label}: book 级只能标 metadata-only，不得声称已逐字校对`);
+    }
+  } else if (scope === "section") {
+    const sectionTitles = (book.outline || []).flatMap((o) => [
+      o.title,
+      ...String(o.title || "").split(/\s+\/\s+/).filter(Boolean),
+    ]);
+    const section = sectionTitles.includes(ref.chapter);
+    if (!section) {
+      errors.push(`${label}: section "${ref.chapter}" 在《${expectedName || bookId}》的 outline 中找不到`);
+    }
+    if (ref.status !== "metadata-only") {
+      errors.push(`${label}: section 级只能标 metadata-only，不得声称已逐字校对`);
+    }
+  } else if (!chapter) {
     errors.push(`${label}: chapter "${ref.chapter}" 在《${expectedName || bookId}》的 chapters 中找不到`);
   } else {
-    if (!VALID_STATUS.has(chapter.sourceRef?.status)) {
-      errors.push(`${label}: 对应章节缺合法的 sourceRef.status`);
-    } else if (chapter.sourceRef.status !== ref.status) {
-      errors.push(`${label}: sourceRef.status "${ref.status}" 与章节登记的 "${chapter.sourceRef.status}" 不一致`);
+    const chapterStatus = chapter.sourceRef?.status;
+    if (VALID_STATUS.has(chapterStatus)) {
+      if (chapterStatus !== ref.status) {
+        errors.push(`${label}: sourceRef.status "${ref.status}" 与章节登记的 "${chapterStatus}" 不一致`);
+      }
+    } else if (ref.status !== "metadata-only") {
+      errors.push(`${label}: 对应章节没有 text-checked 登记，图鉴不得自行升为 ${ref.status}`);
     }
   }
 
@@ -127,10 +158,17 @@ for (const artifact of artifacts) {
     }
   } else if (!String(ref.edition || "").trim()) {
     errors.push(`${label}: 未登记版本的书也必须写明 edition`);
+  } else if (!/未入版本闸门|未锁定|待定/.test(ref.edition)) {
+    errors.push(`${label}: 未登记版本的书，edition 必须明确标为“整理本待定/未锁定”，不得冒充已锁定整理本`);
+  } else if (ref.status !== "metadata-only") {
+    errors.push(`${label}: 版本未锁定的书只能标 metadata-only`);
   }
 
   if (ref.status === "text-checked") {
     textChecked += 1;
+    if (scope !== "chapter") {
+      errors.push(`${label}: text-checked 只能用于 chapter 级，section/book 级不得声称逐字校对`);
+    }
     if (!String(ref.quote || "").trim()) {
       errors.push(`${label}: text-checked 必须提供可复核的 quote`);
     } else if (/……|…/.test(String(ref.quote))) {
@@ -169,6 +207,9 @@ for (const artifact of artifacts) {
     if (ref.status !== "text-checked") {
       errors.push(`${label}: text-reconstruction 只能用于 text-checked 条目`);
     }
+    if (scope !== "chapter") {
+      errors.push(`${label}: text-reconstruction 只能用于 chapter 级`);
+    }
     if (!/节引|原文/.test(basisNote)) {
       errors.push(`${label}: text-reconstruction 的 note 必须说明“节引/原文”`);
     }
@@ -179,6 +220,9 @@ for (const artifact of artifacts) {
   if (basis.type === "paraphrase-reconstruction") {
     if (ref.status !== "metadata-only") {
       errors.push(`${label}: paraphrase-reconstruction 只能用于 metadata-only 条目`);
+    }
+    if (scope !== "chapter") {
+      errors.push(`${label}: paraphrase-reconstruction 只能用于 chapter 级；section/book 级没有可对应的章节译述`);
     }
     if (!/译述/.test(basisNote) || !/待校/.test(basisNote)) {
       errors.push(`${label}: paraphrase-reconstruction 的 note 必须写明“译述”与“待校”`);
@@ -198,6 +242,9 @@ for (const artifact of artifacts) {
   if (["object-schematic", "non-original"].includes(basis.type)) {
     if (!/示意|非原书/.test(basisNote)) {
       errors.push(`${label}: ${basis.type} 的 note 必须说明“示意/非原书”`);
+    }
+    if (scope === "book" && !/未定位到具体篇卷/.test(basisNote)) {
+      errors.push(`${label}: book 级 imageBasis.note 必须写明“未定位到具体篇卷”`);
     }
   }
 }
@@ -230,5 +277,6 @@ if (errors.length) {
 const mode = STRICT ? "全量模式" : "样板模式";
 const gap = artifacts.length - referenced;
 console.log(`图鉴证据链校验通过（${mode}）：${referenced}/${artifacts.length} 件已接入；text-checked ${textChecked} / metadata-only ${metadataOnly}。`);
+console.log(`证据口径：chapter ${scopeCount.chapter} / section ${scopeCount.section} / book ${scopeCount.book}。`);
 console.log(`图像依据：${Object.entries(basisCount).map(([k, v]) => `${k} ${v}`).join(" / ")}。`);
-if (!STRICT) console.log(`尚有 ${gap} 件旧图鉴未接入；全量铺完后用 npm run verify:artifacts:strict。`);
+if (!STRICT && gap > 0) console.log(`尚有 ${gap} 件旧图鉴未接入；全量铺完后用 npm run verify:artifacts:strict。`);

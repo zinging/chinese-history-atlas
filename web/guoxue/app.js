@@ -154,7 +154,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v179";
+const DATA_VER = "v181";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -1923,10 +1923,14 @@ function artifactBasisHtml(a) {
   if (!basis) return "";
   const ref = a.sourceRef || {};
   const title = [basis.note, ref.edition].filter(Boolean).join(" ｜ ");
+  const locus = ref.scope === "book" ? "书目级" : ref.chapter;
+  const pending = ref.status === "metadata-only"
+    ? (ref.scope === "book" ? "" : ref.scope === "section" ? "篇卷待校" : "原文待校")
+    : "";
   return `<div class="artifact-basis" title="${esc(title)}">`
     + `<span class="artifact-basis-label">${esc(basis.label || "图像依据")}</span>`
-    + (ref.chapter ? `<span class="artifact-basis-ref"> · ${esc(ref.chapter)}</span>` : "")
-    + (ref.status === "metadata-only" ? `<span class="artifact-basis-pending"> · 原文待校</span>` : "")
+    + (locus ? `<span class="artifact-basis-ref"> · ${esc(locus)}</span>` : "")
+    + (pending ? `<span class="artifact-basis-pending"> · ${esc(pending)}</span>` : "")
     + `</div>`;
 }
 const ARTIFACT_KIND_LABEL = {

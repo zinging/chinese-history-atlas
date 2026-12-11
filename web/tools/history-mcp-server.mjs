@@ -2293,6 +2293,19 @@ async function selftest() {
   }
   const listImg = imgOf(await call({ jsonrpc: '2.0', id: 42, method: 'tools/call', params: { name: 'list_creatures', arguments: {} } }));
   assert(listImg.length === 0, '列表类结果不附图（避免几十张图撑爆返回体）');
+  // 图鉴证据链：section / book / text-checked 三条路径都要能从 MCP 透明返回
+  const secArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 43, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '明代榨糖石碾' } } })));
+  assert(secArt.sourceRef?.scope === 'section' && secArt.sourceRef.chapter === '甘嗜·卷六'
+    && secArt.sourceRef.status === 'metadata-only' && secArt.imageBasis?.type === 'object-schematic',
+    'get_artifact 返回 section 级 sourceRef 与器形示意');
+  const bookArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 44, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '商代后母戊鼎' } } })));
+  assert(bookArt.sourceRef?.scope === 'book' && bookArt.sourceRef.chapter === '全书'
+    && /未定位到具体篇卷/.test(bookArt.imageBasis?.note || ''),
+    'get_artifact 返回 book 级 sourceRef 与篇卷未定位边界');
+  const textArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 45, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'gewu', name: '毕昇活字印刷（泥活字）' } } })));
+  assert(textArt.sourceRef?.status === 'text-checked' && /胶泥刻字/.test(textArt.sourceRef.quote || '')
+    && textArt.imageBasis?.type === 'text-reconstruction',
+    'get_artifact 返回 text-checked quote 与节引复原');
   const sch = await call({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { q: '空印案', limit: 5 } } });
   const sData = JSON.parse(sch.result.content.filter((b) => b.type === 'text').at(-1).text);
   assert(sData.items.some((x) => x.title === '空印案'), 'search 空印案命中');
