@@ -7,6 +7,8 @@
  * 2. 用的是哪个整理本 / 刊本？
  * 3. 图像是据原文复原、据译述复原，还是只是器形 / 书影示意？
  *
+ * 同时守住显示分层：`note` 只写器物介绍，不能混入来源、图像依据或待校话术。
+ *
  * 当前 94 条已全量接入。npm run verify:artifacts 默认走 --strict；
  * npm run verify:artifacts:sample 保留样板模式（至少 10 条）。
  *
@@ -90,7 +92,12 @@ for (const artifact of artifacts) {
 
   const ref = artifact.sourceRef;
   const basis = artifact.imageBasis;
+  const intro = String(artifact.note || "");
 
+  if (!intro.trim()) errors.push(`${label}: note 是器物介绍，不能为空`);
+  if (/非原书|本图|此图|仅作|仅以|待校|未定位|未单列|示意图|书影|图像依据|原书插图/.test(intro)) {
+    errors.push(`${label}: note 只写器物介绍，来源/图像依据/待校话术应放进 imageBasis 或 sourceRef`);
+  }
   if (!String(ref.bookId || "").trim()) errors.push(`${label}: sourceRef 缺 bookId`);
   if (!String(ref.chapter || "").trim()) errors.push(`${label}: sourceRef 缺 chapter`);
   if (!String(ref.edition || "").trim()) errors.push(`${label}: sourceRef 缺 edition`);

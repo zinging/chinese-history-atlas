@@ -638,6 +638,24 @@ body.sidebar-collapsed #modules-pop { left: calc(var(--sidebar-w-collapsed) + 12
 }
 .support-pop-gh:hover { background: rgba(201,169,106,.18); border-color: #e8c86a; color: #ffe9a8; }
 
+/* 右上角「说明」开关：只在有辅助说明的页面出现，夹在搜索（左）与点赞（右）之间。
+   目前是格物图鉴、神话图鉴、诗路舆图三处；默认关闭，只隐藏来源/依据/操作题签。
+   手机端不出现这枚钮。 */
+.top-info {
+  display: none;
+  position: fixed; top: 14px; right: 66px; z-index: 61;
+}
+body[data-module="gewu"][data-page-tab="artifacts"] .top-info,
+body[data-module="myth"][data-page-tab="artifacts"] .top-info,
+body[data-module="shici"][data-page-tab="map"] .top-info { display: flex; }
+/* 搜索让出中间一枚 40px 圆钮 + 10px 间距：搜索 116 / 说明 66 / 点赞 16。 */
+body[data-module="gewu"][data-page-tab="artifacts"] .as-root,
+body[data-module="myth"][data-page-tab="artifacts"] .as-root,
+body[data-module="shici"][data-page-tab="map"] .as-root { right: 116px; }
+.top-info-btn[aria-pressed="true"] {
+  background: #f3e6c4; color: #8a5a00; transform: scale(.96);
+}
+
 /* 右上角「点赞支持」：与右上角搜索圆钮并排的一枚星标圆钮（搜索在其左，右让 50px 见 search-ui.css）。
    侧栏那枚入口原样保留——两处指向同一份支持说明，只是位置各自顺手。
    圆形 + 米色描边 + 投影与搜索钮同族，一眼看出是同一排控件；卡片沿用侧栏深色 support-pop，改贴右上。 */
@@ -668,8 +686,21 @@ body.sidebar-collapsed #modules-pop { left: calc(var(--sidebar-w-collapsed) + 12
   /* 手机顶部把「导航 / 搜索 / 点赞」收成独立一行，别再从朝代条左右抠空间 */
   .top-support { display: flex; top: 12px; right: 10px; }
   body.tip-open .top-support { top: 46px; }
+  /* 说明开关只在桌面出现；搜索仍贴点赞左侧，不被三钮布局挤走 */
+  .top-info { display: none !important; }
+  body[data-module="gewu"][data-page-tab="artifacts"] .as-root,
+  body[data-module="myth"][data-page-tab="artifacts"] .as-root,
+  body[data-module="shici"][data-page-tab="map"] .as-root { right: 58px; }
   /* 点赞卡片在手机上仍走底部弹层，清掉桌面右上角定位留下的 top */
   .top-support-pop { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; }
+}
+/* 手机横屏（如 844×390）宽度超过 760：仍走移动布局，但不该出现说明钮；
+   搜索保持在点赞左侧 66px，避免窄屏 58px 规则横屏时贴得太近。 */
+@media (min-width: 761px) and (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
+  .top-info { display: none !important; }
+  body[data-module="gewu"][data-page-tab="artifacts"] .as-root,
+  body[data-module="myth"][data-page-tab="artifacts"] .as-root,
+  body[data-module="shici"][data-page-tab="map"] .as-root { right: 66px; }
 }
 
 .page-title { font-size: 24px; margin: 18px 0 2px; text-align: center; }

@@ -6714,6 +6714,58 @@ async function askLLM(message, history = []) {
   bindSupportPop('top-support-btn', 'top-support-pop', 'top-support-close');
 })();
 
+/* 右上角「说明」开关：默认关闭，只在有辅助说明的页面显示。
+   状态存 localStorage，并与国学 iframe 通过 postMessage 同步；子页也读同一键，
+   避免 iframe 首次加载时先闪一屏完整说明。 */
+(function setupTopInfoToggle() {
+  const btn = document.getElementById('top-info-btn');
+  const root = document.getElementById('top-info');
+  if (!btn || !root) return;
+  const KEY = 'dsh-show-explanations';
+  let on = false;
+  try { on = localStorage.getItem(KEY) === '1'; } catch { /* 隐私模式 */ }
+
+  const sync = () => {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? '隐藏说明' : '显示说明');
+    btn.title = on ? '隐藏说明' : '显示说明';
+    root.classList.toggle('is-on', on);
+  };
+  const postTo = (source) => {
+    if (!source) return;
+    try { source.postMessage({ type: 'atlas:explanations', on }, location.origin); } catch { /* 忽略 */ }
+  };
+  const broadcast = () => {
+    document.querySelectorAll('iframe.guoxue-frame').forEach((frame) => {
+      postTo(frame.contentWindow);
+    });
+  };
+  const setState = (next) => {
+    on = !!next;
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* 忽略 */ }
+    sync();
+    broadcast();
+  };
+
+  btn.addEventListener('click', () => setState(!on));
+  sync();
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== location.origin) return;
+    const data = event.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.type === 'atlas:explanations:request') {
+      postTo(event.source);
+    } else if (data.type === 'atlas:page') {
+      // 所有 iframe 子页都上报当前页签；「说明」钮只在有辅助说明的页面出现。
+      setBodyData('pageTab', data.page || null);
+      if (document.body && document.body.dataset.module === 'gewu') {
+        setBodyData('gewuTab', data.page || null);
+      }
+    }
+  });
+})();
+
 /* 侧栏弹出卡片统一管理：「AI 配置」「模块管理」共用一套开合逻辑。
    - 点击按钮切换；点卡片外、Esc、✕ 均关闭。
    - 同时只开一个：打开一个会关掉另一个，避免卡片互相遮挡、也遮住对方按钮。
@@ -7659,6 +7711,9 @@ let MEGA_MODULES = [];
 /** 切换到指定模块：其余面板隐藏，选中项首次进入时懒加载 */
 function activateModule(which) {
   stopGuideIfAny();                 // 换模块即停：朗读/推进不得跨模块继续
+  // 页签状态属于上一个 iframe；新模块上报前先清空，避免「说明」钮串页。
+  setBodyData('pageTab', null);
+  setBodyData('gewuTab', null);
   document.querySelectorAll('.mega-btn[data-mega]').forEach((b) => {
     b.classList.toggle('active', b.dataset.mega === which);
   });

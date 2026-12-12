@@ -10,6 +10,33 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' &&
   document.documentElement.classList.add('in-frame');
 }
 
+/* 图鉴说明显隐：壳层「说明」开关默认关闭。
+   - 嵌入 iframe 时读同一个 localStorage 键，首屏就带 explanations-off，避免闪一下底部依据；
+   - 直接打开格物页（无壳层按钮）时保持说明可见，避免裸页无处可开；
+   - 壳层切换后通过 postMessage 即时同步；手机端再由 CSS 整块隐藏底部说明，只留标题旁待校签。 */
+(function setupExplanationVisibility() {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !document.documentElement) return;
+  const KEY = 'dsh-show-explanations';
+  const embedded = (() => {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  })();
+  const apply = (on) => {
+    document.documentElement.classList.toggle('explanations-on', !!on);
+    document.documentElement.classList.toggle('explanations-off', !on);
+  };
+  if (!embedded) { apply(true); return; }
+  let on = false;
+  try { on = localStorage.getItem(KEY) === '1'; } catch (e) { /* 隐私模式 */ }
+  apply(on);
+  window.addEventListener('message', (event) => {
+    if (event.origin !== location.origin) return;
+    const data = event.data;
+    if (!data || data.type !== 'atlas:explanations') return;
+    apply(!!data.on);
+  });
+  try { window.parent.postMessage({ type: 'atlas:explanations:request' }, location.origin); } catch (e) { /* 忽略 */ }
+})();
+
 /** 顶部主分类条（流派 / 体裁 / 类别）两端加三角滚动区。
  *  与帝王谱系 .dynasty-switch 同构：左箭头 + 横滑条 + 右箭头。
  *  - 不按屏幕宽度硬塞：任何宽度下都先量实际内容，真的溢出才出三角并横滑；
@@ -141,6 +168,15 @@ const initialSectBtn = document.querySelector('.sect-btn[data-s].active');
 const initialSect = document.body.dataset.sect || (initialSectBtn && initialSectBtn.dataset.s) || "rujia";
 let currentSect = initialSect;
 let currentPage = "books";
+
+/** 把当前页签告诉壳层：只有图鉴 tab 需要右上角“说明”开关，其他 tab 不占位。 */
+function notifyHostPage() {
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "atlas:page", page: currentPage }, location.origin);
+    }
+  } catch (e) { /* 跨域或壳层未就绪，忽略 */ }
+}
 let currentEra = "all";
 // 体裁是主分类轴（诗/词/曲/赋/文/小说）。只在诗词鉴赏启用（卡片带 genres 字段），
 // 典籍长河六派没有这一排。
@@ -154,7 +190,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v185";
+const DATA_VER = "v192";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
@@ -256,9 +292,9 @@ function refreshStationLabels() {
       placed.push({ left: r.left - 3, right: r.right + 3, top: r.top - 2, bottom: r.bottom + 2 });
     }
   });
-  // 右上题签也是障碍物，站名不钻到它后面
+  // 右上题签也是障碍物，站名不钻到它后面；说明开关把它隐藏时不再占位。
   const noteEl = document.getElementById("poem-map-note");
-  if (noteEl && !noteEl.classList.contains("hidden")) {
+  if (noteEl && !noteEl.classList.contains("hidden") && getComputedStyle(noteEl).display !== "none") {
     const r = noteEl.getBoundingClientRect();
     placed.push({ left: r.left - 3, right: r.right + 3, top: r.top - 2, bottom: r.bottom + 2 });
   }
@@ -308,6 +344,40 @@ function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/** 卷次显示压缩：只改「卷」后的中文数字，不动原文与检索字段。
+ *  「大木作·卷四-五」→「大木作·卷4-5」，「农器·卷二十二-二十八」→「农器·卷22-28」。
+ */
+const CN_DIGITS = { 零: 0, 〇: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+const CN_UNITS = { 十: 10, 百: 100, 千: 1000 };
+function cnVolumeNumber(text) {
+  let total = 0;
+  let digit = 0;
+  for (const ch of String(text || "")) {
+    if (ch in CN_DIGITS) {
+      digit = CN_DIGITS[ch];
+      continue;
+    }
+    const unit = CN_UNITS[ch];
+    if (!unit) return null;
+    total += (digit || 1) * unit;
+    digit = 0;
+  }
+  return total + digit;
+}
+function compactVolumeLabel(text) {
+  return String(text == null ? "" : text).replace(
+    /卷([零〇一二三四五六七八九十百千]+)(?:\s*([-—–~至])\s*([零〇一二三四五六七八九十百千]+))?/g,
+    (whole, start, sep, end) => {
+      const first = cnVolumeNumber(start);
+      if (first == null) return whole;
+      if (!sep) return `卷${first}`;
+      const last = cnVolumeNumber(end);
+      if (last == null) return whole;
+      return `卷${first}-${last}`;
+    },
+  );
 }
 
 /** 地名归一：只取「·」前的主名，去「今」字、括注与府/郡/州/县/路/卫/所后缀。
@@ -1472,7 +1542,7 @@ function quoteBadge(status) {
 function chapterSourceHtml(c) {
   const ref = c.sourceRef;
   if (!ref || !ref.book) return "";
-  const parts = [ref.book, ref.chapter, ref.edition].filter(Boolean).map(esc);
+  const parts = [ref.book, compactVolumeLabel(ref.chapter), ref.edition].filter(Boolean).map(esc);
   return `<div class="chapter-source">出处：${parts.join(" · ")}${ref.note ? `｜${esc(ref.note)}` : ""}</div>`;
 }
 
@@ -1579,7 +1649,7 @@ function renderBookDetail(b) {
       <li class="tl-item">
         <div class="tl-year">${String(i + 1).padStart(2, "0")}</div>
         <div class="tl-body">
-          <div class="tl-event">${esc(c.title || "")}</div>
+          <div class="tl-event">${esc(compactVolumeLabel(c.title || ""))}</div>
           ${c.note ? `<div class="tl-note">${esc(c.note)}</div>` : ""}
         </div>
       </li>`).join("");
@@ -1626,9 +1696,9 @@ function renderBookDetail(b) {
         let titleHtml;
         if (c.title.startsWith("《")) {
           const collectionTail = b.collectionName ? ` · <span class="title-collection">收录《${b.collectionName}》</span>` : "";
-          titleHtml = `<div class="title">${c.title}${collectionTail}</div>`;
+          titleHtml = `<div class="title">${compactVolumeLabel(c.title)}${collectionTail}</div>`;
         } else {
-          titleHtml = `<div class="title">《${b.name}》—— ${c.title}</div>`;
+          titleHtml = `<div class="title">《${b.name}》—— ${compactVolumeLabel(c.title)}</div>`;
         }
         return `
         <div class="chapter">
@@ -1918,19 +1988,47 @@ function artifactImgHtml(a) {
  * sourceRef 负责“哪本书、哪一篇、哪个整理本”，imageBasis 负责“图像凭什么画”。
  * 旧条目尚未接入时保持原卡片，不显示空行。
  */
+function artifactPendingLabel(a) {
+  const ref = (a && a.sourceRef) || {};
+  if (ref.status !== "metadata-only" || ref.scope === "book") return "";
+  return ref.scope === "section"
+    ? "篇卷待校"
+    : ref.chapterKind === "index"
+      ? "篇目待校"
+      : "原文待校";
+}
+function artifactPendingTitle(label) {
+  if (label === "篇卷待校") return "现有目录只到卷组，子目未单列，原文尚未逐条核对";
+  if (label === "篇目待校") return "只登记篇目索引，原文尚未逐条核对";
+  return "本篇原文尚未逐条核对";
+}
 function artifactBasisHtml(a) {
   const basis = a.imageBasis;
   if (!basis) return "";
   const ref = a.sourceRef || {};
-  const title = [basis.note, ref.edition].filter(Boolean).join(" ｜ ");
-  const locus = ref.scope === "book" ? "书目级" : ref.chapter;
-  const pending = ref.status === "metadata-only"
-    ? (ref.scope === "book" ? "" : ref.scope === "section" ? "篇卷待校" : ref.chapterKind === "index" ? "篇目待校" : "原文待校")
-    : "";
+  const title = compactVolumeLabel([basis.note, ref.edition].filter(Boolean).join(" ｜ "));
+  const locus = ref.scope === "book" ? "书目级" : compactVolumeLabel(ref.chapter);
+  const pending = artifactPendingLabel(a);
   return `<div class="artifact-basis" title="${esc(title)}">`
     + `<span class="artifact-basis-label">${esc(basis.label || "图像依据")}</span>`
     + (locus ? `<span class="artifact-basis-ref"> · ${esc(locus)}</span>` : "")
     + (pending ? `<span class="artifact-basis-pending"> · ${esc(pending)}</span>` : "")
+    + `</div>`;
+}
+
+/** 神话图鉴的辅助说明：复用格物的证据行样式，只放出处与图像性质。
+ *  神话数据还没有 sourceRef / imageBasis，先从已有的 from + book 派生；
+ *  不把 note 当说明隐藏，note 始终是卡片正文。 */
+function mythBasisHtml(a, groupBook) {
+  const from = String(a.from || "").trim();
+  if (!from) return "";
+  const book = String(a.book || groupBook || "").trim();
+  const locus = artifactLocus(a, book) || from;
+  const title = [book ? `《${book}》` : "", locus].filter(Boolean).join(" · ");
+  return `<div class="artifact-basis myth-basis" title="出处：${esc(title)}；图像为后世想象复原">`
+    + `<span class="artifact-basis-label">出处</span>`
+    + `<span class="artifact-basis-ref"> · ${esc(locus)}</span>`
+    + `<span class="artifact-basis-ref"> · 图像为后世想象复原</span>`
     + `</div>`;
 }
 /**
@@ -1942,9 +2040,9 @@ function artifactLocus(a, groupBook) {
   const book = String(a.book || groupBook || "").trim();
   if (!from) return "";
   if (!book || from === book) return "";
-  if (from.startsWith(book + "·")) return from.slice(book.length + 1).trim();
-  if (from.startsWith(book)) return from.slice(book.length).replace(/^[·\s]+/, "").trim();
-  return from;
+  if (from.startsWith(book + "·")) return compactVolumeLabel(from.slice(book.length + 1).trim());
+  if (from.startsWith(book)) return compactVolumeLabel(from.slice(book.length).replace(/^[·\s]+/, "").trim());
+  return compactVolumeLabel(from);
 }
 
 const ARTIFACT_KIND_LABEL = {
@@ -2016,13 +2114,17 @@ async function renderArtifacts() {
     const items = groups[bookName];
     const meta = bookMeta[bookName] || {};
     const cards = items.map((a) => {
-      const locus = artifactLocus(a, bookName);
+      const isMyth = currentSect === "myth";
+      // 神话图鉴的出处放到下方说明层；格物图鉴仍保留标题旁的篇卷定位。
+      const locus = isMyth ? "" : artifactLocus(a, bookName);
+      const pending = artifactPendingLabel(a);
+      const basis = isMyth ? mythBasisHtml(a, bookName) : artifactBasisHtml(a);
       return `
       <div class="artifact-card">
         ${a.image ? artifactImgHtml(a) : ""}
-        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}</div>
-        <div class="artifact-note">${esc(a.note)}</div>
-        ${artifactBasisHtml(a)}
+        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${pending ? `<span class="artifact-pending" title="${esc(artifactPendingTitle(pending))}">${esc(pending)}</span>` : ""}</div>
+        <div class="artifact-intro">${esc(compactVolumeLabel(a.note))}</div>
+        ${basis}
       </div>`;
     }).join("");
     return `
@@ -3579,6 +3681,7 @@ document.querySelectorAll(".tab").forEach(t => {
     renderEraSwitch();
     renderBookFilter();
     renderSect();
+    notifyHostPage();
     // 进入地图页：容器由 display:none 变可见，必须让 Leaflet 重新量尺寸，
     // 否则地图显示为空白（尺寸停在 0）。
     if (currentPage === "map") {
@@ -3711,7 +3814,10 @@ async function applyDeepLink() {
     if (ok) document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`).click();
   }
   // 5. 图鉴：打开指定器物/神兽（lightbox 放大）
-  const artName = params.get("name");
+  // 旧条目改过名时保留深链别名，避免已经发出去的 name= 链接断掉。
+  const ARTIFACT_NAME_ALIASES = { "汉代针灸铜人": "北宋天圣针灸铜人" };
+  const artNameRaw = params.get("name");
+  const artName = ARTIFACT_NAME_ALIASES[artNameRaw] || artNameRaw;
   if (tab === "artifacts" && artName) {
     const ok = await waitFor(() => {
       const grid = document.getElementById("artifacts-grid");
@@ -3827,7 +3933,12 @@ async function applyDeepLink() {
 }
 
 // 启动
-loadSect(currentSect).then(() => applyDeepLink()).catch(() => {});
+loadSect(currentSect)
+  .then(async () => {
+    await applyDeepLink();
+    notifyHostPage();
+  })
+  .catch(() => {});
 
 // 测试钩子（生产无害）：供自动化检查直接驱动地图渲染
 window.__guoxueMapTest = {
