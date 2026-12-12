@@ -3405,7 +3405,7 @@ function showSchematicDetail(h) {
 }
 
 /** 展开/收起一条路线：SVG从起点画到终点，途经点依次出现 */
-function toggleRoute(ri) {
+function toggleRoute(ri, opts = {}) {
   const routes = bookData.routes || [];
   const r = routes[ri];
   if (!r) return;
@@ -3558,9 +3558,10 @@ function toggleRoute(ri) {
       </li>`).join("")}
     </ol>`;
   syncRouteButtons();
-  // 古式示意图：切换路线后自动弹出该路线第一个热点的卡片明细
-  // （昆仑之丘 / 长安 / 昆仑山 / 兰若寺 / 天台山）
-  if (schematic) {
+  // 古式示意图：首次进入舆图时先把整张图交给读者，不自动弹第一站卡片，
+  // 否则卡片会盖住右侧热点，右侧几处（青丘山、不死民等）看起来「点不动」。
+  // 用户点热点再开卡；路线胶囊仍会按原逻辑带出当前路线首站。
+  if (schematic && opts.autoDetail !== false) {
     const cfg = ROUTE_SCHEMATIC[ri];
     const first = cfg && cfg.hots && cfg.hots[0];
     if (first) {
@@ -3696,10 +3697,13 @@ document.querySelectorAll(".tab").forEach(t => {
         const mapWrap = document.querySelector(".map-wrap");
         if (mapWrap) mapWrap.classList.add("schematic");
         renderRouteButtons(bookData.routes || []);
+        // 首次进入先让整张舆图可点；不自动弹首站卡，避免详情卡盖住右侧热点。
+        const oldSchDetail = document.querySelector(".sch-detail");
+        if (oldSchDetail) oldSchDetail.remove();
         if (activeRoute !== 0) {
           setTimeout(() => {
             activeRoute = -1;
-            toggleRoute(0);
+            toggleRoute(0, { autoDetail: false });
           }, 300);
         }
       } else {

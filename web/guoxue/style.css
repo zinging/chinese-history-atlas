@@ -1245,7 +1245,10 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   padding: 2px 8px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  pointer-events: none;
+  /* 标签就是读图时最自然的点击目标；原先 pointer-events:none 会让点字穿透到背景，
+     只剩 18px 小圆点可点，移动端尤其像“整张图点不动”。 */
+  pointer-events: auto;
+  cursor: pointer;
 }
 .sch-detail-src {
   font-size: 12px !important;
