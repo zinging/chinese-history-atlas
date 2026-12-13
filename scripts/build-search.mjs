@@ -55,6 +55,7 @@ const ANCHOR = {
   '路线': 'route',
   '热点': 'stop',
   '典籍': 'chapter',
+  '篇目': 'chapterIndex',
   '神兽': 'lightbox',
   '器物': 'lightbox',
   '问典': 'quiz',

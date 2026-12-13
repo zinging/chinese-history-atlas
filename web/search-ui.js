@@ -20,12 +20,12 @@
   var GROUP_DEFAULT = 6;      // 每组默认展示条数
 
   var TYPE_BOOST = {
-    '地图事件': 6, '皇帝': 5, '悬案': 4, '典籍': 4, '公案': 4, '问典': 3, '热点': 3,
+    '地图事件': 6, '皇帝': 5, '悬案': 4, '典籍': 4, '篇目': 3, '公案': 4, '问典': 3, '热点': 3,
     '生平事件': 5, '百家纪事': 5, '神兽': 2, '器物': 2, '路线': 2,
   };
   var TYPE_LABEL = {
     emperor: '帝王', case: '悬案', popup: '舆图事件', route: '路线', stop: '地点',
-    chapter: '典籍', lightbox: '图鉴', quiz: '问典',
+    chapter: '典籍', chapterIndex: '篇目', lightbox: '图鉴', quiz: '问典',
   };
 
   function norm(s) {
@@ -379,7 +379,17 @@
     listEl.innerHTML = "";
     state.entries = (state.entries || []).filter(function () { return true; });
     var docs = (state.entries || []).filter(function (e) { return e.kind === "doc"; });
-    var bodies = state.bodyEntries || [];
+    var bodyAll = state.bodyEntries || [];
+    // 同一词条若同时命中标题与正文，只保留「词条」分组那一条，别在「正文命中」里再出现一次
+    // 词条 URL 可能只是查询串，正文分片里则带 index.html? 前缀，故统一只比对 ? 之后的查询串
+    function sameUrl(u) {
+      var s = String(u || "").split("#")[0];
+      var at = s.indexOf("?");
+      return at >= 0 ? s.slice(at + 1) : s;
+    }
+    var docUrls = {};
+    docs.forEach(function (e) { var u = sameUrl(e.u); if (u) docUrls[u] = 1; });
+    var bodies = bodyAll.filter(function (e) { var u = sameUrl(e.u); return !u || !docUrls[u]; });
     if (!docs.length && !bodies.length) {
       var none = el("div", "as-empty");
       none.appendChild(el("b", null, "没有匹配："));

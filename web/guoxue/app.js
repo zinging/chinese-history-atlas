@@ -1591,6 +1591,25 @@ function renderBookExtras(b) {
   </div>`;
 }
 
+function renderChapterIndex(b) {
+  const list = Array.isArray(b.chapterIndex) ? b.chapterIndex : [];
+  if (!list.length) return "";
+  return `<details class="chapter-index" id="chapter-index">
+    <summary>
+      <span class="chapter-index-arrow" aria-hidden="true">▸</span>
+      <span class="chapter-index-label">待补篇目</span>
+      <span class="chapter-index-count">${list.length} 条</span>
+      <span class="chapter-index-hint">仅登记回目/篇名 · 原文待校</span>
+    </summary>
+    <div class="chapter-index-body">
+      <div class="chapter-index-list">${list.map((c) => `
+        <span class="chapter-index-chip" data-index-title="${esc(c.title)}" title="${esc(c.note || "仅登记篇目，原文待校")}">${esc(c.title)}</span>`).join("")}
+      </div>
+      <div class="chapter-index-note">这些回目/篇名来自原书目录，站内尚未收录正文；补入原文后才会升为“名篇精读”。</div>
+    </div>
+  </details>`;
+}
+
 function renderBookDetail(b) {
   const el = $("#book-detail");
   el.classList.remove("hidden");
@@ -1690,6 +1709,7 @@ function renderBookDetail(b) {
     if (hasChapters) {
       html += `<div class="entry-panel" data-panel="chapters" style="${defaultTab === "chapters" ? "" : "display:none;"}">`;
       if (b.quotePolicy) html += `<div class="quote-policy">${esc(b.quotePolicy)}</div>`;
+      html += renderChapterIndex(b);
       html += b.chapters.map(c => {
         // 标题格式：典籍类加书名号前缀（《道德经》—— 第一章 · 道可道）；
         // 诗文类 c.title 已自带书名号（《将进酒》 · 约752年），不再加书名号但加诗人名前缀
@@ -3844,6 +3864,19 @@ async function applyDeepLink() {
     }
     const ok = await waitFor(() => document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`));
     if (ok) document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`).click();
+    // 篇目索引深链：打开「待补篇目」并把目标回目/篇名滚到视野内。
+    const idxTitle = params.get("idx");
+    if (idxTitle && await waitFor(() => document.querySelector("#book-detail .chapter-index"))) {
+      const box = document.querySelector("#book-detail .chapter-index");
+      box.open = true;
+      const chip = [...box.querySelectorAll(".chapter-index-chip")]
+        .find((x) => x.dataset.indexTitle === idxTitle);
+      if (chip) {
+        chip.scrollIntoView({ block: "center", behavior: "instant" });
+        chip.classList.add("is-target");
+        setTimeout(() => chip.classList.remove("is-target"), 3000);
+      }
+    }
   }
   // 5. 图鉴：打开指定器物/神兽（lightbox 放大）
   // 旧条目改过名时保留深链别名，避免已经发出去的 name= 链接断掉。

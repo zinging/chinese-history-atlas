@@ -1571,6 +1571,14 @@ function buildSearchDocs() {
       const b = loadGuoxue(m, s);
       for (const x of b.books) {
         add(m, '典籍', x.name, JSON.stringify(x), x.intro || x.meta, bookSummary(m, s, x).url);
+        // 只登记回目/篇名、站内尚未收正文的索引条目也要能被搜到；
+        // 深链带 idx，书页会展开「待补篇目」并定位到对应小签。
+        for (const c of (x.chapterIndex || [])) {
+          add(m, '篇目', `${x.name}·${c.title}`,
+            JSON.stringify({ book: x.name, title: c.title, note: c.note, status: c.status }),
+            c.note,
+            gxDeepLink(m, s, `tab=books&book=${enc(x.id)}&idx=${enc(c.title)}`).url);
+        }
       }
       for (const c of b.cases) {
         add(m, '公案', c.name, JSON.stringify(c), c.summary, caseSummary(m, s, c).url);
