@@ -129,6 +129,38 @@
       }
     }
   ],
+  "chapterIndex": [
+    {
+      "title": "娇娜",
+      "note": "《聊斋志异·娇娜》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "青凤",
+      "note": "《聊斋志异·青凤》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "红玉",
+      "note": "《聊斋志异·红玉》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "葛巾",
+      "note": "《聊斋志异·葛巾》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "黄英",
+      "note": "《聊斋志异·黄英》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "鸦头",
+      "note": "《聊斋志异·鸦头》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    }
+  ],
   "funFacts": [
     "蒲松龄从二十岁写到四十岁，写了二十年才完成《聊斋志异》。",
     "他在柳泉边摆茶摊，过路人免费喝茶但必须讲个故事——这是中国最早的『采风』。",

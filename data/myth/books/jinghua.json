@@ -60,6 +60,33 @@
       }
     }
   ],
+  "chapterIndex": [
+    {
+      "title": "第一回",
+      "note": "《镜花缘》第一回，本库仅登记回目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "第五回",
+      "note": "《镜花缘》第五回，本库仅登记回目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "第九回",
+      "note": "《镜花缘》第九回，本库仅登记回目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "第三十六回",
+      "note": "《镜花缘》第三十六回，本库仅登记回目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "第十四回",
+      "note": "《镜花缘》第十四回，本库仅登记回目，原文待校。",
+      "status": "metadata-only"
+    }
+  ],
   "funFacts": [
     "李汝珍是音韵学家，书里大量文字游戏、字谜、音韵讨论。",
     "女儿国缠足那段是中国文学最早的女权主义文本之一。",

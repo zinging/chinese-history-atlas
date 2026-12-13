@@ -71,6 +71,7 @@ let textChecked = 0;
 let metadataOnly = 0;
 const basisCount = {};
 const scopeCount = { chapter: 0, book: 0 };
+let indexOnly = 0;
 const coveredBooks = new Set();
 
 for (const artifact of artifacts) {
@@ -142,19 +143,37 @@ for (const artifact of artifacts) {
   }
 
   const chapterEntry = (book.chapters || []).find((c) => c.title === ref.chapter);
+  const indexEntry = (book.chapterIndex || []).find((c) => c.title === ref.chapter);
   if (scope === "book") {
     if (ref.chapter !== "全书") errors.push(`${label}: book 级 sourceRef.chapter 必须是“全书”`);
     if (ref.status !== "metadata-only") errors.push(`${label}: book 级只能标 metadata-only，不得声称已逐字核对`);
     if (!/站内未收|未定位/.test(basisNote)) {
       errors.push(`${label}: book 级 imageBasis.note 必须写明“站内未收/未定位”，不能把书目级说成篇卷级`);
     }
-  } else if (!chapterEntry) {
-    errors.push(`${label}: chapter "${ref.chapter}" 不在《${expectedName || bookId}》已收章节中`);
+  } else if (!chapterEntry && !indexEntry) {
+    errors.push(`${label}: chapter "${ref.chapter}" 不在《${expectedName || bookId}》已收章节或章目索引中`);
   } else {
     // 章名首段（篇名/回目）必须出现在 locus 里，防止把“青丘之山”错挂到“招摇山”那一章。
     const head = String(ref.chapter).split(/\s*·\s*/)[0].trim();
     if (head && !locusNorm.includes(normalize(head))) {
       errors.push(`${label}: locus "${ref.locus}" 未包含章名首段 "${head}"`);
+    }
+    if (!chapterEntry && indexEntry) {
+      indexOnly += 1;
+      if (ref.chapterKind !== "index") {
+        errors.push(`${label}: 只登记篇目、没有原文的章节必须标 chapterKind="index"`);
+      }
+      if (ref.status !== "metadata-only") {
+        errors.push(`${label}: 篇目索引级只能标 metadata-only，不得声称已逐字核对`);
+      }
+      if (basis.type !== "later-imagination") {
+        errors.push(`${label}: 篇目索引级只能用作“后世想象复原”，没有原文可据`);
+      }
+      if (!/站内未收|未定位/.test(basisNote)) {
+        errors.push(`${label}: 篇目索引级 imageBasis.note 必须写明“站内未收/未定位”`);
+      }
+    } else if (ref.chapterKind === "index") {
+      errors.push(`${label}: 该章已有整章原文，不得再标 chapterKind="index"`);
     }
   }
 
@@ -254,6 +273,6 @@ if (errors.length) {
 const mode = STRICT ? "全量模式" : "样板模式";
 const gap = artifacts.length - referenced;
 console.log(`神话图鉴证据链校验通过（${mode}）：${referenced}/${artifacts.length} 条已接入；text-checked ${textChecked} / metadata-only ${metadataOnly}。`);
-console.log(`定位口径：chapter ${scopeCount.chapter} / book ${scopeCount.book}；覆盖 ${coveredBooks.size} 部典籍。`);
+console.log(`定位口径：chapter ${scopeCount.chapter}（其中篇目索引 ${indexOnly}）/ book ${scopeCount.book}；覆盖 ${coveredBooks.size} 部典籍。`);
 console.log(`图像依据：${Object.entries(basisCount).map(([k, v]) => `${BASIS_TYPES.get(k) || k} ${v}`).join(" / ")}。`);
 if (!STRICT && gap > 0) console.log(`尚有 ${gap} 条未接入；全量铺完后用 npm run verify:myth-artifacts。`);

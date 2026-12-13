@@ -97,6 +97,27 @@ const cases = [
       pick(data, "聊斋志异", "狐女小翠").sourceRef.status = "text-checked";
     },
   },
+  {
+    id: "index-missing-flag",
+    message: "必须标 chapterKind",
+    mutate(data) {
+      delete pick(data, "西游记", "猪八戒").sourceRef.chapterKind;
+    },
+  },
+  {
+    id: "index-text-checked",
+    message: "篇目索引级只能标 metadata-only",
+    mutate(data) {
+      pick(data, "封神演义", "杨戬").sourceRef.status = "text-checked";
+    },
+  },
+  {
+    id: "full-chapter-as-index",
+    message: "不得再标 chapterKind",
+    mutate(data) {
+      pick(data, "山海经", "应龙").sourceRef.chapterKind = "index";
+    },
+  },
 ];
 
 fs.rmSync(TMP_DIR, { recursive: true, force: true });

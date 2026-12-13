@@ -2021,10 +2021,12 @@ function artifactBasisHtml(a) {
 function mythPendingLabel(a) {
   const ref = (a && a.sourceRef) || {};
   if (ref.status !== "metadata-only") return "";
-  return ref.scope === "book" ? "书目待校" : "原文待校";
+  if (ref.scope === "book") return "书目待校";
+  return ref.chapterKind === "index" ? "篇目待校" : "原文待校";
 }
 function mythPendingTitle(label) {
   if (label === "书目待校") return "只锁到书目与该篇卷定位，站内尚未收录该篇原文";
+  if (label === "篇目待校") return "只登记回目或篇名索引，站内尚未收录该篇原文";
   return "画面要素尚不能逐字对应原文，只锁到站内已收章节";
 }
 function mythBasisHtml(a, groupBook) {

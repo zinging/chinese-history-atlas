@@ -64,6 +64,43 @@
       }
     }
   ],
+  "chapterIndex": [
+    {
+      "title": "韩凭妻",
+      "note": "《搜神记·韩凭妻》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "东海孝妇",
+      "note": "《搜神记·东海孝妇》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "盘瓠",
+      "note": "《搜神记·盘瓠》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "紫玉韩重",
+      "note": "《搜神记·紫玉韩重》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "阳羡书生",
+      "note": "《搜神记·阳羡书生》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "弦超",
+      "note": "《搜神记·弦超》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    },
+    {
+      "title": "范式",
+      "note": "《搜神记·范式》，本库仅登记篇目，原文待校。",
+      "status": "metadata-only"
+    }
+  ],
   "funFacts": [
     "《搜神记》原书四十卷，宋代散佚，现在的版本是后人从《太平御览》等书辑录出来的。",
     "干将莫邪的故事后来被鲁迅改编成历史小说《铸剑》，收入《故事新编》。",

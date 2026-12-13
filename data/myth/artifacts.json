@@ -327,11 +327,26 @@
     "name": "帝俊",
     "era": "先秦",
     "cat": "上古神话",
-    "from": "大荒东经",
+    "from": "大荒南经·羲和生十日",
     "note": "《山海经》最高天神，妻羲和生十日，妻常羲生十二月。甲骨文里的『帝俊』即商代高祖夋。",
     "image": "../../data/portraits/artifacts/dijun.jpg",
     "book": "山海经",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒南经·羲和生十日",
+      "locus": "大荒南经·羲和生十日",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "羲和者，帝俊之妻，生十日。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；据《山海经·大荒南经》节引原文复原；十日环身取自本段，十二月为同书《大荒西经》常羲生月之补充，均为后世重绘，原书无插图。"
+    }
   },
   {
     "name": "羽民国",
@@ -391,7 +406,22 @@
     "note": "长翅膀的神龙，帮黄帝杀蚩尤和夸父。后不能再上天。",
     "image": "../../data/portraits/artifacts/yinglong.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒东经·应龙",
+      "locus": "大荒东经·应龙",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "应龙处南极，杀蚩尤与夸父，不得复上，故下数旱。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；据《山海经·大荒东经》节引原文复原；翼龙之形为后世重绘，原书无插图。"
+    }
   },
   {
     "name": "女魃",
@@ -426,7 +456,22 @@
     "note": "九头蛇身，共工臣属，所到之处成沼泽毒水。大禹杀之，其地血腥不可生谷。",
     "image": "../../data/portraits/artifacts/xiangliu.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒北经·相柳",
+      "locus": "大荒北经·相柳",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "共工臣名曰相繇，九首蛇身，自环，食于九土。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；据《山海经·大荒北经》节引原文复原；九首蛇身、盘绕水泽为后世重绘，原书无插图。"
+    }
   },
   {
     "name": "开明兽",
@@ -485,7 +530,22 @@
     "note": "本是天蓬元帅，调戏嫦娥被贬错投猪胎。九齿钉耙是太上老君所造，贪吃好色但憨厚可爱。",
     "image": "../../data/portraits/artifacts/zhubajie.jpg",
     "book": "西游记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第八回",
+      "locus": "西游记·第八回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第八回原文，“猪八戒”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "牛魔王",
@@ -495,7 +555,22 @@
     "note": "孙悟空结拜大哥，翠云山铁扇公主之夫，红孩儿之父。会七十二变，与孙悟空本领相当。",
     "image": "../../data/portraits/artifacts/niumowang.jpg",
     "book": "西游记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第三回",
+      "locus": "西游记·第三回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第三回原文，“牛魔王”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "红孩儿",
@@ -505,7 +580,22 @@
     "note": "牛魔王与铁扇公主之子，会三昧真火，被观音收为善财童子。",
     "image": "../../data/portraits/artifacts/honghaier.jpg",
     "book": "西游记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第四十回",
+      "locus": "西游记·第四十回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第四十回原文，“红孩儿”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "哪吒",
@@ -539,7 +629,22 @@
     "note": "二郎神，玉鼎真人徒弟，会八九玄功，带哮天犬，三只眼。劈山救母的主角。",
     "image": "../../data/portraits/artifacts/yangjian.jpg",
     "book": "封神演义",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第四十回",
+      "locus": "封神演义·第四十回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第四十回原文，“杨戬”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "姜子牙",
@@ -573,7 +678,22 @@
     "note": "冀州侯苏护之女，被千年狐狸精附体，蛊惑纣王造炮烙、设虿盆，亡商。",
     "image": "../../data/portraits/artifacts/sudaji.jpg",
     "book": "封神演义",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第一回",
+      "locus": "封神演义·第一回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第一回原文，“苏妲己”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "婴宁",
@@ -731,7 +851,22 @@
     "note": "『有波谷山者，有大人之国。』巨人之国，人高数十丈，坐地如山。",
     "image": "../../data/portraits/artifacts/daren.jpg",
     "book": "山海经",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒东经·大人国",
+      "locus": "大荒东经·大人国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "有大人之国。有大人之市，名曰大人之堂。有一大人踆其上，张其两臂。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；据《山海经·大荒东经》节引原文复原；巨人张臂、市集之景为后世重绘，原书无插图。"
+    }
   },
   {
     "name": "长臂国",
@@ -816,7 +951,22 @@
     "note": "姜子牙师弟，因嫉妒出走，一句『道友请留步』害死无数截教修士。",
     "image": "../../data/portraits/artifacts/shengongbao.jpg",
     "book": "封神演义",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第三十七回",
+      "locus": "封神演义·第三十七回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第三十七回原文，“申公豹”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "韩凭妻",
@@ -826,7 +976,22 @@
     "note": "宋康王舍人韩凭妻何氏貌美，被王夺入宫。韩凭自杀，何氏投台而死，遗书求合葬。王怒令分葬，两坟各生梓树，根交枝错，即『相思树』。",
     "book": "搜神记",
     "image": "../../data/portraits/artifacts/xianshu.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "韩凭妻",
+      "locus": "搜神记·韩凭妻",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《搜神记·韩凭妻》原文，“韩凭妻”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "东海孝妇",
@@ -836,7 +1001,22 @@
     "note": "周青侍婆至孝，婆婆自缢免累她，小姑诬告周青杀母。临刑血染白幡倒流上天，郡中大旱三年。后于公墓祭天才降雨——关汉卿《窦娥冤》原型。",
     "book": "搜神记",
     "image": "../../data/portraits/artifacts/xiaofu.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "东海孝妇",
+      "locus": "搜神记·东海孝妇",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《搜神记·东海孝妇》原文，“东海孝妇”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "盘瓠",
@@ -846,7 +1026,22 @@
     "note": "老妇耳疾挑出顶虫，覆以盘中化为犬，因名盘瓠。时戎吴屡侵，帝募能得戎王首者嫁女。盘瓠衔戎王首归，公主随入南山，生六男六女，即蛮夷始祖。",
     "book": "搜神记",
     "image": "../../data/portraits/artifacts/panhu.jpg",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "盘瓠",
+      "locus": "搜神记·盘瓠",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《搜神记·盘瓠》原文，“盘瓠”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "紫玉",
@@ -856,7 +1051,22 @@
     "note": "吴王夫差小女紫玉与韩重相爱，吴王不许，紫玉结气而死。韩重吊墓，紫玉现形邀入冢，留三日后辞别。中国最早的人鬼恋故事之一。",
     "book": "搜神记",
     "image": "../../data/portraits/artifacts/ziyu.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "紫玉韩重",
+      "locus": "搜神记·紫玉韩重",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《搜神记·紫玉韩重》原文，“紫玉”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "沙悟净",
@@ -866,7 +1076,22 @@
     "note": "原天庭卷帘大将，失手打碎琉璃盏被贬流沙河，项挂九个骷髅头。唐僧渡河时将骷髅串与葫芦结为法船，渡过河后皈依，金身罗汉。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/shaheshang.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第二十二回",
+      "locus": "西游记·第二十二回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第二十二回原文，“沙悟净”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "白骨精",
@@ -924,7 +1149,22 @@
     "note": "如来二弟子金蝉子转世，姓陈名祎。唐太宗结拜为御弟，赐号三藏，西天取佛经。十年跋涉，历八十一难，成旃檀功德佛。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/tangseng.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第十二回",
+      "locus": "西游记·第十二回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第十二回原文，“唐僧”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "雷震子",
@@ -934,7 +1174,22 @@
     "note": "姬昌第一百子，云中子徒弟。食红杏而生风雷双翅，面如青靛，发似朱砂，使黄金棍。文王归周时飞天截杀追将。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/leizhenzi.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第十回",
+      "locus": "封神演义·第十回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第十回原文，“雷震子”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "闻太师",
@@ -944,7 +1199,22 @@
     "note": "闻仲，商朝三朝元老，帝乙托孤重臣。墨麒麟上征伐西岐，被姜子牙打杀。死后封为九天应元雷声普化天尊——商朝最后的擎天支柱。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/wentaishi.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第二十七回",
+      "locus": "封神演义·第二十七回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第二十七回原文，“闻太师”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "土行孙",
@@ -954,7 +1224,22 @@
     "note": "惧留孙徒弟，矮身捷行，会地行术日行千里。盗师父捆仙绳降周，后娶邓婵玉。战张奎时地行不及对方快，被杀。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/tuxingsun.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第五十二回",
+      "locus": "封神演义·第五十二回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第五十二回原文，“土行孙”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "连城",
@@ -989,7 +1274,22 @@
     "note": "狐女娇娜医术通神，孔雪笠险被雷击时她吐红丸救之。蒲松龄评『余于孔生，不羡其得艳妻，而羡其得腻友也』——中国文学最早的异性知己形象。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/jiaona.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "娇娜",
+      "locus": "聊斋·娇娜",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《聊斋志异·娇娜》原文，“娇娜”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "青凤",
@@ -999,7 +1299,22 @@
     "note": "狐叟之侄女青凤与耿生相恋，被叔父严词拆散。后耿生救狐叟于犬难，青凤重返，一家团圆。写狐而有人情，是聊斋最温润的一篇。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/qingfeng.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "青凤",
+      "locus": "聊斋·青凤",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《聊斋志异·青凤》原文，“青凤”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "促织",
@@ -1108,7 +1423,21 @@
     "note": "帝俊赐彤弓素矡，令扶下国。十日并出，禾苗焦枯，后羿上射九日，留一日。又射杀猰貐、凿齿、九婴、大风、封豨、修蛇六怪。",
     "book": "山海经",
     "image": "../../data/portraits/artifacts/houyi.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "海内经",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《海内经》后羿本段原文，图为后世射日故事的想象（射日见《淮南子·本经训》，非本段）。"
+    }
   },
   {
     "name": "共工",
@@ -1118,7 +1447,21 @@
     "note": "与颛顼争为帝，怒而触不周之山。天柱折，地维绝，天倾西北故日月星辰移，地不满东南故水潦尘埃归。中国最早的『撞塌天』神话。",
     "book": "山海经",
     "image": "../../data/portraits/artifacts/gonggong.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "海外北经",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《海外北经》共工本段原文，图为后世共工怒触不周山的想象（触山见《淮南子·天文训》，非本段）。"
+    }
   },
   {
     "name": "当康",
@@ -1153,7 +1496,22 @@
     "note": "『其状如白鹿而四角，名曰夫诸，见则其邑大水。』四角白鹿，出现的地方必有水灾。古代水患预警神兽。",
     "book": "山海经",
     "image": "../../data/portraits/artifacts/fuzhu.jpg",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "中次三经·敖岸山",
+      "locus": "中次三经·敖岸山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "有兽焉，其状如白鹿而四角，名曰夫诸，见则其邑大水。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；据《山海经·中次三经》节引原文复原；白鹿四角、临水之形为后世重绘，原书无插图。"
+    }
   },
   {
     "name": "阳羡书生",
@@ -1163,7 +1521,22 @@
     "note": "阳羡许氏遇一书生入鹅笼坐，吐出一女子；书生醉卧，女子又吐一男子；男子复吐一女子。层层嵌套的『笼中套』故事，比《镜花缘》早千年。",
     "book": "搜神记",
     "image": "../../data/portraits/artifacts/yangxian.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "阳羡书生",
+      "locus": "搜神记·阳羡书生",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《搜神记·阳羡书生》原文，“阳羡书生”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "成公智琼",
@@ -1173,7 +1546,22 @@
     "note": "天上玉女，感弦超孤节，下凡为妻。七年后文帝疑之，智琼求去，留下酒杯，凌空而去。后弦超在洛中复见她，春日再遇。",
     "book": "搜神记",
     "image": "../../data/portraits/artifacts/zhiqiong.jpg",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "弦超",
+      "locus": "搜神记·弦超",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《搜神记·弦超》原文，“成公智琼”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "范式张劭",
@@ -1183,7 +1571,22 @@
     "note": "范式与张劭千里结交，约定二年后拜访。张劭母杀鸡黍候之，范式果至。后张劭死，范式梦其来告，千里奔丧，执绋引柩。鸡黍之交原型。",
     "book": "搜神记",
     "image": "../../data/portraits/artifacts/fanzhang.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "范式",
+      "locus": "搜神记·范式",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《搜神记·范式》原文，“范式张劭”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "六耳猕猴",
@@ -1193,7 +1596,22 @@
     "note": "假悟空，与真悟空同像同音，观音、天庭、地藏皆不能辨。直到如来佛祖道出『四猴混世』，六耳猕猴才现本相。心猿二心之争。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/liuer.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第五十八回",
+      "locus": "西游记·第五十八回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第五十八回原文，“六耳猕猴”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "金角银角大王",
@@ -1203,7 +1621,22 @@
     "note": "太上老君守金炉、银炉的二童子，偷老君五件法宝下界为平顶山大王。紫金红葫芦、羊脂玉净瓶装天装地，被悟空智取。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/jinjiao.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第三十二回",
+      "locus": "西游记·第三十二回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第三十二回原文，“金角银角大王”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "镇元大仙",
@@ -1213,7 +1646,22 @@
     "note": "地仙之祖，居万寿山五庄观。人参果三千年一开花、三千年一结果、三千年一成熟，短头尾形似婴儿。孙悟空推倒果树，三岛求方救活。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/zhenyuan.jpg",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第二十四回",
+      "locus": "西游记·第二十四回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第二十四回原文，“镇元大仙”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "大鹏金翅雕",
@@ -1223,7 +1671,22 @@
     "note": "狮驼岭三魔之三，如来佛祖舅舅。云程万里鹏，一翅九万里，捉唐僧要蒸食。悟空钻其腹，被如来亲降。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/dapeng.jpg",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第七十四回",
+      "locus": "西游记·第七十四回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第七十四回原文，“大鹏金翅雕”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "黄风怪",
@@ -1233,7 +1696,22 @@
     "note": "黄风岭黄风洞主，灵山脚下得道的黄毛貂鼠。一口黄风刮得悟空火金睛难睁，灵吉菩萨飞龙宝杖收服。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/huangfeng.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第二十回",
+      "locus": "西游记·第二十回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第二十回原文，“黄风怪”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "蜘蛛精",
@@ -1243,7 +1721,22 @@
     "note": "盘丝洞七女妖，蛛丝缠身。濯泉浴时被悟空变老鹰盗走衣裳。其义百眼魔君（蜈蚣精）金光罩人，被毗蓝婆菩萨破之。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/zhizhu.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第七十二回",
+      "locus": "西游记·第七十二回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《西游记》第七十二回原文，“蜘蛛精”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "商纣王",
@@ -1253,7 +1746,22 @@
     "note": "帝辛，宠苏妲己。造酒池肉林、炮烙虿盆，废忠臣比干剖心。武王伐纣，牧野之战倒戈，纣王登鹿台自焚。封天喜星。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/zhouwang.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第一回",
+      "locus": "封神演义·第一回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第一回原文，“商纣王”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "黄飞虎",
@@ -1263,7 +1771,22 @@
     "note": "商朝武成王，镇守朝歌。妲己害死其妻贾氏、妹黄娘娘，飞虎反出五关投周。后战死渑池，封武成王。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/huangfeihu.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第三十回",
+      "locus": "封神演义·第三十回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第三十回原文，“黄飞虎”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "赵公明",
@@ -1273,7 +1796,22 @@
     "note": "峨嵋山罗浮洞道人，骑黑虎，持鞭。助闻太师战西岐，被姜子牙用钉头七箭书咒死。封金龙如意正一龙虎玄坛真君——民间武财神。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/zhaogongming.jpg",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第四十七回",
+      "locus": "封神演义·第四十七回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第四十七回原文，“赵公明”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "太乙真人",
@@ -1283,7 +1821,22 @@
     "note": "乾元山金光洞主，哪吒师父。哪吒剔骨还父后，真人以莲花为其重塑肉身。赐火尖枪、风火轮、乾坤圈、混天绫。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/taiyizhenren.jpg",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第十三回",
+      "locus": "封神演义·第十三回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第十三回原文，“太乙真人”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "三霄娘娘",
@@ -1293,7 +1846,22 @@
     "note": "云霄、琼霄、碧霄三姐妹，摆九曲黄河阵。混元金斗收尽玉虚十二仙人。老子、元始破阵，三霄亡，封感应随世仙姑——民间送子娘娘。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/sanxiao.jpg",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第四十九回",
+      "locus": "封神演义·第四十九回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第四十九回原文，“三霄娘娘”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "姬发",
@@ -1303,7 +1871,22 @@
     "note": "周武王，文王姬昌次子。观兵孟津，八百诸侯不期而会。牧野一战，商师倒戈，灭商建周。封神榜上无名——他是人间真命天子。",
     "book": "封神演义",
     "image": "../../data/portraits/artifacts/jifa.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第三十六回",
+      "locus": "封神演义·第三十六回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《封神演义》第三十六回原文，“姬发”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "红玉",
@@ -1313,7 +1896,22 @@
     "note": "狐女红玉与冯相如相恋被冯父撞见，泣别。后冯生被豪霸陷狱，妻死，红玉携其子归，操家教子，家道复振。蒲松龄写狐女的『完人』。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/hongyu.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "红玉",
+      "locus": "聊斋·红玉",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《聊斋志异·红玉》原文，“红玉”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "席方平",
@@ -1347,7 +1945,22 @@
     "note": "洛阳牡丹精，葛巾与玉版姐妹。常大用恋葛巾，娶归。后真相败露，葛巾生子后抛儿离去，空中消失，所遗二子化为牡丹，紫斑艳异。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/gejin.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "葛巾",
+      "locus": "聊斋·葛巾",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《聊斋志异·葛巾》原文，“葛巾”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "黄英",
@@ -1357,7 +1970,22 @@
     "note": "菊精，弟陶生。马子才爱菊，黄英嫁之。陶生醉酒化菊，被马子才误折枝枯。黄英以菊法复活，马家遂成菊花世家。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/huangying.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "黄英",
+      "locus": "聊斋·黄英",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《聊斋志异·黄英》原文，“黄英”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "鸦头",
@@ -1367,7 +1995,22 @@
     "note": "狐女鸦头与王生私奔，被母抓回幽禁。子王孜长成，力杀虎舅，救母出井。十八年隔世，母子重逢。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/yatou.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "鸦头",
+      "locus": "聊斋·鸦头",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《聊斋志异·鸦头》原文，“鸦头”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "百花仙子",
@@ -1401,7 +2044,22 @@
     "note": "秀才，因受弹劾随妻兄林之洋出海游历，途经三十余国，入小蓬莱成仙。",
     "image": "../../data/portraits/artifacts/jinghua-tangaao.jpg",
     "book": "镜花缘",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "第一回",
+      "locus": "镜花缘·第一回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《镜花缘》第一回原文，“唐敖”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "林之洋",
@@ -1411,7 +2069,22 @@
     "note": "海商，豪爽粗豪，在女儿国被选为王妃，受尽缠足穿耳之苦。",
     "image": "../../data/portraits/artifacts/jinghua-linzhiyang.jpg",
     "book": "镜花缘",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "第五回",
+      "locus": "镜花缘·第五回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《镜花缘》第五回原文，“林之洋”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "多九公",
@@ -1421,7 +2094,22 @@
     "note": "老舵手，博古通今，随船出海解说各国风土，是唐敖的活地图。",
     "image": "../../data/portraits/artifacts/jinghua-duojiugong.jpg",
     "book": "镜花缘",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "第九回",
+      "locus": "镜花缘·第九回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《镜花缘》第九回原文，“多九公”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "女儿国（镜花缘）",
@@ -1479,7 +2167,22 @@
     "note": "人前一面和善，背后另一副狰狞面孔，两面国。",
     "image": "../../data/portraits/artifacts/jinghua-shuangmianguo.jpg",
     "book": "镜花缘",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "第三十六回",
+      "locus": "镜花缘·第三十六回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《镜花缘》第三十六回原文，“双面国”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "无肠国",
@@ -1489,7 +2192,22 @@
     "note": "国人无肠子，食物穿过身体不停留，富人把粪便留给穷人吃。",
     "image": "../../data/portraits/artifacts/jinghua-wuchangguo.jpg",
     "book": "镜花缘",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "第十四回",
+      "locus": "镜花缘·第十四回",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only",
+      "chapterKind": "index"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《镜花缘》第十四回原文，“无肠国”的形象为后世戏曲、画像与连环画定型的想象。"
+    }
   },
   {
     "name": "骷髅报仇",
@@ -1523,7 +2241,21 @@
     "note": "清初僵尸传说：白鬃僵尸夜出扑人，活人以糯米、桃枝制之。",
     "image": "../../data/portraits/artifacts/ziyu-jiangshi.jpg",
     "book": "子不语",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "子不语·卷二",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《子不语》卷二，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "狐道学",
@@ -1533,7 +2265,21 @@
     "note": "狐仙化名老道讲朱熹性理，讲完现原形摇尾而去。袁枚讽刺假道学。",
     "image": "../../data/portraits/artifacts/ziyu-hudaoxue.jpg",
     "book": "子不语",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "子不语·卷三",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《子不语》卷三，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "雷神",
@@ -1543,7 +2289,21 @@
     "note": "雷神劈妖时误击凡人，赔偿银两后离去。雷神穿红袍、背斧凿。",
     "image": "../../data/portraits/artifacts/ziyu-leishen.jpg",
     "book": "子不语",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "子不语·卷四",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《子不语》卷四，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "水鬼找替身",
@@ -1553,7 +2313,21 @@
     "note": "水鬼蹲河边等待落水者替死，渔人告官，水鬼泣而去。",
     "image": "../../data/portraits/artifacts/ziyu-shuigui.jpg",
     "book": "子不语",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "子不语·卷五",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《子不语》卷五，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "城隍断案",
@@ -1563,7 +2337,21 @@
     "note": "阳间人冤死，梦中到城隍庙告状，城隍夜班审案，判决报应。",
     "image": "../../data/portraits/artifacts/ziyu-chenghuang.jpg",
     "book": "子不语",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "子不语·卷六",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《子不语》卷六，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "夜叉",
@@ -1573,7 +2361,21 @@
     "note": "海上夜叉食人，船人以血食祭之方得过。青面獠牙，居海岛洞穴。",
     "image": "../../data/portraits/artifacts/ziyu-yecha.jpg",
     "book": "子不语",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "子不语·卷七",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《子不语》卷七，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "借尸还魂",
@@ -1583,7 +2385,21 @@
     "note": "女子死后借新尸还魂，性格大变，家人难认。袁枚记多起此类异事。",
     "image": "../../data/portraits/artifacts/ziyu-jieshi.jpg",
     "book": "子不语",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "子不语·卷八",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《子不语》卷八，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "狐女小翠",
@@ -1617,7 +2433,21 @@
     "note": "槐树镇老狐修炼百年，能化人形，与邻人对弈论古，自称『狐中秀才』。",
     "image": "../../data/portraits/artifacts/yuewei-huaizhen.jpg",
     "book": "阅微草堂笔记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "yuewei",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "阅微草堂笔记·槐西杂志",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《阅微草堂笔记·槐西杂志》，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "缢鬼",
@@ -1651,7 +2481,21 @@
     "note": "恶人作恶后遭狐仙报应，家产散尽。纪昀强调因果不虚。",
     "image": "../../data/portraits/artifacts/yuewei-zaobao.jpg",
     "book": "阅微草堂笔记",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "yuewei",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "阅微草堂笔记·滦阳消夏录",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《阅微草堂笔记·滦阳消夏录》，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "僧孽",
@@ -1661,7 +2505,21 @@
     "note": "假和尚破戒杀生，死后堕入畜生道为驴。纪昀记佛门因果。",
     "image": "../../data/portraits/artifacts/yuewei-sengnie.jpg",
     "book": "阅微草堂笔记",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "yuewei",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "阅微草堂笔记·滦阳续录",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《阅微草堂笔记·滦阳续录》，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "驴报",
@@ -1671,7 +2529,21 @@
     "note": "主人虐待驴，驴死后托梦其子，言『吾为汝父还债』。",
     "image": "../../data/portraits/artifacts/yuewei-lvbao.jpg",
     "book": "阅微草堂笔记",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "yuewei",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "阅微草堂笔记·姑妄听之",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《阅微草堂笔记·姑妄听之》，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "鬼求祭",
@@ -1681,7 +2553,21 @@
     "note": "荒野孤鬼夜托梦求祭祀，村民立庙祭之，地方平安。",
     "image": "../../data/portraits/artifacts/yuewei-guiqiuji.jpg",
     "book": "阅微草堂笔记",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "yuewei",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "阅微草堂笔记·滦阳消夏录",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《阅微草堂笔记·滦阳消夏录》，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "夜读遇鬼",
@@ -1691,7 +2577,21 @@
     "note": "书生夜读，窗外鬼影幢幢，书生诵《论语》，鬼退。纪昀以正气压邪。",
     "image": "../../data/portraits/artifacts/yuewei-yedu.jpg",
     "book": "阅微草堂笔记",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "yuewei",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "阅微草堂笔记·滦阳续录",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《阅微草堂笔记·滦阳续录》，未定位到具体篇目，图像为后世志怪插图的想象。"
+    }
   },
   {
     "name": "柳毅传",
@@ -1750,7 +2650,21 @@
     "note": "红线女为潞州节度使薛嵩青衣，夜驰五百里盗田承嗣金盒，止兵戈。",
     "image": "../../data/portraits/artifacts/taiping-hongxian.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "太平广记·卷一百九十五",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《太平广记》卷一百九十五，未定位到具体篇目，图像为后世唐人小说插图的想象。"
+    }
   },
   {
     "name": "虬髯客传",
@@ -1760,7 +2674,21 @@
     "note": "虬髯客与李靖、红拂女结为风尘三侠，见李世民后自知非真命，将资产赠李靖而去。",
     "image": "../../data/portraits/artifacts/taiping-qiuran.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "太平广记·卷一百九十三",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《太平广记》卷一百九十三，未定位到具体篇目，图像为后世唐人小说插图的想象。"
+    }
   },
   {
     "name": "昆仑奴磨勒",
@@ -1770,7 +2698,21 @@
     "note": "昆仑奴磨勒负崔生逾十重垣盗出红绡妓，后被官箭射死。",
     "image": "../../data/portraits/artifacts/taiping-mole.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "太平广记·卷一百九十四",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《太平广记》卷一百九十四，未定位到具体篇目，图像为后世唐人小说插图的想象。"
+    }
   },
   {
     "name": "莺莺传",
@@ -1804,7 +2746,21 @@
     "note": "长安名妓霍小玉与李约相恋，李负心，小玉含恨而死，化为厉鬼报负。",
     "image": "../../data/portraits/artifacts/taiping-huoxiaoyu.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "太平广记·卷四百八十七",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内只锁到《太平广记》卷四百八十七，未定位到具体篇目，图像为后世唐人小说插图的想象。"
+    }
   },
   {
     "name": "李娃传",
