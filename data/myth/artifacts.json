@@ -31,7 +31,22 @@
     "note": "炎帝少女女娃溺于东海后所化，常衔西山木石以填东海。陶渊明赞其『猛志固常在』。",
     "image": "../../data/portraits/artifacts/jingwei.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "北山经·精卫填海",
+      "locus": "北山经·发鸠之山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "发鸠之山，其上多柘木。有鸟焉，其状如乌，文首、白喙、赤足，名曰精卫"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；《山海经》古图已佚，此为后世工笔重绘，文首、白喙、赤足与衔木石皆照《北山经》节引。"
+    }
   },
   {
     "name": "昆仑之丘",
@@ -105,7 +120,22 @@
     "note": "『以乳为目，以脐为口，操干戚以舞。』被砍头后仍挥舞盾斧，中国神话最硬的反抗者。",
     "image": "../../data/portraits/artifacts/xingtian.jpg",
     "book": "山海经",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "海外西经·刑天舞干戚",
+      "locus": "海外西经·常羊之山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "形天与帝至此争神，帝断其首，葬之常羊之山。乃以乳为目，以脐为口，操干戚以舞。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；古图已佚，此为后世重绘，断首、乳目脐口、操干戚皆照《海外西经》节引。"
+    }
   },
   {
     "name": "夸父",
@@ -190,7 +220,22 @@
     "note": "『其为人长头，身生羽。』身上长羽毛的远方国民，能飞但飞不远。",
     "image": "../../data/portraits/artifacts/yuguo.jpg",
     "book": "山海经",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "海外南经·羽民国与比翼鸟",
+      "locus": "海外南经·羽民国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "羽民国在其东南，其为人长头，身生羽。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；古图已佚，此为后世重绘，长头、身生羽照《海外南经》节引。"
+    }
   },
   {
     "name": "君子国",
@@ -338,7 +383,21 @@
     "note": "七十二岁出山，渭水直钩钓鱼。执封神榜封三百六十五位正神，自己未成仙。",
     "image": "../../data/portraits/artifacts/jiangziya.jpg",
     "book": "封神演义",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第二十四回 · 渭水文王聘子牙",
+      "locus": "第二十四回·渭水",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据译述复原",
+      "note": "非原书插图；站内该回为译述，直钩钓鱼、渭水遇文王据此立意，细节待校。"
+    }
   },
   {
     "name": "苏妲己",
@@ -383,7 +442,22 @@
     "note": "十八岁女鬼，被夜叉胁迫害人。感宁采臣正直，求他迁骨脱离魔爪，后随他回家结为夫妻。",
     "image": "../../data/portraits/artifacts/niexiaoqian.jpg",
     "book": "聊斋志异",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "聂小倩 · 女鬼与书生",
+      "locus": "聊斋·聂小倩",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "夜半，有女子来，年可十七八，颜色绝丽。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；《聊斋》原无插图，此为后世工笔重绘，月夜女鬼、容色绝丽照《聂小倩》节引。"
+    }
   },
   {
     "name": "画皮鬼",
@@ -442,7 +516,22 @@
     "note": "董永卖身为奴葬父，天帝遣织女下凡帮他织绢还债。十天织百匹，事毕凌空而去——七仙女故事最早版本。",
     "image": "../../data/portraits/artifacts/dongyong.jpg",
     "book": "搜神记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "董永与织女",
+      "locus": "搜神记·董永与织女",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "于是永妻为主人家织，十日而毕。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；图为后世刊本重绘，董永与织女织缣偿债照《搜神记》节引。"
+    }
   },
   {
     "name": "李寄",
@@ -562,7 +651,21 @@
     "note": "白虎岭尸魔，三变村姑、老妇、老翁骗唐僧，均被孙悟空打死。唐僧不知是妖，逐悟空。中国最有名的『扮猪吃虎』妖怪。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/baigujing.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第二十七回 · 尸魔三戏唐三藏",
+      "locus": "第二十七回·白虎岭",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内该回为节引，白骨现形与三变女子为后世戏曲、连环画想象。"
+    }
   },
   {
     "name": "铁扇公主",
@@ -572,7 +675,21 @@
     "note": "翠云山芭蕉洞主，牛魔王之妻，红孩儿之母。持芭蕉扇一扇熄火、二扇生风、三扇下雨。孙悟空三借芭蕉扇过火焰山。",
     "book": "西游记",
     "image": "../../data/portraits/artifacts/tieshan.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第五十九回 · 唐三藏路阻火焰山",
+      "locus": "第五十九回·翠云山芭蕉洞",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内该回为节引，未及铁扇公主；芭蕉扇与翠云山形象为后世戏曲、连环画想象。"
+    }
   },
   {
     "name": "唐僧",
@@ -622,7 +739,22 @@
     "note": "史孝廉女连城善诗，与乔生以诗相知。后连城病沉，需男子胸肉作药引，乔生割肉。两人死后魂归一处，终成眷属。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/liancheng.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "连城 · 知己之死",
+      "locus": "聊斋·连城",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "史孝廉有女字连城，工刺绣，知书。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；后世重绘，连城刺绣、倦绣图之意照《连城》节引。"
+    }
   },
   {
     "name": "娇娜",
@@ -652,7 +784,22 @@
     "note": "宣德帝好斗蟋蟀，成名被逼交不上村中最佳促织，儿子误毙虫身投井，魂化小促织入宫斗败所有对手，成名家由此暴富。一篇写尽盛世下小民命如虫蚁。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/cuzhi.jpg",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "促织 · 一只蟋蟀的命运",
+      "locus": "聊斋·促织",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "宣德间，宫中尚促织之戏，岁征民间。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；后世重绘，宣德征促织、成名一家之忧照《促织》节引。"
+    }
   },
   {
     "name": "崂山道士",
@@ -662,7 +809,22 @@
     "note": "王生求道崂山，不耐苦辞行。临别求穿墙术，道士嘱勿炫。归家试术头撞墙扑地，额肿如卵。最有名的『想学速成的都学不成』寓言。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/laoshan.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "崂山道士 · 穿墙术",
+      "locus": "聊斋·崂山道士",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "邑有王生，行七，故家子。少慕道，闻崂山多仙人，负笈往游。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；后世重绘，王生负笈入崂山、道士坐蒲团照《崂山道士》节引。"
+    }
   },
   {
     "name": "蚩尤",
@@ -892,7 +1054,21 @@
     "note": "席方平为父冤魂入阴司告状，从城隍到冥王，一路受打、火床、锯解，绝不屈服。最后灌口二郎神查清，冥王被审。中国最硬的告状人。",
     "book": "聊斋志异",
     "image": "../../data/portraits/artifacts/xifangping.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "席方平 · 地府告御状",
+      "locus": "聊斋·席方平",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；图中冥府审案为后世想象，站内节引仅及席方平入冥前事。"
+    }
   },
   {
     "name": "葛巾",
@@ -972,7 +1148,21 @@
     "note": "男女颠倒之国：男子穿裙当主妇，女子穿靴为官将。林之洋在此遭缠足。",
     "image": "../../data/portraits/artifacts/jinghua-nverguo.jpg",
     "book": "镜花缘",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "女儿国 · 林之洋被缠足",
+      "locus": "第三十二回·女儿国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内该章仅存林之洋缠足一节译述；图中女官临朝为后世连环画想象。"
+    }
   },
   {
     "name": "君子国",
@@ -1116,11 +1306,25 @@
     "name": "狐女小翠",
     "era": "清",
     "cat": "鬼狐笔记",
-    "from": "滦阳消夏录",
-    "note": "狐女小翠为报恩嫁入王给谏家，嬉笑怒骂间化解官场恩怨，后飘然离去。",
+    "from": "聊斋·小翠",
+    "note": "狐女小翠嫁与王太常之子元丰，嬉笑间替夫家化解王给谏的构陷；后因碎瓶受责，缘尽离去。",
     "image": "../../data/portraits/artifacts/yuewei-xiaocui.jpg",
-    "book": "阅微草堂笔记",
-    "kind": "character"
+    "book": "聊斋志异",
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "聊斋·小翠",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内未收《小翠》全篇，图为后世工笔想象，狐女与庭院取故事意。"
+    }
   },
   {
     "name": "槐镇老狐",
@@ -1293,7 +1497,21 @@
     "note": "张生与崔莺莺西厢相会，后张生始乱终弃，元稹自述。后世《西厢记》蓝本。",
     "image": "../../data/portraits/artifacts/taiping-yingying.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "chapter",
+      "chapter": "莺莺传 · 西厢记的原型",
+      "locus": "卷四百八十八·莺莺传",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；图为后世刊本插图，普救寺遇合场景属想象；站内节引仅及张生寓寺。"
+    }
   },
   {
     "name": "霍小玉传",
@@ -1313,7 +1531,21 @@
     "note": "常州刺史子郑生迷恋长安娼女李娃，资尽被弃，后李娃助其登科。",
     "image": "../../data/portraits/artifacts/taiping-liwa.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "chapter",
+      "chapter": "李娃传 · 汧国夫人",
+      "locus": "卷四百八十四·李娃传",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；图为后世刊本插图，取荥阳生入京与李娃故事场景，细节为想象；站内节引仅及开篇。"
+    }
   },
   {
     "name": "女娲补天",
@@ -1348,7 +1580,22 @@
     "note": "十日并出，焦禾稼、杀草木；尧使羿上射十日，下杀猰貐、凿齿、九婴、大风、封豨、修蛇，万民皆喜。",
     "image": "../../data/portraits/artifacts/houyi.jpg",
     "book": "淮南子",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "huainanzi",
+      "scope": "chapter",
+      "chapter": "本经训·后羿射日",
+      "locus": "本经训·后羿射日",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "逮至尧之时，十日并出，焦禾稼，杀草木，而民无所食。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；《淮南子》无原书插图，此为后世重绘，十日并出、羿引弓射日照《本经训》节引。"
+    }
   },
   {
     "name": "共工触山",
@@ -1358,6 +1605,20 @@
     "note": "共工与颛顼争为帝，怒触不周山，天柱折、地维绝；天倾西北，故日月星辰移；地不满东南，故水潦尘埃归。",
     "image": "../../data/portraits/artifacts/gonggong.jpg",
     "book": "淮南子",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "huainanzi",
+      "scope": "chapter",
+      "chapter": "天文训·共工触山",
+      "locus": "天文训·不周山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；人面蛇身、怒触不周为后世画像想象，站内《天文训》节引仅记触山与天倾。"
+    }
   }
 ]
