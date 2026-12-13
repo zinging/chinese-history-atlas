@@ -94,7 +94,7 @@ const cases = [
     id: "book-scope-text-checked",
     message: "book 级只能标 metadata-only",
     mutate(data) {
-      pick(data, "山海经", "九尾狐").sourceRef.status = "text-checked";
+      pick(data, "聊斋志异", "狐女小翠").sourceRef.status = "text-checked";
     },
   },
 ];

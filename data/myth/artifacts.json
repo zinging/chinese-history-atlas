@@ -10,17 +10,18 @@
     "kind": "beast",
     "sourceRef": {
       "bookId": "shanhaijing",
-      "scope": "book",
-      "chapter": "全书",
+      "scope": "chapter",
+      "chapter": "南山经·青丘之山",
       "locus": "南山经·青丘之山",
       "edition": "通行本",
       "editionStatus": "unlocked",
-      "status": "metadata-only"
+      "status": "text-checked",
+      "quote": "其状如狐而九尾，其音如婴儿，能食人"
     },
     "imageBasis": {
-      "type": "later-imagination",
-      "label": "后世想象复原",
-      "note": "九尾取自《南山经》原文，狐形獠牙与媚态沿用后世画谱想象；站内未收青丘之山原文，非原书插图。"
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；狐形、九尾、獠牙取自《南山经·青丘之山》节引，耳坠细饰为后世画谱增饰，图为工笔重绘。"
     }
   },
   {
@@ -205,7 +206,22 @@
     "note": "耳挂黄蛇手拿黄蛇的巨人，追太阳到禺谷，渴饮河渭不足，杖化邓林。",
     "image": "../../data/portraits/artifacts/kuafu.jpg",
     "book": "山海经",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒北经·夸父",
+      "locus": "大荒北经·夸父",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "有人珥两黄蛇，把两黄蛇，名曰夸父"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；耳挂黄蛇、手握黄蛇、追逐日影取自《大荒北经·夸父》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "西王母",
@@ -350,7 +366,22 @@
     "note": "『其人好让不争。』衣冠带剑的君子之国，人与人谦让不争。",
     "image": "../../data/portraits/artifacts/junziguo.jpg",
     "book": "山海经",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "海外东经·君子国",
+      "locus": "海外东经·君子国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "衣冠带剑，食兽，使二大虎在旁，其人好让不争"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；衣冠、揖让之态取自《海外东经·君子国》节引；二虎与佩剑未入画，图为后世工笔重绘。"
+    }
   },
   {
     "name": "应龙",
@@ -370,7 +401,22 @@
     "note": "『有人衣青衣，名曰黄帝女魃。』黄帝之女旱神，所居之处大旱。",
     "image": "../../data/portraits/artifacts/nvba.jpg",
     "book": "山海经",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒北经·蚩尤与女魃",
+      "locus": "大荒北经·蚩尤与女魃",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "有人衣青衣，名曰黄帝女魃"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；青衣、止雨、所居不雨取自《大荒北经·蚩尤与女魃》节引，面容衣饰为后世重绘。"
+    }
   },
   {
     "name": "相柳",
@@ -390,7 +436,22 @@
     "note": "昆仑山守门神兽，虎身人面九个头，管帝之下都九门。",
     "image": "../../data/portraits/artifacts/kaimingshou.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "海内西经·开明兽",
+      "locus": "海内西经·开明兽",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "身大类虎而九首，皆人面"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；虎身、九首人面、东向而立取自《海内西经·开明兽》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "孙悟空",
@@ -680,7 +741,22 @@
     "note": "『其人长臂三尺。』手臂特别长的人，在海里捕鱼两臂够到海底。",
     "image": "../../data/portraits/artifacts/changbi.jpg",
     "book": "山海经",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "海外南经·长臂国与三首国",
+      "locus": "海外南经·长臂国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "捕鱼水中，两手各操一鱼"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；长臂、水中捕鱼、两手各操一鱼取自《海外南经》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "三首国",
@@ -690,7 +766,22 @@
     "note": "『其为人一身三首。』一个身子三个头的远方国民。",
     "image": "../../data/portraits/artifacts/sanshou.jpg",
     "book": "山海经",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "海外南经·长臂国与三首国",
+      "locus": "海外南经·三首国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "其为人一身三首"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；一身三首取自《海外南经》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "女儿国（山海经）",
@@ -700,7 +791,22 @@
     "note": "『女子国在巫咸北，两女子居，水周之。』全是女人的国家，靠黄池洗澡受孕。后西游记、镜花缘都演绎过。",
     "image": "../../data/portraits/artifacts/nverguo.jpg",
     "book": "山海经",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "海外西经·女子国",
+      "locus": "海外西经·女子国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "女子国在巫咸北，两女子居，水周之"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；女子居于水畔、四面环水取自《海外西经·女子国》节引，亭台衣饰为后世补景。"
+    }
   },
   {
     "name": "申公豹",
@@ -953,7 +1059,22 @@
     "note": "兵主，铜头铁额，食沙石。与黄帝战于涿鹿，作大雾三军皆迷。黄帝造指南车破之，杀蚩尤。其血化为卤，山西解州盐池即其血。",
     "book": "山海经",
     "image": "../../data/portraits/artifacts/chiyou.jpg",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒北经·蚩尤与女魃",
+      "locus": "大荒北经·蚩尤与女魃",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "蚩尤作兵伐黄帝"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；“作兵伐黄帝”取自《大荒北经·蚩尤与女魃》节引，牛角与巨斧为后世形象增饰。"
+    }
   },
   {
     "name": "女娲",
@@ -963,7 +1084,21 @@
     "note": "人面蛇身。共工怒触不周山，天倾地裂，女娲炼五色石补天，断鳌足立四极，聚芦灰止淫水。又抟黄土作人，是人类始祖。",
     "book": "山海经",
     "image": "../../data/portraits/artifacts/nüwa.jpg",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒西经·女娲之肠",
+      "locus": "大荒西经·女娲之肠",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "非原书插图；站内《大荒西经·女娲之肠》只记十神化为神，未写女娲形貌，人首蛇身与补天为后世想象的重绘。"
+    }
   },
   {
     "name": "后羿",
