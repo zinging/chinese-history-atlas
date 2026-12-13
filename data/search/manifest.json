@@ -1,7 +1,7 @@
 {
  "v": "1.6.0",
- "sig": "96c50c09217503ff399a8cc8a4487542f54e5c55",
- "builtAt": "2026-12-13T16:27:29.757Z",
+ "sig": "26d4c536fdf793fc2434bb0a6a734e27ee7f4c80",
+ "builtAt": "2026-12-13T17:09:14.985Z",
  "docs": 1349,
  "title": 315451,
  "shards": [
@@ -21,7 +21,7 @@
    "m": "myth",
    "f": "body-myth.json",
    "n": 220,
-   "bytes": 142328
+   "bytes": 144341
   },
   {
    "m": "thought",

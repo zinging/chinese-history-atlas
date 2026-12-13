@@ -80,7 +80,22 @@
     "note": "『其状如黄囊，赤如丹火，六足四翼，浑敦无面目。』没有脸的神，后世『浑沌』一词源此。",
     "image": "../../data/portraits/artifacts/dijiang.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "西山经·天山",
+      "locus": "西山经·天山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "其状如黄囊，赤如丹火，六足四翼，浑敦无面目"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；六足四翼、黄囊丹火、无面目均取自《西山经·天山》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "烛龙",
@@ -90,7 +105,22 @@
     "note": "『视为昼，瞑为夜。』人面蛇身，身长千里，睁眼是白天闭眼是黑夜。",
     "image": "../../data/portraits/artifacts/zhulong.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒北经·章尾山",
+      "locus": "大荒北经·章尾山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "人面蛇身而赤，直目正乘，其瞑乃晦，其视乃明"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；人面蛇身、赤色、直目与昼夜神职取自《大荒北经·章尾山》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "毕方鸟",
@@ -100,7 +130,22 @@
     "note": "独脚鹤形鸟，出现的地方会有怪异火灾。黄帝泰山之会时毕方在旁。",
     "image": "../../data/portraits/artifacts/bifang.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "西山经·章莪之山",
+      "locus": "西山经·章莪之山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "其状如鹤，一足，赤文青质而白喙"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；一足、赤文青质、白喙取自《西山经·章莪之山》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "夔牛",
@@ -110,7 +155,22 @@
     "note": "苍身无角独脚牛，出入水必风雨。黄帝用其皮蒙鼓，声闻五百里。",
     "image": "../../data/portraits/artifacts/kuiniu.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "大荒东经·流波山",
+      "locus": "大荒东经·流波山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "状如牛，苍身而无角，一足"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；牛形、苍身无角、出入水带风雨取自《大荒东经·流波山》节引；原文“一足”在画中不显，属图像取舍，图为后世工笔重绘。"
+    }
   },
   {
     "name": "刑天",
@@ -155,7 +215,22 @@
     "note": "『豹尾虎齿而善啸，蓬发戴胜。』昆仑山凶神，掌瘟疫刑罚，后世演变为王母娘娘。",
     "image": "../../data/portraits/artifacts/xiwangmu.jpg",
     "book": "山海经",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "西山经·玉山",
+      "locus": "西山经·玉山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "其状如人，豹尾虎齿而善啸，蓬发戴胜"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；豹尾、虎齿、蓬发戴胜与穴居取自《西山经·玉山》节引，面容为后世女仙美化，图为重绘。"
+    }
   },
   {
     "name": "窫窳",
@@ -165,7 +240,22 @@
     "note": "赤身人面马足，音如婴儿。原是天神被贰负臣所杀，复活后变成吃人的凶兽。",
     "image": "../../data/portraits/artifacts/yayu.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "北山经·少咸之山",
+      "locus": "北山经·少咸之山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "其状如牛，而赤身、人面、马足"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；牛身、赤色、人面、马足取自《北山经·少咸之山》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "狌狌",
@@ -200,7 +290,22 @@
     "note": "五彩羽毛山鸡形鸟，见则天下安宁。凤凰前身，后世『鸾凤和鸣』。",
     "image": "../../data/portraits/artifacts/luanniao.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "西山经·女床之山",
+      "locus": "西山经·女床之山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "其状如翟而五采文"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；翟形与五采文取自《西山经·女床之山》节引，图为后世工笔重绘。"
+    }
   },
   {
     "name": "帝俊",
@@ -541,7 +646,21 @@
     "note": "十二岁女孩，主动应征去喂大蛇，带剑和狗，放糯米糍引蛇出洞，斩蛇救城。中国最早的少女英雄。",
     "image": "../../data/portraits/artifacts/liji.jpg",
     "book": "搜神记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "李寄斩蛇",
+      "locus": "搜神记·李寄斩蛇",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据译述复原",
+      "note": "非原书插图；李寄带剑与犬、以米餈诱蛇等情节取自本章译述，非逐字原文，细节待校。"
+    }
   },
   {
     "name": "大人国",
@@ -874,7 +993,22 @@
     "note": "『其状如豚而有牙，其名曰当康，其鸣自叫，见则天下大穰。』猪形瑞兽，见则丰收。后世年画里的肥猪拱门即其遗意。",
     "book": "山海经",
     "image": "../../data/portraits/artifacts/dangkang.jpg",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "东次四经·钦山",
+      "locus": "东次四经·钦山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "其状如豚而有牙"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "非原书插图；猪形、有牙取自《东次四经·钦山》节引，田野背景为补景，图为后世工笔重绘。"
+    }
   },
   {
     "name": "夫诸",
@@ -1108,7 +1242,21 @@
     "note": "百花之首，因嫦娥宴上打赌，百花齐放违反天条，被贬下凡转世为唐小山。",
     "image": "../../data/portraits/artifacts/jinghua-baihuaxianzi.jpg",
     "book": "镜花缘",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "百花仙子下凡",
+      "locus": "第一回·百花仙子下凡",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据译述复原",
+      "note": "非原书插图；百花仙子执花、群芳环绕取自本章译述与全书百花谪凡之意，非逐字原文，细节待校。"
+    }
   },
   {
     "name": "唐敖",

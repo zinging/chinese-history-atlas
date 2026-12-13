@@ -174,7 +174,7 @@ for (const file of fs.readdirSync(BOOK_DIR).filter((f) => f.endsWith(".json")).s
   }
 }
 
-if (stats.chapters !== 43) err(`章节总数为 ${stats.chapters}，预期 43 章`);
+if (stats.chapters !== 51) err(`章节总数为 ${stats.chapters}，预期 51 章`);
 
 const artifacts = JSON.parse(fs.readFileSync(ARTIFACTS_PATH, "utf8"));
 const declaredByKind = index.artifacts?.byKind || {};
