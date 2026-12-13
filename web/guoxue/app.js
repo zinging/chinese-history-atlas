@@ -2016,10 +2016,35 @@ function artifactBasisHtml(a) {
     + `</div>`;
 }
 
-/** 神话图鉴的辅助说明：复用格物的证据行样式，只放出处与图像性质。
- *  神话数据还没有 sourceRef / imageBasis，先从已有的 from + book 派生；
+/** 神话图鉴的辅助说明：有证据链就按证据链显示，没有的先用 from + book 派生轻量出处行。
  *  不把 note 当说明隐藏，note 始终是卡片正文。 */
+function mythPendingLabel(a) {
+  const ref = (a && a.sourceRef) || {};
+  if (ref.status !== "metadata-only") return "";
+  return ref.scope === "book" ? "书目待校" : "原文待校";
+}
+function mythPendingTitle(label) {
+  if (label === "书目待校") return "只锁到书目与该篇卷定位，站内尚未收录该篇原文";
+  return "画面要素尚不能逐字对应原文，只锁到站内已收章节";
+}
 function mythBasisHtml(a, groupBook) {
+  const basis = a.imageBasis;
+  const ref = a.sourceRef;
+  if (basis && ref) {
+    const locus = compactVolumeLabel(ref.locus || "");
+    const edition = String(ref.edition || "").trim();
+    const pending = mythPendingLabel(a);
+    const title = [
+      basis.note,
+      edition ? `版本：${edition}${ref.editionStatus === "unlocked" ? "（未锁整理本）" : ""}` : "",
+    ].filter(Boolean).join(" ｜ ");
+    return `<div class="artifact-basis myth-basis" title="${esc(title)}">`
+      + `<span class="artifact-basis-label">${esc(basis.label || "图像依据")}</span>`
+      + (locus ? `<span class="artifact-basis-ref"> · ${esc(locus)}</span>` : "")
+      + (edition ? `<span class="artifact-basis-ref"> · ${esc(edition)}</span>` : "")
+      + (pending ? `<span class="artifact-basis-pending"> · ${esc(pending)}</span>` : "")
+      + `</div>`;
+  }
   const from = String(a.from || "").trim();
   if (!from) return "";
   const book = String(a.book || groupBook || "").trim();
@@ -2117,12 +2142,13 @@ async function renderArtifacts() {
       const isMyth = currentSect === "myth";
       // 神话图鉴的出处放到下方说明层；格物图鉴仍保留标题旁的篇卷定位。
       const locus = isMyth ? "" : artifactLocus(a, bookName);
-      const pending = artifactPendingLabel(a);
+      const pending = isMyth ? mythPendingLabel(a) : artifactPendingLabel(a);
+      const pendingTitle = isMyth ? mythPendingTitle(pending) : artifactPendingTitle(pending);
       const basis = isMyth ? mythBasisHtml(a, bookName) : artifactBasisHtml(a);
       return `
       <div class="artifact-card">
         ${a.image ? artifactImgHtml(a) : ""}
-        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${pending ? `<span class="artifact-pending" title="${esc(artifactPendingTitle(pending))}">${esc(pending)}</span>` : ""}</div>
+        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${pending ? `<span class="artifact-pending" title="${esc(pendingTitle)}">${esc(pending)}</span>` : ""}</div>
         <div class="artifact-intro">${esc(compactVolumeLabel(a.note))}</div>
         ${basis}
       </div>`;

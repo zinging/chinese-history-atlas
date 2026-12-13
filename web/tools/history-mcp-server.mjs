@@ -2311,6 +2311,17 @@ async function selftest() {
   assert(textArt.sourceRef?.status === 'text-checked' && /胶泥刻字/.test(textArt.sourceRef.quote || '')
     && textArt.imageBasis?.type === 'text-reconstruction',
     'get_artifact 返回 text-checked quote 与节引复原');
+  // 神话图鉴：同一套证据链字段，但定位只到 chapter / book，版本先标 unlocked。
+  const mythTextArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 246, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'myth', name: '狌狌' } } })));
+  assert(mythTextArt.sourceRef?.status === 'text-checked'
+    && mythTextArt.sourceRef?.locus === '南山经·招摇之山'
+    && mythTextArt.sourceRef?.editionStatus === 'unlocked'
+    && mythTextArt.imageBasis?.type === 'text-reconstruction',
+    'get_artifact 返回神话 text-checked 证据链（篇卷定位 + 通行本未锁）');
+  const mythBookArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 247, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'myth', name: '聂隐娘' } } })));
+  assert(mythBookArt.sourceRef?.scope === 'book' && mythBookArt.sourceRef?.chapter === '全书'
+    && /站内未收/.test(mythBookArt.imageBasis?.note || ''),
+    'get_artifact 返回神话 book 级定位与“站内未收”边界');
   const sch = await call({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { name: 'search', arguments: { q: '空印案', limit: 5 } } });
   const sData = JSON.parse(sch.result.content.filter((b) => b.type === 'text').at(-1).text);
   assert(sData.items.some((x) => x.title === '空印案'), 'search 空印案命中');

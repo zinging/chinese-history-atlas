@@ -7,7 +7,21 @@
     "note": "『其状如狐而九尾，其音如婴儿，能食人。』青丘山异兽，九条尾巴。汉代成祥瑞，宋后渐成妖媚形象。",
     "image": "../../data/portraits/artifacts/jiuweihu.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "南山经·青丘之山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "九尾取自《南山经》原文，狐形獠牙与媚态沿用后世画谱想象；站内未收青丘之山原文，非原书插图。"
+    }
   },
   {
     "name": "精卫",
@@ -27,7 +41,21 @@
     "note": "『帝之下都』，黄帝在人间的都城。人面虎身陆吾守护，山下弱水环绕，西王母居于此。",
     "image": "../../data/portraits/artifacts/kunlun.jpg",
     "book": "山海经",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "西山经·昆仑山",
+      "locus": "西山经·昆仑之丘",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "宫阙云气与西王母皆作后世想象的王母形象；《西山经》所记陆吾人面虎身、西王母戴胜虎齿豹尾未入画，非原书插图，原文待校。"
+    }
   },
   {
     "name": "帝江",
@@ -117,7 +145,22 @@
     "note": "白耳朵的猿，伏行也能像人一样走。郭璞注说它知人名。",
     "image": "../../data/portraits/artifacts/xingxing.jpg",
     "book": "山海经",
-    "kind": "beast"
+    "kind": "beast",
+    "sourceRef": {
+      "bookId": "shanhaijing",
+      "scope": "chapter",
+      "chapter": "南山经·招摇山",
+      "locus": "南山经·招摇之山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "有兽焉，其状如禺而白耳，伏行人走，其名曰狌狌，食之善走。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "白耳猿形、伏行人走，皆照《南山经·招摇之山》节引落笔；非原书插图，《山海经》古图已佚，此为后世工笔重绘。"
+    }
   },
   {
     "name": "鸾鸟",
@@ -207,7 +250,21 @@
     "note": "花果山仙石所生，拜菩提祖师学七十二变，大闹天宫后被压五行山，护唐僧取经，成斗战胜佛。",
     "image": "../../data/portraits/artifacts/sunwukong.jpg",
     "book": "西游记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "xiyouji",
+      "scope": "chapter",
+      "chapter": "第一回 · 灵根育孕源流出",
+      "locus": "第一回·花果山",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "左幅取第一回仙石产猴后的山间幼猴，右幅齐天大圣为后世戏曲想象定型；非原书插图，原文待校。"
+    }
   },
   {
     "name": "猪八戒",
@@ -247,7 +304,21 @@
     "note": "灵珠子下凡，七岁闹海打死敖丙，剔骨还父。太乙真人用莲花重塑肉身，助周伐纣。",
     "image": "../../data/portraits/artifacts/nezha.jpg",
     "book": "封神演义",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "fengshen",
+      "scope": "chapter",
+      "chapter": "第十二回 · 陈塘关哪吒出世",
+      "locus": "第十二回·陈塘关",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "混天绫、金镯见第十二回出世一节，火尖枪与风火二轮属后文及后世戏曲想象所增；非原书插图，原文待校。"
+    }
   },
   {
     "name": "杨戬",
@@ -287,7 +358,22 @@
     "note": "狐女，天生爱笑，什么场合都笑。嫁给王子服后憨笑不改，是蒲松龄笔下最可爱的女性。",
     "image": "../../data/portraits/artifacts/yingning.jpg",
     "book": "聊斋志异",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "婴宁 · 爱笑的狐女",
+      "locus": "聊斋·婴宁",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "有女郎携婢，捻梅花一枝，容华绝代，笑容可掬。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "只取捻花、笑容两处照原文落笔，同行侍女未入画；非原书插图，后世工笔重绘。"
+    }
   },
   {
     "name": "聂小倩",
@@ -307,7 +393,22 @@
     "note": "青面恶鬼，披画好的人皮变美女，骗王生后掏其心。中国最有名的恐怖意象。",
     "image": "../../data/portraits/artifacts/huapi.jpg",
     "book": "聊斋志异",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "liaozhai",
+      "scope": "chapter",
+      "chapter": "画皮 · 披着人皮的鬼",
+      "locus": "聊斋·画皮",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "见一恶鬼，翠面锯齿，铺人皮于榻，执彩笔绘之，讫，举皮如衣状，披身化为女子。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "翠面锯齿、铺人皮执笔，皆照《画皮》节引落笔；非原书插图，后世工笔重绘。"
+    }
   },
   {
     "name": "干将莫邪",
@@ -317,7 +418,21 @@
     "note": "楚国铸剑师夫妇，为楚王铸雌雄二剑，干将被楚王杀。其子赤持雄剑报仇，侠客帮他杀楚王，三首同葬三王墓。",
     "image": "../../data/portraits/artifacts/ganjiang.jpg",
     "book": "搜神记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "soushen",
+      "scope": "chapter",
+      "chapter": "三王墓 · 干将莫邪",
+      "locus": "搜神记·三王墓",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据译述复原",
+      "note": "铸剑场景据《三王墓》译述补出，雌雄二剑取自原文；人物形貌与炉具为后世想象，非原书插图，原文待校。"
+    }
   },
   {
     "name": "董永织女",
@@ -867,7 +982,21 @@
     "note": "好让不争之国：买卖双方争着让价，士卒谦谦有礼，是李汝珍的理想国。",
     "image": "../../data/portraits/artifacts/jinghua-junziguo.jpg",
     "book": "镜花缘",
-    "kind": "place"
+    "kind": "place",
+    "sourceRef": {
+      "bookId": "jinghua",
+      "scope": "chapter",
+      "chapter": "君子国",
+      "locus": "第十一回·君子国",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据译述复原",
+      "note": "市集让价场景据《君子国》译述复原，图中人物作士人而非原文隶卒；非原书插图，原文待校。"
+    }
   },
   {
     "name": "双面国",
@@ -897,7 +1026,21 @@
     "note": "常熟孙某酒后踢骷髅，骷髅夜中追命，言『汝何踢我』。袁枚记怪力乱神之首篇。",
     "image": "../../data/portraits/artifacts/ziyu-kulou.jpg",
     "book": "子不语",
-    "kind": "event"
+    "kind": "event",
+    "sourceRef": {
+      "bookId": "ziyu",
+      "scope": "chapter",
+      "chapter": "骷髅报仇",
+      "locus": "卷一·骷髅报仇",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "paraphrase-reconstruction",
+      "label": "据译述复原",
+      "note": "取夜过墓地、骷髅跃起一节的意象，据《骷髅报仇》译述补出夜色与荒宅；咬鼻追命情节未入画，非原书插图，原文待校。"
+    }
   },
   {
     "name": "僵尸求食",
@@ -997,7 +1140,21 @@
     "note": "上吊之鬼在缢处徘徊，寻找替死鬼。纪晓岚记其面貌青白、舌吐出。",
     "image": "../../data/portraits/artifacts/yuewei-yigui.jpg",
     "book": "阅微草堂笔记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "yuewei",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "如是我闻",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "青白面、吐舌徘徊，为后世志怪想象画法；站内未收《如是我闻》该则原文，非原书插图。"
+    }
   },
   {
     "name": "遭报",
@@ -1057,7 +1214,22 @@
     "note": "柳毅落第归乡，遇洞庭龙女牧羊，受托传书至龙宫。钱塘君救女，柳毅终娶龙女。",
     "image": "../../data/portraits/artifacts/taiping-liuyi.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "chapter",
+      "chapter": "柳毅传 · 柳毅传书",
+      "locus": "卷四百一十九·柳毅传",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "至泾阳，见有妇人牧羊于道畔，蛾脸不舒，乃殊色也。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "牧羊龙女照原文落笔，远处洞庭龙宫为补景；非原书插图，后世工笔重绘。"
+    }
   },
   {
     "name": "聂隐娘",
@@ -1067,7 +1239,21 @@
     "note": "女侠聂隐娘，被尼带走学艺，能白日刺人无形。后为魏博大将保镖。",
     "image": "../../data/portraits/artifacts/taiping-nieyiniang.jpg",
     "book": "太平广记",
-    "kind": "character"
+    "kind": "character",
+    "sourceRef": {
+      "bookId": "taiping",
+      "scope": "book",
+      "chapter": "全书",
+      "locus": "卷一百九十四·豪侠",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "metadata-only"
+    },
+    "imageBasis": {
+      "type": "later-imagination",
+      "label": "后世想象复原",
+      "note": "女侠跃檐、负剑而行，为后世武侠想象画法；站内未收卷一百九十四原文，非原书插图。"
+    }
   },
   {
     "name": "红线盗盒",
@@ -1137,7 +1323,22 @@
     "note": "四极废、九州裂，女娲炼五色石补苍天，断鳌足立四极，杀黑龙、积芦灰以止淫水。《淮南子》保存最完整的补天文本。",
     "image": "../../data/portraits/artifacts/nüwa.jpg",
     "book": "淮南子",
-    "kind": "immortal"
+    "kind": "immortal",
+    "sourceRef": {
+      "bookId": "huainanzi",
+      "scope": "chapter",
+      "chapter": "览冥训·女娲补天",
+      "locus": "览冥训·女娲补天",
+      "edition": "通行本",
+      "editionStatus": "unlocked",
+      "status": "text-checked",
+      "quote": "女娲炼五色石以补苍天，断鳌足以立四极，杀黑龙以济冀州，积芦灰以止淫水。"
+    },
+    "imageBasis": {
+      "type": "text-reconstruction",
+      "label": "据原文复原",
+      "note": "炼石、断鳌足两幅皆照《览冥训》节引落笔；蛇身人首为汉画像以来的后世定式，非原书插图。"
+    }
   },
   {
     "name": "后羿射日",
