@@ -2052,7 +2052,26 @@ function artifactBasisHtml(a) {
     + `<span class="artifact-basis-label">${esc(basis.label || "图像依据")}</span>`
     + (locus ? `<span class="artifact-basis-ref"> · ${esc(locus)}</span>` : "")
     + (pending ? `<span class="artifact-basis-pending"> · ${esc(pending)}</span>` : "")
+    // 依据正文原来只放在 title 里：桌面还能悬停看，手机既无悬停也没有说明总开关。
+    // 这里另起一份分行的证据块，桌面隐藏，手机点开小签后展开（见 style.css 的 basis-open）。
+    + artifactBasisDetailHtml([
+      ["图像依据", compactVolumeLabel(basis.note || "")],
+      ["篇卷定位", locus],
+      ["版本", compactVolumeLabel(ref.edition || "")],
+      ["校核状态", pending || "原文已核"],
+    ])
     + `</div>`;
+}
+
+function artifactBasisDetailHtml(rows) {
+  const body = rows
+    .filter((row) => row && row[0] && row[1])
+    .map((row) => `<span class="artifact-basis-row">`
+      + `<span class="artifact-basis-key">${esc(row[0])}</span>`
+      + `<span class="artifact-basis-val">${esc(row[1])}</span>`
+      + `</span>`)
+    .join("");
+  return body ? `<span class="artifact-basis-detail">${body}</span>` : "";
 }
 
 /** 神话图鉴的辅助说明：有证据链就按证据链显示，没有的先用 from + book 派生轻量出处行。
@@ -2084,6 +2103,12 @@ function mythBasisHtml(a, groupBook) {
       + (locus ? `<span class="artifact-basis-ref"> · ${esc(locus)}</span>` : "")
       + (edition ? `<span class="artifact-basis-ref"> · ${esc(edition)}</span>` : "")
       + (pending ? `<span class="artifact-basis-pending"> · ${esc(pending)}</span>` : "")
+      + artifactBasisDetailHtml([
+        ["图像依据", compactVolumeLabel(basis.note || "")],
+        ["篇卷定位", locus],
+        ["版本", edition ? compactVolumeLabel(edition) + (ref.editionStatus === "unlocked" ? "（未锁整理本）" : "") : ""],
+        ["校核状态", pending || "原文已核"],
+      ])
       + `</div>`;
   }
   const from = String(a.from || "").trim();
@@ -2186,10 +2211,16 @@ async function renderArtifacts() {
       const pending = isMyth ? mythPendingLabel(a) : artifactPendingLabel(a);
       const pendingTitle = isMyth ? mythPendingTitle(pending) : artifactPendingTitle(pending);
       const basis = isMyth ? mythBasisHtml(a, bookName) : artifactBasisHtml(a);
+      // 手机端没有右上角总开关，证据行整块隐藏后就永久看不到；
+      // 给有证据行的卡补一枚可点小签：待校的写状态，已核的写「依据」。
+      // 桌面端这枚签是 display:none，行为与原来一致。
+      const chip = basis
+        ? `<button type="button" class="artifact-pending artifact-basis-toggle${pending ? "" : " is-muted"}" aria-expanded="false" title="${esc(pendingTitle || "展开这一条的图像依据与篇卷定位")}">${esc(pending || "依据")}</button>`
+        : "";
       return `
       <div class="artifact-card">
         ${a.image ? artifactImgHtml(a) : ""}
-        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${pending ? `<span class="artifact-pending" title="${esc(pendingTitle)}">${esc(pending)}</span>` : ""}</div>
+        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${chip}</div>
         <div class="artifact-intro">${esc(compactVolumeLabel(a.note))}</div>
         ${basis}
       </div>`;
@@ -2204,6 +2235,42 @@ async function renderArtifacts() {
       </div>`;
   }).join("");
 }
+
+/* 手机端「原文待校 / 依据」小签：点一下展开这张卡的证据行。
+   桌面端这枚签是 display:none（证据行交给右上角「说明」总开关），所以同一段代码在桌面不会触发。
+   一次只开一张：展开新卡会收起旧卡；点卡外或 Esc 收起。 */
+(function setupArtifactBasisToggle() {
+  if (typeof document === "undefined" || !document.addEventListener) return;
+  const closeAll = (except) => {
+    document.querySelectorAll(".artifact-card.basis-open").forEach((card) => {
+      if (card === except) return;
+      card.classList.remove("basis-open");
+      const b = card.querySelector(".artifact-basis-toggle");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  };
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const btn = t.closest(".artifact-basis-toggle");
+    if (btn) {
+      const card = btn.closest(".artifact-card");
+      if (!card) return;
+      e.preventDefault();
+      const open = !card.classList.contains("basis-open");
+      closeAll(card);
+      card.classList.toggle("basis-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      return;
+    }
+    // 点已展开的那条证据行本身不算「点外部」，不然想选中文字都会被收起
+    if (t.closest(".artifact-card.basis-open")) return;
+    closeAll(null);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e && e.key === "Escape") closeAll(null);
+  });
+})();
 
 async function renderQuiz() {
   const list = $("#quiz-list");

@@ -1825,21 +1825,27 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 .artifact-kind.kind-method { border-color: #bcd8d4; background: #e6f2ef; color: #35655f; }
 .artifact-from { font-size: 12px; color: var(--muted); }
 .artifact-intro { font-size: 14px; color: #4d4234; line-height: 1.7; }
-/* 待校签只在手机端出现：手机没有“说明”开关，靠它保留证据链状态。 */
+/* 待校签只在手机端出现：手机没有“说明”开关，靠它保留证据链状态；
+   它同时是展开证据行的按钮（见 app.js 的 setupArtifactBasisToggle）。 */
 .artifact-pending {
   display: none;
+  appearance: none;
   margin-left: 5px;
-  padding: 0 5px;
+  padding: 2px 8px;
   border: 1px solid #e2b891;
-  border-radius: 3px;
+  border-radius: 999px;
   background: #fbeee1;
   color: #a05a2c;
   font-size: 10.5px;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.5;
+  font-family: inherit;
   vertical-align: 1px;
   white-space: nowrap;
+  cursor: pointer;
 }
+/* 已核条目没有待校状态，用中性色写「依据」：入口统一，但不在语气上冒充告警。 */
+.artifact-pending.is-muted { border-color: #d8cbb4; background: #f3eee2; color: #7a6a55; }
 .artifact-basis {
   margin-top: 8px;
   padding-top: 6px;
@@ -1851,6 +1857,8 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 .artifact-basis-label { color: #8b5a2b; font-weight: 600; }
 .artifact-basis-ref { color: var(--muted); }
 .artifact-basis-pending { color: #a05a2c; }
+/* 分行证据块（图像依据 / 篇卷定位 / 版本 / 校核状态）：桌面靠 tooltip，手机点开小签后展开。 */
+.artifact-basis-detail { display: none; }
 .artifact-img {
   margin: -4px -4px 4px;
   border-radius: 4px;
@@ -2795,6 +2803,35 @@ html.explanations-off .artifact-basis { display: none; }
 
 @media (max-width: 760px), (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
   html .artifact-basis { display: none !important; }
+  /* 点开小签后展开这一条的证据行：桌面那套总开关到不了手机，
+     不给出口的话“依据/篇卷/待校原因”在手机上等于不存在。 */
+  html .artifact-card.basis-open .artifact-basis {
+    display: block !important;
+    margin-top: 8px;
+    padding: 8px 9px;
+    border-top: none;
+    border-radius: 6px;
+    background: rgba(139, 90, 43, .07);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  html .artifact-card.basis-open .artifact-basis-detail { display: block; }
+  /* 展开后由分行证据块承担信息，收起那行重复的摘要 */
+  html .artifact-card.basis-open .artifact-basis-label,
+  html .artifact-card.basis-open .artifact-basis-ref,
+  html .artifact-card.basis-open .artifact-basis-pending { display: none; }
+  html .artifact-card.basis-open .artifact-basis-row {
+    display: block;
+    margin: 0 0 3px;
+  }
+  html .artifact-card.basis-open .artifact-basis-row:last-child { margin-bottom: 0; }
+  html .artifact-card.basis-open .artifact-basis-key {
+    display: inline-block;
+    min-width: 58px;
+    color: #8b5a2b;
+    font-weight: 600;
+  }
+  html .artifact-card.basis-open .artifact-basis-val { color: #5d5142; }
   html .artifact-intro { font-size: 13.5px; line-height: 1.65; }
   .artifact-pending { display: inline-block; }
 }
