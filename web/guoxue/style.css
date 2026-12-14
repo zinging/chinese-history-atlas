@@ -1260,6 +1260,43 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   z-index: 10;
 }
 .sch-hotspot:hover { transform: scale(1.4); }
+/* 首访提示：全部热点同步呼吸两下，昆仑之丘略早/略强，但不单独闪。
+   只做一轮，避免长期闪烁看起来像故障告警。 */
+@keyframes sch-hotspot-hint {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(192,57,43,0.30); transform: scale(1); }
+  45% { box-shadow: 0 0 0 9px rgba(192,57,43,0.12), 0 0 18px rgba(192,57,43,0.45); transform: scale(1.12); }
+}
+.sch-hotspot.is-hinting {
+  animation: sch-hotspot-hint 0.8s ease-in-out 2 both;
+}
+.sch-hotspot.is-hinting.is-hint-lead {
+  animation-delay: -0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sch-hotspot.is-hinting { animation: none; }
+}
+.sch-tap-hint {
+  position: absolute; left: 50%; bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 700;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(253,248,236,0.94);
+  color: var(--ink);
+  font-size: 12px;
+  pointer-events: none;
+}
+@keyframes sch-detail-out {
+  to { opacity: 0; transform: translateY(6px) scale(0.98); }
+}
+.sch-detail.is-closing {
+  animation: sch-detail-out 0.18s ease-in forwards;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sch-detail.is-closing { animation: none; opacity: 0; }
+}
 /* 太平广记朝代小签：汉=青、唐=赭红 */
 .hs-tag {
   display: inline-block;
@@ -1316,6 +1353,37 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 }
 .sch-detail img {
   width: 100%; border-radius: 6px; margin-bottom: 10px;
+}
+/* 首访预览只负责“让你知道红点可点”，不是完整详情：
+   收窄到 320px、只留图 + 名 + 一句钩子，避免 2.5 秒遮住半张舆图。
+   点红点后弹出的仍是完整卡。 */
+.sch-detail.is-auto-preview {
+  width: 320px;
+  max-height: min(440px, calc(100% - 32px));
+  padding: 12px 14px;
+}
+.sch-detail.is-auto-preview img {
+  height: 220px; max-height: 220px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+.sch-detail.is-auto-preview .sch-detail-kicker,
+.sch-detail.is-auto-preview .sch-detail-src,
+.sch-detail.is-auto-preview .sch-detail-nav { display: none; }
+.sch-detail.is-auto-preview .sch-detail-hook { margin-top: 6px; }
+/* 横屏/矮窗口：卡片若还贴在地图盒底部，会跟着 540px 的地图一起掉到屏幕外。
+   首访预览改贴视口右下，2.5 秒后必收起；手动详情卡仍保持原行为。 */
+@media (max-height: 560px) and (min-width: 761px) {
+  .sch-detail.is-auto-preview {
+    position: fixed;
+    right: 12px; bottom: 12px;
+    width: 320px;
+    max-height: calc(100vh - 24px);
+    z-index: 1200;
+  }
+  .sch-detail.is-auto-preview img {
+    height: 200px; max-height: 200px;
+  }
 }
 .sch-detail h4 { margin: 0 0 4px; color: var(--primary); font-size: 16px; }
 .sch-detail p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink); }
@@ -2269,6 +2337,16 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
     max-height: 26vh;
     object-fit: contain;
     margin: 2px 0 10px;
+  }
+  .sch-detail.is-auto-preview {
+    width: auto;
+    max-height: 56vh;
+    padding: 10px 12px;
+  }
+  .sch-detail.is-auto-preview img {
+    height: 24vh; max-height: 24vh;
+    object-fit: cover;
+    margin: 0 0 8px;
   }
   .sch-detail h4 { font-size: 18px; margin-bottom: 6px; }
   .sch-detail p { font-size: 14.5px; line-height: 1.8; }

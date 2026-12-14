@@ -237,6 +237,14 @@ let routeLayerGroups = [];
 let routeTimers = [];
 // 当前展开的路线序号（null = 不展开）
 let activeRoute = null;
+// 神话舆图首访提示：先自动预览首站卡片 2.5 秒，再给全部热点一次单轮脉冲。
+// 只在本次会话第一次进入神话舆图时提示；用户点任何热点后不再自动收起。
+const MYTH_HINT_KEY = "dsh-myth-map-hint-v1";
+const MYTH_HINT_MS = 2500;
+let schAutoCloseTimer = null;
+let mythPulseTimer = null;
+let mythTapHintTimer = null;
+let mythPulseSeq = 0;
 // 「路线演绎」浮层：触发器与面板的引用（面板浮在内容上，点一条即切换并收起）
 let routePanelEl = null;
 let routeDirEl = null;
@@ -3377,8 +3385,80 @@ function renderSchematicHotspots() {
   });
 }
 
-function showSchematicDetail(h) {
+function clearSchAutoClose() {
+  if (schAutoCloseTimer) {
+    clearTimeout(schAutoCloseTimer);
+    schAutoCloseTimer = null;
+  }
+}
+
+function mythHintSeen() {
+  try { return sessionStorage.getItem(MYTH_HINT_KEY) === "1"; } catch { return false; }
+}
+function markMythHintSeen() {
+  try { sessionStorage.setItem(MYTH_HINT_KEY, "1"); } catch { /* 隐私模式忽略 */ }
+}
+
+function stopMythHintPulse() {
+  mythPulseSeq++;                    // 作废尚未执行的 requestAnimationFrame
+  if (mythPulseTimer) {
+    clearTimeout(mythPulseTimer);
+    mythPulseTimer = null;
+  }
+  if (mythTapHintTimer) {
+    clearTimeout(mythTapHintTimer);
+    mythTapHintTimer = null;
+  }
+  document.querySelectorAll("#schematic-hotspots .sch-hotspot.is-hinting, #schematic-hotspots .sch-hotspot.is-hint-lead")
+    .forEach((d) => d.classList.remove("is-hinting", "is-hint-lead"));
+  const tapHint = document.querySelector(".sch-tap-hint");
+  if (tapHint) tapHint.remove();
+}
+
+function showMythTapHint() {
+  const wrap = document.querySelector(".map-wrap");
+  if (!wrap) return;
+  const old = wrap.querySelector(".sch-tap-hint");
+  if (old) old.remove();
+  const tip = document.createElement("div");
+  tip.className = "sch-tap-hint";
+  tip.textContent = "点红点 · 看彩绘详情";
+  wrap.appendChild(tip);
+  mythTapHintTimer = setTimeout(() => {
+    mythTapHintTimer = null;
+    tip.remove();
+  }, 2600);
+}
+
+/** 首访提示收尾：22 个热点同步呼吸两下。
+ *  不能只闪昆仑之丘——用户会以为只有那一枚可点；全体参与才说明它们是同一类控件。 */
+function pulseMythHotspots(leadIdx) {
+  const dots = Array.from(document.querySelectorAll("#schematic-hotspots .sch-hotspot"));
+  if (!dots.length) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    showMythTapHint();
+    return;
+  }
+  const seq = ++mythPulseSeq;
+  dots.forEach((d) => d.classList.remove("is-hinting", "is-hint-lead"));
+  requestAnimationFrame(() => {
+    if (seq !== mythPulseSeq) return;
+    dots.forEach((d) => {
+      d.classList.add("is-hinting");
+      if (Number(d.dataset.i) === leadIdx) d.classList.add("is-hint-lead");
+    });
+  });
+  mythPulseTimer = setTimeout(() => {
+    dots.forEach((d) => d.classList.remove("is-hinting", "is-hint-lead"));
+    mythPulseTimer = null;
+  }, 1700);
+}
+
+function showSchematicDetail(h, opts = {}) {
   stopGuideIfAny();                 // 换神话热点即停：朗读/推进不得跨卡继续
+  // 手动点热点/切路线时，先取消首访自动收起与尚未跑完的脉冲
+  clearSchAutoClose();
+  stopMythHintPulse();
   // 移除旧面板
   const old = document.querySelector(".sch-detail");
   if (old) old.remove();
@@ -3391,7 +3471,7 @@ function showSchematicDetail(h) {
   const hasPrev = idx > 0;
   const hasNext = idx >= 0 && idx < total - 1;
   const panel = document.createElement("div");
-  panel.className = "sch-detail";
+  panel.className = "sch-detail" + (opts.auto ? " is-auto-preview" : "");
   panel.innerHTML = `
     <button class="sch-detail-close" aria-label="关闭">×</button>
     ${h.img ? `<img src="../../data/portraits/myth-map-thumb/${h.img}" data-fallback="../../data/portraits/myth-map/${h.img}" alt="${h.name}" decoding="async">` : ""}
@@ -3409,15 +3489,31 @@ function showSchematicDetail(h) {
     </div>
   `;
   document.querySelector(".map-wrap").appendChild(panel);
+  const clearActive = () => document.querySelectorAll("#schematic-hotspots .sch-hotspot.active").forEach((d) => d.classList.remove("active"));
   // 地图上的点同步高亮：卡片和点位不能各说各话
   document.querySelectorAll("#schematic-hotspots .sch-hotspot").forEach((d) => {
     d.classList.toggle("active", Number(d.dataset.i) === idx);
   });
+  // 首访自动预览：停留 2.5 秒后淡出；用户在这期间点任意热点/路线会先取消计时。
+  if (opts.auto) {
+    schAutoCloseTimer = setTimeout(() => {
+      schAutoCloseTimer = null;
+      if (!panel.isConnected) return;
+      panel.classList.add("is-closing");
+      schAutoCloseTimer = setTimeout(() => {
+        schAutoCloseTimer = null;
+        if (panel.isConnected) panel.remove();
+        clearActive();
+        pulseMythHotspots(idx);
+      }, 180);
+    }, MYTH_HINT_MS);
+  }
   // 关闭按钮
   panel.querySelector(".sch-detail-close").addEventListener("click", (e) => {
     e.stopPropagation();
+    clearSchAutoClose();
     panel.remove();
-    document.querySelectorAll("#schematic-hotspots .sch-hotspot.active").forEach((d) => d.classList.remove("active"));
+    clearActive();
   });
   // 上一站 / 下一站：在一条路线里顺着走，不用回地图上找点
   panel.querySelectorAll(".sch-nav-btn[data-step]").forEach((btn) => {
@@ -3431,6 +3527,7 @@ function showSchematicDetail(h) {
   const readBtn = panel.querySelector(".sch-nav-read");
   if (readBtn) readBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    clearSchAutoClose();            // 用户主动读原文，就别再自动收起
     const li = document.querySelector(`#route-detail li[data-station="${idx}"]`);
     if (!li) return;
     li.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3439,17 +3536,20 @@ function showSchematicDetail(h) {
     li.classList.add("stop-flash");
     setTimeout(() => li.classList.remove("stop-flash"), 2400);
   });
-  // 点击面板外部关闭
-  setTimeout(() => {
-    const outsideHandler = (e) => {
-      if (!panel.contains(e.target)) {
-        panel.remove();
-        document.querySelectorAll("#schematic-hotspots .sch-hotspot.active").forEach((d) => d.classList.remove("active"));
-        document.removeEventListener("click", outsideHandler);
-      }
-    };
-    document.addEventListener("click", outsideHandler);
-  }, 0);
+  // 点击面板外部关闭（自动预览期间不挂外部监听，等它自己收起）
+  if (!opts.auto) {
+    setTimeout(() => {
+      const outsideHandler = (e) => {
+        if (!panel.contains(e.target)) {
+          clearSchAutoClose();
+          panel.remove();
+          clearActive();
+          document.removeEventListener("click", outsideHandler);
+        }
+      };
+      document.addEventListener("click", outsideHandler);
+    }, 0);
+  }
 }
 
 /** 展开/收起一条路线：SVG从起点画到终点，途经点依次出现 */
@@ -3457,6 +3557,8 @@ function toggleRoute(ri, opts = {}) {
   const routes = bookData.routes || [];
   const r = routes[ri];
   if (!r) return;
+  clearSchAutoClose();
+  stopMythHintPulse();
   if (activeRoute === ri) { hideRouteDetail(); return; }
   activeRoute = ri;
   // 选中路线后绿/红起终点才真实存在，图例同步放出这两项
@@ -3613,7 +3715,7 @@ function toggleRoute(ri, opts = {}) {
     const cfg = ROUTE_SCHEMATIC[ri];
     const first = cfg && cfg.hots && cfg.hots[0];
     if (first) {
-      routeTimers.push(setTimeout(() => showSchematicDetail(first), 450));
+      routeTimers.push(setTimeout(() => showSchematicDetail(first, { auto: !!opts.hint }), 450));
     }
   }
 }
@@ -3623,6 +3725,8 @@ function toggleRoute(ri, opts = {}) {
  *  ——「百家纪事」汇总要占用同一个面板，复位后紧接着写入事件胶囊。 */
 function hideRouteDetail(opts = {}) {
   activeRoute = null;
+  clearSchAutoClose();
+  stopMythHintPulse();
   // 路线收起后图例里的起终点也一起收起
   const legendBox = document.querySelector(".map-legend");
   if (legendBox) legendBox.classList.remove("route-on");
@@ -3720,6 +3824,10 @@ function syncRouteButtons() {
 document.querySelectorAll(".tab").forEach(t => {
   t.addEventListener("click", () => {
     stopGuideIfAny();               // 换页签即停：朗读/推进不得跨板块继续
+    clearSchAutoClose();
+    stopMythHintPulse();
+    document.querySelectorAll(".sch-detail").forEach((el) => el.remove());
+    document.querySelectorAll("#schematic-hotspots .sch-hotspot.active").forEach((d) => d.classList.remove("active"));
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     t.classList.add("active");
     currentPage = t.dataset.page;
@@ -3745,13 +3853,16 @@ document.querySelectorAll(".tab").forEach(t => {
         const mapWrap = document.querySelector(".map-wrap");
         if (mapWrap) mapWrap.classList.add("schematic");
         renderRouteButtons(bookData.routes || []);
-        // 首次进入先让整张舆图可点；不自动弹首站卡，避免详情卡盖住右侧热点。
+        // 首次进入：自动预览首站 2.5 秒后收起，再给全部热点一次单轮呼吸提示；
+        // 同一会话后续再进来就不重复，避免老用户每次都被动画打扰。
         const oldSchDetail = document.querySelector(".sch-detail");
         if (oldSchDetail) oldSchDetail.remove();
         if (activeRoute !== 0) {
+          const firstHint = !mythHintSeen();
+          if (firstHint) markMythHintSeen();
           setTimeout(() => {
             activeRoute = -1;
-            toggleRoute(0, { autoDetail: false });
+            toggleRoute(0, { autoDetail: firstHint, hint: firstHint });
           }, 300);
         }
       } else {
