@@ -237,9 +237,10 @@ let routeLayerGroups = [];
 let routeTimers = [];
 // 当前展开的路线序号（null = 不展开）
 let activeRoute = null;
-// 神话舆图首访提示：先自动预览首站卡片 2.5 秒，再给全部热点一次单轮脉冲。
-// 只在本次会话第一次进入神话舆图时提示；用户点任何热点后不再自动收起。
-const MYTH_HINT_KEY = "dsh-myth-map-hint-v1";
+// 神话舆图首访提示：先自动预览首站完整卡片 2.5 秒，再让卡片缩进对应红点，
+// 最后给全部热点一次单轮脉冲。只在本次会话第一次进入神话舆图时提示；
+// 用户点任何热点后不再自动收起。
+const MYTH_HINT_KEY = "dsh-myth-map-hint-v2";
 const MYTH_HINT_MS = 2500;
 let schAutoCloseTimer = null;
 let mythPulseTimer = null;
@@ -3409,8 +3410,8 @@ function stopMythHintPulse() {
     clearTimeout(mythTapHintTimer);
     mythTapHintTimer = null;
   }
-  document.querySelectorAll("#schematic-hotspots .sch-hotspot.is-hinting, #schematic-hotspots .sch-hotspot.is-hint-lead")
-    .forEach((d) => d.classList.remove("is-hinting", "is-hint-lead"));
+  document.querySelectorAll("#schematic-hotspots .sch-hotspot.is-hinting, #schematic-hotspots .sch-hotspot.is-hint-lead, #schematic-hotspots .sch-hotspot.is-receiving")
+    .forEach((d) => d.classList.remove("is-hinting", "is-hint-lead", "is-receiving"));
   const tapHint = document.querySelector(".sch-tap-hint");
   if (tapHint) tapHint.remove();
 }
@@ -3454,6 +3455,44 @@ function pulseMythHotspots(leadIdx) {
   }, 1700);
 }
 
+/** 把自动预览卡缩进它对应的红点：先让红点浮到卡上方并放大，卡片边缩小边向点中心收，
+ *  结束时正好只剩一个点，视觉上像被吸进去；随后再触发全体热点脉冲。 */
+function suckSchematicDetail(panel, idx, done) {
+  const dot = document.querySelector(`#schematic-hotspots .sch-hotspot[data-i="${idx}"]`);
+  if (!dot || typeof panel.animate !== "function" ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    done();
+    return;
+  }
+  const pr = panel.getBoundingClientRect();
+  const dr = dot.getBoundingClientRect();
+  if (!pr.width || !dr.width) { done(); return; }
+  const dx = (dr.left + dr.width / 2) - (pr.left + pr.width / 2);
+  const dy = (dr.top + dr.height / 2) - (pr.top + pr.height / 2);
+  const scale = Math.max(0.035, Math.min(0.12, dr.width / pr.width));
+  panel.style.pointerEvents = "none";
+  dot.classList.add("is-receiving");
+  const anim = panel.animate([
+    { transform: "translate(0, 0) scale(1)", opacity: 1, offset: 0 },
+    { transform: `translate(${dx * 0.12}px, ${dy * 0.12}px) scale(0.96)`, opacity: 0.98, offset: 0.28 },
+    { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0, offset: 1 }
+  ], {
+    duration: 560,
+    easing: "cubic-bezier(0.55, 0.055, 0.675, 0.19)",
+    fill: "forwards"
+  });
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    dot.classList.remove("is-receiving");
+    if (panel.isConnected) done();   // 已被新卡替换/手动关闭时不要误清当前高亮
+  };
+  anim.onfinish = finish;
+  anim.oncancel = finish;
+  // 若元素在动画途中被手动点开的新卡移除，onfinish 不一定触发；下次 stop 会清 is-receiving。
+}
+
 function showSchematicDetail(h, opts = {}) {
   stopGuideIfAny();                 // 换神话热点即停：朗读/推进不得跨卡继续
   // 手动点热点/切路线时，先取消首访自动收起与尚未跑完的脉冲
@@ -3471,7 +3510,7 @@ function showSchematicDetail(h, opts = {}) {
   const hasPrev = idx > 0;
   const hasNext = idx >= 0 && idx < total - 1;
   const panel = document.createElement("div");
-  panel.className = "sch-detail" + (opts.auto ? " is-auto-preview" : "");
+  panel.className = "sch-detail" + (opts.auto ? " is-auto" : "");
   panel.innerHTML = `
     <button class="sch-detail-close" aria-label="关闭">×</button>
     ${h.img ? `<img src="../../data/portraits/myth-map-thumb/${h.img}" data-fallback="../../data/portraits/myth-map/${h.img}" alt="${h.name}" decoding="async">` : ""}
@@ -3494,18 +3533,16 @@ function showSchematicDetail(h, opts = {}) {
   document.querySelectorAll("#schematic-hotspots .sch-hotspot").forEach((d) => {
     d.classList.toggle("active", Number(d.dataset.i) === idx);
   });
-  // 首访自动预览：停留 2.5 秒后淡出；用户在这期间点任意热点/路线会先取消计时。
+  // 首访自动预览：完整卡停留 2.5 秒后缩进对应红点；用户在这期间点任意热点/路线会先取消计时。
   if (opts.auto) {
     schAutoCloseTimer = setTimeout(() => {
       schAutoCloseTimer = null;
       if (!panel.isConnected) return;
-      panel.classList.add("is-closing");
-      schAutoCloseTimer = setTimeout(() => {
-        schAutoCloseTimer = null;
-        if (panel.isConnected) panel.remove();
+      suckSchematicDetail(panel, idx, () => {
+        panel.remove();
         clearActive();
         pulseMythHotspots(idx);
-      }, 180);
+      });
     }, MYTH_HINT_MS);
   }
   // 关闭按钮
