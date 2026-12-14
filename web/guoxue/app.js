@@ -177,6 +177,16 @@ function notifyHostPage() {
     }
   } catch (e) { /* 跨域或壳层未就绪，忽略 */ }
 }
+/* 壳层切回已装载的模块时会主动问一次（web/app.js 的 requestFramePage）。
+   不答的话 pageTab 一直是空的，「说明」钮就消失，得再点一下内部页签才回来。 */
+try {
+  window.addEventListener("message", (event) => {
+    if (event.origin !== location.origin) return;
+    const data = event.data;
+    if (!data || typeof data !== "object" || data.type !== "atlas:page:request") return;
+    notifyHostPage();
+  });
+} catch (e) { /* 忽略 */ }
 let currentEra = "all";
 // 体裁是主分类轴（诗/词/曲/赋/文/小说）。只在诗词鉴赏启用（卡片带 genres 字段），
 // 典籍长河六派没有这一排。

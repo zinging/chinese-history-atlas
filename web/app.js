@@ -7708,6 +7708,17 @@ const MODULE_ICONS = {
 let ACTIVE_MODULES = [];
 let MEGA_MODULES = [];
 
+/** 请子页回报当前页签。
+ *  切模块时壳层会把 pageTab 清空，但已经装载过的 iframe 不会重新 initial-report，
+ *  于是回到格物/神话/诗词时「说明」钮会消失（pageTab 为 null 就无显示条件）。
+ *  这里主动问一次，子页用 atlas:page 原样答一次，不依赖「用户再点一下内部页签」。 */
+function requestFramePage(frame) {
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage({ type: 'atlas:page:request' }, location.origin);
+  } catch (e) { /* 跨域或尚未就绪，忽略 */ }
+}
+
 /** 切换到指定模块：其余面板隐藏，选中项首次进入时懒加载 */
 function activateModule(which) {
   stopGuideIfAny();                 // 换模块即停：朗读/推进不得跨模块继续
@@ -7724,6 +7735,14 @@ function activateModule(which) {
     if (m.id === which && m.kind === 'iframe') {
       const frame = document.getElementById(m.id + '-frame');
       if (frame && !frame.src && m.entry) frame.src = m.entry;
+      if (frame) {
+        // 立刻问一次：已装载的 iframe 会马上答；首次装载的这次可能落空，由 load 再问。
+        requestFramePage(frame);
+        if (!frame.dataset || frame.dataset.pageSync !== '1') {
+          if (frame.dataset) frame.dataset.pageSync = '1';
+          if (frame.addEventListener) frame.addEventListener('load', () => requestFramePage(frame));
+        }
+      }
     }
   }
   // 背板纹样随模块切换：history 模块用朝代纹，其余用各自专属纹。
