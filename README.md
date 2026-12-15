@@ -93,6 +93,6 @@ docs/       # 封面、演示图、内容规范
 
 图像与人工整理的数据不在 MIT 范围内：[`data/`](data/) 与 [`docs/`](docs/) 下的画像、器物图、神兽图、古舆图、事件配图，以及 `data/` 中带考据标注的 JSON 内容，按 [CC BY-NC-SA 4.0](LICENSE-ASSETS) 授权——署名、非商业、相同方式共享。转载或二创请保留「中华历史图谱 · chinese-history-atlas」与仓库链接；课程、出版、企业内训等商业使用需另行取得许可。范围与例外见 [NOTICE](NOTICE)。
 
-LICENSE 中的 MIT 授权对已发布的旧版本继续有效、不可撤回，上述资产条款自 2026-12-15 起适用。图像可批量加淡水印（斜向平铺的站名 + 右下角版权戳）：`npm run watermark:images -- -Limit 5` 先出样张到 `watermark-out/`，确认后加 `-InPlace` 覆盖原图（自动留 `.bak`），脚本见 [`tools/watermark-images.ps1`](tools/watermark-images.ps1)。
+LICENSE 中的 MIT 授权对已发布的旧版本继续有效、不可撤回，上述资产条款自 2026-12-15 起适用。图像可批量加淡水印（斜向平铺的站名 + 右下角版权戳）：`npm run watermark:images -- -Limit 5` 先出样张到 `watermark-out/`，确认后加 `-InPlace` 覆盖原图（自动留 `.bak`）。另有 `-CornerOnly`（只打右下角戳）与 `-MetadataOnly`（只写 EXIF / PNG 文本来源信息）两种轻量模式。脚本见 [`tools/watermark-images.ps1`](tools/watermark-images.ps1)。
 
 正史内容以《隋书》《旧唐书》《新唐书》《宋史》《元史》《明史》《清史稿》等为主要依据；神话内容以《山海经》《搜神记》《西游记》《封神演义》《镜花缘》《聊斋志异》《子不语》《阅微草堂笔记》《太平广记》原著文本为准。疆域轮廓为手绘简化示意，非精确边界；画像、器物、神兽与古舆图为工笔淡彩风格示意，非历史真实画像。地图底图 © 各瓦片服务商，Leaflet © Leaflet Contributors。
