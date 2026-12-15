@@ -1,0 +1,32 @@
+中华历史图谱 · Chinese History Atlas
+NOTICE — 版权与授权范围说明
+Copyright (c) 2026 chen_ye_code
+最近更新：2026-12-15
+
+一、代码：MIT
+web/、scripts/、tools/ 下的源代码与构建脚本按 MIT 许可发布，全文见 LICENSE。
+
+二、图像：CC BY-NC-SA 4.0
+data/ 与 docs/ 下的画像、器物图、神兽图、古舆图、事件配图、封面与演示图（约 2200 个图像文件）
+不在 MIT 范围内，按 CC BY-NC-SA 4.0 授权，条款见 LICENSE-ASSETS。
+
+三、整理数据：CC BY-NC-SA 4.0
+data/ 下由本项目人工整理的 JSON 内容（条目正文、考据标注、sourceRef、imageBasis 等）
+同样适用 LICENSE-ASSETS。古籍原文本身属公有领域，不受本条限制。
+
+四、旧版本
+LICENSE 中的 MIT 授权对已发布的旧版本继续有效，且不可撤回。本说明只约束加入本文件之后的版本；
+在本文件加入前已合法取得副本的，可继续按当时的 MIT 条款使用该副本。
+
+五、第三方素材
+地图底图与 Leaflet 遵循各自许可，见 README「许可与说明」；古籍原文与公版扫描件属公有领域。
+如你是权利人并认为本仓库某张图不应出现，请开 issue 说明文件路径，核实后删除。
+
+六、商业授权
+课程、出版、企业内训、带广告或付费墙的产品使用图像与整理数据，需另行取得书面许可，
+通过仓库 issue 或 GitHub 主页联系作者。
+
+English
+Code is MIT (see LICENSE). Images under data/ and docs/, together with the curated JSON data,
+are licensed CC BY-NC-SA 4.0 (see LICENSE-ASSETS): attribution required, no commercial use,
+share alike. The MIT grant for previously published versions remains in effect.

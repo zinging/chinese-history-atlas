@@ -1,0 +1,30 @@
+图像与整理数据许可 · Asset License
+中华历史图谱 · Chinese History Atlas
+Copyright (c) 2026 chen_ye_code
+
+一、适用范围
+- data/ 与 docs/ 下的全部图像文件：人物画像、器物图、神兽图、古舆图、事件配图、封面与演示图。
+- data/ 下由本项目人工整理的 JSON 内容：条目正文、考据与标注字段（sourceRef、imageBasis 等）。
+- 不包含：源代码（MIT，见 LICENSE）；古籍原文（公有领域）；地图底图与 Leaflet（遵循各自许可）。
+
+二、许可：CC BY-NC-SA 4.0
+你可以：复制、转载、改编、非商业性使用，包括课堂教学、个人博客、非营利展览与公益科普。
+
+你必须：
+1. 署名 — 注明「图像 / 数据来自 中华历史图谱 chinese-history-atlas」，并附仓库链接
+   https://github.com/zinging/chinese-history-atlas
+2. 非商业 — 不得用于付费课程、付费社群、付费电子书与出版物、带广告或订阅变现的站点与应用、
+   企业内训与商业咨询交付。
+3. 相同方式共享 — 改编后公开发布，需沿用 CC BY-NC-SA 4.0。
+
+不需要许可的情形：引用古籍原文、使用公版扫描件、为介绍或评论本站在文章中附带截图与链接。
+
+三、商业授权
+需要商用请另行取得书面许可，通过仓库 issue 或 GitHub 主页联系作者。
+
+四、许可全文
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
+本文件是便于阅读的摘要；与官方许可文本不一致时，以官方文本为准。
+
+五、旧版本
+本文件加入前发布的版本仍按当时的 MIT 授权，不可撤回。

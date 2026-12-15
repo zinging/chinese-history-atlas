@@ -36,6 +36,9 @@ data/portraits/.poet-raw/
 /.sessions/
 /.tmp-r/
 
+# 水印批处理的输出目录：原图仍在 data/，这里只是待确认的副本
+/watermark-out/
+
 # 系统
 .DS_Store
 Thumbs.db

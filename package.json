@@ -36,7 +36,8 @@
     "mcp:check:dsh": "node web/tools/install-dsh.mjs --check",
     "mcp:uninstall:dsh": "node web/tools/install-dsh.mjs --uninstall",
     "pack:plugin": "node web/tools/pack-plugin.mjs",
-    "pack:plugin:check": "node web/tools/pack-plugin.mjs --check"
+    "pack:plugin:check": "node web/tools/pack-plugin.mjs --check",
+    "watermark:images": "pwsh -NoProfile -File tools/watermark-images.ps1"
   },
   "engines": {
     "node": ">=18"

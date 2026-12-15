@@ -10,7 +10,8 @@
 <img alt="Offline" src="https://img.shields.io/badge/offline-all%20assets%20local-1685c9">
 <img alt="Modules" src="https://img.shields.io/badge/modules-5-c0392b">
 <img alt="Artworks" src="https://img.shields.io/badge/gongbi%20artworks-811-e8c86a">
-<img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg">
+<img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue.svg">
+<img alt="Assets: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/assets-CC%20BY--NC--SA%204.0-1f6feb">
 </p>
 
 <p align="center">🌐 <b>Live demo</b>: <a href="https://zinging.github.io/chinese-history-atlas/web/">https://zinging.github.io/chinese-history-atlas/web/</a></p>
@@ -313,6 +314,10 @@ chinese-history-atlas/
 
 ## 📄 License
 
-[MIT License](LICENSE) © chen_ye_code
+Source code is released under the [MIT License](LICENSE), © chen_ye_code.
+
+Images and curated data are **not** covered by MIT: the portraits, artifacts, beasts, ancient maps and event illustrations under [`data/`](data/) and [`docs/`](docs/), plus the annotated JSON content in `data/`, are licensed [CC BY-NC-SA 4.0](LICENSE-ASSETS) — attribution, non-commercial, share-alike. Reposts and derivative works must keep the name "中华历史图谱 · chinese-history-atlas" and a link back to this repository; commercial use (courses, publishing, corporate training) requires a separate written license. Scope and exceptions: [NOTICE](NOTICE).
+
+The MIT grant for previously published versions remains in effect and is irrevocable; the asset terms above apply from 2026-12-15. Site images carry a faint watermark for provenance.
 
 Content draws mainly from the official histories (*Book of Sui*, *Old/New Book of Tang*, *History of Song*, *History of Yuan*, *History of Ming*, *Draft History of Qing*, etc.); myth content follows the original texts of the *Shanhaijing*, *Soushenji*, *Journey to the West*, *Investiture of the Gods*, *Flowers in the Mirror*, *Liaozhai*, *Zi Buyu*, *Yuewei Caotang Biji* and *Taiping Guangji*. Territory outlines are hand-drawn simplified sketches, not precise boundaries. Portraits, artifacts, beasts and ancient maps are stylized gongbi images, not historical likenesses. Map tiles © their respective providers; Leaflet © Leaflet Contributors.

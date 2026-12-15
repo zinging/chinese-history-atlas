@@ -2,6 +2,14 @@ MIT License
 
 Copyright (c) 2026 chen_ye_code
 
+Scope / 适用范围：this license covers the source code of this repository
+(HTML/CSS/JavaScript, build scripts and tooling) only. Images, curated data
+files and other non-code assets are licensed separately under CC BY-NC-SA 4.0 —
+see LICENSE-ASSETS and NOTICE.
+本许可仅覆盖本仓库源代码（HTML/CSS/JavaScript、构建脚本与工具）；图像、人工
+整理的数据文件及其他非代码资产依 CC BY-NC-SA 4.0 单独授权，见 LICENSE-ASSETS
+与 NOTICE。
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
