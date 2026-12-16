@@ -63,12 +63,16 @@ GitHub 镜像：`https://github.com/zinging/chinese-history-atlas.git`。端口�
 
 **3. AI 讲解员**
 
+通用 MCP 客户端（豆包、Cursor、Claude Desktop 等）：先按上面「本地运行」clone 仓库，再在仓库目录执行：
+
 ```bash
 npm run mcp:install          # Windows
 bash web/tools/install-mcp.sh # macOS / Linux
 ```
 
-支持豆包、Cursor、Claude Desktop 等 MCP 客户端。AI 工具只读站内数据、不对外爬取，回答会带页面深链和工笔配图。DSH 用户也可 `npm i @chenye123/chinese-history-atlas` 使用插件形态；完整配置与兼容性说明见 [`docs/AI集成-本地MCP配置.md`](docs/AI集成-本地MCP配置.md)。
+DSH 用户：在插件市场搜「中华历史图谱」，或 `npm i @chenye123/chinese-history-atlas` 使用插件形态。
+
+AI 工具只读站内数据、不对外爬取，回答会带页面深链和工笔配图。完整配置与兼容性说明见 [`docs/AI集成-本地MCP配置.md`](docs/AI集成-本地MCP配置.md)。
 
 ## 项目结构
 

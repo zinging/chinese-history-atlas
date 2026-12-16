@@ -63,12 +63,16 @@ GitHub mirror: `https://github.com/zinging/chinese-history-atlas.git`. If the po
 
 **3. AI guide**
 
+For general MCP clients (Doubao, Cursor, Claude Desktop, etc.): clone the repo as in "Run locally" above, then run inside the repo:
+
 ```bash
 npm run mcp:install          # Windows
 bash web/tools/install-mcp.sh # macOS / Linux
 ```
 
-Works with Doubao, Cursor, Claude Desktop and other MCP clients. The AI tools only read local site data and never crawl the web; answers carry deep links and gongbi illustrations. DSH users can also run `npm i @chenye123/chinese-history-atlas` for the plugin form; full configuration and compatibility notes are in [`docs/AI集成-本地MCP配置.md`](docs/AI集成-本地MCP配置.md).
+For DSH: search "中华历史图谱" in the plugin marketplace, or run `npm i @chenye123/chinese-history-atlas` for the plugin form.
+
+The AI tools only read local site data and never crawl the web; answers carry deep links and gongbi illustrations. Full configuration and compatibility notes are in [`docs/AI集成-本地MCP配置.md`](docs/AI集成-本地MCP配置.md).
 
 ## Project structure
 
