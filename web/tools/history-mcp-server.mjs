@@ -93,7 +93,7 @@ let DATA = ROOT ? path.join(ROOT, 'data') : path.join(PKG_ROOT, 'data');
 
 const LOCAL_BASE = (process.env.CHAT_BASE_URL || 'http://127.0.0.1:5173/web/').replace(/\/?$/, '/');
 
-const SERVER_VERSION = '1.6.0';
+const SERVER_VERSION = '1.6.1';
 
 // 连接诊断日志：客户端每拉起一次 STDIO 进程都会记录，用于排查连接器是否真正启动
 // ROOT 为 null 时（站点未安装）日志写到临时目录，避免在包目录里创建文件

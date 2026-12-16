@@ -1,6 +1,6 @@
 # MCP 客户端接入说明（本地 STDIO）
 
-本站内置一个零依赖的本地 MCP Server：`web/tools/history-mcp-server.mjs`（当前 v1.6.0，15 个只读工具）。
+本站内置一个零依赖的本地 MCP Server：`web/tools/history-mcp-server.mjs`（当前 v1.6.1，15 个只读工具）。
 豆包、DSH（DeepSeek Harness）、Cursor、Claude Desktop 等支持 STDIO MCP 的客户端都能接入。
 
 接入后，AI 助手可以直接检索站点的全部结构化数据（77 帝、76 案、典籍、器物、神兽、舆图热点、诗路、选择题等），

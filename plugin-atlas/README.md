@@ -1,6 +1,6 @@
 # 中华历史图谱 · AI 讲解员（DSH 插件 / MCP 连接器）
 
-把「[中华历史图谱](https://github.com/zinging/chinese-history-atlas)」——隋至清 77 位皇帝、五宗思想、22 位诗人、22 部科技典籍、9 部神话典籍——做成 AI 可检索的站内知识库。**只读、不联网**，回答带深链与配图。
+把「[中华历史图谱](https://github.com/zinging/chinese-history-atlas)」——从夏商周到明清的 133 位帝王、五宗思想 27 部经典、51 位文人与 6 部作品集、30 部科技典籍、10 部神话典籍——做成 AI 可检索的站内知识库。**只读、不联网**，回答带深链与配图。
 
 ```bash
 npm i @chenye123/chinese-history-atlas
