@@ -13,7 +13,7 @@
 
 🌐 **Live demo**: [https://zinging.github.io/chinese-history-atlas/web/](https://zinging.github.io/chinese-history-atlas/web/)
 
-> An interactive knowledge base of Chinese classics: eleven dynasties of territory and routes, sage journeys, poetry routes, craft and artifacts, mythic ancient maps, and more than a thousand gongbi (fine-brush) illustrations in one consistent style. No account, pure static, works offline.
+> An interactive knowledge base of Chinese classics: eleven dynasties of territory and routes, sage journeys, poetry routes, craft and artifacts, mythic ancient maps, and more than a thousand gongbi (fine-brush) illustrations. No account, pure static, works offline.
 
 ## What's inside
 
@@ -26,16 +26,16 @@ The site is organized into five sections: Emperor Lineage, Thought Origins, Poet
 | 🎋 Poetry Appreciation | 51 writers + 6 collections · 197 readings · 155 inline lines + 89 extra lines | 13 poetry routes, 72 life events, 13 poetry cases |
 | 🧭 Natural Sciences | 30 classics · 94 artifacts · 25 cases | Artifact gallery, inquiries, 27 questions |
 | 🐉 Myth & Legend | 10 classics · 116 myth entries · 6 ancient maps with 77 hotspots | Drawn to the original bearings, original text and plain translation, 11 questions |
-| **Site total** | **89 cases · 63 inquiry questions · 1,000+ original illustrations** | One gongbi style, site-wide search, MCP guide |
+| **Site total** | **89 cases · 63 inquiry questions · 1,000+ original illustrations** | Gongbi illustrations, site-wide search, MCP guide |
 
 ## Strengths and features
 
 1. **From Xia, Shang and Zhou down to Yuan, Ming and Qing — 2,000+ years of emperors on one timeline.** 133 emperors and 930 biography entries, dynasty by dynasty; coexisting regimes such as the Three Kingdoms, the Sixteen Kingdoms and the Five Dynasties and Ten States sit side by side, so you see at a glance who ruled at the same time; open any emperor for a life timeline, ministers and consorts, anecdotes and controversies.
-2. **A dynasty is more than an emperor's chronicle.** Who was writing poems, who was writing books and who was making things in the same period all sit on the same timeline and the same map; click a place name like Luoyang and the records of every dynasty are listed in one place, without stitching together five websites.
+2. **Click a place name and the records about it from every section come up together.** For Qufu, Luoyang or Linzi: what happened here in which dynasty, which poet wrote a poem here, which book mentions it — all on one page, without stitching together five sections.
 3. **What the maps show: shifting borders, campaigns and voyages — and the mythic world as the texts describe it.** Historical maps switch territory by dynasty, ancient place names open to their modern equivalents, and 57 campaign and voyage routes replay in time order (the Jingnan campaign, Zheng He's voyages among them). The myth maps are six top-down gongbi ancient maps redrawn to the bearings given in the *Shanhaijing*, *Journey to the West* and *Investiture of the Gods* — Kunlun, Qingqiu and the Fire Mountains sit where the texts put them, and each of the 77 hotspots opens to original text, plain translation and terrain description.
 4. **Every case told from start to finish.** Name, background, people, course, outcome, impact, open debate, sources — eight sections, so you can judge for yourself; shorter forms include detective inquiries and history-choice questions.
 5. **Original text beside plain translation, with sources you can check.** Classics, poems and map hotspots keep the original words with a plain translation; each artifact entry states whether its image is reconstructed from the original text, from a paraphrase or is a schematic, how far the chapter locus has been traced, and whether the text has been collated — anything not yet collated is marked "pending collation"; fiction and official history are kept apart.
-6. **1,000+ illustrations, all in gongbi fine-brush colour.** People, artifacts, mythical beasts, ancient maps and event scenes in one consistent hand: portraits follow the physical descriptions in the histories, artifacts are drawn against craft texts, and ancient maps follow the original bearings — not stock images.
+6. **1,000+ illustrations, all in gongbi fine-brush colour.** People, artifacts, mythical beasts, ancient maps and event scenes are all drawn in this one technique: portraits follow the physical descriptions in the histories, artifacts are drawn against craft texts, and ancient maps follow the original bearings — not stock images.
 7. **Search lands on a sentence in the body text.** Type a term and the result jumps straight to that sentence, card or map popup; the whole site runs offline.
 8. **An AI guide, if you want one.** Connect through an MCP client such as Doubao or Cursor: the AI reads only site data and answers with deep links and gongbi illustrations.
 
