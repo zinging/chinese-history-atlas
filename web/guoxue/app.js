@@ -141,11 +141,11 @@ const SECT_META = {
   rujia:   { name: "儒家", intro: "中国人的底层操作系统。从孔子开始，讲的是人和人怎么相处、怎么做人、怎么治国。", data: "rujia" },
   daojia:  { name: "道家", intro: "中国人的退路。老子讲「无为」，庄子讲「逍遥」——当儒家让你扛不动的时候，道家告诉你可以放下。", data: "daojia" },
   foxue:   { name: "佛学", intro: "从印度来，但在中国长成了自己的样子。禅宗更是中国特产——不立文字，直指人心。", data: "foxue" },
-  zhuzi:   { name: "诸子", intro: "百家争鸣时期的各种「解决方案」：墨子兼爱非攻、韩非子法治、孙子兵法、鬼谷子纵横。", data: "zhuzi" },
+  zhuzi:   { name: "诸子", intro: "百家争鸣时期的各种「解决方案」：墨子兼爱非攻、韩非子法治、孙子兵法、纵横家合纵连横。", data: "zhuzi" },
   lixue:   { name: "理学心学", intro: "宋明知识分子把儒释道捏成一套。朱熹讲「存天理」，王阳明讲「致良知」。", data: "lixue" },
-  // 问题线补档：不放进「按学派」的六格书架，只给问题线里新补的人物用。
+  // 专题：10 本专题典籍组成的独立书架；「全部」也合并这 10 本。
   // 卡片上的 tag 仍写具体主张；这些 name 只用于跨传统统计和详情归属。
-  thread:  { name: "问题线补档", intro: "只出现在问题线里的补档人物。", data: "thread" },
+  thread:  { name: "专题", intro: "按专题收录的 10 部典籍，覆盖魏晋至近代的思想脉络。", data: "thread" },
   xuanxue: { name: "玄学", intro: "魏晋时期用老庄解释儒经的思想运动。", data: "thread" },
   daojiao: { name: "道教", intro: "把养生、炼丹、斋醮和宫观组织成一套制度。", data: "thread" },
   shixue:  { name: "实学", intro: "明末清初把学问转向制度、历史和民生的取向。", data: "thread" },
@@ -200,12 +200,12 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v192";
+const DATA_VER = "v194";
 
 /* 思想源流的第二种读法：「按问题」。
-   与「按学派」共用同一批 27 本人物档：问题线只做跨学派串联，
-   已有节点点进现有详情，缺口用「待补」占位，不另造人物条目。 */
-const THREAD_VER = "v4";
+   与「按学派」共用同一批 37 本人物档：问题线只做跨学派串联，
+   已有节点点进现有详情，专题典籍既可走问题线，也可在「专题」书架单独浏览。 */
+const THREAD_VER = "v6";
 let currentView = "school";        // school | thread
 let currentThread = "";            // 问题线 id
 let threadData = null;             // data/index/thought-threads.json
@@ -595,7 +595,7 @@ async function loadSect(sect) {
   currentShelf = "person";
   document.querySelectorAll(".sect-btn").forEach(b => b.classList.toggle("active", b.dataset.s === sect));
 
-  // "全部"视图：加载五个流派的数据并合并。
+  // "全部"视图：加载六个书架（五派 + 专题）的数据并合并。
   // 公案与探案也必须一并合并——此前只合并了 books，把 cases/quiz/discourses 留空，
   // 而「全部」是默认视图，于是首屏进公案/探案页永远显示「整理中」，
   // 用户必须手动切到某个具体流派才看得到内容。
@@ -605,7 +605,7 @@ async function loadSect(sect) {
       renderSect();
       return;
     }
-    const sects = ['rujia','daojia','foxue','zhuzi','lixue'];
+    const sects = ['rujia','daojia','foxue','zhuzi','lixue','thread'];
     const allBooks = [];
     const allCases = [];
     const allQuiz = [];

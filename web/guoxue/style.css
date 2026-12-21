@@ -94,7 +94,7 @@ body[data-sect="myth"] {
 .sect-shell { display: block; min-width: 0; }
 .sect-shell[hidden] { display: none !important; }
 /* 读法开关与流派条共用一行：开关固定在左，流派条吃剩下的宽度。
-   流派条放不下时由 .sect-shell 的三角箭头 + 横滑接管，不能把六格压扁。 */
+   流派条放不下时由 .sect-shell 的三角箭头 + 横滑接管，不能把七格压扁。 */
 .sect-row {
   display: flex;
   align-items: stretch;
@@ -164,9 +164,10 @@ body[data-sect="myth"] {
 .sect-btn .sect-sub {
   display: block; height: 15px; line-height: 15px;
   font-size: 12px; font-weight: 600; color: #8a6d3b; opacity: .85;
+  white-space: nowrap;
 }
 .sect-btn:last-child { border-right: none; }
-.sect-btn[data-s="all"] { flex: 0.6 1 0; }
+.sect-btn[data-s="all"] { flex: 0.9 1 0; }
 /* 问题线条末端的动态垫片：溢出时撑开半条宽，让最后一条也能居中 */
 .thread-pad { flex: 0 0 0; align-self: stretch; }
 .thread-switch .sect-btn:last-of-type { border-right: none; }
