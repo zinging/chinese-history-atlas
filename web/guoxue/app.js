@@ -143,9 +143,11 @@ const SECT_META = {
   foxue:   { name: "佛学", intro: "从印度来，但在中国长成了自己的样子。禅宗更是中国特产——不立文字，直指人心。", data: "foxue" },
   zhuzi:   { name: "诸子", intro: "百家争鸣时期的各种「解决方案」：墨子兼爱非攻、韩非子法治、孙子兵法、纵横家合纵连横。", data: "zhuzi" },
   lixue:   { name: "理学心学", intro: "宋明知识分子把儒释道捏成一套。朱熹讲「存天理」，王阳明讲「致良知」。", data: "lixue" },
-  // 专题：10 本专题典籍组成的独立书架；「全部」也合并这 10 本。
+  // 专题：12 本专题典籍组成的独立书架；「全部」也合并这 12 本。
   // 卡片上的 tag 仍写具体主张；这些 name 只用于跨传统统计和详情归属。
-  thread:  { name: "专题", intro: "按专题收录的 10 部典籍，覆盖魏晋至近代的思想脉络。", data: "thread" },
+  thread:  { name: "专题", intro: "按专题收录的 12 部典籍，覆盖先秦至近代的思想脉络。", data: "thread" },
+  jingxue: { name: "经学", intro: "围绕《诗》《书》《礼》《易》《春秋》五经形成的学问，两汉时成为官学。", data: "thread" },
+  suitang: { name: "隋唐佛学", intro: "隋唐时期中国人自己建立的天台、华严、唯识等佛教宗派。", data: "thread" },
   xuanxue: { name: "玄学", intro: "魏晋时期用老庄解释儒经的思想运动。", data: "thread" },
   daojiao: { name: "道教", intro: "把养生、炼丹、斋醮和宫观组织成一套制度。", data: "thread" },
   shixue:  { name: "实学", intro: "明末清初把学问转向制度、历史和民生的取向。", data: "thread" },
@@ -200,12 +202,12 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v194";
+const DATA_VER = "v195";
 
 /* 思想源流的第二种读法：「按问题」。
-   与「按学派」共用同一批 37 本人物档：问题线只做跨学派串联，
+   与「按学派」共用同一批 39 本人物档：问题线只做跨学派串联，
    已有节点点进现有详情，专题典籍既可走问题线，也可在「专题」书架单独浏览。 */
-const THREAD_VER = "v6";
+const THREAD_VER = "v7";
 let currentView = "school";        // school | thread
 let currentThread = "";            // 问题线 id
 let threadData = null;             // data/index/thought-threads.json

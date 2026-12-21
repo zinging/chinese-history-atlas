@@ -99,6 +99,26 @@
       "person": "僧肇",
       "cardMeta": "东晋·般若",
       "src": "books/sengzhao-zhaolun.json"
+    },
+    {
+      "id": "jingxue-wujing",
+      "icon": "经",
+      "name": "经学·五经与两汉经师",
+      "meta": "先秦—汉·经学 · 五经选读 / 董仲舒",
+      "portrait": "dongzhongshu.jpg",
+      "person": "孔子、董仲舒",
+      "cardMeta": "先秦—汉·经学",
+      "src": "books/jingxue-wujing.json"
+    },
+    {
+      "id": "suitang-foxue",
+      "icon": "宗",
+      "name": "隋唐佛学·天台华严唯识",
+      "meta": "隋唐·佛学 · 天台 / 华严 / 唯识",
+      "portrait": "xuanzang.jpg",
+      "person": "智顗、法藏、玄奘",
+      "cardMeta": "隋唐·佛学",
+      "src": "books/suitang-foxue.json"
     }
   ]
 }

@@ -7,14 +7,15 @@
  * 并在前后给出白话解释。
  *
  * 检查项：
- * 1. 37 本人物档都有 intro / core / kernel / timeline，且长度、条数达标；
+ * 1. 39 本人物档都有 intro / core / kernel / timeline，且长度、条数达标；
  * 2. 时间线每条都有 year / event / note；
  * 3. 叙述里不得出现「矣/焉/哉/兮」等文言句末助词；
  * 4. 叙述里不得出现已知的文言句式与旧式公文用语；
- * 5. 47 个问题线节点全部落到真实人物档，不再允许 gap / 待补；
- * 6. 37 本人物档都必须至少被一条问题线引用；
+ * 5. 问题线节点全部落到真实人物档，不再允许 gap / 待补；
+ * 6. 39 本人物档都必须至少被一条问题线引用；
  * 7. 每本书的每一章都必须有 sourceRef.book / sourceRef.chapter 与合法 quoteStatus
- *    （exact=原文、excerpt=节引、paraphrase=译述），缺出处或缺引文性质直接失败。
+ *    （exact=原文、excerpt=节引、paraphrase=译述），缺出处或缺引文性质直接失败；
+ * 8. 章节的白话译文、背景与点评同样过白话检查。
  *
  * 用法：npm run verify:thought
  */
@@ -24,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SECTS = ['rujia', 'daojia', 'foxue', 'zhuzi', 'lixue'];
-const THREAD_SECTS = ['xuanxue', 'daojiao', 'shixue', 'xixue', 'qimeng', 'puxue', 'weixin', 'daotong', 'xinxue', 'banruo'];
+const THREAD_SECTS = ['xuanxue', 'daojiao', 'shixue', 'xixue', 'qimeng', 'puxue', 'weixin', 'daotong', 'xinxue', 'banruo', 'jingxue', 'suitang'];
 const LIMIT = { intro: 120, core: 80, kernel: 100, timeline: 5 };
 const QUOTE_STATUSES = ['exact', 'excerpt', 'paraphrase'];
 
@@ -114,6 +115,10 @@ function checkBook(book, tag, kind) {
     if (!String(c.original || '').trim()) errors.push(`${label}: 缺 original`);
     if (!String(c.gloss || '').trim()) errors.push(`${label}: 缺 gloss`);
     if (!String(c.context || '').trim()) errors.push(`${label}: 缺 context`);
+    checkText(`${label} 译文`, c.gloss);
+    checkText(`${label} 背景`, c.context);
+    checkText(`${label} 点评`, c.afterword);
+    checkText(`${label} 出处说明`, c.sourceRef && c.sourceRef.note);
     const ref = c.sourceRef;
     if (!ref || typeof ref !== 'object') {
       errors.push(`${label}: 缺 sourceRef`);
@@ -152,7 +157,7 @@ if (!fs.existsSync(threadDir)) {
 }
 
 if (stats.main !== 27) errors.push(`主档应为 27 本，实际 ${stats.main} 本`);
-if (stats.supplement !== 10) errors.push(`专题人物档应为 10 本，实际 ${stats.supplement} 本`);
+if (stats.supplement !== 12) errors.push(`专题人物档应为 12 本，实际 ${stats.supplement} 本`);
 
 /* 问题线：所有节点必须落到真实人物档，不允许再出现 gap / 待补。 */
 const threadStats = { threads: 0, nodes: 0, gaps: 0, existing: 0 };
@@ -212,8 +217,8 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log('白话检查通过：37 本人物档');
+console.log('白话检查通过：39 本人物档');
 console.log(`导语/核心/内核共 ${stats.chars} 字；时间线 ${stats.events} 条（最少 ${stats.minTl} 条，最多 ${stats.maxTl} 条）`);
 console.log(`章节出处 ${stats.sourcedChapters}/${stats.chapters} 章（原文 ${stats.quoteExact} · 节引 ${stats.quoteExcerpt} · 译述 ${stats.quoteParaphrase}）`);
 console.log(`问题线 ${threadStats.threads} 条：${threadStats.nodes} 个节点（${threadStats.existing} 个已有节点、${threadStats.gaps} 处待补；覆盖 ${coveredBooks.size} 本人物档）`);
-console.log('规则：叙述用白话；引文放「」或书名号；文言句式与旧式公文用语零残留；每章必须标出处与引文性质。');
+console.log('规则：叙述用白话；引文放「」或书名号；文言句式与旧式公文用语零残留；每章必须标出处与引文性质；章节译文与点评同样过白话检查。');

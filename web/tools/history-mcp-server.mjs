@@ -631,9 +631,9 @@ function findEmperor(keyword, dynasty) {
 }
 
 // ---------- 国学四板块数据 ----------
-/** 思想五宗：目录名 → 页面 sect 参数与中文名 */
+/** 思想源流：五宗与专题的目录名 → 页面 sect 参数与中文名 */
 const THOUGHT_SECTS = {
-  rujia: '儒家', daojia: '道家', foxue: '佛学', zhuzi: '诸子', lixue: '理学心学',
+  rujia: '儒家', daojia: '道家', foxue: '佛学', zhuzi: '诸子', lixue: '理学心学', thread: '专题',
 };
 const GUOXUE_PAGE = {
   thought: 'guoxue/index.html',
@@ -931,7 +931,7 @@ function tListModules() {
     modules: [
       { id: 'emperors', name: MODULE_LABEL.emperors, desc: '隋至清七朝 77 位皇帝生平时间线、重大事件、悬案疑案、史论选择题、舆图疆域',
         ...deepLink('index.html'), counts: counts.emperors },
-      { id: 'thought', name: MODULE_LABEL.thought, desc: `儒释道/诸子/理学心学五宗：${counts.thought.books} 部典籍、${counts.thought.cases} 件公案、${counts.thought.discourses} 道问典、${counts.thought.routes} 条圣贤行迹路线（${counts.thought.routePoints} 个途经点）、${counts.thought.events} 件百家纪事与 ${counts.thought.places} 处古今地名`,
+      { id: 'thought', name: MODULE_LABEL.thought, desc: `儒释道/诸子/理学心学五宗与专题：${counts.thought.books} 部典籍、${counts.thought.cases} 件公案、${counts.thought.discourses} 道问典、${counts.thought.routes} 条圣贤行迹路线（${counts.thought.routePoints} 个途经点）、${counts.thought.events} 件百家纪事与 ${counts.thought.places} 处古今地名`,
         sects: THOUGHT_SECTS, ...deepLink('index.html?module=' + shellModule('thought')), counts: counts.thought },
       { id: 'shiwen', name: MODULE_LABEL.shiwen, desc: `57 部诗文典籍、197 篇名篇精读、155 条章内名句、89 条篇外名句、${counts.shiwen.routes} 条诗路、${counts.shiwen.events} 件生平事件与品诗问典`,
         ...deepLink('index.html?module=' + shellModule('shiwen')), counts: counts.shiwen },
