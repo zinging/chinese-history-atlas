@@ -933,7 +933,7 @@ function tListModules() {
         ...deepLink('index.html'), counts: counts.emperors },
       { id: 'thought', name: MODULE_LABEL.thought, desc: `儒释道/诸子/理学心学五宗与专题：${counts.thought.books} 部典籍、${counts.thought.cases} 件公案、${counts.thought.discourses} 道问典、${counts.thought.routes} 条圣贤行迹路线（${counts.thought.routePoints} 个途经点）、${counts.thought.events} 件百家纪事与 ${counts.thought.places} 处古今地名`,
         sects: THOUGHT_SECTS, ...deepLink('index.html?module=' + shellModule('thought')), counts: counts.thought },
-      { id: 'shiwen', name: MODULE_LABEL.shiwen, desc: `57 部诗文典籍、197 篇名篇精读、155 条章内名句、89 条篇外名句、${counts.shiwen.routes} 条诗路、${counts.shiwen.events} 件生平事件与品诗问典`,
+      { id: 'shiwen', name: MODULE_LABEL.shiwen, desc: `60 部诗文典籍（54 位文人 + 6 部作品集，精选读本）、206 篇名篇精读、164 条章内名句、92 条篇外名句、${counts.shiwen.routes} 条诗路、${counts.shiwen.events} 件生平事件与品诗问典`,
         ...deepLink('index.html?module=' + shellModule('shiwen')), counts: counts.shiwen },
       { id: 'gewu', name: MODULE_LABEL.gewu, desc: '30 部科技典籍、82 件格物图鉴、25 件工艺公案与 27 道格物问典',
         ...deepLink('index.html?module=' + shellModule('gewu')), counts: counts.gewu },

@@ -1411,6 +1411,32 @@
       "sortYear": 1330
     },
     {
+      "id": "yuqian",
+      "icon": "🪨",
+      "name": "于谦",
+      "meta": "1398-1457 · 救时宰相 · 明",
+      "person": "于谦",
+      "collectionName": "于忠肃集",
+      "era": "明清",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1398-1457·明",
+      "src": "books/yuqian.json",
+      "forms": [
+        "绝句",
+        "律诗"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "绝句",
+          "律诗"
+        ]
+      },
+      "sortYear": 1398
+    },
+    {
       "id": "nalanxingde",
       "icon": "🌙",
       "name": "纳兰性德",
@@ -1463,6 +1489,58 @@
         ]
       },
       "sortYear": 1715
+    },
+    {
+      "id": "yuanmei",
+      "icon": "🌱",
+      "name": "袁枚",
+      "meta": "1716-1797 · 随园主人 · 清",
+      "person": "袁枚",
+      "collectionName": "小仓山房诗文集",
+      "era": "明清",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1716-1797·清",
+      "src": "books/yuanmei.json",
+      "forms": [
+        "绝句",
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "绝句",
+          "古体"
+        ]
+      },
+      "sortYear": 1716
+    },
+    {
+      "id": "gongzizhen",
+      "icon": "🌹",
+      "name": "龚自珍",
+      "meta": "1792-1841 · 定庵 · 清",
+      "person": "龚自珍",
+      "collectionName": "定庵文集",
+      "era": "明清",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1792-1841·清",
+      "src": "books/gongzizhen.json",
+      "forms": [
+        "绝句",
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "绝句",
+          "古体"
+        ]
+      },
+      "sortYear": 1792
     }
   ],
   "cases": [
@@ -2268,7 +2346,7 @@
       "points": [
         {
           "name": "山阴",
-          "lat": 30.00,
+          "lat": 30,
           "lng": 120.58,
           "year": "1125",
           "event": "生于越州山阴（今绍兴），出身书香门第。幼年逢靖康之变，随家颠沛流离，「儿时万死避胡兵」，复国思想刻入骨髓。",
@@ -2300,7 +2378,7 @@
         },
         {
           "name": "山阴",
-          "lat": 30.00,
+          "lat": 30,
           "lng": 120.58,
           "year": "1190",
           "event": "退居山阴老家二十余年。写《游山西村》「山重水复疑无路，柳暗花明又一村」。85岁临终写《示儿》「死去元知万事空，但悲不见九州同。王师北定中原日，家祭无忘告乃翁」。",
@@ -4406,7 +4484,7 @@
         "name": "山阴沈园",
         "modern": "浙江绍兴"
       },
-      "lat": 30.00,
+      "lat": 30,
       "lng": 120.58,
       "people": [
         "陆游",
@@ -4435,7 +4513,7 @@
         "name": "山阴",
         "modern": "浙江绍兴"
       },
-      "lat": 30.00,
+      "lat": 30,
       "lng": 120.58,
       "people": [
         "陆游"

@@ -23,7 +23,7 @@ The site is organized into five sections: Emperor Lineage, Thought Origins, Poet
 | --- | --- | --- |
 | 🏮 Emperor Lineage | 133 emperors · 930 biographies · 52 cases · 77 history questions | Emperor timeline, coexisting-regime Gantt chart, 57 campaign and voyage routes, 213 map events |
 | 📚 Thought Origins | 5 schools · 27 classics · 63 close readings · 24 routes | Original text and plain translation, sage routes, 15 cases, 38 Hundred Schools chronicles |
-| 🎋 Poetry Appreciation | 51 writers + 6 collections · 197 readings · 155 inline lines + 89 extra lines | 13 poetry routes, 72 life events, 13 poetry cases |
+| 🎋 Poetry Appreciation | 54 writers + 6 collections · 206 readings · 164 inline lines + 92 extra lines | Curated reader, per-piece source and quote type (original/excerpt), 13 poetry routes, 72 life events, 13 poetry cases |
 | 🧭 Natural Sciences | 30 classics · 94 artifacts · 25 cases | Artifact gallery, inquiries, 27 questions |
 | 🐉 Myth & Legend | 10 classics · 116 myth entries · 6 ancient maps with 77 hotspots | Drawn to the original bearings, original text and plain translation, 11 questions |
 | **Site total** | **89 cases · 63 inquiry questions · 1,000+ original illustrations** | Gongbi illustrations, site-wide search, MCP guide |
