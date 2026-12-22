@@ -828,10 +828,11 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
   display: inline-block; margin-bottom: 8px;
 }
 .chapter-title-row {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
   margin-bottom: 8px;
 }
-.chapter-title-row .title { margin-bottom: 0; }
+.chapter-title-row .title { margin-bottom: 0; flex: 0 0 auto; }
+.chapter-title-row .quote-badge { flex: 0 0 auto; }
 .quote-badge {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 42px; padding: 2px 8px; border-radius: 999px;
@@ -842,13 +843,28 @@ body:has(#shelf-switch) #books-scroll { padding-top: 3px; }
 .quote-excerpt { color: #7a5a18; background: #fbf1d8; border-color: #e8d49e; }
 .quote-paraphrase { color: #93483d; background: #f7e8e3; border-color: #e5c3b8; }
 .chapter-source {
-  font-size: 12px; color: #8a7a5c; line-height: 1.75;
-  margin: -2px 0 8px;
+  margin-left: auto; min-width: 0; text-align: right;
+  font-size: 12px; color: #8a7a5c; line-height: 1.6;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chapter-source-note { color: #9a8868; }
+@media (max-width: 760px) {
+  .chapter-title-row { flex-wrap: wrap; }
+  .chapter-source {
+    flex: 0 0 100%; margin-left: 0; text-align: left;
+    white-space: normal; overflow: visible;
+  }
 }
 .quote-policy {
   font-size: 13px; color: #6f6048; line-height: 1.75;
   background: #fbf3e0; border: 1px dashed #d8c49a;
   border-radius: 10px; padding: 8px 12px; margin: 4px 0 10px;
+}
+/* 壳层「说明」开关：桌面默认收起引文口径与出处行，点右上角“说明”后恢复。
+   只在有开关的桌面/平板生效；手机与触屏横屏没有这枚钮，保持可见。 */
+@media (min-width: 761px) and (min-height: 501px), (min-width: 761px) and (pointer: fine) {
+  html.explanations-off body[data-sect="shiwen"] .quote-policy,
+  html.explanations-off body[data-sect="shiwen"] .chapter-source { display: none; }
 }
 .chapter-index {
   margin: 4px 0 12px;

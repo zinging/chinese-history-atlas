@@ -202,7 +202,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v196";
+const DATA_VER = "v197";
 
 /* 思想源流的第二种读法：「按问题」。
    与「按学派」共用同一批 39 本人物档：问题线只做跨学派串联，
@@ -1560,11 +1560,18 @@ function quoteBadge(status) {
   return `<span class="quote-badge ${meta.className}" title="${esc(meta.title)}">${meta.label}</span>`;
 }
 
+const GENERIC_SOURCE_NOTES = new Set([
+  "据通行本录入，标点从今。",
+  "据通行本节引，仅录所选段落，非全篇；标点从今。"
+]);
 function chapterSourceHtml(c) {
   const ref = c.sourceRef;
   if (!ref || !ref.book) return "";
   const parts = [ref.book, compactVolumeLabel(ref.chapter), ref.edition].filter(Boolean).map(esc);
-  return `<div class="chapter-source">出处：${parts.join(" · ")}${ref.note ? `｜${esc(ref.note)}` : ""}</div>`;
+  const note = String(ref.note || "").trim();
+  const tip = note ? ` title="${esc(note)}"` : "";
+  const showNote = note && !GENERIC_SOURCE_NOTES.has(note);
+  return `<div class="chapter-source"${tip}>出处：${parts.join(" · ")}${showNote ? `<span class="chapter-source-note">｜${esc(note)}</span>` : ""}</div>`;
 }
 
 // 长章（如《滕王阁序》）原文与译文各自限高、内部上下滚动；
@@ -1736,15 +1743,15 @@ function renderBookDetail(b) {
         // 诗文类 c.title 已自带书名号（《将进酒》 · 约752年），不再加书名号但加诗人名前缀
         let titleHtml;
         if (c.title.startsWith("《")) {
-          const collectionTail = b.collectionName ? ` · <span class="title-collection">收录《${b.collectionName}》</span>` : "";
+          // 出处说明已自带总集/别集信息，不再重复显示“收录《…》”
+          const collectionTail = (b.collectionName && !c.sourceRef) ? ` · <span class="title-collection">收录《${b.collectionName}》</span>` : "";
           titleHtml = `<div class="title">${compactVolumeLabel(c.title)}${collectionTail}</div>`;
         } else {
           titleHtml = `<div class="title">《${b.name}》—— ${compactVolumeLabel(c.title)}</div>`;
         }
         return `
         <div class="chapter">
-          <div class="chapter-title-row">${titleHtml}${quoteBadge(c.quoteStatus)}</div>
-          ${chapterSourceHtml(c)}
+          <div class="chapter-title-row">${titleHtml}${quoteBadge(c.quoteStatus)}${chapterSourceHtml(c)}</div>
           ${c.context ? `<div class="context">${c.context}</div>` : ""}
           ${renderChapterBox("original", renderChapterOriginal(c), c.original, c.quoteStatus)}
           ${renderChapterBox("gloss", esc(c.gloss || ""), c.gloss)}

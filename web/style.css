@@ -639,19 +639,21 @@ body.sidebar-collapsed #modules-pop { left: calc(var(--sidebar-w-collapsed) + 12
 .support-pop-gh:hover { background: rgba(201,169,106,.18); border-color: #e8c86a; color: #ffe9a8; }
 
 /* 右上角「说明」开关：只在有辅助说明的页面出现，夹在搜索（左）与点赞（右）之间。
-   目前是格物图鉴、神话图鉴、诗路舆图三处；默认关闭，只隐藏来源/依据/操作题签。
-   手机端不出现这枚钮。 */
+   目前是格物图鉴、神话图鉴、诗路舆图，以及诗词鉴赏的诗人长廊（控制引文口径与出处行）；
+   默认关闭，只隐藏来源/依据/操作题签。手机端不出现这枚钮。 */
 .top-info {
   display: none;
   position: fixed; top: 14px; right: 66px; z-index: 61;
 }
 body[data-module="gewu"][data-page-tab="artifacts"] .top-info,
 body[data-module="myth"][data-page-tab="artifacts"] .top-info,
-body[data-module="shici"][data-page-tab="map"] .top-info { display: flex; }
+body[data-module="shici"][data-page-tab="map"] .top-info,
+body[data-module="shici"][data-page-tab="books"] .top-info { display: flex; }
 /* 搜索让出中间一枚 40px 圆钮 + 10px 间距：搜索 116 / 说明 66 / 点赞 16。 */
 body[data-module="gewu"][data-page-tab="artifacts"] .as-root,
 body[data-module="myth"][data-page-tab="artifacts"] .as-root,
-body[data-module="shici"][data-page-tab="map"] .as-root { right: 116px; }
+body[data-module="shici"][data-page-tab="map"] .as-root,
+body[data-module="shici"][data-page-tab="books"] .as-root { right: 116px; }
 .top-info-btn[aria-pressed="true"] {
   background: #f3e6c4; color: #8a5a00; transform: scale(.96);
 }
@@ -690,7 +692,8 @@ body[data-module="shici"][data-page-tab="map"] .as-root { right: 116px; }
   .top-info { display: none !important; }
   body[data-module="gewu"][data-page-tab="artifacts"] .as-root,
   body[data-module="myth"][data-page-tab="artifacts"] .as-root,
-  body[data-module="shici"][data-page-tab="map"] .as-root { right: 58px; }
+  body[data-module="shici"][data-page-tab="map"] .as-root,
+  body[data-module="shici"][data-page-tab="books"] .as-root { right: 58px; }
   /* 点赞卡片在手机上仍走底部弹层，清掉桌面右上角定位留下的 top */
   .top-support-pop { top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; }
 }
@@ -700,7 +703,8 @@ body[data-module="shici"][data-page-tab="map"] .as-root { right: 116px; }
   .top-info { display: none !important; }
   body[data-module="gewu"][data-page-tab="artifacts"] .as-root,
   body[data-module="myth"][data-page-tab="artifacts"] .as-root,
-  body[data-module="shici"][data-page-tab="map"] .as-root { right: 66px; }
+  body[data-module="shici"][data-page-tab="map"] .as-root,
+  body[data-module="shici"][data-page-tab="books"] .as-root { right: 66px; }
 }
 
 .page-title { font-size: 24px; margin: 18px 0 2px; text-align: center; }
