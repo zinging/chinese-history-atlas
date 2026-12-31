@@ -92,10 +92,12 @@ docs/       # 封面、演示图、内容规范
 
 ## 许可与说明
 
-代码以 [MIT License](LICENSE) 发布，© chen_ye_code。
+本仓库按内容类型分层授权，完整范围表见 [NOTICE](NOTICE)：
 
-图像与人工整理的数据不在 MIT 范围内：[`data/`](data/) 与 [`docs/`](docs/) 下的画像、器物图、神兽图、古舆图、事件配图，以及 `data/` 中带考据标注的 JSON 内容，按 [CC BY-NC-SA 4.0](LICENSE-ASSETS) 授权——署名、非商业、相同方式共享。转载或二创请保留「中华历史图谱 · chinese-history-atlas」与仓库链接；课程、出版、企业内训等商业使用需另行取得许可。范围与例外见 [NOTICE](NOTICE)。
+- **源代码**：[MIT](LICENSE)，© chen_ye_code。
+- **原创图像与整理数据**（`data/`、`docs/`、`web/assets/` 中的项目原创图像，`data/` 中由项目整理并具有独创性的 JSON 内容与考据标注，以及项目文档与讲解文本）：[CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0.txt)，范围与署名方式见 [LICENSE-ASSETS](LICENSE-ASSETS)。是否属于商业性使用以官方 NonCommercial 定义为准；如需商业使用，请另行取得[书面商业授权](COMMERCIAL-LICENSE.md)。
+- **第三方组件**：`web/vendor/` 与 `web/guoxue/vendor/` 中的 Leaflet 1.9.4 按 BSD-2-Clause 授权；在线底图瓦片与 Natural Earth 地形来源见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
-LICENSE 中的 MIT 授权对已发布的旧版本继续有效、不可撤回，上述资产条款自 2026-12-15 起适用。站内核心图像带淡水印，用于溯源；批量处理脚本见 [`tools/watermark-images.ps1`](tools/watermark-images.ps1)。
+LICENSE 中的 MIT 授权对已发布的旧版本继续有效、不可撤回，上述 CC BY-NC-SA 4.0 资产条款自 2026-12-15 起适用。站内核心图像带淡水印，用于溯源；批量处理脚本见 [`tools/watermark-images.ps1`](tools/watermark-images.ps1)。
 
 正史内容以《隋书》《旧唐书》《新唐书》《宋史》《元史》《明史》《清史稿》等为主要依据；神话内容以《山海经》《搜神记》《西游记》《封神演义》《镜花缘》《聊斋志异》《子不语》《阅微草堂笔记》《太平广记》原著文本为准。疆域轮廓为手绘简化示意，非精确边界；画像、器物、神兽与古舆图为工笔淡彩风格示意，非历史真实画像。地图底图 © 各瓦片服务商，Leaflet © Leaflet Contributors。

@@ -1,32 +1,60 @@
+# 版权与许可范围说明 · NOTICE
+
 中华历史图谱 · Chinese History Atlas
-NOTICE — 版权与授权范围说明
 Copyright (c) 2026 chen_ye_code
-最近更新：2026-12-15
+最近更新：2027-01-01
 
-一、代码：MIT
-web/、scripts/、tools/ 下的源代码与构建脚本按 MIT 许可发布，全文见 LICENSE。
+本仓库按内容类型分层授权：源代码采用 MIT；项目原创图像、整理数据与文档采用 CC BY-NC-SA 4.0；第三方组件与在线服务适用各自条款。
 
-二、图像：CC BY-NC-SA 4.0
-data/ 与 docs/ 下的画像、器物图、神兽图、古舆图、事件配图、封面与演示图（约 2200 个图像文件）
-不在 MIT 范围内，按 CC BY-NC-SA 4.0 授权，条款见 LICENSE-ASSETS。
+## 一、许可文件
 
-三、整理数据：CC BY-NC-SA 4.0
-data/ 下由本项目人工整理的 JSON 内容（条目正文、考据标注、sourceRef、imageBasis 等）
-同样适用 LICENSE-ASSETS。古籍原文本身属公有领域，不受本条限制。
+| 文件 | 作用 |
+| --- | --- |
+| [LICENSE](LICENSE) | MIT 标准原文，覆盖源代码 |
+| [LICENSE-ASSETS](LICENSE-ASSETS) | 原创图像与整理数据的范围、署名方式说明（非许可正文） |
+| [LICENSE-CC-BY-NC-SA-4.0.txt](LICENSE-CC-BY-NC-SA-4.0.txt) | CC BY-NC-SA 4.0 官方英文法律文本 |
+| [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | 第三方组件、地图服务与数据来源声明 |
+| [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) | 商业授权说明 |
+| [plugin-atlas/NOTICE](plugin-atlas/NOTICE) | npm 插件包的许可范围说明 |
 
-四、旧版本
-LICENSE 中的 MIT 授权对已发布的旧版本继续有效，且不可撤回。本说明只约束加入本文件之后的版本；
-在本文件加入前已合法取得副本的，可继续按当时的 MIT 条款使用该副本。
+## 二、按路径划分的授权范围
 
-五、第三方素材
-地图底图与 Leaflet 遵循各自许可，见 README「许可与说明」；古籍原文与公版扫描件属公有领域。
-如你是权利人并认为本仓库某张图不应出现，请开 issue 说明文件路径，核实后删除。
+| 路径 / 文件 | 内容 | 许可 | 说明 |
+| --- | --- | --- | --- |
+| `LICENSE`、`LICENSE-ASSETS`、`NOTICE`、`LICENSE-CC-BY-NC-SA-4.0.txt`、`THIRD-PARTY-NOTICES.md`、`COMMERCIAL-LICENSE.md` | 许可与说明文本 | 随所说明内容 | 许可正文本身不受独占限制 |
+| `web/**/*.html`、`web/**/*.js`、`web/**/*.css` | 站点页面与前端脚本样式 | MIT | 不含 `web/vendor/`、`web/guoxue/vendor/` 与 `web/assets/` |
+| `web/tools/**`、`scripts/**`、`tools/**` | 构建、校验、维护与 MCP 服务端脚本 | MIT | 零第三方依赖，第三方引用见 `THIRD-PARTY-NOTICES.md` |
+| `index.html`、`package.json`、`wrangler.jsonc`、`_config.yml`、`.assetsignore`、`.gitignore`、`服务管理.bat`、`download_myth_artifacts.js` 及根目录构建/配置文件 | 入口页面、构建与部署配置 | MIT | 根目录其余文件按下方类别 |
+| `web/vendor/leaflet.js`、`web/vendor/leaflet.css`、`web/guoxue/vendor/leaflet.js`、`web/guoxue/vendor/leaflet.css` | Leaflet 1.9.4 第三方前端库 | BSD-2-Clause | 不适用 MIT；全文见 `THIRD-PARTY-NOTICES.md` |
+| `data/**/*.json`、`data/**/*.geojson` | 人工整理的条目正文、译述、注释、考据字段、选择与编排，以及生成索引 | CC BY-NC-SA 4.0 | 仅限可受著作权保护的原创表达与编排；事实信息与古籍原文不主张权利 |
+| `data/**/*.jpg`、`data/**/*.png`、`data/**/*.webp`、`data/**/*.svg`、`data/**/*.gif` | 画像、器物图、神兽图、古舆图、事件配图与缩略图 | CC BY-NC-SA 4.0 | 由本项目制作或 AI 辅助生成并整理 |
+| `docs/**/*` | 设计文档、方案说明与配图 | CC BY-NC-SA 4.0 | 文档文字与项目原创图像均适用；不含引用的古籍原文 |
+| `web/assets/**` | 站点标志与 Natural Earth 公有领域地形晕渲生成的底图 | CC BY-NC-SA 4.0（项目原创部分） | 底图来源为公有领域 Natural Earth，见 `THIRD-PARTY-NOTICES.md` |
+| `README.md`、`README_EN.md`、`llms.txt`、`web/README.md`、`web/MODULES.md`、`skills/**`、`plugin-atlas/SKILL.md`、`plugin-atlas/README.md` | 项目文档、讲解文本与技能说明 | CC BY-NC-SA 4.0 | 引用或推荐本仓库时可在合理范围内摘录并附链接 |
+| `plugin-atlas/**` | npm 插件包 | 分层授权 | 代码（`index.js`、`server.mjs` 等）为 MIT；`data/**`、文档与图标为 CC BY-NC-SA 4.0，详见 `plugin-atlas/NOTICE`；`plugin-atlas/package.json` 的 SPDX 表达式为 `MIT AND CC-BY-NC-SA-4.0` |
+| `plugin-final/**` | 教学编排层原型 | MIT（代码）/ CC BY-NC-SA 4.0（文档） | 不随站点或 npm 插件发布 |
 
-六、商业授权
-课程、出版、企业内训、带广告或付费墙的产品使用图像与整理数据，需另行取得书面许可，
-通过仓库 issue 或 GitHub 主页联系作者。
+不属于上述任何一类的文件，按根目录的相对路径就近适用默认规则：代码文件适用 MIT，内容、图像与文档适用 CC BY-NC-SA 4.0；如有疑义，请以仓库 issue 询问确认。
 
-English
-Code is MIT (see LICENSE). Images under data/ and docs/, together with the curated JSON data,
-are licensed CC BY-NC-SA 4.0 (see LICENSE-ASSETS): attribution required, no commercial use,
-share alike. The MIT grant for previously published versions remains in effect.
+## 三、第三方组件与外部资源
+
+| 对象 | 位置 / 使用方式 | 条款 |
+| --- | --- | --- |
+| Leaflet 1.9.4 | `web/vendor/`、`web/guoxue/vendor/` | BSD-2-Clause，全文见 `THIRD-PARTY-NOTICES.md` |
+| 高德地图在线瓦片 | 仅在 URL 带 `?tiles=1` 时由浏览器直接请求，不随仓库分发 | 受高德地图服务条款约束，页面保留署名 |
+| Natural Earth 地形晕渲 | `web/assets/geo/relief-eastasia*.jpg` 的生成来源 | 公有领域，详见 `THIRD-PARTY-NOTICES.md` |
+| 古籍原文、公版作品与历史事实 | 全站引用与整理依据 | 公有领域；本项目不主张独占权利 |
+
+如你是权利人并认为本仓库某张图或某段内容不应出现，请通过仓库 issue 指认具体文件路径与权利依据，核实后处理。
+
+## 四、商业授权
+
+商业使用项目原创图像与整理数据（包括付费课程、出版物、付费订阅、广告或商业变现产品、企业培训与商业咨询交付等超出 CC BY-NC-SA 4.0 非商业定义的情形），需另行取得版权人的书面许可，流程见 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。代码的 MIT 许可本身允许商业使用，但第三方组件仍须遵守各自条款。
+
+## 五、旧版本
+
+本说明与 CC BY-NC-SA 4.0 条款自 2026-12-15 起适用。此前已发布版本按发布当时的 MIT 授权，该授权对已合法取得的副本继续有效且不可撤回；已取得旧版本副本的主体可继续按当时的 MIT 条款使用该副本。
+
+## English summary
+
+Source code is licensed under the MIT License (see `LICENSE`). Project-original images, curated data, documentation and skill text are licensed under CC BY-NC-SA 4.0 (see `LICENSE-ASSETS` and the official legal code in `LICENSE-CC-BY-NC-SA-4.0.txt`). Third-party components, including Leaflet 1.9.4 (BSD-2-Clause) and external map tile services, are listed in `THIRD-PARTY-NOTICES.md`. Commercial use of the CC BY-NC-SA 4.0 material requires a separate written license; see `COMMERCIAL-LICENSE.md`. The MIT grant for previously published versions remains in effect and irrevocable.

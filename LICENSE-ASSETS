@@ -1,30 +1,58 @@
-图像与整理数据许可 · Asset License
+图像与整理数据许可说明 · Asset License Notice
 中华历史图谱 · Chinese History Atlas
 Copyright (c) 2026 chen_ye_code
+最近更新：2027-01-01
 
-一、适用范围
-- data/ 与 docs/ 下的全部图像文件：人物画像、器物图、神兽图、古舆图、事件配图、封面与演示图。
-- data/ 下由本项目人工整理的 JSON 内容：条目正文、考据与标注字段（sourceRef、imageBasis 等）。
-- 不包含：源代码（MIT，见 LICENSE）；古籍原文（公有领域）；地图底图与 Leaflet（遵循各自许可）。
+本文件是范围与署名方式说明，不是许可正文。
+本项目原创图像与整理数据的许可正文为 Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0，
+SPDX 标识符：CC-BY-NC-SA-4.0）。
 
-二、许可：CC BY-NC-SA 4.0
-你可以：复制、转载、改编、非商业性使用，包括课堂教学、个人博客、非营利展览与公益科普。
+- 官方英文法律文本：同目录 LICENSE-CC-BY-NC-SA-4.0.txt
+- 官方中文参考文本：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
+- 许可摘要页面：https://creativecommons.org/licenses/by-nc-sa/4.0/
 
-你必须：
-1. 署名 — 注明「图像 / 数据来自 中华历史图谱 chinese-history-atlas」，并附仓库链接
-   https://github.com/zinging/chinese-history-atlas
-2. 非商业 — 不得用于付费课程、付费社群、付费电子书与出版物、带广告或订阅变现的站点与应用、
-   企业内训与商业咨询交付。
-3. 相同方式共享 — 改编后公开发布，需沿用 CC BY-NC-SA 4.0。
+一、适用范围（限项目方有权主张著作权的原创成果）
+- data/、docs/ 与 web/assets/ 中由本项目制作的画像、器物图、神兽图、
+  古舆图、事件配图、封面、演示图与标志；其中部分图像由 AI 辅助生成，
+  并经项目方进行风格设定、筛选与后处理。
+- data/ 下由本项目人工撰写的条目正文、译述、注释、考据与标注字段
+  （如 sourceRef、imageBasis），以及具有独创性的内容选择与编排。
+- 项目文档与讲解文本：README.md、README_EN.md、docs/**/*.md、
+  web/README.md、web/MODULES.md、llms.txt、skills/**、
+  plugin-atlas/SKILL.md、plugin-atlas/README.md。
 
-不需要许可的情形：引用古籍原文、使用公版扫描件、为介绍或评论本站在文章中附带截图与链接。
+不适用范围：
+- 古籍原文、公版作品及其影印件；
+- 历史事实、年代、人名、地名等不受著作权保护的信息本身；
+- 源代码（MIT，见 LICENSE）；
+- 第三方组件与在线服务（见 THIRD-PARTY-NOTICES.md）。
 
-三、商业授权
-需要商用请另行取得书面许可，通过仓库 issue 或 GitHub 主页联系作者。
+二、你可以怎么做
+- 对适用范围内的内容进行复制、转载、改编与非商业性使用；具体权利
+  以 CC BY-NC-SA 4.0 官方文本为准。
+- 是否属于“非商业性使用”，以官方文本对 NonCommercial 的定义为准：
+  是否主要为了商业优势或金钱报酬。付费课程、出版物、以广告或订阅
+  收入为主要商业模式的产品等如超出该定义，需另行取得商业授权，见
+  COMMERCIAL-LICENSE.md。
 
-四、许可全文
-https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
-本文件是便于阅读的摘要；与官方许可文本不一致时，以官方文本为准。
+三、署名方式（合理方式请求，不构成额外许可条件）
+- 请注明「图像 / 数据来自 中华历史图谱 · chinese-history-atlas」，
+  并附仓库链接 https://github.com/zinging/chinese-history-atlas 与
+  许可链接 https://creativecommons.org/licenses/by-nc-sa/4.0/ 。
+- 如修改了内容，请注明已作修改，并保留此前的修改说明。
+- 如相关页面已提供版权声明与许可链接，沿用即可。
 
-五、旧版本
-本文件加入前发布的版本仍按当时的 MIT 授权，不可撤回。
+四、相同方式共享
+- 公开发布改编成果时，应按 CC BY-NC-SA 4.0 第 3(b) 条的要求，以相同
+  的许可要素（BY-NC-SA）或官方认可的兼容许可授权改编成果，并附许可
+  文本或链接。
+
+五、官方文本优先
+- 本文件仅为阅读便利与范围说明；与 CC BY-NC-SA 4.0 官方文本不一致
+  时，以官方文本为准。本文件不增加、也不减少官方许可赋予的权利与义务。
+- 法律规定的合理使用、法定许可、评论引用等不受本许可影响。
+
+六、旧版本
+- 上述 CC BY-NC-SA 4.0 条款自 2026-12-15 起适用。此前已发布的版本仍按
+  发布当时的 MIT 授权，且该授权不可撤回。详见 NOTICE。

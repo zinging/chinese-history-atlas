@@ -92,10 +92,12 @@ docs/       # cover, demo images, content guidelines
 
 ## License and notes
 
-Code is released under the [MIT License](LICENSE), © chen_ye_code.
+This repository uses layered licensing; the full path-by-path table is in [NOTICE](NOTICE):
 
-Images and hand-curated data are **not** covered by MIT: the portraits, artifacts, beasts, ancient maps and event illustrations under [`data/`](data/) and [`docs/`](docs/), plus the annotated JSON content in `data/`, are licensed [CC BY-NC-SA 4.0](LICENSE-ASSETS) — attribution, non-commercial, share-alike. Reposts and derivative works must keep the name "中华历史图谱 · chinese-history-atlas" and a link back to this repository; commercial use (courses, publishing, corporate training) requires a separate written license. Scope and exceptions: [NOTICE](NOTICE).
+- **Source code**: [MIT License](LICENSE), © chen_ye_code.
+- **Project-original images and curated data** (original images under `data/`, `docs/` and `web/assets/`; original expression, annotations and selection in the JSON content under `data/`; project documentation and skill text): [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0.txt). Scope and attribution guidance: [LICENSE-ASSETS](LICENSE-ASSETS). Whether a use is non-commercial is determined by the official NonCommercial definition in the license text; commercial use requires a separate [written commercial license](COMMERCIAL-LICENSE.md).
+- **Third-party components**: Leaflet 1.9.4 under `web/vendor/` and `web/guoxue/vendor/` is licensed under BSD-2-Clause; online map tiles and Natural Earth sources are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-The MIT grant for previously published versions remains in effect and is irrevocable; the asset terms above apply from 2026-12-15. Core site images carry a faint watermark for provenance; the batch tool is [`tools/watermark-images.ps1`](tools/watermark-images.ps1).
+The MIT grant for previously published versions remains in effect and is irrevocable; the CC BY-NC-SA 4.0 terms above apply from 2026-12-15. Core site images carry a faint watermark for provenance; the batch tool is [`tools/watermark-images.ps1`](tools/watermark-images.ps1).
 
 Content draws mainly from the official histories (*Book of Sui*, *Old/New Book of Tang*, *History of Song*, *History of Yuan*, *History of Ming*, *Draft History of Qing*, etc.); myth content follows the original texts of the *Shanhaijing*, *Soushenji*, *Journey to the West*, *Investiture of the Gods*, *Flowers in the Mirror*, *Liaozhai*, *Zi Buyu*, *Yuewei Caotang Biji* and *Taiping Guangji*. Territory outlines are hand-drawn simplified sketches, not precise boundaries. Portraits, artifacts, beasts and ancient maps are stylized gongbi images, not historical likenesses. Map tiles © their respective providers; Leaflet © Leaflet Contributors.

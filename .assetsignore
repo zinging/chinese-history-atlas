@@ -23,9 +23,9 @@ download_myth_artifacts.js
 /*.png
 
 # 仓库说明与部署配置，不需要进入站点
+# 注意：许可与版权声明文件必须随站点发布，不能在这里忽略。
 README.md
 README_EN.md
-LICENSE
 package.json
 package-lock.json
 _config.yml

@@ -33,6 +33,7 @@
     "verify:concepts": "node scripts/verify-concepts.mjs",
     "verify:gewu": "node scripts/verify-gewu.mjs",
     "verify:homes": "node scripts/verify-homepages.mjs",
+    "verify:license": "node scripts/verify-license.mjs",
     "mcp": "node web/tools/history-mcp-server.mjs",
     "mcp:selftest": "node web/tools/history-mcp-server.mjs --selftest",
     "mcp:install": "powershell -ExecutionPolicy Bypass -File web/tools/install-mcp.ps1",
@@ -46,5 +47,5 @@
   "engines": {
     "node": ">=18"
   },
-  "license": "MIT"
+  "license": "MIT AND CC-BY-NC-SA-4.0"
 }
