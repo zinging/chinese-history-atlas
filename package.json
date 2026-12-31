@@ -33,6 +33,7 @@
     "verify:concepts": "node scripts/verify-concepts.mjs",
     "verify:gewu": "node scripts/verify-gewu.mjs",
     "verify:homes": "node scripts/verify-homepages.mjs",
+    "verify:related": "node scripts/verify-related-reading.mjs",
     "verify:license": "node scripts/verify-license.mjs",
     "mcp": "node web/tools/history-mcp-server.mjs",
     "mcp:selftest": "node web/tools/history-mcp-server.mjs --selftest",

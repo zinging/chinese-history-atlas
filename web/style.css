@@ -2963,3 +2963,47 @@ body.lock-mode #map-leaf{cursor:default}
   padding-top: 6px;
   margin: 10px 0 0;
 }
+
+/* 跨板块「延伸阅读」：帝王详情底部（二版 4.2）。样式与国学子站同构。 */
+.related-reading { margin: 30px 0 6px; padding-top: 20px; border-top: 1px dashed rgba(138, 122, 92, .35); }
+.rr-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 12px; }
+.rr-head h4 { margin: 0; font-size: 19px; line-height: 1.3; color: #5a4630; letter-spacing: .04em; }
+.rr-head span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.rr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rr-card {
+  position: relative; display: flex; flex-direction: column; gap: 5px; min-height: 96px;
+  padding: 13px 36px 12px 15px; border: 1px solid var(--border); border-left: 4px solid #8a7a5c;
+  border-radius: 12px; background: #fffdf8; color: var(--ink); text-decoration: none;
+  box-shadow: 0 1px 0 rgba(120, 90, 40, .04);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.rr-card:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(120, 90, 40, .12); border-color: #d8c29f; }
+.rr-card:focus-visible { outline: 2px solid #b03a2e; outline-offset: 2px; }
+.rr-card[data-mod="history"] { border-left-color: #9b3a2c; }
+.rr-card[data-mod="thought"] { border-left-color: #6d4c7d; }
+.rr-card[data-mod="shiwen"] { border-left-color: #2f6f8f; }
+.rr-card[data-mod="gewu"] { border-left-color: #3f6b5e; }
+.rr-card[data-mod="myth"] { border-left-color: #8a5a3c; }
+.rr-mod {
+  align-self: flex-start; display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 11.5px; line-height: 1.55; letter-spacing: .06em; color: #fff; background: #8a7a5c;
+}
+.rr-card[data-mod="history"] .rr-mod { background: #9b3a2c; }
+.rr-card[data-mod="thought"] .rr-mod { background: #6d4c7d; }
+.rr-card[data-mod="shiwen"] .rr-mod { background: #2f6f8f; }
+.rr-card[data-mod="gewu"] .rr-mod { background: #3f6b5e; }
+.rr-card[data-mod="myth"] .rr-mod { background: #8a5a3c; }
+.rr-title { font-size: 16px; line-height: 1.45; color: #3a2e1f; }
+.rr-note { font-size: 13.5px; line-height: 1.7; color: #6f6049; }
+.rr-arrow {
+  position: absolute; right: 13px; top: 14px; font-size: 18px; line-height: 1; color: #b5a17f;
+  transition: transform .18s ease, color .18s ease;
+}
+.rr-card:hover .rr-arrow { transform: translateX(2px); color: #8a5a3c; }
+@media (max-width: 720px) {
+  .related-reading { margin-top: 24px; padding-top: 16px; }
+  .rr-grid { grid-template-columns: 1fr; gap: 10px; }
+  .rr-card { min-height: 0; padding: 12px 34px 11px 13px; }
+  .rr-title { font-size: 15.5px; }
+  .rr-note { font-size: 13px; }
+}

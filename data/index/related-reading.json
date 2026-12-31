@@ -1,0 +1,1109 @@
+{
+  "version": "1.0",
+  "updated": "2027-01-01",
+  "note": "内容页底部「延伸阅读」的人工校对深链。键为 <栏目>:<条目 id>；href 为落到主壳的查询串，页面会按所在壳层补全地址。",
+  "entries": {
+    "shiwen:dufu": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "杜甫亲历开元盛世与安史之乱，一生与唐王朝由盛转衰同频。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "history",
+        "title": "唐代舆图 · 安史之乱爆发",
+        "note": "天宝十四载安禄山起兵，杜甫从此携家流亡，写下「三吏」「三别」。",
+        "href": "?dynasty=tang&page=map&event=tang-event-anshi-baofa"
+      },
+      {
+        "mod": "shiwen",
+        "title": "杜甫乱世漂泊路线",
+        "note": "从巩义、长安到秦州、成都、夔州，在诗路舆图上看他后半生的行踪。",
+        "href": "?module=shici&tab=map&route=2"
+      }
+    ],
+    "shiwen:libai": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "李白生活在盛唐到中唐之间，一生漫游与求仕都在这段历史里展开。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "history",
+        "title": "唐玄宗",
+        "note": "天宝元年李白奉诏入长安供奉翰林，后赐金放还。",
+        "href": "?dynasty=tang&emperor=tang-emp-xuanzong"
+      },
+      {
+        "mod": "shiwen",
+        "title": "李白漫游路线",
+        "note": "从蜀中出峡，漫游荆楚吴越，再入长安、梁宋、夜郎，在舆图上重走诗仙足迹。",
+        "href": "?module=shici&tab=map&route=1"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 李白是怎么死的？",
+        "note": "捞月还是病死？对照史料与传说，看后世如何讲述诗人的结局。",
+        "href": "?module=shici&tab=cases&case=case-libai-si"
+      }
+    ],
+    "shiwen:sushi": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "苏轼一生跨越仁宗至徽宗朝，经历熙宁变法、乌台诗案与元祐更化。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "history",
+        "title": "宋神宗",
+        "note": "熙宁变法在神宗朝展开；元丰二年乌台诗案把苏轼推到生死边缘。",
+        "href": "?dynasty=song&emperor=song-emp-shenzong"
+      },
+      {
+        "mod": "shiwen",
+        "title": "苏轼贬谪路线",
+        "note": "黄州、惠州、儋州，一条越贬越远的路线，也是东坡精神越走越开阔的路线。",
+        "href": "?module=shici&tab=map&route=0"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 苏轼乌台诗案",
+        "note": "一场诗案为何差点要了苏轼的命？是文字狱，还是党争的延伸？",
+        "href": "?module=shici&tab=cases&case=case-wutai"
+      }
+    ],
+    "shiwen:liqingzhao": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "李清照的前半生在北宋，后半生在南渡后的南宋。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "history",
+        "title": "宋高宗",
+        "note": "建炎南渡发生在高宗即位之初，李清照携金石书画辗转江南。",
+        "href": "?dynasty=song&emperor=song-emp-gaozong"
+      },
+      {
+        "mod": "shiwen",
+        "title": "李清照南渡路线",
+        "note": "从青州、淄州到江宁、杭州、金华，在舆图上看一个词人的乱世流离。",
+        "href": "?module=shici&tab=map&route=4"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 李清照晚年改嫁了吗？",
+        "note": "晚年改嫁张汝舟之说，究竟是史实还是污名？",
+        "href": "?module=shici&tab=cases&case=case-qingzhao-gaijia"
+      }
+    ],
+    "shiwen:xinqiji": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "辛弃疾生于金人占领的山东，青年起兵抗金，后来南归宋朝。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "history",
+        "title": "宋孝宗",
+        "note": "孝宗即位初力主北伐，辛弃疾献《美芹十论》，却始终未被真正重用。",
+        "href": "?dynasty=song&emperor=song-emp-xiaozong"
+      },
+      {
+        "mod": "shiwen",
+        "title": "辛弃疾归宋路线",
+        "note": "从山东历城起兵到渡淮南归，在舆图上看词人的少年英雄气。",
+        "href": "?module=shici&tab=map&route=5"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 五十骑闯五万金营",
+        "note": "辛弃疾率五十骑突入金营缚叛将，这件事是真的吗？",
+        "href": "?module=shici&tab=cases&case=case-xinqiji-chongying"
+      }
+    ],
+    "shiwen:luyou": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "陆游一生力主抗金，仕途随南宋朝廷的和战之争起落。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "shiwen",
+        "title": "陆游巴蜀往事",
+        "note": "乾道年间入蜀任职，八年巴蜀生活成为他一生反复追忆的诗境。",
+        "href": "?module=shici&tab=map&route=6"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 沈园情事",
+        "note": "陆游与唐婉的沈园旧事，究竟是怎样的？",
+        "href": "?module=shici&tab=cases&case=case-shenyuan"
+      }
+    ],
+    "shiwen:taoyuanming": [
+      {
+        "mod": "history",
+        "title": "晋朝首页",
+        "note": "陶渊明生活在东晋末到刘宋初，亲历门阀政治与晋宋易代。",
+        "href": "?dynasty=jin"
+      },
+      {
+        "mod": "shiwen",
+        "title": "陶渊明归隐路线",
+        "note": "从彭泽辞官到归园田居，在舆图上看「不为五斗米折腰」之后去往何处。",
+        "href": "?module=shici&tab=map&route=8"
+      }
+    ],
+    "shiwen:wangwei": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "王维生活在盛唐，亲历开元天宝的繁华与安史之乱的破裂。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "shiwen",
+        "title": "王维辋川闲居",
+        "note": "在蓝田辋川别业，看诗佛的山水田园与半官半隐生活。",
+        "href": "?module=shici&tab=map&route=9"
+      },
+      {
+        "mod": "thought",
+        "title": "《维摩诘经》",
+        "note": "王维名维、字摩诘，名字即取自这部大乘经典。",
+        "href": "?module=guoxue&tab=books&book=weimojie"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 王维任伪职",
+        "note": "安史之乱中王维被俘受伪职，事后为何得以免罪？",
+        "href": "?module=shici&tab=cases&case=case-wangwei-pseudoffice"
+      }
+    ],
+    "shiwen:quyuan": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "屈原生活在战国中后期的楚国，见证楚国的由盛转衰。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "shiwen",
+        "title": "屈原放逐路线",
+        "note": "从郢都到汉北、沅湘，在舆图上看《离骚》《九章》背后的行吟之地。",
+        "href": "?module=shici&tab=map&route=7"
+      }
+    ],
+    "shiwen:baijuyi": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "白居易生活在中唐，历德宗至武宗朝，官至刑部尚书。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "shiwen",
+        "title": "白居易宦游路线",
+        "note": "从长安到江州、忠州、杭州、苏州，看他亦官亦诗的一生。",
+        "href": "?module=shici&tab=map&route=3"
+      }
+    ],
+    "shiwen:censen": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "岑参两度出塞，在盛唐边塞局势中写下大量边塞诗。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "shiwen",
+        "title": "岑参边塞行",
+        "note": "从长安到安西、北庭，在舆图上走进「忽如一夜春风来」的边塞。",
+        "href": "?module=shici&tab=map&route=12"
+      }
+    ],
+    "shiwen:liuyong": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "柳永生活在北宋前期，是宋代词风转变中的关键人物。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "shiwen",
+        "title": "柳永江湖漂泊",
+        "note": "从汴京到江南、关中，在舆图上看「奉旨填词柳三变」的漂泊。",
+        "href": "?module=shici&tab=map&route=11"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 奉旨填词",
+        "note": "柳永「奉旨填词」是怎么回事？故事里有几分真？",
+        "href": "?module=shici&tab=cases&case=case-liuyong-fengzhi"
+      }
+    ],
+    "shiwen:liyu": [
+      {
+        "mod": "history",
+        "title": "五代十国首页",
+        "note": "李煜是南唐最后一位国君，亡国后被宋俘虏，词风由此大变。",
+        "href": "?dynasty=wudai"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 李煜是被毒死的吗？",
+        "note": "牵机药之说流传甚广，史料能证实吗？",
+        "href": "?module=shici&tab=cases&case=case-liyu-duyong"
+      }
+    ],
+    "shiwen:dumu": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "杜牧生活在晚唐，出身名门，关心军政，诗风俊爽。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "shiwen",
+        "title": "杜牧扬州梦",
+        "note": "在扬州、长安与黄州之间，看「十年一觉扬州梦」的诗人行踪。",
+        "href": "?module=shici&tab=map&route=10"
+      }
+    ],
+    "shiwen:caoxueqin": [
+      {
+        "mod": "history",
+        "title": "清高宗（乾隆）",
+        "note": "曹雪芹生活于乾隆年间，曹家从江宁织造府败落，家世成为《红楼梦》的背景。",
+        "href": "?dynasty=qing&emperor=qing-emp-gaozong"
+      },
+      {
+        "mod": "shiwen",
+        "title": "诗坛公案 · 《红楼梦》作者",
+        "note": "《红楼梦》真的是曹雪芹写的吗？看作者归属的争论。",
+        "href": "?module=shici&tab=cases&case=case-caoxueqin-honglou"
+      }
+    ],
+    "gewu:tiangongkaiwu": [
+      {
+        "mod": "history",
+        "title": "明朝首页",
+        "note": "宋应星生活于明末，六次会试不第后转向实用之学，崇祯十年刊行《天工开物》。",
+        "href": "?dynasty=ming"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 明代花楼织机",
+        "note": "《天工开物·乃服》所记提花织机，看它如何织出复杂纹样。",
+        "href": "?module=gewu&tab=artifacts&name=明代花楼织机"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 明代竹纸造纸槽",
+        "note": "从竹麻到纸浆，对应《天工开物·杀青》的造纸工序。",
+        "href": "?module=gewu&tab=artifacts&name=明代竹纸造纸槽"
+      },
+      {
+        "mod": "gewu",
+        "title": "工艺公案 · 《梓人遗制》与《永乐大典》",
+        "note": "同样记录工匠技术的《梓人遗制》，为何能被收入《永乐大典》？",
+        "href": "?module=gewu&tab=cases&case=case-ziren-yizhi"
+      }
+    ],
+    "gewu:zaofashi": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "李诫编修《营造法式》于北宋哲宗、徽宗之际，是宋代官式建筑的总结。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 宋代斗拱（材分制）",
+        "note": "以「材、分」为模数的木构体系，是《营造法式》的核心制度之一。",
+        "href": "?module=gewu&tab=artifacts&name=宋代斗拱（材分制）"
+      },
+      {
+        "mod": "gewu",
+        "title": "工艺公案 · 宋式建筑的「圣经」",
+        "note": "《营造法式》为何被后世视为宋式建筑的「圣经」？",
+        "href": "?module=gewu&tab=cases&case=case-zaofashi-nim"
+      }
+    ],
+    "gewu:bencaogangmu": [
+      {
+        "mod": "history",
+        "title": "明朝首页",
+        "note": "李时珍是明代蕲州人，走遍名山采药考证，三易其稿写成《本草纲目》。",
+        "href": "?dynasty=ming"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 《本草纲目》金陵版木刻",
+        "note": "万历年间金陵书坊刊刻的版本，是《本草纲目》最早的系统刻本之一。",
+        "href": "?module=gewu&tab=artifacts&name=《本草纲目》金陵版木刻"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 李时珍采药图（武当山）",
+        "note": "后世画作中的采药场景，寄托了医家以身试药的想象。",
+        "href": "?module=gewu&tab=artifacts&name=李时珍采药图（武当山）"
+      },
+      {
+        "mod": "gewu",
+        "title": "工艺公案 · 二十七年重编《本草》",
+        "note": "李时珍为什么要花二十七年重编本草？",
+        "href": "?module=gewu&tab=cases&case=case-bencaogangmu-27years"
+      }
+    ],
+    "gewu:qimin": [
+      {
+        "mod": "history",
+        "title": "南北朝首页",
+        "note": "贾思勰生活于北魏，曾任高阳太守，《齐民要术》成书于北魏末年。",
+        "href": "?dynasty=nanbeichao"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 汉代耧车",
+        "note": "《齐民要术》追述的条播农具，能一次完成开沟、下种、覆土。",
+        "href": "?module=gewu&tab=artifacts&name=汉代耧车"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 北魏贾思勰绿肥田",
+        "note": "以绿肥养地、轮作倒茬，看《齐民要术》如何总结北方旱作农业。",
+        "href": "?module=gewu&tab=artifacts&name=北魏贾思勰绿肥田"
+      },
+      {
+        "mod": "gewu",
+        "title": "农耕公案 · 一千五百年前的绿豆轮作",
+        "note": "贾思勰为什么在一千五百年前就记录了绿豆轮作？",
+        "href": "?module=gewu&tab=cases&case=case-qimin-1500"
+      }
+    ],
+    "gewu:nongzheng": [
+      {
+        "mod": "history",
+        "title": "明朝首页",
+        "note": "徐光启是明末礼部尚书兼文渊阁大学士，也是农学与中西会通的先驱。",
+        "href": "?dynasty=ming"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 明代曲辕犁",
+        "note": "曲辕犁轻便省力，是《农政全书》所总结的传统农耕智慧之一。",
+        "href": "?module=gewu&tab=artifacts&name=明代曲辕犁"
+      },
+      {
+        "mod": "gewu",
+        "title": "农耕公案 · 礼部尚书写农书",
+        "note": "徐光启为什么一个礼部尚书要写农书？",
+        "href": "?module=gewu&tab=cases&case=case-nongzheng-xu"
+      },
+      {
+        "mod": "thought",
+        "title": "专题典籍 · 西学东渐",
+        "note": "徐光启与利玛窦合译《几何原本》，其交往是明末西学东渐的重要一页。",
+        "href": "?module=guoxue&tab=books&book=xixue-dongjian"
+      }
+    ],
+    "gewu:chajing": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "陆羽生活于中唐，一生嗜茶，被后世尊为「茶圣」。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 陆羽风炉（象古鼎）",
+        "note": "《茶经》所记煮茶风炉，形制取象古鼎，体现唐代煎茶法。",
+        "href": "?module=gewu&tab=artifacts&name=陆羽风炉（象古鼎）"
+      },
+      {
+        "mod": "gewu",
+        "title": "生活公案 · 弃婴写出《茶经》",
+        "note": "陆羽为什么一个弃婴能写出《茶经》？",
+        "href": "?module=gewu&tab=cases&case=case-chajing-luyu"
+      }
+    ],
+    "gewu:xuaxiake": [
+      {
+        "mod": "history",
+        "title": "明朝首页",
+        "note": "徐霞客生活于明末，三十余年游历考察，留下《徐霞客游记》。",
+        "href": "?dynasty=ming"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 徐霞客桂林溶洞",
+        "note": "在桂林七星岩等溶洞中，徐霞客详细记录了喀斯特地貌。",
+        "href": "?module=gewu&tab=artifacts&name=徐霞客桂林溶洞"
+      },
+      {
+        "mod": "gewu",
+        "title": "地理公案 · 第一个系统考察喀斯特地貌的人",
+        "note": "徐霞客为什么被称为世界上第一个系统考察喀斯特地貌的人？",
+        "href": "?module=gewu&tab=cases&case=case-xuxiake-karst"
+      }
+    ],
+    "gewu:haiguo-tuzhi": [
+      {
+        "mod": "history",
+        "title": "清朝首页",
+        "note": "魏源生活于清中叶，鸦片战争后受林则徐嘱托编成《海国图志》。",
+        "href": "?dynasty=qing"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 《海国图志》书案",
+        "note": "海图、地球仪与罗盘同置一案，象征晚清开眼看世界的新知识。",
+        "href": "?module=gewu&tab=artifacts&name=《海国图志》书案：海图、地球仪与罗盘"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 早期蒸汽火轮船",
+        "note": "《海国图志》介绍西方轮船、火器与机器，早期蒸汽船即其一端。",
+        "href": "?module=gewu&tab=artifacts&name=早期蒸汽火轮船"
+      },
+      {
+        "mod": "gewu",
+        "title": "地理公案 · 师夷长技以制夷",
+        "note": "魏源为什么说「师夷长技以制夷」？",
+        "href": "?module=gewu&tab=cases&case=case-haiguo-shizhang"
+      }
+    ],
+    "gewu:qianjin": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "孙思邈生活于隋唐之际，拒绝高官厚禄，长期在民间行医采药。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 《大医精诚》刻石",
+        "note": "《备急千金要方》篇首的《大医精诚》，是中国医德伦理的经典文献。",
+        "href": "?module=gewu&tab=artifacts&name=孙思邈《大医精诚》刻石"
+      },
+      {
+        "mod": "gewu",
+        "title": "医学公案 · 药王还是医圣",
+        "note": "孙思邈为什么被尊为「药王」而不是「医圣」？",
+        "href": "?module=gewu&tab=cases&case=case-qianjin-daYi"
+      },
+      {
+        "mod": "thought",
+        "title": "专题典籍 · 道教养生",
+        "note": "孙思邈兼通道教养生与医药，在专题典籍《道教养生》中继续读。",
+        "href": "?module=guoxue&tab=books&book=daojiao-yangsheng"
+      }
+    ],
+    "gewu:shoushili": [
+      {
+        "mod": "history",
+        "title": "元朝首页",
+        "note": "郭守敬是元代天文学家，主持《授时历》的编制与四海测验。",
+        "href": "?dynasty=yuan"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 郭守敬简仪",
+        "note": "简仪是郭守敬为授时历观测创制的天文仪器，简化了传统浑仪结构。",
+        "href": "?module=gewu&tab=artifacts&name=郭守敬简仪"
+      },
+      {
+        "mod": "gewu",
+        "title": "算历公案 · 早三百年测得回归年",
+        "note": "郭守敬为什么能比格里高利历早三百多年测得同样的回归年长度？",
+        "href": "?module=gewu&tab=cases&case=case-shoushili-302"
+      }
+    ],
+    "gewu:mengxi": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "沈括生活于北宋，官至翰林学士，晚年退居润州梦溪园写成《梦溪笔谈》。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 毕昇活字印刷（泥活字）",
+        "note": "《梦溪笔谈》最早记载毕昇的泥活字印刷术。",
+        "href": "?module=gewu&tab=artifacts&name=毕昇活字印刷（泥活字）"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 指南针（沈括记磁针）",
+        "note": "沈括在《梦溪笔谈》中记录了磁针指南及磁偏角现象。",
+        "href": "?module=gewu&tab=artifacts&name=指南针（沈括记磁针）"
+      }
+    ],
+    "gewu:kaogongji": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "《考工记》记先秦官营手工业的工种与规范，多被视为齐国官书。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "gewu",
+        "title": "图鉴 · 商代后母戊鼎",
+        "note": "先秦青铜礼器的代表，可与《考工记》的攻金之工对读。",
+        "href": "?module=gewu&tab=artifacts&name=商代后母戊鼎"
+      },
+      {
+        "mod": "gewu",
+        "title": "工艺公案 · 为什么不是《冬官考工记》",
+        "note": "《考工记》为什么不是《冬官考工记》？看它如何补入《周礼》。",
+        "href": "?module=gewu&tab=cases&case=case-kaogongji-sikong"
+      }
+    ],
+    "myth:xiyouji": [
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "取经故事以唐代玄奘西行求法为原型，在唐代历史背景中看它的起点。",
+        "href": "?dynasty=tang"
+      },
+      {
+        "mod": "history",
+        "title": "唐太宗",
+        "note": "玄奘贞观年间西行，归国后在长安译经，受到唐太宗礼遇。",
+        "href": "?dynasty=tang&emperor=tang-emp-taizong"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "从上古神话到神魔长篇，《西游记》在文类流变中处于什么位置。",
+        "href": "?module=myth&tab=books"
+      },
+      {
+        "mod": "myth",
+        "title": "古舆图 · 西游记取经之路",
+        "note": "在神话舆图上重走取经路线，看古人的想象地理。",
+        "href": "?module=myth&tab=map&route=1"
+      }
+    ],
+    "myth:fengshen": [
+      {
+        "mod": "history",
+        "title": "商朝首页",
+        "note": "《封神演义》以商周更迭为历史框架，商纣王与周武王是故事的核心人物。",
+        "href": "?dynasty=shang"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看《封神演义》如何把历史、神谱与教派之争编织成神魔长篇。",
+        "href": "?module=myth&tab=books"
+      },
+      {
+        "mod": "myth",
+        "title": "古舆图 · 封神战场",
+        "note": "在古舆图上定位封神故事中的关隘与战场。",
+        "href": "?module=myth&tab=map&route=2"
+      },
+      {
+        "mod": "myth",
+        "title": "《西游记》",
+        "note": "同属明代神魔长篇章回小说，可对读两书的想象方式。",
+        "href": "?module=myth&tab=books&book=xiyouji"
+      }
+    ],
+    "myth:shanhaijing": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "《山海经》成书非一时一人，先秦时期的地理与神话想象是其重要来源。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "myth",
+        "title": "古舆图 · 山海经想象世界",
+        "note": "在古舆图上展开山海经的山川与异兽世界。",
+        "href": "?module=myth&tab=map&route=0"
+      },
+      {
+        "mod": "myth",
+        "title": "《淮南子》",
+        "note": "《淮南子》保存了女娲补天、后羿射日等上古神话，可与《山海经》互读。",
+        "href": "?module=myth&tab=books&book=huainanzi"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看《山海经》作为上古神话源头，在六段文类中的位置。",
+        "href": "?module=myth&tab=books"
+      }
+    ],
+    "myth:liaozhai": [
+      {
+        "mod": "history",
+        "title": "清朝首页",
+        "note": "蒲松龄生活于清初，长期在乡间设馆教书，《聊斋志异》成书于康熙年间。",
+        "href": "?dynasty=qing"
+      },
+      {
+        "mod": "myth",
+        "title": "古舆图 · 聊斋夜世界",
+        "note": "在古舆图上走进《聊斋志异》的夜世界与狐鬼故事。",
+        "href": "?module=myth&tab=map&route=3"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看聊斋如何把六朝志怪传统转化为文人狐鬼笔记。",
+        "href": "?module=myth&tab=books"
+      },
+      {
+        "mod": "myth",
+        "title": "《阅微草堂笔记》",
+        "note": "同属清代狐鬼笔记，纪昀与蒲松龄的写法各有侧重，可对照阅读。",
+        "href": "?module=myth&tab=books&book=yuewei"
+      }
+    ],
+    "myth:huainanzi": [
+      {
+        "mod": "history",
+        "title": "汉朝首页",
+        "note": "《淮南子》由西汉淮南王刘安招集门客编成，是汉代思想的宏大综论。",
+        "href": "?dynasty=han"
+      },
+      {
+        "mod": "thought",
+        "title": "《淮南子》 · 道家典籍",
+        "note": "同一部《淮南子》，在思想源流里读它的道家义理与篇章结构。",
+        "href": "?module=guoxue&tab=books&book=huainanzi"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看《淮南子》保存的上古神话如何在文类流变中延续。",
+        "href": "?module=myth&tab=books"
+      }
+    ],
+    "myth:soushen": [
+      {
+        "mod": "history",
+        "title": "晋朝首页",
+        "note": "干宝生活于东晋，《搜神记》是魏晋志怪小说的代表。",
+        "href": "?dynasty=jin"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看《搜神记》在「志怪」一段中的位置与后续影响。",
+        "href": "?module=myth&tab=books"
+      },
+      {
+        "mod": "myth",
+        "title": "《聊斋志异》",
+        "note": "从六朝志怪到清代狐鬼笔记，看志怪传统的长远回响。",
+        "href": "?module=myth&tab=books&book=liaozhai"
+      }
+    ],
+    "myth:yuewei": [
+      {
+        "mod": "history",
+        "title": "清高宗（乾隆）",
+        "note": "纪昀（纪晓岚）是乾隆朝重臣，曾任《四库全书》总纂官，晚年写成《阅微草堂笔记》。",
+        "href": "?dynasty=qing&emperor=qing-emp-gaozong"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看《阅微草堂笔记》在清代狐鬼笔记中的位置。",
+        "href": "?module=myth&tab=books"
+      },
+      {
+        "mod": "myth",
+        "title": "《聊斋志异》",
+        "note": "一为文人抒愤的传奇笔法，一为笔记体的理性记述，可对读。",
+        "href": "?module=myth&tab=books&book=liaozhai"
+      }
+    ],
+    "myth:taiping": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "李昉是北宋初年重臣，奉宋太宗之命主持编纂《太平广记》等大书。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "myth",
+        "title": "古舆图 · 太平广记奇闻时空图",
+        "note": "在古舆图上按故事发生地漫游《太平广记》的奇闻。",
+        "href": "?module=myth&tab=map&route=4"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看《太平广记》类书如何保存唐前小说与志怪传统。",
+        "href": "?module=myth&tab=books"
+      }
+    ],
+    "myth:jinghua": [
+      {
+        "mod": "history",
+        "title": "清朝首页",
+        "note": "李汝珍生活于清乾隆至道光年间，《镜花缘》成书于嘉庆、道光之际。",
+        "href": "?dynasty=qing"
+      },
+      {
+        "mod": "myth",
+        "title": "古舆图 · 镜花缘海外列国",
+        "note": "在古舆图上走进《镜花缘》的海外列国。",
+        "href": "?module=myth&tab=map&route=5"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志首页 · 六段文类",
+        "note": "看《镜花缘》如何把海外想象、才学与小说传统结合起来。",
+        "href": "?module=myth&tab=books"
+      }
+    ],
+    "rujia:lunyu": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "孔子生活于春秋末期，周王室衰微、礼崩乐坏，是他思考秩序问题的背景。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "shiwen",
+        "title": "《诗经》",
+        "note": "孔子重视《诗》的教化作用，相传曾整理诗篇；《论语》中多次引诗论诗。",
+        "href": "?module=shici&tab=books&book=shijing"
+      },
+      {
+        "mod": "thought",
+        "title": "核心概念 · 仁",
+        "note": "「仁」是《论语》的核心概念，读它如何从个人修养推及治国。",
+        "href": "?module=guoxue&tab=books&view=concept&concept=ren"
+      }
+    ],
+    "daojia:laozi": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "老子曾为周守藏室之史，生活于春秋末期，熟悉王朝兴衰与礼乐制度。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志 · 《淮南子》",
+        "note": "《淮南子》以道家思想为底色，也保存了上古神话，可看道家与神话的交织。",
+        "href": "?module=myth&tab=books&book=huainanzi"
+      },
+      {
+        "mod": "thought",
+        "title": "核心概念 · 道",
+        "note": "「道」是《老子》的核心概念，读它如何成为天地万物的根本。",
+        "href": "?module=guoxue&tab=books&view=concept&concept=dao"
+      }
+    ],
+    "daojia:zhuangzi": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "庄子生活于战国中期，目睹诸侯争霸与士人奔走诸侯的现实。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志 · 《淮南子》",
+        "note": "《淮南子》大量化用《庄子》的寓言与宇宙论，可对读。",
+        "href": "?module=myth&tab=books&book=huainanzi"
+      },
+      {
+        "mod": "thought",
+        "title": "核心概念 · 自然",
+        "note": "「自然」是理解庄子逍遥与齐物的关键概念。",
+        "href": "?module=guoxue&tab=books&view=concept&concept=ziran"
+      }
+    ],
+    "daojia:huainanzi": [
+      {
+        "mod": "history",
+        "title": "汉朝首页",
+        "note": "《淮南子》由西汉淮南王刘安招集门客编成，是汉初道家与诸家思想的综合。",
+        "href": "?dynasty=han"
+      },
+      {
+        "mod": "myth",
+        "title": "神话异志 · 《淮南子》",
+        "note": "同一部《淮南子》，在神话异志里读它保存的女娲补天、后羿射日等上古神话。",
+        "href": "?module=myth&tab=books&book=huainanzi"
+      }
+    ],
+    "zhuzi:sunzi": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "孙武生活于春秋末期，其兵法总结了中国古代战争经验。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "shiwen",
+        "title": "曹操",
+        "note": "曹操曾为《孙子兵法》作注，其诗也常被读出兵家气象。",
+        "href": "?module=shici&tab=books&book=caocao"
+      }
+    ],
+    "zhuzi:hanfeizi": [
+      {
+        "mod": "history",
+        "title": "周朝首页",
+        "note": "韩非是战国末期韩国公子，吸收商鞅、申不害、慎到之学，集法家大成。",
+        "href": "?dynasty=zhou"
+      },
+      {
+        "mod": "history",
+        "title": "秦朝首页",
+        "note": "韩非的法家学说为秦朝中央集权制度提供了重要思想资源。",
+        "href": "?dynasty=qin"
+      }
+    ],
+    "lixue:zhuziyulei": [
+      {
+        "mod": "history",
+        "title": "宋朝首页",
+        "note": "朱熹是南宋理学集大成者，其思想在南宋后期至元明清成为官学。",
+        "href": "?dynasty=song"
+      },
+      {
+        "mod": "thought",
+        "title": "核心概念 · 天理",
+        "note": "「天理」是朱熹理学的核心概念，读它如何统摄人伦与万物。",
+        "href": "?module=guoxue&tab=books&view=concept&concept=tianli"
+      },
+      {
+        "mod": "thought",
+        "title": "核心概念 · 格物致知",
+        "note": "朱熹讲即物穷理，「格物致知」是其修养与认识论的重要环节。",
+        "href": "?module=guoxue&tab=books&view=concept&concept=gewu"
+      }
+    ],
+    "lixue:chuanxilu": [
+      {
+        "mod": "history",
+        "title": "明朝首页",
+        "note": "王阳明是明代心学集大成者，其讲学与事功都发生在明中期。",
+        "href": "?dynasty=ming"
+      },
+      {
+        "mod": "history",
+        "title": "明代舆图 · 龙场悟道",
+        "note": "正德年间王阳明被贬贵州龙场，在此悟出「心即理」。",
+        "href": "?dynasty=ming&page=map&event=ming-event-longchang"
+      },
+      {
+        "mod": "history",
+        "title": "明代舆图 · 宁王之乱",
+        "note": "正德十四年宁王朱宸濠起兵，王阳明迅速组织兵力平定叛乱。",
+        "href": "?dynasty=ming&page=map&event=ming-event-ningwang"
+      }
+    ],
+    "foxue:weimojie": [
+      {
+        "mod": "shiwen",
+        "title": "王维",
+        "note": "王维名维、字摩诘，名字即取自《维摩诘经》，其山水诗亦多禅意。",
+        "href": "?module=shici&tab=books&book=wangwei"
+      },
+      {
+        "mod": "shiwen",
+        "title": "王维辋川闲居",
+        "note": "在辋川别业，看诗佛的山水田园与半官半隐生活。",
+        "href": "?module=shici&tab=map&route=9"
+      },
+      {
+        "mod": "history",
+        "title": "唐朝首页",
+        "note": "《维摩诘经》在唐代士大夫中影响很大，王维的取名即为一例。",
+        "href": "?dynasty=tang"
+      }
+    ],
+    "thread:xixue-dongjian": [
+      {
+        "mod": "history",
+        "title": "明朝首页",
+        "note": "利玛窦明末入华，徐光启等士大夫与之交往，开启西学东渐的一段历史。",
+        "href": "?dynasty=ming"
+      },
+      {
+        "mod": "gewu",
+        "title": "《农政全书》",
+        "note": "徐光启既参与西学译介，也写成农学巨著《农政全书》，可看他的实学一面。",
+        "href": "?module=gewu&tab=books&book=nongzheng"
+      }
+    ],
+    "history:tang-emp-xuanzong": [
+      {
+        "mod": "shiwen",
+        "title": "李白",
+        "note": "天宝元年李白奉诏入长安供奉翰林，后赐金放还。",
+        "href": "?module=shici&tab=books&book=libai"
+      },
+      {
+        "mod": "shiwen",
+        "title": "杜甫",
+        "note": "杜甫在开元天宝年间求仕长安，亲历盛世与安史之乱。",
+        "href": "?module=shici&tab=books&book=dufu"
+      },
+      {
+        "mod": "shiwen",
+        "title": "王维",
+        "note": "王维在玄宗朝任官，经历开元天宝的繁华与安史之乱。",
+        "href": "?module=shici&tab=books&book=wangwei"
+      }
+    ],
+    "history:tang-emp-taizong": [
+      {
+        "mod": "myth",
+        "title": "《西游记》",
+        "note": "玄奘贞观年间西行取经，归国后受到唐太宗礼遇；取经故事由此被不断演绎。",
+        "href": "?module=myth&tab=books&book=xiyouji"
+      },
+      {
+        "mod": "history",
+        "title": "唐代舆图 · 贞观之治",
+        "note": "在唐代舆图上看唐太宗时期的治世与疆域。",
+        "href": "?dynasty=tang&page=map&event=tang-event-zhenguan"
+      }
+    ],
+    "history:song-emp-renzong": [
+      {
+        "mod": "shiwen",
+        "title": "范仲淹",
+        "note": "范仲淹在仁宗朝主持庆历新政，也写下「先天下之忧而忧」。",
+        "href": "?module=shici&tab=books&book=fanzhongyan"
+      },
+      {
+        "mod": "shiwen",
+        "title": "欧阳修",
+        "note": "欧阳修参与庆历新政，后来主考嘉祐二年贡举，提携苏轼等人。",
+        "href": "?module=shici&tab=books&book=ouyangxiu"
+      },
+      {
+        "mod": "shiwen",
+        "title": "苏轼",
+        "note": "嘉祐二年苏轼登进士第，主考官正是欧阳修。",
+        "href": "?module=shici&tab=books&book=sushi"
+      }
+    ],
+    "history:song-emp-shenzong": [
+      {
+        "mod": "shiwen",
+        "title": "苏轼",
+        "note": "神宗朝王安石变法展开，元丰二年乌台诗案把苏轼推到生死边缘。",
+        "href": "?module=shici&tab=books&book=sushi"
+      },
+      {
+        "mod": "shiwen",
+        "title": "王安石",
+        "note": "王安石在神宗支持下推行熙宁变法，是北宋政治史的重要一页。",
+        "href": "?module=shici&tab=books&book=wanganshi"
+      }
+    ],
+    "history:song-emp-gaozong": [
+      {
+        "mod": "shiwen",
+        "title": "李清照",
+        "note": "建炎南渡发生在高宗即位之初，李清照携金石书画辗转江南。",
+        "href": "?module=shici&tab=books&book=liqingzhao"
+      },
+      {
+        "mod": "shiwen",
+        "title": "辛弃疾",
+        "note": "辛弃疾在绍兴末年南归宋朝，正值宋高宗在位后期。",
+        "href": "?module=shici&tab=books&book=xinqiji"
+      }
+    ],
+    "history:song-emp-xiaozong": [
+      {
+        "mod": "shiwen",
+        "title": "辛弃疾",
+        "note": "辛弃疾在孝宗朝力主北伐，献《美芹十论》陈述恢复方略。",
+        "href": "?module=shici&tab=books&book=xinqiji"
+      },
+      {
+        "mod": "shiwen",
+        "title": "陆游",
+        "note": "陆游在孝宗乾道年间入蜀任职，八年巴蜀生活留下大量诗篇。",
+        "href": "?module=shici&tab=books&book=luyou"
+      }
+    ],
+    "history:ming-emperor-shenzong": [
+      {
+        "mod": "myth",
+        "title": "《西游记》",
+        "note": "现存最早刊本《西游记》世德堂本刻于万历二十年（1592），正值神宗朝。",
+        "href": "?module=myth&tab=books&book=xiyouji"
+      },
+      {
+        "mod": "gewu",
+        "title": "《本草纲目》",
+        "note": "李时珍《本草纲目》金陵刻本于万历二十四年（1596）刊行，也在神宗朝。",
+        "href": "?module=gewu&tab=books&book=bencaogangmu"
+      }
+    ],
+    "history:qing-emp-shengzu": [
+      {
+        "mod": "myth",
+        "title": "《聊斋志异》",
+        "note": "蒲松龄生活于清初，长期在乡间设馆教书，《聊斋志异》成书于康熙年间。",
+        "href": "?module=myth&tab=books&book=liaozhai"
+      },
+      {
+        "mod": "shiwen",
+        "title": "纳兰性德",
+        "note": "纳兰性德是康熙朝进士、御前侍卫，清初词坛的代表人物。",
+        "href": "?module=shici&tab=books&book=nalanxingde"
+      }
+    ],
+    "history:qing-emp-gaozong": [
+      {
+        "mod": "shiwen",
+        "title": "曹雪芹",
+        "note": "曹雪芹生活于乾隆年间，曹家由盛转衰的家世成为《红楼梦》的背景。",
+        "href": "?module=shici&tab=books&book=caoxueqin"
+      },
+      {
+        "mod": "shiwen",
+        "title": "袁枚",
+        "note": "袁枚活跃于乾隆文坛，倡导「性灵说」，是清代性灵诗派的代表。",
+        "href": "?module=shici&tab=books&book=yuanmei"
+      },
+      {
+        "mod": "myth",
+        "title": "《阅微草堂笔记》",
+        "note": "纪昀（纪晓岚）是乾隆朝重臣，曾任《四库全书》总纂官，晚年写成《阅微草堂笔记》。",
+        "href": "?module=myth&tab=books&book=yuewei"
+      }
+    ],
+    "history:qing-emp-xuanzong": [
+      {
+        "mod": "gewu",
+        "title": "《海国图志》",
+        "note": "鸦片战争后，魏源受林则徐嘱托编成《海国图志》，提出「师夷长技以制夷」。",
+        "href": "?module=gewu&tab=books&book=haiguo-tuzhi"
+      },
+      {
+        "mod": "shiwen",
+        "title": "龚自珍",
+        "note": "龚自珍卒于道光二十一年，与魏源同倡经世致用，是晚清思想启蒙的先声。",
+        "href": "?module=shici&tab=books&book=gongzizhen"
+      }
+    ]
+  }
+}

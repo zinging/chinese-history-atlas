@@ -5,7 +5,7 @@
 'use strict';
 
 // 数据文件构建号：追加到 fetch URL 末尾，避免浏览器缓存旧的 JSON（尤其是新增文件前的 404）
-const APP_BUILD = '20261231i';
+const APP_BUILD = '20270101a';
 
 // 帝王单文件合并包的回退开关：URL 带 ?nobundle=1 时强制走旧的「index + 逐文件」路径，
 // 用于线上出现问题时一键回退（不必回滚整个发布），也方便对照两种加载方式的耗时。
@@ -66,6 +66,52 @@ async function loadDynastyHomes() {
 }
 
 let DATA = null; // { emperors:[], people:[], events:[], places:[], routes:[] }
+
+/* 跨板块「延伸阅读」（二版 4.2）：帝王详情底部读取人工校对的深链表。
+   全站只加载一份；详情打开时若数据还没返回，挂载槽会等它到达后补画。 */
+const RELATED_MOD_LABEL = {
+  history: '帝王谱系',
+  thought: '思想源流',
+  shiwen: '诗文鉴赏',
+  gewu: '格物致知',
+  myth: '神话异志',
+};
+let RELATED_READING = null;
+const RELATED_READING_READY = loadJSON('../data/index/related-reading.json')
+  .then((doc) => {
+    RELATED_READING = (doc && doc.entries) || null;
+    return RELATED_READING;
+  })
+  .catch((e) => {
+    console.warn('延伸阅读数据加载失败：', e);
+    return null;
+  });
+
+function renderRelatedReadingBlock(key) {
+  const items = RELATED_READING && RELATED_READING[key];
+  if (!Array.isArray(items) || !items.length) return '';
+  return `<section class="related-reading" id="related-reading" aria-label="延伸阅读">
+    <div class="rr-head"><h4>延伸阅读</h4><span>同一人物、事件与典籍，换个板块接着读</span></div>
+    <div class="rr-grid">${items.map((it) => `
+      <a class="rr-card" data-mod="${escapeHtml(it.mod || '')}" href="${escapeHtml(it.href || '#')}">
+        <span class="rr-mod">${escapeHtml(RELATED_MOD_LABEL[it.mod] || '')}</span>
+        <b class="rr-title">${escapeHtml(it.title || '')}</b>
+        <span class="rr-note">${escapeHtml(it.note || '')}</span>
+        <span class="rr-arrow" aria-hidden="true">→</span>
+      </a>`).join('')}</div>
+  </section>`;
+}
+
+function mountRelatedReading(host, key) {
+  const slot = host.querySelector('#related-reading-slot');
+  if (!slot || !key) return;
+  const paint = () => {
+    const html = renderRelatedReadingBlock(key);
+    if (html && host.contains(slot)) slot.outerHTML = html;
+  };
+  if (RELATED_READING) { paint(); return; }
+  RELATED_READING_READY.then(paint);
+}
 let activeEraId = null; // null = 全部朝代；否则为 emperor id
 /* 朝代首页：每个朝代默认展示的导读数据（data/index/dynasty-homes.json）。
    进入朝代时默认停在首页，点击帝王卡片后才展示 emperor-detail。 */
@@ -2534,6 +2580,10 @@ function showEmperor(e) {
     </div>
     <div class="detail-panel entry-panel">${chips[0].panel}</div>`;
   d.appendChild(block);
+  // 延伸阅读槽位放在三入口面板之后，保证始终位于整张详情页的最底部。
+  const relatedSlot = document.createElement('div');
+  relatedSlot.id = 'related-reading-slot';
+  d.appendChild(relatedSlot);
   const backBtn = d.querySelector('[data-home-back]');
   if (backBtn && typeof backBtn.addEventListener === 'function') {
     backBtn.addEventListener('click', () => showDynastyHome());
@@ -2554,6 +2604,7 @@ function showEmperor(e) {
 
   wireWorkshop(block, e);
   hydrateEntryPanels(block);
+  mountRelatedReading(d, `history:${e.id || e.name}`);
   // 不再自动滚动到详情区，由用户自己看
 }
 
@@ -7521,6 +7572,13 @@ async function applyDeepLink() {
       if (entry) frame.src = entry + (forward.toString() ? '?' + forward.toString() : '') + hash;
     }
     return;   // 子站自己处理后续定位；主站不再走 page/emperor 分支
+  }
+  // 历史板块深链（dynasty / page / emperor）：从其他 iframe 板块跨进来时，先切回帝王谱系面板。
+  // initModules() 会按 sessionStorage 恢复上一次停留的 iframe；若不先切回，朝代/皇帝虽已切换，用户仍停在旧模块。
+  const wantsHistory = (!moduleId || moduleId === 'history') && (dynasty || page || params.get('emperor'));
+  if (wantsHistory && typeof activateModule === 'function') {
+    await waitForEmp(() => document.querySelector('.mega-btn[data-mega="history"]'));
+    activateModule('history');
   }
   // 年份 / 地点的语义深链（方案 L1-1、L1-2）
   const yearRaw = params.get('year') || ((params.get('from') && params.get('to')) ? `${params.get('from')}..${params.get('to')}` : '');

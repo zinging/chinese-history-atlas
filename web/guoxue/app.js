@@ -208,6 +208,61 @@ const SECT_CACHE = {};
  */
 const DATA_VER = "v198";
 
+/* 跨板块「延伸阅读」（二版 4.2）：内容详情底部读取人工校对的深链表。
+   全站只加载一份；若首屏详情打开时尚未返回，挂载槽会等它到达后补画。 */
+const RELATED_MOD_LABEL = {
+  history: "帝王谱系",
+  thought: "思想源流",
+  shiwen: "诗文鉴赏",
+  gewu: "格物致知",
+  myth: "神话异志",
+};
+let RELATED_READING = null;
+const RELATED_READING_READY = fetch("../../data/index/related-reading.json?v=r1")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((j) => {
+    RELATED_READING = (j && j.entries) || null;
+    return RELATED_READING;
+  })
+  .catch(() => null);
+
+function relatedReadingKeyFor(b) {
+  const sect = (b && b._sect) || currentSect;
+  if (!b || !b.id || !sect || sect === "all") return "";
+  return `${sect}:${b.id}`;
+}
+
+function relatedReadingHref(href) {
+  return typeof href === "string" && href.startsWith("?") ? "../index.html" + href : href;
+}
+
+function renderRelatedReadingBlock(key) {
+  const items = RELATED_READING && RELATED_READING[key];
+  if (!Array.isArray(items) || !items.length) return "";
+  const target = (window.top && window.top !== window.self) ? ' target="_top"' : "";
+  return `<section class="related-reading" id="related-reading" aria-label="延伸阅读">
+    <div class="rr-head"><h4>延伸阅读</h4><span>同一人物、事件与典籍，换个板块接着读</span></div>
+    <div class="rr-grid">${items.map((it) => `
+      <a class="rr-card" data-mod="${esc(it.mod || "")}" href="${esc(relatedReadingHref(it.href))}"${target}>
+        <span class="rr-mod">${esc(RELATED_MOD_LABEL[it.mod] || "")}</span>
+        <b class="rr-title">${esc(it.title || "")}</b>
+        <span class="rr-note">${esc(it.note || "")}</span>
+        <span class="rr-arrow" aria-hidden="true">→</span>
+      </a>`).join("")}</div>
+  </section>`;
+}
+
+function mountRelatedReading(el, key) {
+  const slot = el.querySelector("#related-reading-slot");
+  if (!slot || !key) return;
+  const paint = () => {
+    const html = renderRelatedReadingBlock(key);
+    if (html && el.contains(slot)) slot.outerHTML = html;
+  };
+  if (RELATED_READING) { paint(); return; }
+  RELATED_READING_READY.then(paint);
+}
+
 /* 思想源流「典籍长廊」的读法：按学派 / 按问题 / 按概念。
    三种读法共用同一批内容：按学派看宗派源流，按问题看跨学派的长期追问，
    按概念看一概念一原典及其后世演变。 */
@@ -2230,7 +2285,10 @@ function renderBookDetail(b) {
       html += `</div>`;
     }
   }
+  // 跨板块「延伸阅读」：内容页底部（二版 4.2），没有校对条目的页不占位
+  html += `<div id="related-reading-slot"></div>`;
   el.innerHTML = html;
+  mountRelatedReading(el, relatedReadingKeyFor(b));
   // 格物典藏详情：标题行右侧「返回格物首页」按钮
   const gewuHomeBtnEl = el.querySelector("[data-gewu-home-back]");
   if (gewuHomeBtnEl) gewuHomeBtnEl.addEventListener("click", returnToGewuHome);
