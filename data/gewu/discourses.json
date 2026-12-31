@@ -3,7 +3,7 @@
     "title": "探问问典 · 天工开物",
     "quest": "宋应星为什么在《天工开物》里把「珠玉」放在最后一卷？",
     "category": "工艺营造",
-    "era": "明清",
+    "era": "明",
     "clues": [
       {
         "label": "线索一 · 自序",
@@ -28,7 +28,8 @@
     "create": "结合线索，说说你怎么看宋应星这种「倒着写」的目录设计。",
     "bookId": "tiangongkaiwu",
     "bookName": "天工开物",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "明清"
   },
   {
     "title": "探问问典 · 授时历",
@@ -65,7 +66,7 @@
     "title": "探问问典 · 本草纲目",
     "quest": "李时珍为什么要花27年重编《本草》？",
     "category": "医药本草",
-    "era": "明清",
+    "era": "明",
     "clues": [
       {
         "label": "线索一 · 旧本草的错",
@@ -90,13 +91,14 @@
     "create": "结合线索，说说你怎么看李时珍的「亲尝」在今天的意义。",
     "bookId": "bencaogangmu",
     "bookName": "本草纲目",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "明清"
   },
   {
     "title": "探问问典 · 徐霞客游记",
     "quest": "徐霞客为什么要在临死前花4年走「西南万里遐征」？",
     "category": "地理博物",
-    "era": "明清",
+    "era": "明",
     "clues": [
       {
         "label": "线索一 · 早年游",
@@ -121,13 +123,14 @@
     "create": "结合线索，说说你觉得徐霞客是旅行家还是早期地理学家。",
     "bookId": "xuaxiake",
     "bookName": "徐霞客游记",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "明清"
   },
   {
     "title": "探问问典 · 梦溪笔谈",
     "quest": "沈括为什么说「石油后必大行于世」？",
     "category": "工艺营造",
-    "era": "五代两宋",
+    "era": "两宋",
     "clues": [
       {
         "label": "线索一 · 原文",
@@ -152,7 +155,8 @@
     "create": "结合线索，说说你怎么看沈括的这句话在900年后的分量。",
     "bookId": "mengxi",
     "bookName": "梦溪笔谈",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "五代两宋"
   },
   {
     "title": "探问问典 · 考工记",
@@ -189,7 +193,7 @@
     "title": "探问问典 · 营造法式",
     "quest": "李诫为什么要在北宋编一本「建筑国标」？",
     "category": "工艺营造",
-    "era": "五代两宋",
+    "era": "两宋",
     "clues": [
       {
         "label": "线索一 · 背景",
@@ -214,13 +218,14 @@
     "create": "结合线索，说说你觉得「国标」的意义在哪。",
     "bookId": "zaofashi",
     "bookName": "营造法式",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "五代两宋"
   },
   {
     "title": "探问问典 · 黄帝内经",
     "quest": "《黄帝内经》为什么强调「治未病」，而不是治已病？",
     "category": "医药本草",
-    "era": "先秦",
+    "era": "秦汉",
     "clues": [
       {
         "label": "线索一 · 原文",
@@ -245,13 +250,14 @@
     "create": "结合线索，说说你怎么看中医的「治未病」在今天的价值。",
     "bookId": "neijing",
     "bookName": "黄帝内经",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "先秦"
   },
   {
     "title": "探问问典 · 伤寒论",
     "quest": "张仲景为什么把外感病分成六经传变？",
     "category": "医药本草",
-    "era": "汉魏",
+    "era": "秦汉",
     "clues": [
       {
         "label": "线索一 · 自序",
@@ -276,13 +282,14 @@
     "create": "结合线索，说说你怎么看「方证对应」这种方法。",
     "bookId": "shanghan",
     "bookName": "伤寒杂病论",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "汉魏"
   },
   {
     "title": "探问问典 · 齐民要术",
     "quest": "贾思勰为什么要写一本「从耕农到酱油」的农书？",
     "category": "农书",
-    "era": "南北朝",
+    "era": "魏晋南北朝",
     "clues": [
       {
         "label": "线索一 · 自序",
@@ -307,13 +314,14 @@
     "create": "结合线索，说说你怎么看这种「大农」观念。",
     "bookId": "qimin",
     "bookName": "齐民要术",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "南北朝"
   },
   {
     "title": "探问问典 · 九章算术",
     "quest": "为什么中国古代数学以「问题集」写，而不是像欧几里得《几何原本》那样写公理体系？",
     "category": "算历",
-    "era": "汉魏",
+    "era": "秦汉",
     "clues": [
       {
         "label": "线索一 · 九章",
@@ -338,7 +346,8 @@
     "create": "结合线索，说说你怎么看「问题集 vs 公理体系」这两条数学传统。",
     "bookId": "jiuzhang",
     "bookName": "九章算术",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "汉魏"
   },
   {
     "title": "探问问典 · 山海经",
@@ -375,7 +384,7 @@
     "title": "探问问典 · 茶经",
     "quest": "陆羽为什么要把茶从「解渴之物」写成「道」？",
     "category": "生活艺术",
-    "era": "唐",
+    "era": "隋唐",
     "clues": [
       {
         "label": "线索一 · 身世",
@@ -400,13 +409,14 @@
     "create": "结合线索，说说你怎么看陆羽把茶「道」化的意义。",
     "bookId": "chajing",
     "bookName": "茶经",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "唐"
   },
   {
     "title": "探问问典 · 园冶",
     "quest": "计成为什么说造园要「虽由人作，宛自天开」？",
     "category": "生活艺术",
-    "era": "明清",
+    "era": "明",
     "clues": [
       {
         "label": "线索一 · 作者",
@@ -431,13 +441,14 @@
     "create": "结合线索，说说你怎么看这种审美在今天造房、造园的意义。",
     "bookId": "yuanye",
     "bookName": "园冶",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "明清"
   },
   {
     "title": "探问问典 · 数书九章",
     "quest": "秦九韶为什么把‘大衍求一术’看成《数书九章》的第一等方法？",
     "category": "算历",
-    "era": "五代两宋",
+    "era": "两宋",
     "bookId": "shushu-jiuzhang",
     "bookName": "数书九章",
     "sect": "gewu",
@@ -462,7 +473,8 @@
         "普遍说：大衍是分配、历法、工程都要用的通用算法，先立最普遍的方法，再让各领域调用。"
       ]
     },
-    "create": "结合三条线索，说说秦九韶为什么把‘余数问题’抬到全书的第一类。"
+    "create": "结合三条线索，说说秦九韶为什么把‘余数问题’抬到全书的第一类。",
+    "eraLabel": "五代两宋"
   },
   {
     "title": "探问问典 · 王祯农书",
@@ -592,7 +604,7 @@
     "title": "探问问典 · 太平圣惠方",
     "quest": "宋太宗为什么要把一万六千多个方子编成一部官书？",
     "category": "医药本草",
-    "era": "五代两宋",
+    "era": "两宋",
     "clues": [
       {
         "label": "线索一 · 诏修",
@@ -617,13 +629,14 @@
     "create": "结合三条线索，说说国家为什么要介入医方整理。",
     "bookId": "taiping-shenghuifang",
     "bookName": "太平圣惠方",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "五代两宋"
   },
   {
     "title": "探问问典 · 陈旉农书",
     "quest": "陈旉为什么说“地力常新壮”，而不是越种越薄？",
     "category": "农书",
-    "era": "五代两宋",
+    "era": "两宋",
     "clues": [
       {
         "label": "线索一 · 南宋地力",
@@ -648,13 +661,14 @@
     "create": "用你熟悉的一块地或一盆土，说说“养地”与“用地”怎么平衡。",
     "bookId": "chenfu-nongshu",
     "bookName": "陈旉农书",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "五代两宋"
   },
   {
     "title": "探问问典 · 诸蕃志",
     "quest": "赵汝适没有出海，为什么能写出《诸蕃志》？",
     "category": "地理博物",
-    "era": "五代两宋",
+    "era": "两宋",
     "clues": [
       {
         "label": "线索一 · 市舶司",
@@ -679,13 +693,14 @@
     "create": "如果你是市舶提举，会怎样核实商人带来的海外信息？",
     "bookId": "zhufanzhi",
     "bookName": "诸蕃志",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "五代两宋"
   },
   {
     "title": "探问问典 · 山家清供",
     "quest": "林洪为什么把山野饮食写成“清供”？",
     "category": "生活艺术",
-    "era": "五代两宋",
+    "era": "两宋",
     "clues": [
       {
         "label": "线索一 · 书名",
@@ -710,7 +725,8 @@
     "create": "选一道你家乡的日常菜，试着用“清供”的写法介绍它。",
     "bookId": "shanjia-qinggong",
     "bookName": "山家清供",
-    "sect": "gewu"
+    "sect": "gewu",
+    "eraLabel": "五代两宋"
   },
   {
     "title": "探问问典 · 梓人遗制",

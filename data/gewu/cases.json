@@ -34,7 +34,8 @@
     "category": "gongyi",
     "bookId": "kaogongji",
     "bookName": "考工记",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "先秦"
   },
   {
     "id": "case-zaofashi-nim",
@@ -71,7 +72,8 @@
     "category": "gongyi",
     "bookId": "zaofashi",
     "bookName": "营造法式",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "两宋"
   },
   {
     "id": "case-bencaogangmu-27years",
@@ -108,7 +110,8 @@
     "category": "yiyao",
     "bookId": "bencaogangmu",
     "bookName": "本草纲目",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "明"
   },
   {
     "id": "case-qianjin-daYi",
@@ -145,7 +148,8 @@
     "category": "yiyao",
     "bookId": "qianjin",
     "bookName": "千金要方",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "隋唐"
   },
   {
     "id": "case-qimin-1500",
@@ -177,7 +181,8 @@
     "category": "nongshu",
     "bookId": "qimin",
     "bookName": "齐民要术",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "魏晋南北朝"
   },
   {
     "id": "case-nongzheng-xu",
@@ -214,7 +219,8 @@
     "category": "nongshu",
     "bookId": "nongzheng",
     "bookName": "农政全书",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "明"
   },
   {
     "id": "case-jiuzhang-fangcheng",
@@ -246,7 +252,8 @@
     "category": "suanli",
     "bookId": "jiuzhang",
     "bookName": "九章算术",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "秦汉"
   },
   {
     "id": "case-shoushili-302",
@@ -283,7 +290,8 @@
     "category": "suanli",
     "bookId": "shoushili",
     "bookName": "授时历",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "元"
   },
   {
     "id": "case-shanhaijing-real",
@@ -315,7 +323,8 @@
     "category": "dili",
     "bookId": "shanhaijing",
     "bookName": "山海经",
-    "sect": "myth"
+    "sect": "myth",
+    "era": "先秦"
   },
   {
     "id": "case-xuxiake-karst",
@@ -352,7 +361,8 @@
     "category": "dili",
     "bookId": "xuaxiake",
     "bookName": "徐霞客游记",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "明"
   },
   {
     "id": "case-chajing-luyu",
@@ -394,7 +404,8 @@
     "category": "shenghuo",
     "bookId": "chajing",
     "bookName": "茶经",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "隋唐"
   },
   {
     "id": "case-yuanye-sizhe",
@@ -426,7 +437,8 @@
     "category": "shenghuo",
     "bookId": "yuanye",
     "bookName": "园冶",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "明"
   },
   {
     "id": "case-shushu-dayan",
@@ -463,7 +475,8 @@
     "category": "suanli",
     "bookId": "shushu-jiuzhang",
     "bookName": "数书九章",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "两宋"
   },
   {
     "id": "case-wangzhen-nongqi",
@@ -500,7 +513,8 @@
     "category": "nongshu",
     "bookId": "wangzhen-nongshu",
     "bookName": "王祯农书",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "元"
   },
   {
     "id": "case-wenbing-sanji",
@@ -537,7 +551,8 @@
     "category": "yiyao",
     "bookId": "wenbing-tiaobian",
     "bookName": "温病条辨",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "清"
   },
   {
     "id": "case-haiguo-shizhang",
@@ -574,7 +589,8 @@
     "category": "dili",
     "bookId": "haiguo-tuzhi",
     "bookName": "海国图志",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "清"
   },
   {
     "id": "case-changwu-pusu",
@@ -611,7 +627,8 @@
     "category": "shenghuo",
     "bookId": "changwu-zhi",
     "bookName": "长物志",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "明"
   },
   {
     "id": "case-taiping-shenghuifang",
@@ -648,7 +665,8 @@
     "category": "yiyao",
     "bookId": "taiping-shenghuifang",
     "bookName": "太平圣惠方",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "两宋"
   },
   {
     "id": "case-chenfu-nongshu",
@@ -680,7 +698,8 @@
     "category": "nongshu",
     "bookId": "chenfu-nongshu",
     "bookName": "陈旉农书",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "两宋"
   },
   {
     "id": "case-zhufanzhi",
@@ -717,7 +736,8 @@
     "category": "dili",
     "bookId": "zhufanzhi",
     "bookName": "诸蕃志",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "两宋"
   },
   {
     "id": "case-shanjia-qinggong",
@@ -749,7 +769,8 @@
     "category": "shenghuo",
     "bookId": "shanjia-qinggong",
     "bookName": "山家清供",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "两宋"
   },
   {
     "id": "case-ziren-yizhi",
@@ -786,7 +807,8 @@
     "category": "gongyi",
     "bookId": "ziren-yizhi",
     "bookName": "梓人遗制",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "元"
   },
   {
     "id": "case-yinshan-zhengyao",
@@ -818,7 +840,8 @@
     "category": "shenghuo",
     "bookId": "yinshan-zhengyao",
     "bookName": "饮膳正要",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "元"
   },
   {
     "id": "case-daoyi-zhilue",
@@ -855,7 +878,8 @@
     "category": "dili",
     "bookId": "daoyi-zhilue",
     "bookName": "岛夷志略",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "元"
   },
   {
     "id": "case-ruizhutang-jingyanfang",
@@ -887,6 +911,7 @@
     "category": "yiyao",
     "bookId": "ruizhutang-jingyanfang",
     "bookName": "瑞竹堂经验方",
-    "sect": "gewu"
+    "sect": "gewu",
+    "era": "元"
   }
 ]

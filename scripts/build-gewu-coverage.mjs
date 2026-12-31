@@ -9,7 +9,17 @@ const editions = fs.existsSync(`${root}/editions.json`)
   ? JSON.parse(fs.readFileSync(`${root}/editions.json`, "utf8"))
   : {};
 
-const PERIODS = ["先秦", "汉魏", "唐", "五代两宋", "元", "明清"];
+const PERIODS = ["先秦", "秦汉", "魏晋南北朝", "隋唐", "两宋", "元", "明", "清"];
+const PERIOD_SPAN = {
+  "先秦": "前221以前",
+  "秦汉": "前221—220",
+  "魏晋南北朝": "220—589",
+  "隋唐": "581—907",
+  "两宋": "960—1279",
+  "元": "1271—1368",
+  "明": "1368—1644",
+  "清": "1644—1912"
+};
 const CATS = index.categories || [
   { id: "gongyi", name: "工艺营造" },
   { id: "yiyao", name: "医药本草" },
@@ -24,65 +34,26 @@ const byName = (name) => CATS.find((c) => c.name === name)?.name || name;
 function periodOf(value) {
   if (!value) return "";
   const s = String(value);
+  if (PERIODS.includes(s)) return s;
   if (/先秦/.test(s)) return "先秦";
-  if (/汉|魏|晋|南北朝|隋/.test(s)) return "汉魏";
-  if (/唐/.test(s)) return "唐";
-  if (/五代|宋/.test(s)) return "五代两宋";
+  if (/秦汉|秦|汉/.test(s)) return "秦汉";
+  if (/魏晋|南北朝|北魏|魏|晋/.test(s)) return "魏晋南北朝";
+  if (/隋唐|唐/.test(s)) return "隋唐";
+  if (/两宋|五代|宋/.test(s)) return "两宋";
   if (/元/.test(s)) return "元";
-  if (/明|清/.test(s)) return "明清";
-  const n = Number(s.replace(/[^\d-]/g, ""));
-  if (Number.isFinite(n)) {
-    if (n < 0) return "先秦";
-    if (n < 589) return "汉魏";
-    if (n < 907) return "唐";
-    if (n < 1279) return "五代两宋";
-    if (n < 1368) return "元";
-    return "明清";
-  }
+  if (/清/.test(s)) return "清";
+  if (/明/.test(s)) return "明";
   return "";
 }
 
 const bookIndex = new Map((index.books || []).map((b) => [b.id, b]));
 
 function casePeriod(c) {
+  const p = periodOf(c.era);
+  if (p) return p;
   if (c.bookId === "shanhaijing") return "先秦";
   const b = c.bookId && bookIndex.get(c.bookId);
-  if (b) return periodOf(b.era);
-  if (c.date === "西汉") return "汉魏";
-  if (c.date === "南宋") return "五代两宋";
-  if (c.date === "元") return "元";
-  if (c.date === "明" || c.date === "清") return "明清";
-  const n = Number(String(c.date).replace(/[^\d-]/g, ""));
-  if (Number.isFinite(n)) {
-    if (n < 0) return "先秦";
-    if (n < 589) return "汉魏";
-    if (n < 907) return "唐";
-    if (n < 1279) return "五代两宋";
-    if (n < 1368) return "元";
-    return "明清";
-  }
-  return "";
-}
-
-function mingQing(item, kind) {
-  if (kind === "book") return item.dynasty || (item.era === "清" ? "清" : "明");
-  if (kind === "artifact") {
-    if (item.dynasty) return item.dynasty;
-    if (item.era === "清") return "清";
-    return "明";
-  }
-  if (kind === "case") {
-    if (item.date === "清") return "清";
-    if (item.date === "明") return "明";
-    const n = Number(String(item.date).replace(/[^\d-]/g, ""));
-    if (Number.isFinite(n) && n >= 1368) return n >= 1644 ? "清" : "明";
-    return "明";
-  }
-  if (kind === "discourse") {
-    if (item.era === "清") return "清";
-    return "明";
-  }
-  return "";
+  return b ? periodOf(b.era) : "";
 }
 
 const cells = new Map();
@@ -96,42 +67,40 @@ for (const cat of CATS) {
       cases: 0,
       quizzes: 0,
       crossCases: 0,
-      crossQuizzes: 0,
-      ming: { books: 0, artifacts: 0, cases: 0, quizzes: 0 },
-      qing: { books: 0, artifacts: 0, cases: 0, quizzes: 0 }
+      crossQuizzes: 0
     });
   }
 }
 
+const unmatched = [];
 for (const b of index.books || []) {
   const p = periodOf(b.era);
   const c = cells.get(`${byName(b.category)}|${p}`);
-  if (!c) continue;
+  if (!c) { unmatched.push(`book:${b.name}(${b.era})`); continue; }
   c.books += 1;
-  if (p === "明清") c[mingQing(b, "book") === "清" ? "qing" : "ming"].books += 1;
 }
 for (const a of artifacts) {
   const p = periodOf(a.era);
   const c = cells.get(`${byName(a.cat)}|${p}`);
-  if (!c) continue;
+  if (!c) { unmatched.push(`artifact:${a.name}(${a.era})`); continue; }
   c.artifacts += 1;
-  if (p === "明清") c[mingQing(a, "artifact") === "清" ? "qing" : "ming"].artifacts += 1;
 }
 for (const x of cases) {
   const p = casePeriod(x);
   const c = cells.get(`${byName(catName.get(x.category))}|${p}`);
-  if (!c) continue;
+  if (!c) { unmatched.push(`case:${x.id}(${x.category}/${x.era})`); continue; }
   c.cases += 1;
   if (x.sect && x.sect !== "gewu") c.crossCases += 1;
-  if (p === "明清") c[mingQing(x, "case") === "清" ? "qing" : "ming"].cases += 1;
 }
 for (const x of discourses) {
-  const p = periodOf(x.era);
+  const p = periodOf(x.era) || (bookIndex.get(x.bookId) ? periodOf(bookIndex.get(x.bookId).era) : "");
   const c = cells.get(`${byName(x.category)}|${p}`);
-  if (!c) continue;
+  if (!c) { unmatched.push(`discourse:${x.title}(${x.category}/${x.era})`); continue; }
   c.quizzes += 1;
   if (x.sect && x.sect !== "gewu") c.crossQuizzes += 1;
-  if (p === "明清") c[mingQing(x, "discourse") === "清" ? "qing" : "ming"].quizzes += 1;
+}
+if (unmatched.length) {
+  console.warn("未归入矩阵的条目：", unmatched.join("；"));
 }
 
 const total = {
@@ -172,25 +141,25 @@ const editionList = Object.entries(editions)
   .map(([id, e]) => `《${bookIndex.get(id)?.name || id}》${e.edition}`)
   .join("；");
 
-
 const out = {
   generatedAt: new Date().toISOString(),
   periods: PERIODS,
+  periodSpan: PERIOD_SPAN,
   categories: CATS.map((c) => c.name),
-  definition: "每个格子按「书 / 物 / 案 / 问」计数；书=格物书目，物=器物，案=公案，问=问典。公案按 bookId 所系书目的时代归列，卡片上的事件年代另见正文。",
+  definition: "每个格子按「书 / 物 / 案 / 问」计数；书=格物书目，物=器物，案=公案，问=问典。器物按自身年代归列；公案/问典按所系书目或条目自身时段归列。",
   cells: [...cells.values()],
   totals: total,
   notes: {
+    periods: "八时段：先秦（前221以前）、秦汉（前221—220）、魏晋南北朝（220—589）、隋唐（581—907）、两宋（960—1279）、元（1271—1368）、明（1368—1644）、清（1644—1912）。跨代著作按主要成书或最后定型年代归入。",
     shanhaijing: "《山海经》正档归神话模块（data/myth/index.json 的 shanhaijing）；格物不另建书卡，只在公案/问典保留交叉条目，sect=myth、bookId=shanhaijing，前端跳 myth.html?tab=books&book=shanhaijing。矩阵中带 † 的案/问即此条。",
-    mingqing: "「明清」在矩阵中合并展示，明清细分另表：明=1368–1644，清=1644–1912；明末清初跨代人物按主要活动年代归入。",
-    artifacts: "器物归属按器物所系书籍/技术传统入类，不按出土地点。",
+    artifacts: "器物按自身标识年代归列；旧口径「汉魏」「五代两宋」「明清」已按具体器物拆分（如北魏《齐民要术》相关条目归魏晋南北朝，清代条目归清）。",
     cases: "公案归列以 bookId 所系书目时代为准（如《考工记》公案归先秦），不按卡片叙事中的事件年份。"
   }
 };
 
 fs.writeFileSync(`${root}/coverage.json`, JSON.stringify(out, null, 2) + "\n");
 
-const header = `| 类别 | ${PERIODS.join(" | ")} | 合计 |`;
+const header = `| 类别 | ${PERIODS.map((p) => `${p}<br>${PERIOD_SPAN[p]}`).join(" | ")} | 合计 |`;
 const divider = `|---|${PERIODS.map(() => "---:").join("|")}|---:|`;
 const rows = [];
 for (const cat of CATS) {
@@ -211,18 +180,17 @@ const totalRow = `| **合计** | ${PERIODS.map((p) => {
   return `书${cs.reduce((s, c) => s + c.books, 0)} · 物${cs.reduce((s, c) => s + c.artifacts, 0)} · 案${cs.reduce((s, c) => s + c.cases, 0)} · 问${cs.reduce((s, c) => s + c.quizzes, 0)}`;
 }).join(" | ")} | 书${total.books} · 物${total.artifacts} · 案${total.cases} · 问${total.quizzes} |`;
 
-const mingQingRows = [];
-for (const cat of CATS) {
-  const m = cells.get(`${cat.name}|明清`);
-  mingQingRows.push(`| ${cat.name} | ${m.ming.books} | ${m.ming.artifacts} | ${m.ming.cases} | ${m.ming.quizzes} | ${m.qing.books} | ${m.qing.artifacts} | ${m.qing.cases} | ${m.qing.quizzes} |`);
+const bookByPeriod = PERIODS.map((p) => `${p} ${cells.get(`工艺营造|${p}`).books + cells.get(`医药本草|${p}`).books + cells.get(`农书|${p}`).books + cells.get(`算历|${p}`).books + cells.get(`地理博物|${p}`).books + cells.get(`生活艺术|${p}`).books} 部`).join("、");
+const blankCells = [];
+for (const p of PERIODS) {
+  for (const cat of CATS) {
+    const c = cells.get(`${cat.name}|${p}`);
+    if (c.books === 0 && c.artifacts === 0) blankCells.push(`${p}·${cat.name}`);
+  }
 }
-const mTotal = CATS.reduce((o, cat) => {
-  const m = cells.get(`${cat.name}|明清`);
-  for (const k of ["books", "artifacts", "cases", "quizzes"]) { o.ming[k] += m.ming[k]; o.qing[k] += m.qing[k]; }
-  return o;
-}, { ming: { books: 0, artifacts: 0, cases: 0, quizzes: 0 }, qing: { books: 0, artifacts: 0, cases: 0, quizzes: 0 } });
+const blankLine = blankCells.length ? blankCells.join("、") : "无";
 
-const md = `# 格物致知 · 6 类 × 6 时段覆盖矩阵
+const md = `# 格物致知 · 6 类 × 8 时段覆盖矩阵
 
 > 数据源：\`data/gewu/index.json\`、\`artifacts.json\`、\`cases.json\`、\`discourses.json\`；生成脚本：\`scripts/build-gewu-coverage.mjs\`。  
 > 读法：每格为「书 / 物 / 案 / 问」四项计数；书=格物书目，物=器物，案=公案，问=问典。带 \`†\` 的案/问指《山海经》交叉条目，不计入格物 ${total.books} 部书，但保留在格物公案/问典中。公案按 \`bookId\` 所系书目的时代归列，卡片上的事件年代另见正文。
@@ -234,12 +202,11 @@ ${divider}
 ${rows.join("\n")}
 ${totalRow}
 
-## 明清细分（第 6 时段展开）
+## 分时段口径
 
-| 类别 | 明·书 | 明·物 | 明·案 | 明·问 | 清·书 | 清·物 | 清·案 | 清·问 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-${mingQingRows.join("\n")}
-| **合计** | ${mTotal.ming.books} | ${mTotal.ming.artifacts} | ${mTotal.ming.cases} | ${mTotal.ming.quizzes} | ${mTotal.qing.books} | ${mTotal.qing.artifacts} | ${mTotal.qing.cases} | ${mTotal.qing.quizzes} |
+- ${out.notes.periods}
+- **各时段典籍数**：${bookByPeriod}。
+- **空白格（书=0 且 物=0）**：${blankLine}。空白格保留不硬凑，作为后续补写候选；页面不展示空白矩阵，只在数据层用于缺口核查。
 
 ## 山海经归属（定案）
 
@@ -252,15 +219,15 @@ ${mingQingRows.join("\n")}
 
 - 主矩阵反映的是“每类在每个时段有没有书、物、案、问”，不是数量越多越好；空格本身就是下一步补写的候选。
 - ${total.artifacts} 件图鉴均已标注 \`kind\`（器物/工艺/图谱/地景/方剂/书影/事件/技法），页签统一为「格物图鉴」，卡片标题旁显示类型徽章。
-- 明清合计 8 部书（明 6 / 清 2）、器物 29 件（明 23 / 清 6），是六时段中最密的一段；先秦目前只有 1 部书，是结构上的稀薄区。
-- 公案 ${total.cases} 条、问典 ${total.quizzes} 条；新增八书各 1 案 1 问，已全部带 \`bookId\`，可从公案/问典回跳原典。
+- 两宋、元、明三个时段典籍最密；先秦、隋唐、清较稀薄。隋代无专书入列，相关医学、茶学成就并入隋唐时段（《千金要方》《茶经》均成书于唐）。
+- 公案 ${total.cases} 条、问典 ${total.quizzes} 条，均带 \`bookId\`，可从公案/问典回跳原典。
 
 ## 原文可信度与版本回填（2026-12-10）
 
 - ${provenance.books} 部书、${provenance.chapters} 章均已补 \`quoteStatus\` 与 \`sourceRef\`：原文 ${provenance.exact} / 节引 ${provenance.excerpt} / 译述 ${provenance.paraphrase}；缺字段 ${provenance.missing} 章。
 - 首批版本回填 ${editionStats.books} 部：${editionList}。其中已按底本节引 ${editionStats.textChecked} 章（标 \`excerpt\`），版本已定、原文待校 ${editionStats.metadataOnly} 章（仍标 \`paraphrase\`）。
 - \`scripts/verify-quote-provenance.mjs\` 已从字段闸门升级为版本闸门：试点书的 \`sourceRef.edition\` 必须与 \`data/gewu/editions.json\` 登记完全一致；\`text-checked\` 不得再写“译述/非逐字”，\`metadata-only\` 不得升为 \`excerpt/exact\`。
-- 其余 ${30 - editionStats.books} 部书仍用“通行本”口径，尚未进入版本闸门；需逐部锁定底本、补篇卷依据后再纳入。
+- 其余 ${total.books - editionStats.books} 部书仍用“通行本”口径，尚未进入版本闸门；需逐部锁定底本、补篇卷依据后再纳入。
 
 ## 图鉴类型分布
 
@@ -270,7 +237,5 @@ fs.writeFileSync("docs/格物致知覆盖矩阵.md", md);
 
 console.log("cells", [...cells.values()].filter((c) => c.books || c.artifacts || c.cases || c.quizzes).length);
 console.log("totals", total);
-console.log("mingqing", mTotal);
-
-
-
+console.log("booksByPeriod", bookByPeriod);
+console.log("blankCells", blankLine);
