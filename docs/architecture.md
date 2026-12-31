@@ -108,6 +108,8 @@
 
 诗文鉴赏「作者长廊 → 体裁全部 → 人物主线」的默认态是「中华诗文总览」首页（不新增页签）：六张六卷头像卡（头像与收录数取自 `data/shiwen/index.json`）→ 总览卡（60 部选本 / 6 卷 / 54 位文人 / 6 部作品集）→ 六卷脉络六张导读卡；导读数据在 `data/shiwen/home.json`，由 `isShiwenHome` / `syncShiwenHomeView` / `renderShiwenHome` 驱动，详情标题行提供「← 返回诗文首页」。
 
+跨板块「延伸阅读」（二版 4.2）：内容详情底部读取 `data/index/related-reading.json` 的 `entries`（键为 `<栏目>:<条目 id>`，`href` 为落到主壳的查询串，`mod` 为 `history` / `thought` / `shiwen` / `gewu` / `myth`）。`web/guoxue/app.js` 的 `renderRelatedReadingBlock` / `mountRelatedReading` 覆盖思想、诗文、格物、神话详情，`web/app.js` 同名函数覆盖帝王详情；iframe 内链接带 `target="_top"` 跳回主壳。首批 56 个内容页、165 条人工校对深链，校验 `npm run verify:related`（含无死链、无自链、示例覆盖）。
+
 两套地图的分工是刻意的：真实历史用真实空间，想象世界用想象空间，不拿现代地图冒充《山海经》。
 
 ## AI 接入
