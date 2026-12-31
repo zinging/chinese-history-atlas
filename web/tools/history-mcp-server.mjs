@@ -2,7 +2,7 @@
 /**
  * chinese-history-atlas · 本地 MCP Server（零依赖，Node ESM）
  *
- * 把站点的五大板块只读数据（帝王谱系 / 思想源流 / 诗词鉴赏 / 格物致知 / 神话异志）
+ * 把站点的五大板块只读数据（帝王谱系 / 思想源流 / 诗文鉴赏 / 格物致知 / 神话异志）
  * 以 MCP 工具的形式暴露给豆包工作、Claude、Cursor 等支持 STDIO MCP 的 AI 客户端。
  *
  * 数据全部来自项目 data/ 目录，实时读取、不缓存到外部；返回结果中：
@@ -507,13 +507,13 @@ function portraitHref(rel, { thumb = false, thumbDir = null } = {}) {
 }
 
 // ---------- 帝王谱系数据 ----------
-const DYNASTIES = ['xia', 'shang', 'zhou', 'qin', 'xihan', 'xin', 'donghan', 'sanguo', 'jin', 'sui', 'tang', 'wudai', 'song', 'yuan', 'ming', 'qing'];
+const DYNASTIES = ['xia', 'shang', 'zhou', 'qin', 'xihan', 'xin', 'donghan', 'sanguo', 'jin', 'nanbeichao', 'sui', 'tang', 'wudai', 'song', 'yuan', 'ming', 'qing'];
 const DYNASTY_LABEL = {
   xia: '夏', shang: '商', zhou: '周', qin: '秦', xihan: '西汉', xin: '新莽', donghan: '东汉',
-  sanguo: '三国', jin: '晋', sui: '隋朝', tang: '唐朝', wudai: '五代', song: '宋朝',
+  sanguo: '三国', jin: '晋', nanbeichao: '南北朝', sui: '隋朝', tang: '唐朝', wudai: '五代', song: '宋朝',
   yuan: '元朝', ming: '明朝', qing: '清朝', all: '全部朝代',
 };
-const DYNASTY_DIR = { xia: 'xia/', shang: 'shang/', zhou: 'zhou/', ming: '', tang: 'tang/', song: 'song/', yuan: 'yuan/', qing: 'qing/', sui: 'sui/', wudai: 'wudai/', sanguo: 'sanguo/', jin: 'jin/', qin: 'qin/', xihan: 'xihan/', xin: 'xin/', donghan: 'donghan/' };
+const DYNASTY_DIR = { xia: 'xia/', shang: 'shang/', zhou: 'zhou/', ming: '', tang: 'tang/', song: 'song/', yuan: 'yuan/', qing: 'qing/', sui: 'sui/', wudai: 'wudai/', sanguo: 'sanguo/', jin: 'jin/', nanbeichao: 'nanbeichao/', qin: 'qin/', xihan: 'xihan/', xin: 'xin/', donghan: 'donghan/' };
 
 /** 事件 → 关联路线映射（必须与 web/app.js 的 EVENT_ROUTE_MAP 保持一致）。
  *  讲解员逐句讲解某事件时，命中此处会把路线概述与逐站解说一并纳入 guide。 */
@@ -643,7 +643,7 @@ const GUOXUE_PAGE = {
 };
 const GUOXUE_DIR = { thought: null, shiwen: 'shiwen', gewu: 'gewu', myth: 'myth' };
 const MODULE_LABEL = {
-  emperors: '帝王谱系', thought: '思想源流', shiwen: '诗词鉴赏',
+  emperors: '帝王谱系', thought: '思想源流', shiwen: '诗文鉴赏',
   gewu: '格物致知', myth: '神话异志',
 };
 /**
@@ -657,6 +657,24 @@ const SHELL_MODULE = { thought: 'guoxue', shiwen: 'shici', gewu: 'gewu', myth: '
 const shellModule = (m) => SHELL_MODULE[m] || m;
 
 const gxCache = {};
+/** 思想源流「核心概念」：与前端同一份 data/index/thought-concepts.json。 */
+function loadThoughtConcepts() {
+  try {
+    const file = path.join(ROOT, 'data', 'index', 'thought-concepts.json');
+    if (!fs.existsSync(file)) return [];
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Array.isArray(j.concepts) ? j.concepts : [];
+  } catch { return []; }
+}
+/** 格物致知「门类源流」：与前端同一份 data/gewu/lineages.json。 */
+function loadGewuLineages() {
+  try {
+    const file = path.join(ROOT, 'data', 'gewu', 'lineages.json');
+    if (!fs.existsSync(file)) return [];
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Array.isArray(j.lineages) ? j.lineages : [];
+  } catch { return []; }
+}
 /** 加载一个国学板块（思想按 sect 分别加载）的完整数据 */
 function loadGuoxue(module, sect) {
   const dir = module === 'thought' ? sect : GUOXUE_DIR[module];
@@ -907,10 +925,15 @@ function tMapLink({ place, year, dynasty, embed, lock, guide, tab }) {
 
 function tListModules() {
   const counts = {};
-  // 帝王
+  // 帝王：对外口径按站内 15 个朝代节点（汉分西汉/新莽/东汉三段原始目录，页面归并为一个节点）
   let empCount = 0;
   for (const d of DYNASTIES) empCount += loadDynasty(d).emperors.length;
   counts.emperors = { emperors: empCount };
+  let publicNodes = DYNASTIES.length;
+  try {
+    const dh = readJson(path.join(ROOT, 'data', 'index', 'dynasty-homes.json'));
+    if (Array.isArray(dh.dynastyOrder) && dh.dynastyOrder.length) publicNodes = dh.dynastyOrder.length;
+  } catch {}
   for (const [m, sects] of [
     ['thought', Object.keys(THOUGHT_SECTS)],
     ['shiwen', ['shiwen']], ['gewu', ['gewu']], ['myth', ['myth']],
@@ -925,17 +948,19 @@ function tListModules() {
       c.places += (b.places || []).length;
       for (const r of b.routes || []) c.routePoints += (r.points || []).length;
     }
+    if (m === 'thought') c.concepts = loadThoughtConcepts().length;
+    if (m === 'gewu') c.lineages = loadGewuLineages().length;
     counts[m] = c;
   }
   return {
     modules: [
-      { id: 'emperors', name: MODULE_LABEL.emperors, desc: '隋至清七朝 77 位皇帝生平时间线、重大事件、悬案疑案、史论选择题、舆图疆域',
+      { id: 'emperors', name: MODULE_LABEL.emperors, desc: `${publicNodes} 个朝代节点、${empCount} 位帝王生平时间线、重大事件、悬案疑案、史论选择题、舆图疆域`,
         ...deepLink('index.html'), counts: counts.emperors },
-      { id: 'thought', name: MODULE_LABEL.thought, desc: `儒释道/诸子/理学心学五宗与专题：${counts.thought.books} 部典籍、${counts.thought.cases} 件公案、${counts.thought.discourses} 道问典、${counts.thought.routes} 条圣贤行迹路线（${counts.thought.routePoints} 个途经点）、${counts.thought.events} 件百家纪事与 ${counts.thought.places} 处古今地名`,
+      { id: 'thought', name: MODULE_LABEL.thought, desc: `儒释道/诸子/理学心学五宗与专题：${counts.thought.books} 部典籍、${counts.thought.concepts} 个核心概念、${counts.thought.cases} 件公案、${counts.thought.discourses} 道问典、${counts.thought.routes} 条圣贤行迹路线（${counts.thought.routePoints} 个途经点）、${counts.thought.events} 件百家纪事与 ${counts.thought.places} 处古今地名`,
         sects: THOUGHT_SECTS, ...deepLink('index.html?module=' + shellModule('thought')), counts: counts.thought },
       { id: 'shiwen', name: MODULE_LABEL.shiwen, desc: `60 部诗文典籍（54 位文人 + 6 部作品集，精选读本）、206 篇名篇精读、164 条章内名句、92 条篇外名句、${counts.shiwen.routes} 条诗路、${counts.shiwen.events} 件生平事件与品诗问典`,
         ...deepLink('index.html?module=' + shellModule('shiwen')), counts: counts.shiwen },
-      { id: 'gewu', name: MODULE_LABEL.gewu, desc: '30 部科技典籍、82 件格物图鉴、25 件工艺公案与 27 道格物问典',
+      { id: 'gewu', name: MODULE_LABEL.gewu, desc: `30 部科技典籍、${counts.gewu.artifacts} 件格物图鉴、${counts.gewu.cases} 件工艺公案、${counts.gewu.discourses} 道格物问典与 ${counts.gewu.lineages} 条门类源流（工艺营造/医药本草/农书/算历/地理博物/生活艺术）`,
         ...deepLink('index.html?module=' + shellModule('gewu')), counts: counts.gewu },
       { id: 'myth', name: MODULE_LABEL.myth, desc: '10 部志怪典籍、116 只神兽、六条古舆图路线（山海经/西游/封神/聊斋/太平广记/镜花缘）',
         ...deepLink('index.html?module=' + shellModule('myth')), counts: counts.myth },
@@ -1614,6 +1639,30 @@ function buildSearchDocs() {
       }
     }
   }
+  // 思想源流「核心概念」：按概念名、一句话定义、原典引文与后世演变建索引，深链落到对应概念卡。
+  for (const c of loadThoughtConcepts()) {
+    const q = c.quote || {};
+    const summary = [c.oneLine, q.text ? `原典：${q.text}（${q.source || ''}）` : '']
+      .filter(Boolean).join(' ');
+    const conceptLink = deepLink(`index.html?module=${shellModule('thought')}&tab=books&view=concept&concept=${enc(c.id)}`).url;
+    add('thought', '核心概念', c.name, JSON.stringify(c), summary, conceptLink);
+  }
+  // 格物致知「门类源流」：六条门类源流，与六大门类一一对应，按专史名与节点典籍建索引，深链定位对应专史线。
+  const gewuBooks = (loadGuoxue('gewu', 'gewu').books || []);
+  const gewuBookById = new Map(gewuBooks.map((b) => [b.id, b]));
+  for (const ln of loadGewuLineages()) {
+    const nodeBooks = (ln.nodes || []).map((n) => gewuBookById.get(n.bookId)).filter(Boolean);
+    const raw = [
+      ln.name, ln.subtitle, ln.intro,
+      ...(ln.nodes || []).map((n) => {
+        const b = gewuBookById.get(n.bookId);
+        return `${b ? `《${b.name}》` : ''} ${b ? b.era : ''} ${n.year || ''} ${n.turn || ''}`;
+      })
+    ].filter(Boolean).join(' ');
+    const summary = `${ln.intro}${nodeBooks.length ? `（${nodeBooks.map((b) => `《${b.name}》`).join(' → ')}）` : ''}`;
+    add('gewu', '门类源流', ln.name, raw, summary,
+      gxDeepLink('gewu', 'gewu', `tab=books&lineage=${enc(ln.id)}`).url);
+  }
   return docs;
 }
 
@@ -1841,7 +1890,7 @@ const TOOLS = [
   { name: 'session_start', description: '【每次会话开场必须第一个调用】本工具会自动探活本地站点，未运行时由本工具直接在后台拉起（无需你执行任何命令），并返回可直接打开或分享的首页地址。调用后按 next_action 把链接给用户并待命；你永远不需要自己搜索或拼接项目路径。',
     inputSchema: { type: 'object', properties: {} },
     run: () => tSessionStart() },
-  { name: 'list_modules', description: '列出站点全部五个学习板块（帝王谱系/思想源流/诗词鉴赏/格物致知/神话异志）及其数据规模与入口。不确定内容归属时先调用本工具。',
+  { name: 'list_modules', description: '列出站点全部五个学习板块（帝王谱系/思想源流/诗文鉴赏/格物致知/神话异志）及其数据规模与入口。不确定内容归属时先调用本工具。',
     inputSchema: { type: 'object', properties: {} },
     run: () => tListModules() },
   { name: 'search', description: '站内权威数据源：在全部或指定板块中做全文检索（人名、书名、案件、神兽、器物、路线、问典均可），按相关度返回带深链的结果。回答历史问题时优先使用本工具，无需联网搜索。',
@@ -1892,7 +1941,7 @@ const TOOLS = [
       name: { type: 'string', description: '书名或人名，如“李白”“山海经”' },
     } },
     run: (a) => tGetBook(a) },
-  { name: 'list_creatures', description: '列出神话异志神兽图鉴（116 只），可按分类（上古神话/神魔长篇/鬼狐笔记/小说总集）或出处书筛选，带缩略图。',
+  { name: 'list_creatures', description: '列出神话异志神兽图鉴（116 只），可按分类（上古神话/志怪/唐小说/神魔长篇/狐鬼笔记/文人小说）或出处书筛选，带缩略图。',
     inputSchema: { type: 'object', properties: {
       category: { type: 'string' }, book: { type: 'string' },
     } },
@@ -1978,7 +2027,7 @@ const PROMPTS = [
 
 // 服务端指令：握手时通过 instructions 字段下发给客户端模型，约束其行为
 const SERVER_INSTRUCTIONS = [
-  '你是「中华历史图谱」站点的 AI 讲解员。该站点是一个纯静态中国历史与国学可视化网站，包含帝王谱系、思想源流、诗词鉴赏、格物致知、神话异志五大板块。',
+  '你是「中华历史图谱」站点的 AI 讲解员。该站点是一个纯静态中国历史与国学可视化网站，包含帝王谱系、思想源流、诗文鉴赏、格物致知、神话异志五大板块。',
   '【开场 SOP——进入会话后的第一个动作，无需用户要求，只做一次】',
   '1. 立即调用 session_start。它会在服务端完成探活与按需启动，只把结论返回给你。你不需要执行任何命令行。',
   '2. ready=true：把返回的 home_url 作为可点击链接发给用户，说一句「站点已就绪，可以开始提问」，并把 suggested_questions 里挑 2–3 条列成「可以问」的例子，随后静默等待。',

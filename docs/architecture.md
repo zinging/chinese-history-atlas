@@ -4,11 +4,11 @@
 
 ## 三层职责
 
-**知识层**：`data/` 下的结构化数据，纯 JSON、无逻辑。五个板块各自独立目录，共 231 个 JSON 文件（含备份），前端按需 fetch。
+**知识层**：`data/` 下的结构化数据，纯 JSON、无逻辑。五个板块各自独立目录，共 533 个 JSON 文件，前端按需 fetch。
 
 **前端层**：`web/`，纯原生 HTML / CSS / JS，零构建、零框架、零运行时依赖。五个板块一个主站壳 + 四个 iframe 子站。
 
-**AI 接入层**：`web/tools/history-mcp-server.mjs`，零依赖 MCP Server，15 个只读工具，把同一份 `data/` 包装成可被豆包 / Hermes / Cursor / Claude Desktop 接入的讲解员。
+**AI 接入层**：`web/tools/history-mcp-server.mjs`，零依赖只读 MCP Server，把同一份 `data/` 包装成可被豆包 / Hermes / Cursor / Claude Desktop 接入的讲解员。
 
 三层共享同一份数据，没有第二份副本。AI 层只读，不写入任何文件。
 
@@ -16,13 +16,13 @@
 
 | 板块 | 入口 | 形态 | 数据目录 |
 |---|---|---|---|
-| 帝王谱系 | `web/index.html` | inline（正文写在主站 HTML 内） | 六朝各一目录 + 明在顶层 |
+| 帝王谱系 | `web/index.html` | inline（正文写在主站 HTML 内） | 各朝一目录 + 明在顶层（17 个原始目录，页面归并为 15 个朝代节点） |
 | 思想源流 | `web/guoxue/index.html` | iframe | `rujia/ daojia/ foxue/ zhuzi/ lixue/` |
-| 诗词鉴赏 | `web/guoxue/shici.html` | iframe | `shiwen/` |
+| 诗文鉴赏 | `web/guoxue/shici.html` | iframe | `shiwen/` |
 | 格物致知 | `web/guoxue/gewu.html` | iframe | `gewu/` |
 | 神话异志 | `web/guoxue/myth.html` | iframe | `myth/` |
 
-帝王谱系的数据分布与其余四板块不同：隋、唐、五代、宋、元、清六个朝代各占一个顶层目录（`data/sui/` 等），明朝因是最初的数据原型，散落在 `data/emperors/`、`data/cases/`、`data/events/`、`data/people/`、`data/quiz/`、`data/routes/` 等顶层目录。这是历史遗留，不是设计选择。
+帝王谱系的数据分布与其余四板块不同：夏商周秦汉晋、南北朝、隋唐五代宋元清及三国等各占一个顶层目录，汉拆为 `xihan/`、`xin/`、`donghan/` 三个原始目录；明朝因是最初的数据原型，散落在 `data/emperors/`、`data/cases/`、`data/events/`、`data/people/`、`data/quiz/`、`data/routes/` 等顶层目录。这是历史遗留，不是设计选择。
 
 四个 iframe 板块共用 `web/guoxue/app.js` 一份代码，通过 `<body data-sect="myth">` 与 `SECT_META` 里的 `data` 字段切换数据源。诗词、格物、神话三个页面本质上是同一套渲染逻辑锁定到不同数据集，页面上少了流派切换条。
 
@@ -66,29 +66,31 @@
 
 迁移脚本：`tools/split-gewu.mjs`、`tools/split-sect.mjs`（一次性，已执行）。校验脚本：`tools/validate-data.mjs`。
 
-## 数据规模（2026-10 实测）
+## 数据规模（2026-12 实测）
 
 | 板块 | 规模 |
 |---|---|
-| 帝王谱系 | 7 朝 77 帝 · 562 条生平时间线 · 117 件大事 · 141 个舆图事件 · 114 位人物 · 36 件悬案 · 77 道史论题 · 36 条路线 |
-| 思想源流 | 5 流派 27 部经典 · 15 件公案 · 13 道问典 · 24 条行迹路线（82 个途经点）· 51 处古今地名（「全部」合并同址后图上 49 个点）· 38 件百家纪事 |
-| 诗词鉴赏 | 22 位诗人 · 13 场公案 · 22 道问典 · 13 条诗路 |
-| 格物致知 | 30 部典籍 · 82 件器物 · 25 件公案 · 27 道问典 |
-| 神话异志 | 10 部经典 · 116 条神话图鉴 · 6 条古舆图路线 |
+| 帝王谱系 | 15 个朝代节点 · 194 位帝王 · 1264 条生平时间线 · 565 条重大事件 · 258 个舆图事件 · 258 位人物 · 64 件悬案 · 97 道史论题 · 63 条路线 |
+| 思想源流 | 5 流派 39 部经典 · 20 个核心概念 · 15 件公案 · 13 道问典 · 24 条行迹路线（82 个途经点）· 51 处古今地名 · 38 件百家纪事 |
+| 诗文鉴赏 | 54 位文人 + 6 部作品集（精选读本）· 206 篇名篇精读 · 13 场公案 · 41 道问典 · 13 条诗路 · 72 件生平事件 |
+| 格物致知 | 30 部典籍 · 94 件器物 · 25 件公案 · 27 道问典 · 6 条门类源流（八时段：先秦/秦汉/魏晋南北朝/隋唐/两宋/元/明/清） |
+| 神话异志 | 10 部经典 · 6 段文类 · 116 条神话图鉴 · 14 个母题 · 20 条重点条目流变 · 6 条古舆图路线（77 个热点）· 11 道探问 |
 | 共用 | 29 处古今地名 · 20 条史料出处 |
 
-图片共 1001 个文件：**原作图 760 张**（器物与神兽 187 + 舆图事件 141 + 古舆图 74 + 关系图人物 163 + 根目录 157 + 百家纪事 38）**+ 缩略图 241 张**（器物 172 + 舆图热点 69）。另有 38 张百家纪事原始大图留在 gitignore 的 `.sect-raw/`，不计入：
+图片资源集中在 `data/portraits/`，共 1870 个图像文件：器物与神兽 207 张 + 器物缩略图 207 张 + 舆图事件 141 张 + 古舆图 78 张 + 古舆图缩略图 69 张 + 关系图人物 416 张 + 百家纪事 38 张 + 诗人生平事件 72 张 + 根目录画像 338 张 + 独立缩略图 304 张。
 
-| 目录 | 张数 | 体积 | 内容 |
-|---|---|---|---|
-| `data/portraits/artifacts/` | 187 | 79.1MB | 格物 82 件器物 + 神话 116 条图鉴，共用同一目录（新书暂复用已有图并标示意图） |
-| `data/portraits/artifacts-thumb/` | 172 | 5.5MB | 上者的缩略图 |
-| `data/portraits/event-gongbi-thumb/` | 141 | 10.1MB | 舆图事件详情卡配图（文件名即 map-events 的 eventId，680px 单份，无原图） |
-| `data/portraits/myth-map/` | 78 | 35.5MB | 古舆图底图（6 张）+ 热点配图（77 张） |
-| `data/portraits/myth-map-thumb/` | 69 | 7.4MB | 上者的缩略图 |
-| `data/portraits/people/` | 163 | 2.6MB | 关系图人物 |
-| `data/portraits/`（根） | 152 | 2.1MB | 帝王、诗人、思想家与典籍相关画像 |
-| `data/portraits/sect-events/` | 38 | 3.8MB | 思想源流「百家纪事」事件卡配图（文件名即事件 id，800×600 单份） |
+| 目录 | 张数 | 内容 |
+|---|---|---|
+| `data/portraits/artifacts/` | 207 | 格物 94 件器物 + 神话 116 条图鉴，共用同一目录（新书暂复用已有图并标示意图） |
+| `data/portraits/artifacts-thumb/` | 207 | 上者的缩略图 |
+| `data/portraits/event-gongbi-thumb/` | 141 | 舆图事件详情卡配图（文件名即 map-events 的 eventId，680px 单份，无原图） |
+| `data/portraits/myth-map/` | 78 | 古舆图底图（6 张）+ 热点配图（77 张） |
+| `data/portraits/myth-map-thumb/` | 69 | 上者的缩略图 |
+| `data/portraits/people/` | 416 | 关系图人物 |
+| `data/portraits/`（根） | 338 | 帝王、诗人、思想家与典籍相关画像 |
+| `data/portraits/sect-events/` | 38 | 思想源流「百家纪事」事件卡配图（800×600 单份） |
+| `data/portraits/poet-events/` | 72 | 诗文鉴赏「生平事件」配图 |
+| `data/portraits/thumb/` | 304 | 独立缩略图 |
 
 缩略图由 `web/tools/make-artifact-thumbs.mjs`、`make-mythmap-thumbs.mjs`、`make-event-thumbs.mjs`、`make-sect-thumbs.mjs` 生成，格物图鉴与神话舆图卡片用缩略图、点开取原图；事件配图例外，只有一份、不做点击放大。680 这个数的依据是实测：事件卡最宽 380px、图渲染宽 275–327px，680 宽在 2x 高分屏下占 0.81–0.96 的可用量，再大就是用不上的像素（量法见 `.sessions/gh-measure-fig.mjs`）。事件配图按约定路径 `event-gongbi-thumb/<eventId>.jpg` 直接取，不依赖数据字段；缺图时前端整块移除，不留破图。
 
@@ -100,13 +102,15 @@
 
 神话异志**不用真实地图**，改为按原著文本方位逐点校对的俯视工笔古舆图，热点坐标写死在 `data/myth/index.json` 的 `routes` 里，背景图与热点配图在 `data/portraits/myth-map/`。
 
+神话异志「志怪典籍」的「全部」默认态是「中华神话异志总览」首页（不新增页签，仍为志怪典籍 / 神话图鉴 / 神话舆图 / 探问异闻）：顶部为六段文类头像卡，其下是总览卡、六段文类演进、14 个母题索引（默认展开「狐鬼」）与 20 条重点条目五层流变；三段内容集中在 `data/myth/home.json`，10 部典籍、116 条图鉴与 11 条探问的 `category` / `cat` 同步为六段文类（上古神话 / 志怪 / 唐小说 / 神魔长篇 / 狐鬼笔记 / 文人小说）。
+
 两套地图的分工是刻意的：真实历史用真实空间，想象世界用想象空间，不拿现代地图冒充《山海经》。
 
 ## AI 接入
 
-`web/tools/history-mcp-server.mjs`，930 行，15 个只读工具：`session_start`、`list_modules`、`search`、`list_emperors`/`get_emperor`、`list_cases`/`get_case`、`list_books`/`get_book`、`list_creatures`、`list_artifacts`/`get_artifact`、`get_route`、`get_discourses`、`get_quiz`。
+`web/tools/history-mcp-server.mjs`，零依赖只读 MCP Server，提供 `session_start`、`list_modules`、`search`、`list_emperors`/`get_emperor`、`list_cases`/`get_case`、`list_books`/`get_book`、`list_creatures`、`list_artifacts`/`get_artifact`、`get_route`、`get_discourses`、`get_quiz` 等工具。
 
-检索用内置单字/双字倒排索引，首次建索引约 230ms，之后每次 1-2ms。每个结果同时带 `url`（本地地址）与 `online_url`（GitHub Pages 地址）。自检 `npm run mcp:selftest`。
+检索用内置单字/双字倒排索引，结果同时带本地与线上深链。自检 `npm run mcp:selftest`。
 
 网页内另有 OpenAI 兼容接口的问答能力（`/api/llm/*`，由 `web/serve.mjs` 代理），配置存于本机 `web/llm-config.json`（已 gitignore），与 MCP 互补。
 
