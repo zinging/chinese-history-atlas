@@ -17,8 +17,14 @@
     "cordis.patch.yml",
     "server.mjs",
     "SKILL.md",
+    "README.md",
     "data",
-    "locale/*.json"
+    "locale/*.json",
+    "LICENSE",
+    "LICENSE-ASSETS",
+    "LICENSE-CC-BY-NC-SA-4.0.txt",
+    "NOTICE",
+    "COMMERCIAL-LICENSE.md"
   ],
   "dsh": {
     "bundle": {
@@ -36,5 +42,5 @@
     "history",
     "education"
   ],
-  "license": "MIT"
+  "license": "MIT AND CC-BY-NC-SA-4.0"
 }

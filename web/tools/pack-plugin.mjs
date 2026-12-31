@@ -21,6 +21,10 @@ const PKG = path.join(ROOT, 'plugin-atlas');
 // 只给网页用、插件不需要的文件：见 copyRecursive 里的说明
 const SKIP_PLUGIN_FILES = new Set(['bundle.json']);
 
+// 许可与说明文件必须随 npm 包发布；从根目录复制，避免根仓库与插件包两处口径漂移。
+const PLUGIN_LICENSE_FILES = ['LICENSE', 'LICENSE-ASSETS', 'LICENSE-CC-BY-NC-SA-4.0.txt', 'COMMERCIAL-LICENSE.md'];
+const PLUGIN_LICENSE_EXPR = 'MIT AND CC-BY-NC-SA-4.0';
+
 function copyRecursive(src, dst) {
   const st = fs.statSync(src);
   if (st.isDirectory()) {
@@ -141,12 +145,52 @@ function reportMythSchematic(exitWhenDiffer) {
   return true;
 }
 
+// 许可口径闸门
+//    为什么需要：插件包自带 data/ 与 README，曾把整包写成 MIT、又不带根仓库的
+//    资产许可文件，导致 npm 安装者误以为 530 个 JSON 数据也是 MIT。这里统一校验：
+//    根仓库同步来的许可文件逐字节一致、插件 package.json 的 SPDX 与 files 清单
+//    都包含分层授权声明，否则 --check 与打包收尾直接失败。
+function reportLicenseConsistency(exitWhenDiffer) {
+  let ok = true;
+  console.log('  许可口径：');
+  let pkg = null;
+  try { pkg = JSON.parse(fs.readFileSync(path.join(PKG, 'package.json'), 'utf8')); } catch { /* 下面报错 */ }
+  if (!pkg || pkg.license !== PLUGIN_LICENSE_EXPR) {
+    console.error(`    ✗ 插件 package.json license 应为 "${PLUGIN_LICENSE_EXPR}"，当前为 "${pkg ? pkg.license : '读取失败'}"`);
+    ok = false;
+  } else {
+    console.log(`    插件 package.json license = ${PLUGIN_LICENSE_EXPR}`);
+  }
+  const needInFiles = [...PLUGIN_LICENSE_FILES, 'NOTICE'];
+  const missingInFiles = needInFiles.filter(name => !pkg || !Array.isArray(pkg.files) || !pkg.files.includes(name));
+  if (missingInFiles.length) {
+    console.error(`    ✗ 插件 package.json files 缺少：${missingInFiles.join('、')}`);
+    ok = false;
+  }
+  for (const name of PLUGIN_LICENSE_FILES) {
+    let same = false;
+    try {
+      same = fs.existsSync(path.join(PKG, name)) &&
+        fs.readFileSync(path.join(ROOT, name)).equals(fs.readFileSync(path.join(PKG, name)));
+    } catch { /* 下面报错 */ }
+    console.log(`    ${name}: ${same ? '与根目录一致' : '缺失或与根目录不一致'}`);
+    if (!same) ok = false;
+  }
+  if (!fs.existsSync(path.join(PKG, 'NOTICE'))) {
+    console.error('    ✗ 插件包缺少 NOTICE（插件包专属许可范围说明）');
+    ok = false;
+  }
+  if (!ok && exitWhenDiffer) process.exit(1);
+  return ok;
+}
+
 if (CHECK_ONLY) {
   console.log('[--check] 仅校验，不写文件');
   reportIndexMismatch(true);
   reportVersionConsistency(true);
   reportMythSchematic(true);
-  console.log('\n一致：插件数据与站点同源，版本号四处同值，神话热点表同步。');
+  reportLicenseConsistency(true);
+  console.log('\n一致：插件数据与站点同源，版本号四处同值，神话热点表同步，许可口径一致。');
   process.exit(0);
 }
 
@@ -160,6 +204,12 @@ const serverSrc = path.join(ROOT, 'web', 'tools', 'history-mcp-server.mjs');
 const serverDst = path.join(PKG, 'server.mjs');
 fs.copyFileSync(serverSrc, serverDst);
 console.log(`server.mjs: ${Math.round(fs.statSync(serverDst).size / 1024)} KB`);
+
+// 1.5 许可与说明文件（插件包自带，供 npm 安装者直接查看）
+for (const name of PLUGIN_LICENSE_FILES) {
+  fs.copyFileSync(path.join(ROOT, name), path.join(PKG, name));
+}
+console.log(`许可与说明：已同步 ${PLUGIN_LICENSE_FILES.length} 个文件（含 CC BY-NC-SA 4.0 官方全文）`);
 
 // 2. 数据 JSON（排除 portraits/ 下的图片与 .sect-raw）
 const dataSrc = path.join(ROOT, 'data');
@@ -247,6 +297,12 @@ if (!reportVersionConsistency(false)) {
 console.log('\n神话热点表一致性：');
 if (!reportMythSchematic(false)) {
   console.error('神话热点表未同步，请检查 data/myth/schematic.json。');
+  process.exit(1);
+}
+
+console.log('\n许可口径一致性：');
+if (!reportLicenseConsistency(false)) {
+  console.error('插件包许可口径不一致，请检查 root LICENSE/LICENSE-ASSETS 与插件 package.json。');
   process.exit(1);
 }
 

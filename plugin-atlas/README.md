@@ -30,4 +30,11 @@ npm i @chenye123/chinese-history-atlas
 
 ## 许可
 
-MIT。站点数据与代码同源：[github.com/zinging/chinese-history-atlas](https://github.com/zinging/chinese-history-atlas)。
+本包采用分层授权，完整范围见 [NOTICE](NOTICE)：
+
+- **代码**（`index.js`、`server.mjs`、`cordis.patch.yml`、`package.json` 等）：[MIT](LICENSE)。
+- **随包数据与文档**（`data/` 下的整理内容、`SKILL.md`、`README.md`、`locale/` 与 `icon.svg`）：[CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0.txt)，范围与署名方式见 [LICENSE-ASSETS](LICENSE-ASSETS)。商业使用需另行取得[书面商业授权](COMMERCIAL-LICENSE.md)。
+- `package.json` 的 SPDX 表达式为 `MIT AND CC-BY-NC-SA-4.0`。
+- 本包不含 Leaflet 等站点前端第三方组件；站点页面与在线地图服务的第三方条款见根仓库 `THIRD-PARTY-NOTICES.md`。
+
+站点数据与代码同源：[github.com/zinging/chinese-history-atlas](https://github.com/zinging/chinese-history-atlas)。

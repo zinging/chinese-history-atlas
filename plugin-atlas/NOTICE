@@ -1,0 +1,23 @@
+# 插件包版权与许可声明 · NOTICE
+
+`@chenye123/chinese-history-atlas` · 中华历史图谱 AI 讲解员（DSH 插件 / MCP 连接器）
+Copyright (c) 2026 chen_ye_code
+最近更新：2027-01-01
+
+本包采用分层授权：
+
+| 包内路径 | 内容 | 许可 |
+| --- | --- | --- |
+| `index.js`、`server.mjs`、`cordis.patch.yml`、`package.json` | 插件入口、MCP 服务端与构建配置 | MIT，全文见 `LICENSE` |
+| `data/**/*.json`、`data/**/*.geojson` | 来自站点 `data/` 的整理内容、考据字段与生成索引 | CC BY-NC-SA 4.0（仅限可受著作权保护的原创表达与编排；事实信息与古籍原文不主张权利） |
+| `SKILL.md`、`README.md`、`locale/**/*.json` | 讲解说明、文档与界面文案 | CC BY-NC-SA 4.0 |
+| `icon.svg` | 项目图标 | CC BY-NC-SA 4.0 |
+| 其余随包文件 | 如 `LICENSE`、`LICENSE-ASSETS`、`LICENSE-CC-BY-NC-SA-4.0.txt`、`COMMERCIAL-LICENSE.md`、`NOTICE` | 许可与说明文本 |
+
+- CC BY-NC-SA 4.0 官方全文见同目录 `LICENSE-CC-BY-NC-SA-4.0.txt`（官方中文参考：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans ）；范围与署名方式见 `LICENSE-ASSETS`。
+- `package.json` 的 SPDX 表达式为 `MIT AND CC-BY-NC-SA-4.0`，表示包内同时包含两种许可的内容。
+- 商业使用随包数据与文档需另行取得书面许可，见 `COMMERCIAL-LICENSE.md`；代码的 MIT 许可本身允许商业使用。
+- 本包不含 Leaflet 等站点前端第三方组件。站点页面、地图瓦片与数据来源的第三方声明见根仓库的 `THIRD-PARTY-NOTICES.md` 与 `NOTICE`。
+- 如认为包内素材不应出现，请通过 https://github.com/zinging/chinese-history-atlas/issues 指认具体路径与权利依据，核实后处理。
+
+English: Code (`index.js`, `server.mjs`, `cordis.patch.yml`, `package.json`) is MIT-licensed. Bundled data (`data/`), documentation (`SKILL.md`, `README.md`), `locale/` and `icon.svg` are licensed under CC BY-NC-SA 4.0. Commercial use of the CC BY-NC-SA 4.0 material requires a separate written license.
