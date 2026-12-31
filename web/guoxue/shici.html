@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>诗词鉴赏 · Poetry Appreciation</title>
-<link rel="stylesheet" href="style.css?v=v163">
+<title>诗文鉴赏 · Poetry Appreciation</title>
+<link rel="stylesheet" href="style.css?v=v172">
 </head>
 <body data-sect="shiwen">
 <div id="global-loader">
@@ -12,8 +12,8 @@
   <div class="gl-text">正在加载<span class="gl-dots"></span></div>
 </div>
 <div id="app">
-  <div class="brand">诗词鉴赏</div>
-  <!-- 诗词鉴赏的主分类轴是体裁（诗/词/曲/赋/文/小说），与格物按类别、典籍长廊按流派同构；
+  <div class="brand">诗文鉴赏</div>
+  <!-- 诗文鉴赏的主分类轴是体裁（诗/词/曲/赋/文/小说），与格物按类别、典籍长廊按流派同构；
        朝代不再单独占一排，它退到卡片信息和详情页里。切到「品诗问典」后同一条会切成朝代分代。 -->
   <div class="sect-switch" id="era-switch" role="tablist" aria-label="体裁切换">
     <button class="sect-btn active" data-era="all"><span class="sect-main">全部</span><span class="sect-sub"></span></button>
@@ -26,14 +26,15 @@
   </div>
 
   <nav class="tabs-v" id="tabs">
-    <button class="tab active" data-page="books">诗人长廊</button>
+    <button class="tab active" data-page="books">作者长廊</button>
     <button class="tab" data-page="cases">诗坛公案</button>
     <button class="tab" data-page="map">诗路舆图</button>
     <button class="tab" data-page="quiz">品诗问典</button>
   </nav>
 
-  <!-- 模块一：典籍长廊 -->
+  <!-- 模块一：作者长廊（人物 + 作品集） -->
   <main id="page-books" class="page">
+    <p class="scope-note" id="shiwen-scope"><b>精选读本</b>，非全量总集 · 分诗歌、曲子词、散曲、辞赋、文章、小说六卷，每篇标注引文性质（原文／节引／译述）与出处</p>
     <div class="books-scroll" id="books-scroll"></div>
     <div id="book-detail" class="book-detail hidden"></div>
   </main>
@@ -79,7 +80,7 @@
   <footer class="footer" id="footer">内容以《诗经》《楚辞》及唐宋元明清诗文集为依据 · 地图为示意 · 人物画像 AI 生成古风</footer>
 </div>
 
-<script src="app.js?v=v368"></script>
+<script src="app.js?v=v380"></script>
 <script src="../split.js?v=gapp45"></script>
 <script src="../guide-highlight.js?v=gh9"></script>
 <script src="../atlas-jump.js?v=gapp45"></script>

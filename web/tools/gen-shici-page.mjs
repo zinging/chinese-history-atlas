@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * 由 web/guoxue/index.html 生成 web/guoxue/shici.html（诗词鉴赏板块）。
+ * 由 web/guoxue/index.html 生成 web/guoxue/shici.html（诗文鉴赏板块）。
  *
  * 做法：复用同一份 style.css 与 app.js，只做四处最小差异——
  *   1) <body data-sect="shiwen"> 锁定流派为诗文
- *   2) 标题与品牌名改为「诗词鉴赏」
+ *   2) 标题与品牌名改为「诗文鉴赏」
  *   3) 顶部流派切换条换成朝代条（id="era-switch"，由 app.js 按数据填充，
  *      样式复用 .sect-switch/.sect-btn，即帝王谱系朝代条的同一套类）
  *   4) 页脚文案改为诗文集口径
@@ -21,12 +21,12 @@ const OUT = join(GUOXUE, 'shici.html');
 
 let html = readFileSync(SRC, 'utf8');
 
-// 0) 页面声明锁定流派：诗词鉴赏固定为「诗文」，不显示流派切换条
+// 0) 页面声明锁定流派：诗文鉴赏固定为「诗文」，不显示流派切换条
 html = html.replace('<body>', '<body data-sect="shiwen">');
 html = html.replace('<title>国学图谱 · Chinese Classics Atlas</title>',
-  '<title>诗词鉴赏 · Poetry Appreciation</title>');
+  '<title>诗文鉴赏 · Poetry Appreciation</title>');
 html = html.replace('<div class="brand">📚 典籍长河</div>',
-  '<div class="brand">🎋 诗词鉴赏</div>');
+  '<div class="brand">诗文鉴赏</div>');
 
 // 2) 顶部条：流派切换条换成朝代条。内容由 app.js 的 renderEraSwitch() 按数据填充，
 //    这里只留一个「全部」占位；样式复用 .sect-switch/.sect-btn，与帝王谱系朝代条同一套类。
@@ -41,7 +41,7 @@ for (let i = openIdx + 1; i < lines.length; i++) {
 if (closeIdx < 0) { console.error('未匹配到流派切换条的结束标签，生成中止'); process.exit(1); }
 const eol = html.includes('\r\n') ? '\r\n' : '\n';
 const newSwitch = [
-  '  <!-- 诗词鉴赏按朝代分档：与帝王谱系顶部朝代条同一套类与样式（.sect-switch/.sect-btn 即朝代条），',
+  '  <!-- 诗文鉴赏按朝代分档：与帝王谱系顶部朝代条同一套类与样式（.sect-switch/.sect-btn 即朝代条），',
   '       点某朝代即筛选下方典籍卡片，副标题显示该朝诗人数量 -->',
   '  <div class="sect-switch" id="era-switch" role="tablist" aria-label="朝代切换">',
   '    <button class="sect-btn active" data-era="all"><span class="sect-main">全部</span><span class="sect-sub"></span></button>',
