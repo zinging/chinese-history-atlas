@@ -169,7 +169,9 @@ const SECT_META = {
 const initialSectBtn = document.querySelector('.sect-btn[data-s].active');
 const initialSect = document.body.dataset.sect || (initialSectBtn && initialSectBtn.dataset.s) || "rujia";
 let currentSect = initialSect;
-let currentPage = "books";
+// 默认页签由页面声明：格物致知以「门类源流」为首页，其余国学子页仍以格致/典籍长廊为首页。
+const initialTab = document.querySelector(".tab.active");
+let currentPage = (initialTab && initialTab.dataset.page) || "books";
 
 /** 把当前页签告诉壳层：只有图鉴 tab 需要右上角“说明”开关，其他 tab 不占位。 */
 function notifyHostPage() {
@@ -190,6 +192,8 @@ try {
   });
 } catch (e) { /* 忽略 */ }
 let currentEra = "all";
+// 格物致知：门类仍是一级轴，这里只是页内「朝代」辅助筛选（八时段）。
+let currentPeriod = "all";
 // 体裁是主分类轴（诗/词/曲/赋/文/小说）。只在诗词鉴赏启用（卡片带 genres 字段），
 // 典籍长河六派没有这一排。
 let currentGenre = "all";
@@ -202,18 +206,50 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v197";
+const DATA_VER = "v198";
 
-/* 思想源流的第二种读法：「按问题」。
-   与「按学派」共用同一批 39 本人物档：问题线只做跨学派串联，
-   已有节点点进现有详情，专题典籍既可走问题线，也可在「专题」书架单独浏览。 */
+/* 思想源流「典籍长廊」的读法：按学派 / 按问题 / 按概念。
+   三种读法共用同一批内容：按学派看宗派源流，按问题看跨学派的长期追问，
+   按概念看一概念一原典及其后世演变。 */
 const THREAD_VER = "v8";
-let currentView = "school";        // school | thread
+let currentView = "school";        // school | thread | concept
 let currentThread = "";            // 问题线 id
 let threadData = null;             // data/index/thought-threads.json
 const THREAD_SECT_CACHE = {};      // 问题线节点按需取书：sect -> index.json
 let bookOpenSeq = 0;               // 打开详情的序号：切读法时作废尚未返回的首次加载
 let threadOpenSeq = 0;             // 问题线默认首卡：切线程/切读法时作废尚未返回的自动打开
+
+/* 思想源流「按概念」读法：20 个核心概念，一概念一原典、后世演变与站内互链。
+   数据为 data/index/thought-concepts.json；与按学派、按问题并列，不单独占页签。 */
+const CONCEPT_VER = "v1";
+let conceptData = null;            // { meta, concepts }
+let conceptLoadP = null;           // 并发去重
+let conceptLoadFailed = false;
+let currentConceptGroup = "all";
+let currentConceptId = "";
+
+/* 格物致知的内容层：「门类源流」。
+   六条门类源流与六大门类一一对应（工艺营造 / 医药本草 / 农书 / 算历 / 地理博物 / 生活艺术），节点全部复用已有典籍详情。 */
+const LINEAGE_VER = "v2";
+let lineageData = null;
+let lineageLoadP = null;
+let lineageLoadFailed = false;
+
+/* 神话异志的内容层：六段文类演进、母题索引与重点条目流变。
+   只挂在「志怪典籍」首页，不新增页签；典籍正文与图鉴数据保持原结构。 */
+const MYTH_HOME_VER = "v2";
+let mythHomeData = null;
+let mythHomeLoadP = null;
+let mythHomeLoadFailed = false;
+let mythMotifSelected = "hugui";
+const MYTH_STAGE_COLORS = {
+  shanggu: "#7d4a2f",
+  zhiguai: "#4f6b63",
+  tangxiaoshuo: "#8a6a2f",
+  shenmo: "#a0442f",
+  guihu: "#6a4c7c",
+  wenren: "#3f6b7d",
+};
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -765,21 +801,27 @@ async function ensureBookDetail(book) {
    问题线是索引层，不是新的人物档：已有节点只存 bookId + sect，
    点击时按需取对应流派的书卡，再走原来的 openBook()。 */
 
-/** 两套读法共用一个典籍长廊：只切换条与卡片轨，不复制详情逻辑。 */
+/** 三种读法共用一个典籍长廊：只切换条与内容区，不复制详情逻辑。 */
 function syncBookView() {
   const viewBar = $("#view-switch");
   if (!viewBar) return;                 // 其它三个页面没有读法切换
-  const thread = currentView === "thread";
-  // 读法只属于「典籍长廊」；公案/舆图/探问页不显示这条，避免看起来像全站筛选。
-  viewBar.classList.toggle("hidden", currentPage !== "books");
+  const onBooks = currentPage === "books";
+  const thread = onBooks && currentView === "thread";
+  const concept = onBooks && currentView === "concept";
+  // 读法只属于「典籍长廊」；公案/舆图/探问页不显示这条，顶部只留学派条。
+  viewBar.classList.toggle("hidden", !onBooks);
   const sectBar = $("#sect-switch");
   const threadBar = $("#thread-switch");
+  const conceptBar = $("#concept-switch");
   const booksRail = $("#books-scroll");
   const threadRail = $("#thread-scroll");
-  if (sectBar) sectBar.classList.toggle("hidden", thread);
+  const conceptView = $("#concept-view");
+  if (sectBar) sectBar.classList.toggle("hidden", thread || concept);
   if (threadBar) threadBar.classList.toggle("hidden", !thread);
-  if (booksRail) booksRail.classList.toggle("hidden", thread);
+  if (conceptBar) conceptBar.classList.toggle("hidden", !concept);
+  if (booksRail) booksRail.classList.toggle("hidden", thread || concept);
   if (threadRail) threadRail.classList.toggle("hidden", !thread);
+  if (conceptView) conceptView.classList.toggle("hidden", !concept);
   viewBar.dataset.view = currentView;
   viewBar.querySelectorAll(".view-btn").forEach((b) => {
     const on = b.dataset.view === currentView;
@@ -789,7 +831,7 @@ function syncBookView() {
 }
 
 async function setBookView(view) {
-  if (view !== "school" && view !== "thread") return;
+  if (view !== "school" && view !== "thread" && view !== "concept") return;
   // 读法切换只属于「典籍长廊」：在其它页签点它，先回到长廊。
   if (currentPage !== "books") {
     const tab = document.querySelector('.tab[data-page="books"]');
@@ -809,6 +851,14 @@ async function setBookView(view) {
     await ensureThreadData();
     renderThreadSwitch();
     renderThreadView();
+    return;
+  }
+  if (view === "concept") {
+    currentView = "concept";
+    syncBookView();
+    // 同理，等概念分类条的容器从 hidden 恢复后再渲染与量宽。
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await renderConcepts();
     return;
   }
   currentView = "school";
@@ -1074,17 +1124,292 @@ async function openThreadNode(node, card, opts = {}) {
   }
 }
 
+/* ---------- 思想源流 · 按概念读法（核心概念） ----------
+   数据放 data/index/thought-concepts.json；与按学派、按问题并列的第三种读法，
+   不依赖当前学派（按概念时顶部显示概念分类条），点击相关典籍/问题线时切回对应读法。 */
+function conceptGroupMeta(id) {
+  const groups = (conceptData && conceptData.meta && conceptData.meta.groups) || [];
+  return groups.find((g) => g.id === id) || { id, name: id };
+}
+function conceptGroupName(id) {
+  return conceptGroupMeta(id).name || id;
+}
+function conceptById(id) {
+  return ((conceptData && conceptData.concepts) || []).find((c) => c.id === id) || null;
+}
+function visibleConcepts() {
+  const all = (conceptData && conceptData.concepts) || [];
+  return currentConceptGroup === "all" ? all : all.filter((c) => c.group === currentConceptGroup);
+}
+async function ensureConceptData() {
+  if (conceptData) return conceptData;
+  if (!conceptLoadP) {
+    conceptLoadFailed = false;
+    conceptLoadP = (async () => {
+      try {
+        const r = await fetch(`../../data/index/thought-concepts.json?v=${CONCEPT_VER}`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d = await r.json();
+        if (!d || !Array.isArray(d.concepts)) throw new Error("bad concepts data");
+        conceptData = d;
+      } catch (e) {
+        conceptData = null;
+        conceptLoadFailed = true;
+      } finally {
+        conceptLoadP = null;
+      }
+    })();
+  }
+  await conceptLoadP;
+  return conceptData;
+}
+function renderConceptCats() {
+  const bar = document.querySelector("#concept-switch");
+  if (!bar || !conceptData) return;
+  const all = conceptData.concepts || [];
+  const groups = (conceptData.meta && conceptData.meta.groups) || [];
+  const counts = {};
+  all.forEach((c) => { counts[c.group] = (counts[c.group] || 0) + 1; });
+  const items = [{ id: "all", name: "全部", count: all.length }]
+    .concat(groups.filter((g) => counts[g.id]).map((g) => ({ id: g.id, name: g.name, count: counts[g.id] })));
+  bar.innerHTML = items.map((it) => {
+    const active = currentConceptGroup === it.id;
+    return `<button class="sect-btn${active ? " active" : ""}" type="button" role="tab" aria-selected="${active}" data-group="${esc(it.id)}">`
+      + `<span class="sect-main">${esc(it.name)}</span>`
+      + `<span class="sect-sub">${it.count} 个</span></button>`;
+  }).join("");
+}
+function renderConceptGrid() {
+  const grid = document.querySelector("#concepts-grid");
+  if (!grid || !conceptData) return;
+  const list = visibleConcepts();
+  grid.innerHTML = list.map((c) => {
+    const active = c.id === currentConceptId;
+    return `<button class="concept-card${active ? " active" : ""}" type="button" data-id="${esc(c.id)}" aria-pressed="${active}">`
+      + `<span class="concept-seal" data-group="${esc(c.group || "")}">${esc(c.glyph || String(c.name || "").slice(0, 1))}</span>`
+      + `<span class="concept-name">${esc(c.name || "")}</span>`
+      + `<span class="concept-card-meta">${esc(c.meta || conceptGroupName(c.group))}</span>`
+      + `</button>`;
+  }).join("");
+}
+function renderConceptDetail() {
+  const el = document.querySelector("#concept-detail");
+  if (!el) return;
+  const c = conceptById(currentConceptId);
+  if (!c) {
+    el.innerHTML = `<div class="concept-empty">未找到该概念。</div>`;
+    return;
+  }
+  const q = c.quote || {};
+  const status = ["exact", "excerpt", "paraphrase"].includes(q.status) ? q.status : "excerpt";
+  const statusLabel = { exact: "原文", excerpt: "节引", paraphrase: "译述" }[status];
+  const people = (c.people || []).map((p) => `<span class="concept-tag">${esc(p)}</span>`).join("");
+  const books = (c.books || []).map((b) => `<button type="button" class="concept-link" data-book-sect="${esc(b.sect || "")}" data-book-id="${esc(b.id || "")}">${esc(b.name || b.id)}</button>`).join("");
+  const threads = (c.threads || []).map((t) => `<button type="button" class="concept-link" data-thread-id="${esc(t.id || "")}">${esc(t.label || t.id)}<span class="concept-link-sub">${esc(t.title || "")}</span></button>`).join("");
+  const related = (c.related || []).map((id) => {
+    const r = conceptById(id);
+    if (!r) return "";
+    return `<button type="button" class="concept-link" data-concept-id="${esc(id)}">${esc(r.name)}</button>`;
+  }).filter(Boolean).join("");
+  const evo = (c.evolution || []).map((e) => `<div class="concept-evo-item">`
+    + `<div class="concept-evo-period">${esc(e.period || "")}</div>`
+    + `<div class="concept-evo-text">${esc(e.text || "")}</div></div>`).join("");
+  const sourceParts = [q.source, q.note].filter(Boolean).map(esc).join(" · ");
+  el.innerHTML = `
+    <div class="concept-head">
+      <div class="concept-seal" data-group="${esc(c.group || "")}">${esc(c.glyph || c.name || "")}</div>
+      <div class="detail-info">
+        <div class="concept-title-row">
+          <h2>${esc(c.name || "")}</h2>
+          <span class="concept-group-tag">${esc(conceptGroupName(c.group))}</span>
+        </div>
+        <p class="concept-oneline">${esc(c.oneLine || "")}</p>
+        ${c.meta ? `<p class="concept-head-meta">${esc(c.meta)}</p>` : ""}
+      </div>
+    </div>
+    <section class="concept-section">
+      <h4>原典</h4>
+      <div class="concept-quote">
+        <div class="concept-quote-head">
+          <span class="concept-quote-text">“${esc(q.text || "")}”</span>
+          <span class="quote-badge quote-${status}">${statusLabel}</span>
+        </div>
+        ${q.plain ? `<p class="concept-quote-plain">${esc(q.plain)}</p>` : ""}
+        <div class="concept-quote-source">${sourceParts}</div>
+      </div>
+      ${c.origin ? `<p class="concept-origin"><strong>出处与语境：</strong>${esc(c.origin)}</p>` : ""}
+    </section>
+    <section class="concept-section">
+      <h4>后世演变</h4>
+      <div class="concept-evo">${evo}</div>
+    </section>
+    <section class="concept-section">
+      <h4>常见误解</h4>
+      <div class="concept-misread">${esc(c.misread || "")}</div>
+    </section>
+    <section class="concept-section">
+      <h4>相关人物与经典</h4>
+      ${people ? `<div class="concept-tag-row">${people}</div>` : ""}
+      ${books ? `<div class="concept-read-group"><span class="concept-link-label">相关典籍</span><div class="concept-link-row">${books}</div></div>` : ""}
+    </section>
+    <section class="concept-section">
+      <h4>继续阅读</h4>
+      ${threads ? `<div class="concept-read-group"><span class="concept-link-label">问题线</span><div class="concept-link-row">${threads}</div></div>` : ""}
+      ${related ? `<div class="concept-read-group"><span class="concept-link-label">相邻概念</span><div class="concept-link-row">${related}</div></div>` : ""}
+    </section>`;
+}
+function renderConcepts() {
+  const conceptView = document.querySelector("#concept-view");
+  if (!conceptView || currentPage !== "books" || currentView !== "concept") return Promise.resolve();
+  const grid = document.querySelector("#concepts-grid");
+  if (!grid) return Promise.resolve();
+  return (async () => {
+    if (!conceptData) {
+      if (!conceptLoadFailed) grid.innerHTML = `<div class="concept-empty">概念数据加载中…</div>`;
+      await ensureConceptData();
+      if (currentPage !== "books" || currentView !== "concept") return;
+      if (!conceptData) {
+        grid.innerHTML = `<div class="concept-empty">概念数据暂时没有加载成功，请稍后刷新重试。</div>`;
+        const detailEl = document.querySelector("#concept-detail");
+        if (detailEl) detailEl.classList.add("hidden");
+        const catsEl = document.querySelector("#concept-switch");
+        if (catsEl) catsEl.innerHTML = "";
+        return;
+      }
+    }
+    const concepts = conceptData.concepts || [];
+    if (!concepts.length) {
+      grid.innerHTML = `<div class="concept-empty">暂无核心概念内容。</div>`;
+      return;
+    }
+    const detailEl = document.querySelector("#concept-detail");
+    if (detailEl) detailEl.classList.remove("hidden");
+    let visible = visibleConcepts();
+    if (!visible.length && currentConceptGroup !== "all") {
+      currentConceptGroup = "all";
+      visible = visibleConcepts();
+    }
+    if (!visible.some((c) => c.id === currentConceptId)) {
+      currentConceptId = visible[0] ? visible[0].id : (concepts[0] ? concepts[0].id : "");
+    }
+    renderConceptCats();
+    renderConceptGrid();
+    renderConceptDetail();
+  })();
+}
+function centerConceptCard(id) {
+  const rail = document.querySelector("#concepts-grid");
+  if (!rail) return;
+  const card = [...rail.querySelectorAll(".concept-card")].find((c) => c.dataset.id === id);
+  if (!card) return;
+  const left = card.offsetLeft - Math.max(0, (rail.clientWidth - card.offsetWidth) / 2);
+  rail.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+}
+function setConceptGroup(group) {
+  currentConceptGroup = group || "all";
+  const visible = visibleConcepts();
+  if (!visible.some((c) => c.id === currentConceptId)) {
+    currentConceptId = visible[0] ? visible[0].id : "";
+  }
+  renderConceptCats();
+  renderConceptGrid();
+  renderConceptDetail();
+}
+function openConcept(id, opts = {}) {
+  const c = conceptById(id);
+  if (!c) return false;
+  if (currentConceptGroup !== "all" && c.group !== currentConceptGroup) {
+    currentConceptGroup = "all";
+    renderConceptCats();
+  }
+  currentConceptId = id;
+  renderConceptGrid();
+  renderConceptDetail();
+  centerConceptCard(id);
+  if (opts.scroll !== false) {
+    const el = document.querySelector("#concept-detail");
+    if (el) {
+      setTimeout(() => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < 0 || rect.top > window.innerHeight * 0.62) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 30);
+    }
+  }
+  return true;
+}
+async function openConceptBook(sect, bookId) {
+  if (!sect || !bookId || !SECT_META[sect]) return;
+  const booksTab = document.querySelector('.tab[data-page="books"]');
+  if (booksTab && currentPage !== "books") booksTab.click();
+  if (currentView !== "school") await setBookView("school");
+  if (currentSect !== sect) await loadSect(sect);
+  const ok = await waitFor(() => document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`));
+  if (!ok) return;
+  const card = document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`);
+  if (card) {
+    card.click();
+    const detail = document.querySelector("#book-detail");
+    if (detail) setTimeout(() => detail.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+  }
+}
+async function openConceptThread(threadId) {
+  if (!threadId) return;
+  const booksTab = document.querySelector('.tab[data-page="books"]');
+  if (booksTab && currentPage !== "books") booksTab.click();
+  await ensureThreadData();
+  if (!threadData || !(threadData.threads || []).some((t) => t.id === threadId)) return;
+  currentThread = threadId;
+  if (currentView !== "thread") {
+    await setBookView("thread");
+  } else {
+    renderThreadSwitch();
+    renderThreadView();
+  }
+  const rail = document.querySelector("#thread-scroll");
+  if (rail) setTimeout(() => rail.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+}
+// 概念视图事件委托：只绑定一次，渲染只改 innerHTML，不重复挂监听。
+(function initConceptEvents() {
+  const conceptBar = document.querySelector("#concept-switch");
+  if (conceptBar) {
+    conceptBar.addEventListener("click", (e) => {
+      const cat = e.target.closest(".sect-btn[data-group]");
+      if (cat) setConceptGroup(cat.dataset.group || "all");
+    });
+  }
+  const view = document.querySelector("#concept-view");
+  if (!view) return;
+  view.addEventListener("click", (e) => {
+    const card = e.target.closest(".concept-card");
+    if (card) { openConcept(card.dataset.id || ""); return; }
+    const link = e.target.closest(".concept-link");
+    if (!link) return;
+    if (link.dataset.bookId) { openConceptBook(link.dataset.bookSect, link.dataset.bookId); return; }
+    if (link.dataset.threadId) { openConceptThread(link.dataset.threadId); return; }
+    if (link.dataset.conceptId) { openConcept(link.dataset.conceptId); }
+  });
+})();
+
 /** 数据就绪后的统一渲染入口（缓存命中与首次加载共用，避免两处重复维护渲染顺序） */
 function renderSect() {
   activeCaseCat = null;
-  syncBookView();      // 学派 / 问题两种读法的显隐；只有思想源流首页有这套切换
+  syncBookView();      // 按学派 / 按问题 / 按概念三种读法的显隐；只有思想源流首页有这套切换
+  syncGewuHomeView();  // 格物致知「格致典籍」：门类选「全部」显示门类源流首页，选具体门类显示典籍列表
+  renderGewuHome();    // 格物典籍总览首页：规模统计与「按门类进入」入口卡（同帝王首页总览）
+  syncMythHomeView();  // 神话异志「志怪典籍」：文类选「全部」显示六段文类、母题索引与条目流变首页
+  renderMythHome();
   renderEraSwitch();   // 顶部主分类条：诗词鉴赏按体裁、格物按类别、典籍长廊按流派
   renderShelfSwitch(); // 二级条：人物 / 作品集（只在诗词鉴赏、且当前体裁下有总集时展开）
+  renderLineages();    // 格物·门类源流（六条专史线，懒加载）
+  renderPeriodRow();   // 格物页内「朝代」辅助筛选
   renderBookFilter();
   if (currentView === "thread") renderThreadView();
-  else renderBooks();
+  else if (currentView !== "concept") renderBooks();
   renderCases();
   renderQuiz();
+  renderConcepts();
   renderArtifacts();
   // 地图初始化/重绘：必须在各分区渲染之后仍执行，否则切流派或刷新时
   // 地图永远空白（initMap 曾在此处缺失，导致地图页取不到任何图层）。
@@ -1105,6 +1430,50 @@ const ERA_META = {
   "明清":     { years: "1368-1912", sub: "n" },
 };
 const ERAS = Object.keys(ERA_META);
+
+/** 格物致知的八时段：（仅用于格物页的排序与「朝代」辅助筛选，不改诗词的六段 ERA_META） */
+const GEWU_ERAS = ["先秦", "秦汉", "魏晋南北朝", "隋唐", "两宋", "元", "明", "清"];
+const GEWU_ERA_YEARS = {
+  "先秦": "前221以前",
+  "秦汉": "前221—220",
+  "魏晋南北朝": "220—589",
+  "隋唐": "581—907",
+  "两宋": "960—1279",
+  "元": "1271—1368",
+  "明": "1368—1644",
+  "清": "1644—1912"
+};
+const GEWU_CAT_COLORS = {
+  "工艺营造": "#8b5a2b",
+  "医药本草": "#4a7c59",
+  "农书": "#a8893c",
+  "算历": "#3d5a80",
+  "地理博物": "#6b8e6b",
+  "生活艺术": "#9c5a5a"
+};
+function gewuEraRank(era) {
+  const i = GEWU_ERAS.indexOf(era);
+  return i < 0 ? 99 : i;
+}
+/** 格物典籍排序：门类为一级，门类内按八时段先后，再按 sortYear 微调。 */
+function sortGewuBooks(list) {
+  const cats = (bookData.categories || []).map((c) => c.name);
+  const orig = new Map(list.map((b, i) => [b.id, i]));
+  return list.slice().sort((a, b) => {
+    const ca = cats.indexOf(a.category), cb = cats.indexOf(b.category);
+    if (ca !== cb) return (ca < 0 ? 99 : ca) - (cb < 0 ? 99 : cb);
+    const ea = gewuEraRank(a.era), eb = gewuEraRank(b.era);
+    if (ea !== eb) return ea - eb;
+    const ya = Number.isFinite(a.sortYear) ? a.sortYear : 9999;
+    const yb = Number.isFinite(b.sortYear) ? b.sortYear : 9999;
+    if (ya !== yb) return ya - yb;
+    return orig.get(a.id) - orig.get(b.id);
+  });
+}
+function sortGewuByPeriod(list) {
+  const orig = new Map(list.map((x, i) => [x, i]));
+  return list.slice().sort((a, b) => (gewuEraRank(a.era) - gewuEraRank(b.era)) || (orig.get(a) - orig.get(b)));
+}
 
 /** 体裁档：诗词鉴赏的主分类轴（与格物按类别、典籍长廊按流派同构）。
  *  顺序固定；只给「有内容」的体裁出按钮——曲/赋还没有卡片，等散曲、汉赋
@@ -1187,7 +1556,7 @@ function sortBooksByEra(list) {
 function renderEraSwitch() {
   const bar = document.querySelector("#era-switch");
   if (!bar) return;                      // 典籍长河六派页面没有这条
-  const books = bookData.books || [];
+  if (currentPage === "lineages" || currentPage === "cases") { bar.classList.add("hidden"); return; }  const books = bookData.books || [];
   // 一个容器、三条分档轴，按模块与页面决定：
   //   格物致知 → category（工艺营造/医药本草/…）
   //   诗词鉴赏·诗人长廊 → genre（诗/词/曲/赋/文/小说）
@@ -1270,14 +1639,16 @@ function renderEraSwitch() {
       } else {
         if (currentEra === key) return;
         currentEra = key;
+        // 格物致知：从具体门类回到「全部」即回门类源流首页，清掉残留的朝代筛选
+        if (currentSect === "gewu" && currentPage === "books" && key === "all") currentPeriod = "all";
       }
       currentBook = "all";
       renderSect();
-      if (currentPage === "books") scrollBooksToTop();
+      if (currentPage === "books" && !isGewuHome() && !isMythHome()) scrollBooksToTop();
       // 神话舆图：顶部分类胶囊联动下方事件路线胶囊
-      // 上古神话→山海经、神魔长篇→西游记（封神可再点路线胶囊）、鬼狐笔记→聊斋、小说总集→太平
+      // 上古神话→山海经、志怪→搜神记、唐小说→太平广记、神魔长篇→西游记（封神可再点路线胶囊）、狐鬼笔记→聊斋、文人小说→镜花缘
       if (currentPage === "map" && initialSect === "myth") {
-        const catToRoute = { "all": 0, "上古神话": 0, "神魔长篇": 1, "鬼狐笔记": 3, "小说总集": 4 };
+        const catToRoute = { "all": 0, "上古神话": 0, "志怪": 0, "唐小说": 4, "神魔长篇": 1, "狐鬼笔记": 3, "文人小说": 5 };
         const target = Object.prototype.hasOwnProperty.call(catToRoute, key) ? catToRoute[key] : 0;
         setTimeout(() => {
           if (activeRoute !== target) {
@@ -1408,6 +1779,24 @@ function renderBooks() {
   const wrap = $("#books-scroll");
   let books = bookData.books || [];
 
+  // 格物致知「格致典籍」的首页：顶部门类选「全部」时显示门类源流总览，不渲染典籍卡与详情
+  if (currentSect === "gewu" && currentPage === "books" && currentEra === "all") {
+    if (wrap) wrap.classList.add("hidden");
+    const detail = $("#book-detail");
+    if (detail) detail.classList.add("hidden");
+    _booksDriftState = "stopped";
+    return;
+  }
+  // 神话异志「志怪典籍」的首页：文类选「全部」时显示文类演进、母题索引与条目流变，不渲染典籍卡与详情
+  if (currentSect === "myth" && currentPage === "books" && currentEra === "all") {
+    if (wrap) wrap.classList.add("hidden");
+    const detail = $("#book-detail");
+    if (detail) detail.classList.add("hidden");
+    _booksDriftState = "stopped";
+    return;
+  }
+  if (wrap) wrap.classList.remove("hidden");
+
   // 分档轴：诗词鉴赏按体裁（诗/词/文/小说），格物按类别，其余按朝代
   if (usesGenreAxis(books)) {
     // 一级只认主类：兼收体裁不进档（《红楼梦》只在小说的档里出现）
@@ -1418,6 +1807,10 @@ function renderBooks() {
     books = books.filter((b) => (currentShelf === "collection" ? isCollection(b) : !isCollection(b)));
     // 一条横幅按朝代从左到右排；一张卡只出现一次
     books = sortBooksByEra(books);
+  } else if (currentSect === "gewu") {
+    // 门类为一级；门类内部按八时段从早到晚（格致典籍页不再设朝代筛选）
+    if (currentEra !== "all") books = books.filter((b) => b.category === currentEra);
+    books = sortGewuBooks(books);
   } else if (currentEra !== "all") {
     books = books.filter((b) => b.category ? b.category === currentEra : b.era === currentEra);
   }
@@ -1436,6 +1829,18 @@ function renderBooks() {
       _booksDriftState = "stopped";
       return;
     }
+    if (currentSect === "gewu") {
+      const label = [currentEra !== "all" ? currentEra : "", currentPeriod !== "all" ? currentPeriod : ""].filter(Boolean).join(" · ");
+      wrap.innerHTML = `<div class="filter-empty">`
+        + `<div class="fe-main">${label ? `「${esc(label)}」` : "这个筛选"}暂无收录</div>`
+        + `<div class="fe-sub">可以切回全部朝代，或换一个门类。</div>`
+        + `<div class="fe-actions"><button class="fe-btn" data-gewu-reset="period">看全部朝代</button>`
+        + (currentEra !== "all" ? `<button class="fe-btn" data-gewu-reset="era">看全部门类</button>` : "")
+        + `</div></div>`;
+      $("#book-detail").classList.add("hidden");
+      _booksDriftState = "stopped";
+      return;
+    }
     wrap.innerHTML = `<div style="color:var(--muted);padding:30px;">该流派内容正在整理中…</div>`;
     $("#book-detail").classList.add("hidden");
     _booksDriftState = "stopped";   // 首次就空：本次打开不再有自动左移
@@ -1445,7 +1850,8 @@ function renderBooks() {
 
   function cardHtml(b) {
     const i = books.indexOf(b);
-    const cardMeta = b.cardMeta || (b.meta || "").split("·").pop().trim();
+    const baseMeta = b.cardMeta || (b.meta || "").split("·").pop().trim();
+    const cardMeta = currentSect === "gewu" && b.dynasty ? `${b.dynasty} · ${baseMeta}` : baseMeta;
     const topLabel = b.collectionName ? `《${b.collectionName}》` : `《${b.name}》`;
     // 右上角徽标写这张卡主类的体式（词卡就是「小令」「中调·长调」这种），
     // 文、小说没有体式，徽标退回写体裁。一张卡只出现一次，徽标不再随分段变化。
@@ -1646,11 +2052,18 @@ function renderBookDetail(b) {
     ? `<span class="book-tag">《${tagTitle}》</span>`
     : "";
   const people = Array.isArray(b.people) ? b.people.filter((p) => p && p.name) : [];
+  const gewuHomeBtn = currentSect === "gewu"
+    ? `<button type="button" class="dh-back-btn" data-gewu-home-back>← 返回格物首页</button>`
+    : "";
+  const mythHomeBtn = currentSect === "myth"
+    ? `<button type="button" class="dh-back-btn" data-myth-home-back>← 返回神话首页</button>`
+    : "";
+  const homeBackBtn = gewuHomeBtn || mythHomeBtn;
 
   let html;
   if (people.length > 1) {
     html = `<div class="detail-multi">
-      <div class="detail-bookline">${bookTagHtml}${b.cardMeta ? `<span>${esc(b.cardMeta)}</span>` : ""}</div>
+      <div class="detail-bookline detail-title-row">${bookTagHtml}${b.cardMeta ? `<span>${esc(b.cardMeta)}</span>` : ""}${homeBackBtn}</div>
       <div class="detail-people">${people.map((p) => {
         const portrait = p.portrait
           ? `<img class="detail-portrait person-portrait" src="../../data/portraits/${esc(p.portrait)}" alt="${esc(p.name)}">`
@@ -1674,7 +2087,10 @@ function renderBookDetail(b) {
     // 诗词类：书名号里应是作品集（《李太白集》），不是诗人姓名（《李白》）
     const singleBookTag = b.person ? `${bookTagHtml} · ` : "";
     html = `<div class="detail-head">${portraitHtml}<div class="detail-info">
-      <h2>${b.person || b.name}</h2>
+      <div class="detail-title-row">
+        <h2>${b.person || b.name}</h2>
+        ${homeBackBtn}
+      </div>
       <div class="meta">${singleBookTag}${(b.meta || "").replace(/^[^·]+·\s*/, "")}</div>
     </div></div>`;
   }
@@ -1772,6 +2188,12 @@ function renderBookDetail(b) {
     }
   }
   el.innerHTML = html;
+  // 格物典藏详情：标题行右侧「返回格物首页」按钮
+  const gewuHomeBtnEl = el.querySelector("[data-gewu-home-back]");
+  if (gewuHomeBtnEl) gewuHomeBtnEl.addEventListener("click", returnToGewuHome);
+  // 神话典籍详情：标题行右侧「返回神话首页」按钮
+  const mythHomeBtnEl = el.querySelector("[data-myth-home-back]");
+  if (mythHomeBtnEl) mythHomeBtnEl.addEventListener("click", returnToMythHome);
   // 绑定胶囊切换
   el.querySelectorAll(".entry-chip").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1835,24 +2257,38 @@ async function renderCases() {
     tabsEl.innerHTML = "";
     try {
       await ensureSection("cases");
+      renderPeriodRow();
     } catch (e) {
       list.innerHTML = `<div class="lazy-error">公案加载失败，请稍后重试。</div>`;
       return;
     }
   }
-  const cases = bookData.cases || [];
+  const allCases = bookData.cases || [];
   const cats = bookData.categories || [];
-  if (!cases.length) {
+  if (!allCases.length) {
     list.innerHTML = `<div style="color:var(--muted);padding:30px;">该流派公案整理中…</div>`;
     tabsEl.innerHTML = "";
     return;
   }
-  if (!activeCaseCat && cats.length) activeCaseCat = cats[0].id;
-  // 只显示有案件的分类，去掉数量为0的按钮
+  const isGewu = currentSect === "gewu";
+  const periodCases = isGewu && currentPeriod !== "all"
+    ? allCases.filter((c) => c.era === currentPeriod)
+    : allCases;
+  if (!periodCases.length) {
+    tabsEl.innerHTML = "";
+    list.innerHTML = `<div class="filter-empty"><div class="fe-main">「${esc(currentPeriod)}」暂无公案</div>`
+      + `<div class="fe-sub">可以切回全部朝代，或换一个门类。</div>`
+      + `<div class="fe-actions"><button class="fe-btn" data-gewu-reset="period">看全部朝代</button></div></div>`;
+    return;
+  }
+  // 只显示有案件的分类，去掉数量为0的按钮；朝代筛选下数量随筛选联动
   const catsWithCases = cats.map(cat => ({
     ...cat,
-    count: cases.filter(c => c.category === cat.id).length
+    count: periodCases.filter(c => c.category === cat.id).length
   })).filter(c => c.count > 0);
+  if (!activeCaseCat || !catsWithCases.some(c => c.id === activeCaseCat)) {
+    activeCaseCat = catsWithCases[0] ? catsWithCases[0].id : null;
+  }
   tabsEl.innerHTML = catsWithCases.map(cat => {
     return `<button class="case-tab${cat.id === activeCaseCat ? ' active' : ''}" data-cat="${cat.id}">${cat.name}<span class="case-tab-n">${cat.count}</span></button>`;
   }).join("");
@@ -1862,7 +2298,8 @@ async function renderCases() {
       renderCases();
     });
   });
-  const list2 = cases.filter(c => c.category === activeCaseCat);
+  const orderedCases = isGewu ? sortGewuByPeriod(periodCases) : periodCases;
+  const list2 = orderedCases.filter(c => c.category === activeCaseCat);
   list.innerHTML = list2.map(c => {
     const people = (c.people || []).map(p =>
       `<div class="case-person"><div class="case-person-head"><b>${p.name}</b><span class="case-person-role">${p.role}</span></div><div class="case-person-note">${p.note}</div></div>`
@@ -1983,11 +2420,19 @@ function renderBookFilter() {
   if (currentEra !== "all") {
     books = books.filter((b) => b.category ? b.category === currentEra : b.era === currentEra);
   }
+  // 格物：朝代辅助筛选同样收窄书籍胶囊
+  if (currentSect === "gewu" && currentPeriod !== "all") {
+    books = books.filter((b) => b.era === currentPeriod);
+  }
   if (!books.length) { bar.style.display = "none"; if (bookFilterArrows) bookFilterArrows.sync(); return; }
   const all = bookData.artifacts || [];
   const rawItems = Array.isArray(all) ? all : [];
-  // 全部按钮计数也按顶部分类过滤
-  const items = currentEra === "all" ? rawItems : rawItems.filter((x) => x.cat === currentEra);
+  // 全部按钮计数也按顶部分类（及格物朝代筛选）过滤
+  const items = rawItems.filter((x) => {
+    const catOk = currentEra === "all" || x.cat === currentEra;
+    const periodOk = currentSect !== "gewu" || currentPeriod === "all" || x.era === currentPeriod;
+    return catOk && periodOk;
+  });
   const counts = {};
   for (const a of items) { const k = a.book || a.cat || a.from; if (k) counts[k] = (counts[k] || 0) + 1; }
   let html = `<button class="book-filter-btn${currentBook === "all" ? " active" : ""}" data-book="all">全部<em>${items.length}</em></button>`;
@@ -2009,6 +2454,516 @@ function renderBookFilter() {
     });
   });
 }
+
+/* ---------- 格物致知 · 朝代辅助筛选与门类源流 ---------- */
+
+const GEWU_PAGE_UNIT = { books: "部", artifacts: "件", cases: "条", quiz: "题" };
+
+/** 格致典籍是否停在首页（门类选「全部」→ 门类源流总览）。 */
+function isGewuHome() {
+  return currentSect === "gewu" && currentPage === "books" && currentEra === "all";
+}
+
+/** 切换格致典籍的首页总览 / 门类典籍列表：总览时收起典籍卡与详情，防止在途详情回填。 */
+function syncGewuHomeView() {
+  const home = $("#gewu-home");
+  if (!home) return;
+  const on = isGewuHome();
+  home.classList.toggle("hidden", !on);
+  const wrap = $("#books-scroll");
+  if (wrap) wrap.classList.toggle("hidden", on);
+  if (on) {
+    bookOpenSeq++;
+    stopBooksAutoDrift();
+    const detail = $("#book-detail");
+    if (detail) { detail.classList.add("hidden"); detail.innerHTML = ""; }
+  }
+}
+
+/** 从格物典籍详情返回「格物典籍首页」：清空门类/时段筛选，回到全部的门类头像卡 + 总览 + 门类源流。 */
+function returnToGewuHome() {
+  if (currentSect !== "gewu" || currentPage !== "books") return;
+  currentEra = "all";
+  currentPeriod = "all";
+  currentBook = "all";
+  renderSect();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/** 格致典籍首页：顶部门类条下方是横排门类头像卡（取该门类最早典籍的画像作圆头像，同帝王首页头像卡），点卡进入该门类；总览卡给标题、规模统计、定位语与导语。 */
+function renderGewuHome() {
+  const strip = $("#gewu-home-strip");
+  if (!strip) return;
+  const books = bookData.books || [];
+  const names = (bookData.categories && bookData.categories.length
+    ? bookData.categories.map((c) => c.name)
+    : Object.keys(GEWU_CAT_COLORS))
+    .filter((name) => books.some((b) => b.category === name));
+  const setStat = (id, n) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(n);
+  };
+  setStat("gw-home-stat-books", books.length);
+  setStat("gw-home-stat-cats", names.length);
+  setStat("gw-home-stat-lineages", lineageData && Array.isArray(lineageData.lineages) ? lineageData.lineages.length : 6);
+  const sorted = sortGewuBooks(books);
+  strip.innerHTML = names.map((name) => {
+    const catBooks = sorted.filter((b) => b.category === name);
+    const count = catBooks.length;
+    const rep = catBooks[0];
+    const portrait = rep && rep.portrait
+      ? `<span class="gw-home-cat-portrait"><img src="../../data/portraits/${esc(rep.portrait)}" alt="" loading="lazy" decoding="async" width="84" height="84"></span>`
+      : `<span class="gw-home-cat-portrait gw-home-cat-icon">${esc((rep && rep.icon) || name.slice(0, 1))}</span>`;
+    const repLabel = rep ? `始于《${esc(rep.name)}》` : "";
+    return `<button type="button" class="gw-home-cat" data-gewu-home-cat="${esc(name)}" style="--lc:${GEWU_CAT_COLORS[name] || "#8a4b1f"}">`
+      + `${portrait}`
+      + `<span class="gw-home-cat-name">${esc(name)}</span>`
+      + `<span class="gw-home-cat-rep">${repLabel}</span>`
+      + `<span class="gw-home-cat-count">收录 ${count} 部</span></button>`;
+  }).join("");
+  bindHorizontalWheel(strip);
+}
+
+/** 页内「朝代」筛选：选项与计数随当前门类/页面更新；只做辅助，不取代一级门类轴。 */
+function renderPeriodRow() {
+  const row = $("#gewu-period-row");
+  const sel = $("#gewu-period-select");
+  if (!row || !sel) return;
+  // 格致典籍不设朝代筛选：门类即一级轴，门内典籍按八时段从早到晚排；朝代筛选只保留在图鉴/公案/问典等页内
+  if (currentSect === "gewu" && currentPage === "books") {
+    currentPeriod = "all";
+    row.classList.add("hidden");
+    return;
+  }
+  if (currentSect !== "gewu" || currentPage === "lineages" || currentPage === "map" || isGewuHome()) {
+    row.classList.add("hidden");
+    return;
+  }
+  row.classList.remove("hidden");
+  let raw = null;
+  if (currentPage === "books") raw = bookData.books || [];
+  else if (currentPage === "artifacts") raw = Array.isArray(bookData.artifacts) ? bookData.artifacts : null;
+  else if (currentPage === "cases") raw = Array.isArray(bookData.cases) ? bookData.cases : null;
+  else if (currentPage === "quiz") raw = Array.isArray(bookData.discourses) ? bookData.discourses : null;
+  const hasCounts = Array.isArray(raw);
+  let items = [];
+  if (hasCounts) {
+    if (currentPage === "books") {
+      items = currentEra === "all" ? raw : raw.filter((b) => b.category === currentEra);
+    } else if (currentPage === "artifacts") {
+      items = currentEra === "all" ? raw : raw.filter((x) => x.cat === currentEra);
+    } else if (currentPage === "quiz") {
+      items = currentEra === "all" ? raw : raw.filter((x) => x.category ? x.category === currentEra : x.era === currentEra);
+    } else {
+      items = raw;
+    }
+  }
+  const counts = {};
+  for (const x of items) {
+    if (GEWU_ERAS.includes(x.era)) counts[x.era] = (counts[x.era] || 0) + 1;
+  }
+  if (!GEWU_ERAS.includes(currentPeriod)) currentPeriod = "all";
+  const unit = GEWU_PAGE_UNIT[currentPage] || "条";
+  let html = `<option value="all">全部朝代${hasCounts ? `（${items.length} ${unit}）` : ""}</option>`;
+  for (const p of GEWU_ERAS) {
+    const span = GEWU_ERA_YEARS[p] ? ` · ${GEWU_ERA_YEARS[p]}` : "";
+    html += `<option value="${p}" title="${esc(span.slice(3))}">${p}${hasCounts ? `（${counts[p] || 0} ${unit}）` : ""}</option>`;
+  }
+  sel.innerHTML = html;
+  sel.value = currentPeriod;
+}
+
+function ensureLineageData() {
+  if (lineageData) return Promise.resolve(lineageData);
+  if (lineageLoadP) return lineageLoadP;
+  lineageLoadP = fetch(`../../data/gewu/lineages.json?v=${LINEAGE_VER}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`加载门类源流失败 (${r.status})`);
+      return r.json();
+    })
+    .then((d) => { lineageData = d; return d; })
+    .catch((err) => { lineageLoadP = null; throw err; });
+  return lineageLoadP;
+}
+
+function applyGewuPeriodRow() {
+  const row = $("#gewu-period-row");
+  const sel = $("#gewu-period-select");
+  if (!row || !sel) return;
+  sel.addEventListener("change", () => {
+    currentPeriod = GEWU_ERAS.includes(sel.value) ? sel.value : "all";
+    currentBook = "all";
+    renderSect();
+    if (currentPage === "books") scrollBooksToTop();
+  });
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-gewu-reset]");
+    if (!btn) return;
+    const what = btn.dataset.gewuReset;
+    if (what === "period" || what === "all") currentPeriod = "all";
+    if (what === "era" || what === "all") currentEra = "all";
+    if (what === "book" || what === "all") currentBook = "all";
+    renderSect();
+  });
+}
+
+async function renderLineages() {
+  const list = $("#lineages-list");
+  if (!list) return;
+  if (currentSect !== "gewu" || currentPage !== "books" || currentEra !== "all") return;
+  if (lineageLoadFailed) {
+    if (!list.querySelector(".lazy-error")) list.innerHTML = `<div class="lazy-error">门类源流加载失败，请稍后重试。</div>`;
+    return;
+  }
+  if (!lineageData) {
+    if (!list.dataset.loading) {
+      list.dataset.loading = "1";
+      list.innerHTML = `<div class="lazy-loading">门类源流加载中…</div>`;
+    }
+    try {
+      await ensureLineageData();
+    } catch (e) {
+      lineageLoadFailed = true;
+      if (currentSect === "gewu" && currentPage === "books" && currentEra === "all") list.innerHTML = `<div class="lazy-error">门类源流加载失败，请稍后重试。</div>`;
+      return;
+    } finally {
+      delete list.dataset.loading;
+    }
+    if (currentSect !== "gewu" || currentPage !== "books" || currentEra !== "all") return;
+  }
+  const booksById = new Map((bookData.books || []).map((b) => [b.id, b]));
+  const lineages = lineageData.lineages || [];
+  list.innerHTML = lineages.map((ln) => {
+    const color = GEWU_CAT_COLORS[ln.category] || "#8a4b1f";
+    const nodes = (ln.nodes || []).map((n, idx) => {
+      const b = booksById.get(n.bookId);
+      if (!b) return "";
+      const subParts = (b.dynasty && n.year && b.dynasty.includes(n.year))
+        ? b.dynasty
+        : [b.dynasty, n.year].filter(Boolean).join(" · ");
+      return `<li class="lineage-item"><button type="button" class="lineage-node" data-book="${esc(n.bookId)}" style="--lc:${color}">`
+        + `<span class="lineage-step" aria-hidden="true">${idx + 1}</span>`
+        + `<span class="lineage-era"><b>${esc(b.era || "")}</b><em>${esc(subParts)}</em></span>`
+        + `<span class="lineage-body"><span class="lineage-book">《${esc(b.name)}》</span><span class="lineage-turn">${esc(n.turn || "")}</span></span>`
+        + `<span class="lineage-go">读原典</span></button></li>`;
+    }).join("");
+    const seal = String(ln.name || "").slice(0, 1);
+    return `<section class="lineage-card" data-lineage="${esc(ln.id)}" style="--lc:${color}">`
+      + `<header class="lineage-head"><span class="lineage-seal" aria-hidden="true">${esc(seal)}</span>`
+      + `<div class="lineage-title-wrap"><h2 class="lineage-title">${esc(ln.name || "")}</h2>`
+      + `<p class="lineage-sub">${esc(ln.subtitle || "")}</p></div>`
+      + `<span class="lineage-count">${(ln.nodes || []).length} 站</span></header>`
+      + `<p class="lineage-intro">${esc(ln.intro || "")}</p>`
+      + `<ol class="lineage-track">${nodes}</ol></section>`;
+  }).join("");
+  renderGewuHome();
+}
+
+async function openGewuBookFromLineage(bookId) {
+  if (!bookId) return;
+  const book = (bookData.books || []).find((x) => x.id === bookId);
+  if (!book) return;
+  if (currentPage !== "books") {
+    const booksTab = document.querySelector('.tab[data-page="books"]');
+    if (booksTab) booksTab.click();
+  }
+  if (currentPage !== "books") return;
+  // 门类源流首页不直接摊开典籍列表：切到该书所属门类，再定位到原典详情。
+  if (currentEra !== (book.category || "all") || currentPeriod !== "all") {
+    currentEra = book.category || "all";
+    currentPeriod = "all";
+    currentBook = "all";
+    renderSect();
+  }
+  const selector = `#books-scroll .book-card[data-id="${bookId}"]`;
+  const ok = await waitFor(() => document.querySelector(selector));
+  if (!ok) return;
+  const card = document.querySelector(selector);
+  if (card) card.click();
+}
+
+(function initGewuLineageAndPeriod() {
+  applyGewuPeriodRow();
+  const home = $("#gewu-home");
+  if (home) {
+    home.addEventListener("click", (e) => {
+      const catBtn = e.target.closest("[data-gewu-home-cat]");
+      if (!catBtn || currentSect !== "gewu" || currentPage !== "books") return;
+      const cat = catBtn.dataset.gewuHomeCat || "";
+      if (!cat || currentEra === cat) return;
+      currentEra = cat;
+      currentPeriod = "all";
+      currentBook = "all";
+      renderSect();
+      scrollBooksToTop();
+    });
+  }
+  const box = $("#lineages-list");
+  if (box) {
+    box.addEventListener("click", (e) => {
+      const node = e.target.closest(".lineage-node");
+      if (!node) return;
+      openGewuBookFromLineage(node.dataset.book || "");
+    });
+  }
+})();
+
+/* ---------- 神话异志 · 志怪典籍首页（文类演进 / 母题索引 / 条目流变） ---------- */
+
+function isMythHome() {
+  return currentSect === "myth" && currentPage === "books" && currentEra === "all";
+}
+
+/** 切换神话典籍首页 / 文类典籍列表：首页时收起典籍卡与详情，防止在途详情回填。 */
+function syncMythHomeView() {
+  const home = $("#myth-home");
+  if (!home) return;
+  const on = isMythHome();
+  home.classList.toggle("hidden", !on);
+  const wrap = $("#books-scroll");
+  if (wrap) wrap.classList.toggle("hidden", on);
+  if (on) {
+    bookOpenSeq++;
+    stopBooksAutoDrift();
+    const detail = $("#book-detail");
+    if (detail) { detail.classList.add("hidden"); detail.innerHTML = ""; }
+  }
+}
+
+/** 从神话典籍详情回到「神话首页」：清空筛选，回到六段文类与母题索引首页。 */
+function returnToMythHome() {
+  if (currentSect !== "myth" || currentPage !== "books") return;
+  currentEra = "all";
+  currentBook = "all";
+  renderSect();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function ensureMythHomeData() {
+  if (mythHomeData) return Promise.resolve(mythHomeData);
+  if (mythHomeLoadP) return mythHomeLoadP;
+  mythHomeLoadP = fetch(`../../data/myth/home.json?v=${MYTH_HOME_VER}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`加载神话首页失败 (${r.status})`);
+      return r.json();
+    })
+    .then((d) => { mythHomeData = d; return d; })
+    .catch((err) => { mythHomeLoadP = null; throw err; });
+  return mythHomeLoadP;
+}
+
+const MYTH_EVO_LABELS = [
+  ["origin", "最早出处"],
+  ["early", "早期形象"],
+  ["later", "后世演变"],
+  ["modern", "现代流行"],
+  ["note", "原典与后人添加"],
+];
+
+/** 神话首页：六段文类头像卡 + 总览卡 + 文类演进 + 母题索引 + 重点条目流变。 */
+function renderMythHome() {
+  const home = $("#myth-home");
+  if (!home || !isMythHome()) return;
+  const stagesBox = $("#myth-stages-list");
+  if (mythHomeLoadFailed) {
+    if (stagesBox && !stagesBox.querySelector(".lazy-error")) {
+      stagesBox.innerHTML = `<div class="lazy-error">神话首页加载失败，请稍后重试。</div>`;
+    }
+    return;
+  }
+  if (!mythHomeData) {
+    if (stagesBox && !stagesBox.dataset.loading && !stagesBox.querySelector(".lazy-loading")) {
+      stagesBox.dataset.loading = "1";
+      stagesBox.innerHTML = `<div class="lazy-loading">神话首页加载中…</div>`;
+    }
+    ensureMythHomeData()
+      .then(() => {
+        delete stagesBox.dataset.loading;
+        if (isMythHome()) renderMythHome();
+      })
+      .catch(() => {
+        delete stagesBox.dataset.loading;
+        mythHomeLoadFailed = true;
+        if (isMythHome() && stagesBox) stagesBox.innerHTML = `<div class="lazy-error">神话首页加载失败，请稍后重试。</div>`;
+      });
+    return;
+  }
+  const books = bookData.books || [];
+  const booksById = new Map(books.map((b) => [b.id, b]));
+  const stages = mythHomeData.stages || [];
+  const motifs = mythHomeData.motifs || [];
+  const evolutions = mythHomeData.evolutions || [];
+  const artifactCount = bookData.artifacts && typeof bookData.artifacts === "object"
+    ? (bookData.artifacts.count || (Array.isArray(bookData.artifacts) ? bookData.artifacts.length : 0))
+    : 0;
+  const setStat = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = String(n); };
+  setStat("myth-home-stat-books", books.length);
+  setStat("myth-home-stat-stages", stages.length);
+  setStat("myth-home-stat-artifacts", artifactCount || 116);
+  setStat("myth-home-stat-motifs", motifs.length);
+
+  const strip = $("#myth-home-strip");
+  if (strip) {
+    strip.innerHTML = stages.map((st) => {
+      const lead = booksById.get((st.books && st.books[0] && st.books[0].id) || "");
+      const portrait = lead && lead.portrait
+        ? `<span class="gw-home-cat-portrait"><img src="../../data/portraits/${esc(lead.portrait)}" alt="" loading="lazy" decoding="async" width="84" height="84"></span>`
+        : `<span class="gw-home-cat-portrait gw-home-cat-icon">${esc((lead && lead.icon) || st.name.slice(0, 1))}</span>`;
+      const color = MYTH_STAGE_COLORS[st.id] || "#8a4b1f";
+      return `<button type="button" class="gw-home-cat" data-myth-home-cat="${esc(st.name)}" style="--lc:${color}">`
+        + `${portrait}`
+        + `<span class="gw-home-cat-name">${esc(st.name)}</span>`
+        + `<span class="gw-home-cat-rep">${lead ? `始于《${esc(lead.name)}》` : ""}</span>`
+        + `<span class="gw-home-cat-count">收录 ${(st.books || []).length} 部</span></button>`;
+    }).join("");
+    bindHorizontalWheel(strip);
+  }
+
+  if (stagesBox) {
+    stagesBox.innerHTML = stages.map((st, i) => {
+      const color = MYTH_STAGE_COLORS[st.id] || "#8a4b1f";
+      const bookBtns = (st.books || []).map((entry) => {
+        const b = booksById.get(entry.id);
+        if (!b) return "";
+        const pic = b.portrait
+          ? `<img src="../../data/portraits/${esc(b.portrait)}" alt="" loading="lazy" decoding="async" width="52" height="52">`
+          : `<span>${esc(b.icon || b.name.slice(0, 1))}</span>`;
+        return `<button type="button" class="myth-stage-book" data-myth-book="${esc(b.id)}">`
+          + `<span class="myth-stage-book-pic">${pic}</span>`
+          + `<span class="myth-stage-book-main"><span class="myth-stage-book-title">《${esc(b.name)}》${b.person ? `<em>${esc(b.person)}</em>` : ""}</span>`
+          + `<span class="myth-stage-book-note">${esc(entry.note || "")}</span></span>`
+          + `<span class="myth-stage-book-go">读原典 →</span></button>`;
+      }).join("");
+      return `<section class="myth-stage-card" data-stage="${esc(st.id)}" style="--lc:${color}">`
+        + `<header class="myth-stage-head">`
+        + `<span class="myth-stage-no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>`
+        + `<div class="myth-stage-title-wrap"><h4 class="myth-stage-title">${esc(st.name)}`
+        + `<span class="myth-stage-period">${esc(st.period || "")}</span></h4>`
+        + `<p class="myth-stage-tagline">${esc(st.tagline || "")}</p></div>`
+        + `<span class="myth-stage-count">${(st.books || []).length} 部典籍</span></header>`
+        + `<div class="myth-stage-facts">`
+        + `<div class="myth-stage-fact"><b>鬼神观</b><span>${esc(st.view || "")}</span></div>`
+        + `<div class="myth-stage-fact"><b>叙事</b><span>${esc(st.form || "")}</span></div>`
+        + `<div class="myth-stage-fact"><b>母题</b><span>${esc(st.motifs || "")}</span></div>`
+        + `</div>`
+        + `<div class="myth-stage-books">${bookBtns}</div></section>`;
+    }).join("");
+  }
+  renderMythHomeMotifs();
+
+  const evoBox = $("#myth-evolution-list");
+  if (evoBox) {
+    evoBox.innerHTML = evolutions.map((ev, i) => {
+      const img = ev.image
+        ? `<span class="myth-evo-thumb"><img src="../../data/portraits/artifacts-thumb/${esc(ev.image)}" data-fallback="../../data/portraits/artifacts/${esc(ev.image)}" alt="${esc(ev.name)}" loading="lazy" decoding="async" width="64" height="64"></span>`
+        : "";
+      const rows = MYTH_EVO_LABELS.map(([key, label]) => {
+        const text = ev.stages && ev.stages[key];
+        if (!text) return "";
+        return `<div class="myth-evo-row${key === "note" ? " is-note" : ""}"><dt>${label}</dt><dd>${esc(text)}</dd></div>`;
+      }).join("");
+      return `<details class="myth-evo-item" data-evo="${esc(ev.id)}"${i === 0 ? " open" : ""}>`
+        + `<summary class="myth-evo-summary">${img}`
+        + `<span class="myth-evo-head"><span class="myth-evo-name">${esc(ev.name)}<em>《${esc(ev.book || "")}》</em></span>`
+        + `<span class="myth-evo-hook">${esc(ev.hook || "")}</span></span>`
+        + `<span class="myth-evo-toggle" aria-hidden="true"></span></summary>`
+        + `<div class="myth-evo-body"><dl class="myth-evo-stages">${rows}</dl></div></details>`;
+    }).join("");
+  }
+}
+
+function renderMythHomeMotifs() {
+  const grid = $("#myth-motif-grid");
+  const detail = $("#myth-motif-detail");
+  if (!grid || !detail || !mythHomeData) return;
+  const motifs = mythHomeData.motifs || [];
+  grid.innerHTML = motifs.map((m) => {
+    const active = mythMotifSelected === m.id;
+    return `<button type="button" class="myth-motif-card${active ? " active" : ""}" data-motif-id="${esc(m.id)}" aria-expanded="${active ? "true" : "false"}">`
+      + `<span class="myth-motif-glyph" aria-hidden="true">${esc(m.glyph || m.name.slice(0, 1))}</span>`
+      + `<span class="myth-motif-main"><span class="myth-motif-name">${esc(m.name)}</span>`
+      + `<span class="myth-motif-line">${esc(m.oneLine || "")}</span></span>`
+      + `<span class="myth-motif-origin">最早 · 《${esc((m.origin && m.origin.book) || "")}》</span></button>`;
+  }).join("");
+  const m = motifs.find((x) => x.id === mythMotifSelected);
+  if (!m) {
+    detail.classList.add("hidden");
+    detail.innerHTML = "";
+    return;
+  }
+  const occurrences = (m.occurrences || []).map((o) => {
+    const book = o.bookId
+      ? `<button type="button" class="myth-motif-book" data-myth-book="${esc(o.bookId)}">《${esc(o.book || "")}》</button>`
+      : `<span class="myth-motif-book">《${esc(o.book || "")}》</span>`;
+    return `<li class="myth-motif-occ">${book}<p>${esc(o.note || "")}</p></li>`;
+  }).join("");
+  const origin = m.origin || {};
+  detail.classList.remove("hidden");
+  detail.innerHTML = `<div class="myth-motif-detail-head">`
+    + `<div><span class="myth-motif-detail-kicker">母题 · ${esc(m.name)}</span>`
+    + `<h4 class="myth-motif-detail-title">${esc(m.name)}<em>${esc(m.oneLine || "")}</em></h4></div>`
+    + `<button type="button" class="myth-motif-close" data-motif-close aria-label="收起母题详情">收起</button></div>`
+    + `<div class="myth-motif-source"><span class="myth-motif-label">${m.quoteKind === "summary" ? "最早出处 · 节述" : "最早出处 · 原文节引"}</span>`
+    + `<blockquote>${esc(origin.quote || "")}</blockquote>`
+    + `<span class="myth-motif-cite">《${esc(origin.book || "")}》${origin.locus ? ` · ${esc(origin.locus)}` : ""}</span></div>`
+    + `<ol class="myth-motif-track">${occurrences}</ol>`
+    + `<p class="myth-motif-evolution"><b>流变</b>${esc(m.evolution || "")}</p>`;
+}
+
+async function openMythBookFromHome(bookId) {
+  if (!bookId) return;
+  const book = (bookData.books || []).find((x) => x.id === bookId);
+  if (!book) return;
+  if (currentPage !== "books") {
+    const booksTab = document.querySelector('.tab[data-page="books"]');
+    if (booksTab) booksTab.click();
+  }
+  if (currentPage !== "books") return;
+  if (currentEra !== (book.category || "all") || currentBook !== "all") {
+    currentEra = book.category || "all";
+    currentBook = "all";
+    renderSect();
+  }
+  const selector = `#books-scroll .book-card[data-id="${bookId}"]`;
+  const ok = await waitFor(() => document.querySelector(selector));
+  if (!ok) return;
+  const card = document.querySelector(selector);
+  if (card) card.click();
+}
+
+(function initMythHome() {
+  const home = $("#myth-home");
+  if (!home) return;
+  home.addEventListener("click", (e) => {
+    const catBtn = e.target.closest("[data-myth-home-cat]");
+    if (catBtn) {
+      if (currentSect !== "myth" || currentPage !== "books" || currentEra !== "all") return;
+      const cat = catBtn.dataset.mythHomeCat || "";
+      if (!cat) return;
+      currentEra = cat;
+      currentBook = "all";
+      renderSect();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const bookBtn = e.target.closest("[data-myth-book]");
+    if (bookBtn) {
+      openMythBookFromHome(bookBtn.dataset.mythBook || "");
+      return;
+    }
+    const closeBtn = e.target.closest("[data-motif-close]");
+    if (closeBtn) {
+      mythMotifSelected = "";
+      renderMythHomeMotifs();
+      return;
+    }
+    const motifBtn = e.target.closest("[data-motif-id]");
+    if (motifBtn) {
+      mythMotifSelected = motifBtn.dataset.motifId || "";
+      renderMythHomeMotifs();
+    }
+  });
+})();
 
 /**
  * 格物图鉴（百工图鉴）：卡片图用缩略图、点击放大用原图。
@@ -2179,6 +3134,7 @@ async function renderArtifacts() {
     grid.innerHTML = `<div class="lazy-loading">百工图鉴加载中…</div>`;
     try {
       await ensureSection("artifacts");
+      renderPeriodRow();
       renderBookFilter();
     } catch (e) {
       grid.innerHTML = `<div class="lazy-error">图鉴加载失败，请稍后重试。</div>`;
@@ -2186,10 +3142,26 @@ async function renderArtifacts() {
     }
   }
   const all = bookData.artifacts || [];
-  let list = currentEra === "all" ? all : all.filter((x) => x.cat === currentEra);
-  if (currentBook !== "all") list = list.filter((x) => (x.book || x.cat) === currentBook);
+  const isGewu = currentSect === "gewu";
+  const matchesFilter = (x) => {
+    if (currentEra !== "all" && x.cat !== currentEra) return false;
+    if (isGewu && currentPeriod !== "all" && x.era !== currentPeriod) return false;
+    if (currentBook !== "all" && (x.book || x.cat) !== currentBook) return false;
+    return true;
+  };
+  let list = all.filter(matchesFilter);
   if (!list.length) {
-    grid.innerHTML = `<div style="color:var(--muted);padding:30px;">该分类的器物图鉴整理中…</div>`;
+    if (isGewu) {
+      const label = [currentEra !== "all" ? currentEra : "", currentPeriod !== "all" ? currentPeriod : "", currentBook !== "all" ? currentBook : ""].filter(Boolean).join(" · ");
+      grid.innerHTML = `<div class="filter-empty">`
+        + `<div class="fe-main">${label ? `「${esc(label)}」` : "这个筛选"}暂无图鉴</div>`
+        + `<div class="fe-sub">可以切回全部朝代，或换一个门类。</div>`
+        + `<div class="fe-actions"><button class="fe-btn" data-gewu-reset="period">看全部朝代</button>`
+        + (currentEra !== "all" ? `<button class="fe-btn" data-gewu-reset="era">看全部门类</button>` : "")
+        + `<button class="fe-btn" data-gewu-reset="book">看全部书目</button></div></div>`;
+    } else {
+      grid.innerHTML = `<div style="color:var(--muted);padding:30px;">该分类的器物图鉴整理中…</div>`;
+    }
     return;
   }
   const catColor = {
@@ -2229,7 +3201,7 @@ async function renderArtifacts() {
       return `
       <div class="artifact-card">
         ${a.image ? artifactImgHtml(a) : ""}
-        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${chip}</div>
+        <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${isGewu && a.era ? `<span class="artifact-era" title="${esc(GEWU_ERA_YEARS[a.era] || a.era)}">${esc(a.era)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${chip}</div>
         <div class="artifact-intro">${esc(compactVolumeLabel(a.note))}</div>
         ${basis}
       </div>`;
@@ -2291,6 +3263,7 @@ async function renderQuiz() {
     list.innerHTML = `<div class="lazy-loading">问典题目加载中…</div>`;
     try {
       await ensureSection("discourses");
+      renderPeriodRow();
     } catch (e) {
       list.innerHTML = `<div class="lazy-error">题目加载失败，请稍后重试。</div>`;
       return;
@@ -2298,15 +3271,27 @@ async function renderQuiz() {
   }
   const all = bookData.discourses || [];
   // 顶部分类/朝代条驱动：「全部」展示全部，否则按 category 或 era 过滤
-  const disc = currentEra === "all"
-    ? all
+  const isGewu = currentSect === "gewu";
+  let disc = currentEra === "all"
+    ? all.slice()
     : all.filter((x) => x.category ? x.category === currentEra : x.era === currentEra);
+  if (isGewu && currentPeriod !== "all") disc = disc.filter((x) => x.era === currentPeriod);
   if (!disc.length) {
-    list.innerHTML = `<div style="color:var(--muted);padding:30px;">该分类的题目整理中…</div>`;
+    if (isGewu) {
+      const label = [currentEra !== "all" ? currentEra : "", currentPeriod !== "all" ? currentPeriod : ""].filter(Boolean).join(" · ");
+      list.innerHTML = `<div class="filter-empty"><div class="fe-main">${label ? `「${esc(label)}」` : "这个筛选"}暂无问典</div>`
+        + `<div class="fe-sub">可以切回全部朝代，或换一个门类。</div>`
+        + `<div class="fe-actions"><button class="fe-btn" data-gewu-reset="period">看全部朝代</button>`
+        + (currentEra !== "all" ? `<button class="fe-btn" data-gewu-reset="era">看全部门类</button>` : "")
+        + `</div></div>`;
+    } else {
+      list.innerHTML = `<div style="color:var(--muted);padding:30px;">该分类的题目整理中…</div>`;
+    }
     return;
   }
-  // 切了朝代就回到该朝代第一题，避免索引错位
-  if (discEra !== currentEra) { discEra = currentEra; discIndex = 0; }
+  // 切了朝代/朝代筛选就回到该范围第一题，避免索引错位
+  const discKey = currentEra + "|" + (isGewu ? currentPeriod : "all");
+  if (discEra !== discKey) { discEra = discKey; discIndex = 0; }
   discIndex = discIndex % disc.length;
   const d = disc[discIndex];
 
@@ -3957,6 +4942,7 @@ document.querySelectorAll(".tab").forEach(t => {
     document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
     $("#page-" + currentPage).classList.remove("hidden");
     currentEra = "all";
+    currentPeriod = "all";
     currentBook = "all";
     renderEraSwitch();
     renderBookFilter();
@@ -4013,7 +4999,7 @@ document.querySelectorAll(".sect-btn").forEach(b => {
   b.addEventListener("click", () => loadSect(b.dataset.s));
 });
 
-// 切换读法：按学派 / 按问题（仅思想源流首页有这条）
+// 切换读法：按学派 / 按问题 / 按概念（仅思想源流首页有这条）
 document.querySelectorAll("#view-switch .view-btn").forEach((b) => {
   b.addEventListener("click", () => setBookView(b.dataset.view));
 });
@@ -4048,10 +5034,12 @@ document.addEventListener("click", (e) => {
 // ---------- URL query 深链路由（供 MCP / 外部 AI 直接定位到具体卡片） ----------
 // 支持参数：
 //   ?sect=rujia|daojia|...（仅思想页）
-//   &tab=books|cases|artifacts|map|quiz
+//   &tab=books|cases|artifacts|map|quiz|lineages
+//   &view=school|thread|concept（思想源流「典籍长廊」读法）
 //   &cat=<分类胶囊 id>   &book=<书 id>   &name=<器物/神兽名>
-//   &case=<案件 id>
+//   &case=<案件 id>      &concept=<核心概念 id>   &lineage=<门类源流 id>
 //   &route=<路线序号>    &hotspot=<神话热点名>
+//   兼容旧概念深链：&tab=concepts[&concept=<id>] 等价于 tab=books&view=concept。
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function waitFor(fn, tries = 30, gap = 60) {
   for (let i = 0; i < tries; i++) {
@@ -4067,14 +5055,40 @@ async function applyDeepLink() {
   if (sect && sect !== currentSect && SECT_META[sect]) {
     await loadSect(sect);
   }
-  // 2. 切 tab
-  const tab = params.get("tab");
+  // 2. 切 tab（旧概念深链 ?tab=concepts 并入典籍长廊；旧 ?tab=lineages 并入格致典籍首页）
+  const rawTab = params.get("tab");
+  const legacyConcepts = rawTab === "concepts";
+  const legacyLineages = rawTab === "lineages";
+  const tab = (legacyConcepts || legacyLineages) ? "books" : rawTab;
   if (tab) {
     const tabBtn = document.querySelector(`.tab[data-page="${tab}"]`);
     if (tabBtn) tabBtn.click();
   }
-  // 2.5 读法：?view=thread&thread=order 直接落到某条问题线
+  // 2.1 按概念读法：?tab=books&view=concept&concept=ren（兼容 ?tab=concepts&concept=ren）。
+  const conceptId = params.get("concept");
   const view = params.get("view");
+  const wantsConcept = legacyConcepts || view === "concept";
+  if (wantsConcept && document.querySelector("#view-switch")) {
+    await setBookView("concept");
+    if (conceptId) {
+      const ok = await waitFor(() => document.querySelector(`#concepts-grid .concept-card[data-id="${conceptId}"]`));
+      if (ok) {
+        const card = document.querySelector(`#concepts-grid .concept-card[data-id="${conceptId}"]`);
+        if (card) card.click();
+      }
+    }
+  }
+  // 2.2 格物门类源流首页：?tab=books&lineage=nongshu（兼容旧 ?tab=lineages&lineage=）滚到对应专史线。
+  const lineageId = params.get("lineage");
+  if (lineageId && currentSect === "gewu" && isGewuHome()) {
+    const sel = `#lineages-list .lineage-card[data-lineage="${lineageId}"]`;
+    const ok = await waitFor(() => document.querySelector(sel));
+    if (ok) {
+      const el = document.querySelector(sel);
+      if (el) el.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+  // 2.5 读法：?view=thread&thread=order 直接落到某条问题线
   const thread = params.get("thread");
   if (view === "thread" && document.querySelector("#view-switch")) {
     if (thread) currentThread = thread;
@@ -4095,6 +5109,19 @@ async function applyDeepLink() {
     if (target && isCollection(target) && currentShelf !== "collection") {
       currentShelf = "collection";
       renderSect();
+    }
+    // 格物致知：典籍深链从门类源流首页切到目标书所属门类，否则典籍卡不在当前视图里
+    if (currentSect === "gewu" && target && currentEra === "all") {
+      currentEra = target.category || "all";
+      currentPeriod = "all";
+      currentBook = "all";
+      if (currentEra !== "all") renderSect();
+    }
+    // 神话异志：典籍深链从神话首页切到目标书所属文类，否则典籍卡不在当前视图里
+    if (currentSect === "myth" && target && currentEra === "all") {
+      currentEra = target.category || "all";
+      currentBook = "all";
+      if (currentEra !== "all") renderSect();
     }
     const ok = await waitFor(() => document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`));
     if (ok) document.querySelector(`#books-scroll .book-card[data-id="${bookId}"]`).click();
@@ -4219,7 +5246,7 @@ async function applyDeepLink() {
           ? all
           : all.filter((x) => (x.category ? x.category === currentEra : x.era === currentEra));
         const idx = shown.indexOf(hit);
-        if (idx >= 0) { discEra = currentEra; discIndex = idx; renderQuiz(); }
+        if (idx >= 0) { discEra = currentEra + "|" + (currentSect === "gewu" ? currentPeriod : "all"); discIndex = idx; renderQuiz(); }
       }
     }
   }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>神话异志 · Chinese Mythos</title>
-<link rel="stylesheet" href="style.css?v=v163">
+<link rel="stylesheet" href="style.css?v=v172">
 </head>
 <body data-sect="myth">
 <div id="global-loader">
@@ -24,9 +24,51 @@
     <button class="tab" data-page="quiz">探问异闻</button>
   </nav>
 
-  <!-- 模块一：志怪典籍 -->
+  <!-- 模块一：志怪典籍。顶部文类选「全部」时显示神话异志首页（六段文类头像卡 + 总览卡 + 文类演进 + 母题索引 + 重点条目流变）；选具体文类时显示该文类典籍列表与详情。 -->
   <main id="page-books" class="page">
-    <div class="books-scroll" id="books-scroll"></div>
+    <section id="myth-home" class="myth-home" aria-label="神话异志首页">
+      <div class="gw-home-strip" id="myth-home-strip" aria-label="按文类浏览"></div>
+      <article class="gw-home-card myth-home-card">
+        <header class="gw-home-head">
+          <div class="gw-home-main">
+            <div class="gw-home-title-row">
+              <h2 class="gw-home-title">中华神话异志总览 <span class="gw-home-period">上古 — 清</span></h2>
+              <div class="gw-home-stats" aria-label="收录规模">
+                <span class="gw-home-stat"><b id="myth-home-stat-books">10</b><em>部典籍</em></span>
+                <span class="gw-home-stat"><b id="myth-home-stat-stages">6</b><em>段文类</em></span>
+                <span class="gw-home-stat"><b id="myth-home-stat-artifacts">116</b><em>条图鉴</em></span>
+                <span class="gw-home-stat"><b id="myth-home-stat-motifs">14</b><em>个母题</em></span>
+              </div>
+            </div>
+            <p class="gw-home-tagline">从山海异兽到狐鬼人间，看中国人如何想象鬼神</p>
+          </div>
+        </header>
+        <p class="gw-home-intro">神话异志收录上古神话、志怪、唐小说、神魔长篇、狐鬼笔记与清代文人小说十部典籍，按六段文类演进串读；<b>精选专题型内容库，非全量总集</b>。这里的鬼神地理是古人的想象世界，不是现实地图。</p>
+        <section class="gw-home-block myth-home-section" aria-labelledby="myth-home-evolution-title">
+          <div class="gw-home-section-head">
+            <h3 id="myth-home-evolution-title">文类演进</h3>
+            <span class="gw-home-section-sub">同一批鬼神，如何从山海走进人间</span>
+          </div>
+          <div id="myth-stages-list" class="myth-stages-list"></div>
+        </section>
+        <section class="gw-home-block myth-home-section" aria-labelledby="myth-home-motif-title">
+          <div class="gw-home-section-head">
+            <h3 id="myth-home-motif-title">母题索引</h3>
+            <span class="gw-home-section-sub">一个母题，在多部典籍之间流转</span>
+          </div>
+          <div id="myth-motif-grid" class="myth-motif-grid"></div>
+          <div id="myth-motif-detail" class="myth-motif-detail hidden" aria-live="polite"></div>
+        </section>
+        <section class="gw-home-block myth-home-section" aria-labelledby="myth-home-evo-title">
+          <div class="gw-home-section-head">
+            <h3 id="myth-home-evo-title">重点条目流变</h3>
+            <span class="gw-home-section-sub">从最早出处到现代流行，分清原典与后人添加</span>
+          </div>
+          <div id="myth-evolution-list" class="myth-evolution-list"></div>
+        </section>
+      </article>
+    </section>
+    <div class="books-scroll hidden" id="books-scroll"></div>
     <div id="book-detail" class="book-detail hidden"></div>
   </main>
 
@@ -64,7 +106,7 @@
 
   <footer class="footer" id="footer">内容以《山海经》郭璞注及明清绘本为据 · 古图为想象还原 · 图鉴图为工笔淡彩 AI 生成 · 非古画真迹</footer>
 </div>
-<script src="app.js?v=v368"></script>
+<script src="app.js?v=v380"></script>
 <script src="../split.js?v=gapp45"></script>
 <script src="../guide-highlight.js?v=gh9"></script>
 <script src="../atlas-jump.js?v=gapp45"></script>

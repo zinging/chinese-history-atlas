@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>格物致知 · Chinese Science & Crafts</title>
-<link rel="stylesheet" href="style.css?v=v163">
+<link rel="stylesheet" href="style.css?v=v172">
 </head>
 <body data-sect="gewu">
 <div id="global-loader">
@@ -24,9 +24,41 @@
     <button class="tab" data-page="quiz">格物问典</button>
   </nav>
 
-  <!-- 模块一：格致典籍 -->
+  <!-- 朝代辅助筛选：门类仍是一级轴，这里只在具体门类页签内按时段过滤 -->
+  <div class="gewu-period-row hidden" id="gewu-period-row">
+    <label class="gewu-period-label" for="gewu-period-select">朝代</label>
+    <select class="gewu-period-select" id="gewu-period-select" aria-label="按朝代筛选"></select>
+  </div>
+
+  <!-- 模块一：格致典籍。顶部门类选「全部」时显示格物典籍总览首页（门类头像卡横排 + 总览卡 + 门类源流）；选具体门类时显示该门类典籍列表与详情。 -->
   <main id="page-books" class="page">
-    <div class="books-scroll" id="books-scroll"></div>
+    <section id="gewu-home" class="gewu-home" aria-label="格物典籍首页">
+      <div class="gw-home-strip" id="gewu-home-strip" aria-label="按门类浏览"></div>
+      <article class="gw-home-card">
+        <header class="gw-home-head">
+          <div class="gw-home-main">
+            <div class="gw-home-title-row">
+              <h2 class="gw-home-title">中华格物典籍总览 <span class="gw-home-period">先秦 — 清</span></h2>
+              <div class="gw-home-stats" aria-label="收录规模">
+                <span class="gw-home-stat"><b id="gw-home-stat-books">30</b><em>部典籍</em></span>
+                <span class="gw-home-stat"><b id="gw-home-stat-cats">6</b><em>大门类</em></span>
+                <span class="gw-home-stat"><b id="gw-home-stat-lineages">6</b><em>条门类源流</em></span>
+              </div>
+            </div>
+            <p class="gw-home-tagline">百工技艺之间，看知识如何积累</p>
+          </div>
+        </header>
+        <p class="gw-home-intro lineage-scope">这里的「格物」指古代科技、医药、农学、地理与生活技艺，不是宋明理学「格物致知」的哲学概念。<br>六条门类源流与六大门类一一对应：工艺营造、医药本草、农书、算历、地理博物、生活艺术。三十部原典可按门类查找，也可沿源流按时间串读。</p>
+        <section class="gw-home-block gw-home-lineage-section" aria-labelledby="gw-home-lineage-title">
+          <div class="gw-home-section-head">
+            <h3 id="gw-home-lineage-title">门类源流</h3>
+            <span class="gw-home-section-sub">同一门类的典籍，按时间先后串读</span>
+          </div>
+          <div id="lineages-list" class="lineages-list"></div>
+        </section>
+      </article>
+    </section>
+    <div class="books-scroll hidden" id="books-scroll"></div>
     <div id="book-detail" class="book-detail hidden"></div>
   </main>
 
@@ -50,7 +82,7 @@
   <footer class="footer" id="footer">内容以《考工记》《天工开物》《本草纲目》《梦溪笔谈》等原典为依据 · 器物图鉴为工笔复原或示意 · 人物画像 AI 生成古风 · 方剂仅作历史展示，不构成用药建议</footer>
 </div>
 
-<script src="app.js?v=v368"></script>
+<script src="app.js?v=v380"></script>
 <script src="../split.js?v=gapp45"></script>
 <script src="../guide-highlight.js?v=gh9"></script>
 <script src="../atlas-jump.js?v=gapp45"></script>
