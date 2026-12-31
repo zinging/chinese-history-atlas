@@ -112,7 +112,7 @@ async function load(url, w, h, mobile) {
   await S('Emulation.setTouchEmulationEnabled', { enabled: !!mobile, maxTouchPoints: 5 });
   await S('Page.navigate', { url });
   for (let i = 0; i < 150; i++) { if ((await ev('document.readyState')) === 'complete') break; await sleep(100); }
-  for (let i = 0; i < 60; i++) { if ((await ev('document.querySelectorAll(".emp-card").length >= 3')) === true) break; await sleep(120); }
+  for (let i = 0; i < 60; i++) { if ((await ev('document.querySelectorAll(".emp-card, .emp-dyn-card").length >= 3')) === true) break; await sleep(120); }
   await sleep(900);
   // 首访移动端会先滑出侧栏提示再自动收起；等提示结束，避免把提示态误判成抽屉打开。
   if (mobile) {
@@ -358,7 +358,7 @@ try {
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) }; };
       return { menu: b('#mobile-menu-btn'), search: b('#atlas-search .as-btn'), support: b('#top-support'),
         row: rr ? { left: Math.round(rr.left + fr.left), right: Math.round(rr.right + fr.left), width: Math.round(rr.width) } : null,
-        view: vr ? { left: Math.round(vr.left + fr.left), right: Math.round(vr.right + fr.left), width: Math.round(vr.width) } : null,
+        view: vr ? { top: Math.round(vr.top), bottom: Math.round(vr.bottom), left: Math.round(vr.left + fr.left), right: Math.round(vr.right + fr.left), width: Math.round(vr.width) } : null,
         shell: { left: Math.round(hr.left + fr.left), right: Math.round(hr.right + fr.left), width: Math.round(hr.width) },
         sect: { top: Math.round(sr.top + fr.top), left: Math.round(sr.left + fr.left),
           right: Math.round(sr.right + fr.left), width: Math.round(sr.width) },
@@ -374,7 +374,7 @@ try {
       : g.shell.left <= 1 && g.shell.right >= g.vw - 1;
     check(`${mid}：切换条按需决定是否出两端三角`,
       !g.err && g.sect.top >= 64 && rowFits &&
-      (!g.view || g.view.right <= g.sect.left + 1) &&
+      (!g.view || g.view.right <= g.sect.left + 1 || g.view.bottom <= g.sect.top + 1) &&
       [g.menu, g.search, g.support].every((x) => !x || x.bottom <= g.sect.top) &&
       (g.scrollable
         ? hasArrows && g.sect.left >= g.shell.left + 20 && g.sect.right <= g.shell.right - 20

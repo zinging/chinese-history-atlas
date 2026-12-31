@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中国历史图谱 · Chinese History Atlas</title>
-<link rel="stylesheet" href="style.css?v=gapp164">
+<link rel="stylesheet" href="style.css?v=gapp170">
 <link rel="stylesheet" href="search-ui.css?v=gapp91">
 <script src="split.js?v=gapp89" defer></script>
 </head>
@@ -182,6 +182,7 @@
           <button class="dynasty-btn" data-d="han"><span class="dyn-top">汉<span class="dyn-year">前202-220</span></span><span class="dyn-sub"></span></button>
           <button class="dynasty-btn" data-d="sanguo"><span class="dyn-top">三国<span class="dyn-year">220-280</span></span><span class="dyn-sub"></span></button>
           <button class="dynasty-btn" data-d="jin"><span class="dyn-top">晋<span class="dyn-year">265-420</span></span><span class="dyn-sub"></span></button>
+          <button class="dynasty-btn" data-d="nanbeichao"><span class="dyn-top">南北朝<span class="dyn-year">420-589</span></span><span class="dyn-sub"></span></button>
           <button class="dynasty-btn" data-d="sui"><span class="dyn-top">隋<span class="dyn-year">581-618</span></span><span class="dyn-sub"></span></button>
           <button class="dynasty-btn" data-d="tang"><span class="dyn-top">唐<span class="dyn-year">618-907</span></span><span class="dyn-sub"></span></button>
           <button class="dynasty-btn" data-d="wudai"><span class="dyn-top">五代<span class="dyn-year">907-960</span></span><span class="dyn-sub"></span></button>
@@ -212,6 +213,7 @@
       <button class="timeline-arrow next" id="tl-next" aria-label="下一批">▶</button>
     </div>
     <div id="shiguo-gantt" class="shiguo-gantt hidden"></div>
+    <section id="dynasty-home" class="dynasty-home hidden" aria-label="朝代首页"></section>
     <div id="emperor-detail" class="emperor-detail hidden"></div>
   </main>
 
@@ -296,15 +298,15 @@
     <iframe id="guoxue-frame" class="guoxue-frame" title="典籍长河" frameborder="0"></iframe>
   </div>
 
-  <!-- 诗词鉴赏模块（第三个板块）：复用国学图谱全部代码与样式，仅锁定为诗文流派（无流派切换条） -->
+  <!-- 诗文鉴赏模块（第三个板块）：复用国学图谱全部代码与样式，仅锁定为诗文流派（无流派切换条） -->
   <div class="mega-area hidden" id="mega-shici">
-    <iframe id="shici-frame" class="guoxue-frame" title="诗词鉴赏" frameborder="0"></iframe>
+    <iframe id="shici-frame" class="guoxue-frame" title="诗文鉴赏" frameborder="0"></iframe>
   </div>
 
 </div>
 <script src="search-core.js?v=sc6"></script>
 <script>window.__dbg={};</script>
-<script src="app.js?v=gapp189"></script>
+<script src="app.js?v=gapp198"></script>
 <!-- guide-highlight.js（逐句导览，38KB）改为按需注入：默认关闭时不下载，见 app.js 的 loadGuideScript -->
 <script src="atlas-jump.js?v=gapp89"></script>
 <script src="search-ui.js?v=gapp94"></script>

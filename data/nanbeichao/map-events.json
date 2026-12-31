@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "title": "南北朝舆图事件",
+    "updated": "2026-12-31"
+  },
+  "events": [
+    {
+      "eventId": "nanbeichao-ev-420",
+      "name": "刘裕代晋建宋",
+      "date": "420",
+      "kind": "coup",
+      "lat": 32.06,
+      "lng": 118.79,
+      "note": "刘裕在建康受禅称帝，南朝开始",
+      "summary": "420 年刘裕受晋恭帝禅让，在建康称帝，建立宋，改元永初。",
+      "place": {
+        "name": "建康",
+        "modern": "江苏南京",
+        "note": "南朝宋都城"
+      },
+      "source": "《宋书·武帝纪》"
+    },
+    {
+      "eventId": "nanbeichao-ev-439",
+      "name": "北魏统一北方",
+      "date": "439",
+      "kind": "battle",
+      "lat": 40.08,
+      "lng": 113.3,
+      "note": "太武帝灭北凉，统一北方",
+      "summary": "439 年北魏太武帝拓跋焘灭北凉，结束北方长期分裂，与刘宋南北对峙。",
+      "place": {
+        "name": "平城",
+        "modern": "山西大同",
+        "note": "北魏都城"
+      },
+      "source": "《魏书·太武帝纪》"
+    },
+    {
+      "eventId": "nanbeichao-ev-494",
+      "name": "孝文帝迁都洛阳",
+      "date": "494",
+      "kind": "reform",
+      "lat": 34.62,
+      "lng": 112.45,
+      "note": "北魏正式迁都洛阳",
+      "summary": "494 年孝文帝正式迁都洛阳，随后推行禁胡服、改汉姓等汉化措施。",
+      "place": {
+        "name": "洛阳",
+        "modern": "河南洛阳",
+        "note": "北魏新都"
+      },
+      "source": "《魏书·高祖纪》"
+    },
+    {
+      "eventId": "nanbeichao-ev-528",
+      "name": "河阴之变",
+      "date": "528",
+      "kind": "coup",
+      "lat": 34.62,
+      "lng": 112.45,
+      "note": "尔朱荣在河阴屠杀朝臣",
+      "summary": "528 年尔朱荣进入洛阳，在河阴屠杀北魏朝臣宗室二千余人，掌控朝政。",
+      "place": {
+        "name": "河阴",
+        "modern": "河南洛阳北",
+        "note": "黄河以南、洛阳附近"
+      },
+      "source": "《魏书·尔朱荣传》"
+    },
+    {
+      "eventId": "nanbeichao-ev-548",
+      "name": "侯景之乱",
+      "date": "548",
+      "kind": "uprising",
+      "lat": 32.06,
+      "lng": 118.79,
+      "note": "侯景渡江围攻建康",
+      "summary": "548 年侯景在寿阳起兵，渡江围攻建康，次年攻破台城，梁武帝被困饿死。",
+      "place": {
+        "name": "建康",
+        "modern": "江苏南京",
+        "note": "台城所在"
+      },
+      "source": "《梁书·武帝纪》"
+    },
+    {
+      "eventId": "nanbeichao-ev-577",
+      "name": "周武帝灭北齐",
+      "date": "577",
+      "kind": "battle",
+      "lat": 36.3,
+      "lng": 114.6,
+      "note": "北周攻破邺城，北齐灭亡",
+      "summary": "577 年北周武帝宇文邕攻破邺城，俘北齐后主高纬，统一北方。",
+      "place": {
+        "name": "邺城",
+        "modern": "河北邯郸临漳",
+        "note": "北齐都城"
+      },
+      "source": "《周书·武帝纪》"
+    },
+    {
+      "eventId": "nanbeichao-ev-589",
+      "name": "隋灭陈",
+      "date": "589",
+      "kind": "battle",
+      "lat": 32.06,
+      "lng": 118.79,
+      "note": "隋军攻入建康，俘陈后主",
+      "summary": "589 年隋将韩擒虎、贺若弼攻入建康，陈后主被俘，南北朝结束。",
+      "place": {
+        "name": "建康",
+        "modern": "江苏南京",
+        "note": "陈朝都城"
+      },
+      "source": "《陈书·后主纪》"
+    }
+  ]
+}

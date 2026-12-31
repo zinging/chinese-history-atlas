@@ -5,7 +5,7 @@
 'use strict';
 
 // 数据文件构建号：追加到 fetch URL 末尾，避免浏览器缓存旧的 JSON（尤其是新增文件前的 404）
-const APP_BUILD = '20261205k';
+const APP_BUILD = '20261231i';
 
 // 帝王单文件合并包的回退开关：URL 带 ?nobundle=1 时强制走旧的「index + 逐文件」路径，
 // 用于线上出现问题时一键回退（不必回滚整个发布），也方便对照两种加载方式的耗时。
@@ -46,8 +46,31 @@ async function loadJSON(path) {
   return r.json();
 }
 
+/** 读朝代首页内容；失败时不阻塞主时间线，只用朝代配置兜底。 */
+async function loadDynastyHomes() {
+  if (DYNASTY_HOMES) return DYNASTY_HOMES;
+  if (!DYNASTY_HOME_PENDING) {
+    DYNASTY_HOME_PENDING = loadJSON('../data/index/dynasty-homes.json')
+      .then((doc) => {
+        DYNASTY_HOMES = doc && typeof doc === 'object' ? doc : { dynastyOrder: [], dynasties: {} };
+        return DYNASTY_HOMES;
+      })
+      .catch((e) => {
+        console.warn('朝代首页数据加载失败：', e);
+        DYNASTY_HOMES = { dynastyOrder: [], dynasties: {} };
+        return DYNASTY_HOMES;
+      })
+      .finally(() => { DYNASTY_HOME_PENDING = null; });
+  }
+  return DYNASTY_HOME_PENDING;
+}
+
 let DATA = null; // { emperors:[], people:[], events:[], places:[], routes:[] }
 let activeEraId = null; // null = 全部朝代；否则为 emperor id
+/* 朝代首页：每个朝代默认展示的导读数据（data/index/dynasty-homes.json）。
+   进入朝代时默认停在首页，点击帝王卡片后才展示 emperor-detail。 */
+let DYNASTY_HOMES = null;
+let DYNASTY_HOME_PENDING = null;
 /* 选中帝王的名字起始年：只用来决定疆域形态（宋·北宋 / 南宋），
    不做任何年份筛选——「全部」时回到 null，仍按北宋画。 */
 let ERA_ACTIVE_YEAR = null;
@@ -310,6 +333,7 @@ const DYNASTY_DIRS = {
   wudai: 'wudai/',
   sanguo: 'sanguo/',
   jin: 'jin/',
+  nanbeichao: 'nanbeichao/',
   xia: 'xia/',
   shang: 'shang/',
   zhou: 'zhou/',
@@ -333,7 +357,7 @@ const DYNASTY_SEGS = {
 // 三国、两晋的并立政权边界没有现成 geojson（见 DYNASTY_HAS_GEO），
 // 但地名、事件、路线都有独立数据，所以这里必须是 true，否则整块舆图是空的。
 // 秦、西汉、新莽、东汉同样没有手绘边界 geojson，走「示意」路径。
-const DYNASTY_HAS_MAP = { ming: true, tang: true, song: true, yuan: true, qing: true, sui: true, wudai: true, sanguo: true, jin: true, qin: true, han: true, xihan: true, xin: true, donghan: true, xia: true, shang: true, zhou: true };
+const DYNASTY_HAS_MAP = { ming: true, tang: true, song: true, yuan: true, qing: true, sui: true, wudai: true, sanguo: true, jin: true, nanbeichao: true, qin: true, han: true, xihan: true, xin: true, donghan: true, xia: true, shang: true, zhou: true };
 // 是否有真实边界 geojson（data/boundaries/<朝>.geojson）。没有的朝代回退示意色块，不去发 404 请求。
 const DYNASTY_HAS_GEO = { ming: true, tang: true, song: true, nansong: true, yuan: true, qing: true, sui: true, wudai: true, qin: true, han: true, sanguo: true, jin: false, xihan: false, xin: false, donghan: false, xia: false, shang: false, zhou: false, 'tang-640': true, 'tang-669': true, 'ming-1407': true };
 // 多阶段疆域：只给有「两个以上可比节点」的朝代开切换；其余朝仍用单份 geojson。
@@ -369,7 +393,7 @@ function currentStage(d = currentDynasty) {
 // 年代范围：公元前用负数（-221 即前 221 年）
 const DYNASTY_RANGE = {
   ming: '1368-1644', tang: '618-907', song: '960-1279', yuan: '1271-1368', qing: '1616-1912',
-  sui: '581-618', wudai: '907-960', sanguo: '220-280', jin: '265-420',
+  sui: '581-618', wudai: '907-960', sanguo: '220-280', jin: '265-420', nanbeichao: '420-589',
   xia: '-2070--1600', shang: '-1600--1046', zhou: '-1046--256', qin: '-221--207', han: '-202-220', xihan: '-202-8', xin: '9-23', donghan: '25-220',
 };
 // 各朝文件布局：明朝各库在 data/ 根目录下分目录，其他朝在朝代目录内
@@ -383,6 +407,7 @@ const DYNASTY_LAYOUT = {
   wudai: { people: 'people.json', cases: 'cases.json', events: 'events.json', mapEvents: 'map-events.json', places: 'places.json', routes: 'routes.json' },
   sanguo: { people: 'people.json', cases: 'cases.json', events: 'events.json', mapEvents: 'map-events.json', places: 'places.json', routes: 'routes.json' },
   jin: { people: 'people.json', cases: 'cases.json', events: 'events.json', mapEvents: 'map-events.json', places: 'places.json', routes: 'routes.json' },
+  nanbeichao: { people: 'people.json', cases: 'cases.json', events: 'events.json', mapEvents: 'map-events.json', places: 'places.json', routes: 'routes.json' },
   qin: { people: 'people.json', cases: 'cases.json', events: 'events.json', mapEvents: 'map-events.json', places: 'places.json', routes: 'routes.json' },
   han: { people: 'people.json', cases: 'cases.json', events: 'events.json', mapEvents: 'map-events.json', places: 'places.json', routes: 'routes.json' },
   xihan: { people: 'people.json', cases: 'cases.json', events: 'events.json', mapEvents: 'map-events.json', places: 'places.json', routes: 'routes.json' },
@@ -439,6 +464,11 @@ const DYNASTY_TEXT = {
     legendNote: '西晋、东晋与十六国政权并立，暂无疆域示意图，相关政权分布见帝王世系页的并立图',
     footer: '晋是三国归晋后西晋短暂统一、东晋南渡与十六国并立的时期 · 皇帝画像为 AI 生成工笔风格，仅供示意 · 内容以《晋书》帝载记为主要依据，参校《资治通鉴》《中国通史》',
   },
+  nanbeichao: {
+    brand: '南北朝', dynSub: '十七帝', mapAria: '南北朝示意地图',
+    legendNote: '南北朝长期南北对峙，疆域分界随战事变动，地图为形势示意、非精确边界；并立政权见本页下方时间线',
+    footer: '南北朝是东晋之后南北分裂、民族交融与制度革新的时期 · 内容以《宋书》《南齐书》《梁书》《陈书》《魏书》《北齐书》《周书》《资治通鉴》为主要依据',
+  },
   xia: {
     brand: '夏后氏', dynSub: '十四世十七王', mapAria: '夏朝示意地图',
     legendNote: '夏代尚无手绘边界，疆域示意图据《中国历史地图集》与二里头、东下冯等遗址分布推定',
@@ -481,12 +511,12 @@ const DYNASTY_TEXT = {
     legendNote: '汉分西京（前202-8）、新莽（9-23）、东京（25-220）三段共二十七帝，中间隔十七年无汉帝；疆域按武帝极盛范围示意，暂无手绘边界，地名与事件据《汉书》《后汉书》系年',
     footer: '汉四百年分三段：西京长安、新莽代汉十五年、东京洛阳 · 皇帝画像为 AI 生成工笔风格，三段分别按水德尚黑、土德尚黄、火德尚赤定冠服，相貌据《汉书》《后汉书》推定 · 内容以《汉书》《后汉书》帝纪、列传为主要依据',
   },
-  // 「全部」是十四朝 177 帝的合并视图，不代表任何一个朝代：不套用任何一朝疆域，
+  // 「全部」是十五朝 194 帝的合并视图，不代表任何一个朝代：不套用任何一朝疆域，
   // 文案也不能借用明朝口径，否则等于暗示这块地是明朝的。
   all: {
-    brand: '中华历史', dynSub: '十四朝 · 一百七十七帝', mapAria: '全部朝代合并示意地图',
-    legendNote: '「全部」为十四朝 177 帝合并视图（汉含西京、新莽、东京三段），只画地名、事件与路线，不套用任何单一朝代的疆域轮廓',
-    footer: '本视图合并十四朝 177 位皇帝 · 单朝疆域轮廓据谭其骧《中国历史地图集》示意，非精确边界 · 已绘画像均为 AI 生成工笔风格，冠服据各朝制度、相貌据正史推定，仅供示意',
+    brand: '中华历史', dynSub: '十五朝 · 一百九十四帝', mapAria: '全部朝代合并示意地图',
+    legendNote: '「全部」为十五朝 194 帝合并视图（汉含西京、新莽、东京三段），只画地名、事件与路线，不套用任何单一朝代的疆域轮廓',
+    footer: '本视图合并十五朝 194 位皇帝 · 单朝疆域轮廓据谭其骧《中国历史地图集》示意，非精确边界 · 已绘画像均为 AI 生成工笔风格，冠服据各朝制度、相貌据正史推定，仅供示意',
   },
 };
 
@@ -607,7 +637,7 @@ async function loadAll() {
       if (typeof SEARCH !== 'undefined') SEARCH.setData(DATA);
       return;
     }
-    const dynOrder = ['xia','shang','zhou','qin','han','sanguo','jin','sui','tang','wudai','song','yuan','ming','qing'];
+    const dynOrder = ['xia','shang','zhou','qin','han','sanguo','jin','nanbeichao','sui','tang','wudai','song','yuan','ming','qing'];
     const allEmperors = [];
     const allEvents = [];
     const allPeople = [];
@@ -755,7 +785,7 @@ async function _fetchDynasty(dyn) {
    只补一次：补齐后 REST_FULL['all'] 置真，之后所有渲染直接读缓存，行为与一次性加载完全一致。
    并发安全：多个页签同时请求时共用同一个 Promise，回调排队按序重跑。 */
 async function fillAllRest() {
-  const dynOrder = ['xia','shang','zhou','qin','han','sanguo','jin','sui','tang','wudai','song','yuan','ming','qing'];
+  const dynOrder = ['xia','shang','zhou','qin','han','sanguo','jin','nanbeichao','sui','tang','wudai','song','yuan','ming','qing'];
   const D = DATA_CACHE['all'] || DATA;
   if (!D) throw new Error('DATA 尚未就绪');
   const parts = await Promise.all(dynOrder.map(async (dyn) => {
@@ -1007,16 +1037,59 @@ function sourceTitle(id) {
 
 // ---------- 界面一：时间线 ----------
 // 并立时代的继承线标签：内置三国与两晋，其余朝代可在各自 emperors/index.json 的 meta.lineages 里补充
-const LINEAGE_LABEL = { wei: '魏', shu: '蜀', wu: '吴', jinwest: '西晋', jineast: '东晋', hanwest: '西汉', hanxin: '新莽', haneast: '东汉' };
+const LINEAGE_LABEL = { wei: '魏', shu: '蜀', wu: '吴', jinwest: '西晋', jineast: '东晋', hanwest: '西汉', hanxin: '新莽', haneast: '东汉', nanchao: '南朝', beichao: '北朝' };
+
+/** 「全部」首页：顶朝代条下方不是 194 张帝王卡，而是 15 张朝代汇总卡（类比格物首页的门类头像卡）。
+ *  每朝一张，圆头像取 data/index/dynasty-homes.json 里标定的 representative（该朝最具代表性帝王）；
+ *  点卡片进入该朝首页（该朝帝王卡 + 该朝首页）。 */
+function renderDynastySummaryCards(wrap, emps) {
+  const order = (DYNASTY_HOMES && DYNASTY_HOMES.dynastyOrder && DYNASTY_HOMES.dynastyOrder.length)
+    ? DYNASTY_HOMES.dynastyOrder
+    : ['xia', 'shang', 'zhou', 'qin', 'han', 'sanguo', 'jin', 'nanbeichao', 'sui', 'tang', 'wudai', 'song', 'yuan', 'ming', 'qing'];
+  const byDyn = new Map();
+  emps.forEach((e) => {
+    const k = e._dynasty || '';
+    if (!k) return;
+    if (!byDyn.has(k)) byDyn.set(k, []);
+    byDyn.get(k).push(e);
+  });
+  order.forEach((id) => {
+    const list = byDyn.get(id) || [];
+    const home = (DYNASTY_HOMES && DYNASTY_HOMES.dynasties && DYNASTY_HOMES.dynasties[id]) || {};
+    const repId = home.representative;
+    const rep = (repId && list.find((e) => e.id === repId)) || list[0] || null;
+    const card = el('button', 'emp-dyn-card');
+    card.type = 'button';
+    card.dataset.dynCard = id;
+    card.title = `${homeDynastyFullTitle(id)} · ${homeDynastyData(id).period || ''}`;
+    const avatar = rep && rep.portrait
+      ? (() => {
+          const full = `../data/portraits/${rep.portrait}`;
+          return `<img src="${portraitThumb(full)}" data-full="${full}" alt="${escapeHtml(rep.name)}" loading="lazy" decoding="async" width="84" height="84" onerror="this.onerror=null;this.src=this.dataset.full">`;
+        })()
+      : escapeHtml((rep && rep.name || homeDynastyFullTitle(id)).slice(0, 1));
+    card.innerHTML = `
+      <span class="emp-dyn-avatar">${avatar}</span>
+      <span class="emp-dyn-name">${escapeHtml(homeDynastyFullTitle(id))}</span>
+      <span class="emp-dyn-rep">代表帝王 ${escapeHtml(rep ? rep.name : '—')}</span>
+      <span class="emp-dyn-count">收录 ${list.length} 位帝王</span>`;
+    card.addEventListener('click', () => switchDynasty(id));
+    wrap.appendChild(card);
+  });
+}
+
 function renderTimeline() {
   const wrap = $('#timeline-scroll');
   wrap.innerHTML = '';
+  const allMode = currentDynasty === 'all';
+  if (allMode) {
+    renderDynastySummaryCards(wrap, DATA.emperors || []);
+  } else {
   // 分组规则：
   //  · 单朝代且每张卡都带 lineage（三国、两晋）→ 按政权线分组，立「魏/蜀/吴/西晋/东晋」彩牌；
   //  · 「全部」视图 → 先按朝代分组，朝代交界立墨色朝代牌；同一朝代内部若分政权线（三国、晋），
   //    再立一块彩牌。此前「全部」完全不分线，首屏看到的只是 103 张卡平铺，魏/蜀/吴无处可辨。
   const lineageMode = DATA.emperors.length > 0 && DATA.emperors.every((e) => e.lineage);
-  const allMode = currentDynasty === 'all';
   const groupMode = lineageMode || allMode;
   const dynOf = (emp) => emp._dynasty || currentDynasty;
   const keyOf = (emp) => (groupMode ? `${dynOf(emp)}|${emp.lineage || ''}` : '');
@@ -1090,10 +1163,11 @@ function renderTimeline() {
     });
     wrap.appendChild(card);
   });
+  }
   // 箭头翻页：一次滚一张卡宽度
   const prev = $('#tl-prev'), next = $('#tl-next');
   const step = () => {
-    const card = wrap.querySelector('.emp-card');
+    const card = wrap.querySelector('.emp-card, .emp-dyn-card');
     return card ? card.offsetWidth + 14 : 200;
   };
   const updateArrows = () => {
@@ -1114,6 +1188,214 @@ function renderTimeline() {
   renderGantt(currentDynasty);
 }
 
+// ---------- 朝代首页 ----------
+// 进入一个朝代时先展示本朝首页；读者点击帝王卡后，才切换到 emperor-detail。
+function formatHomeRange(range) {
+  const nums = String(range || '').match(/-?\d+/g) || [];
+  return nums.length >= 2 ? `${fmtYear(nums[0])} — ${fmtYear(nums[1])}` : String(range || '');
+}
+
+function homeDynastyData(d = currentDynasty) {
+  const item = (DYNASTY_HOMES && DYNASTY_HOMES.dynasties && DYNASTY_HOMES.dynasties[d]) || {};
+  return {
+    title: item.title || (d === 'all' ? '中华朝代更迭总览' : (DYNASTY_LABEL[d] || d)),
+    period: item.period || formatHomeRange(DYNASTY_RANGE[d] || ''),
+    tagline: item.tagline || '',
+    intro: item.intro || '',
+    howto: item.howto || '',
+    questions: Array.isArray(item.questions) ? item.questions : [],
+    background: Array.isArray(item.background) ? item.background : [],
+  };
+}
+
+function homeDynastyFullTitle(d) {
+  if (d === 'all') return '中华朝代更迭总览';
+  const raw = homeDynastyData(d).title || DYNASTY_LABEL[d] || d;
+  if (raw.endsWith('朝')) return raw;
+  if (['三国', '五代十国'].includes(raw)) return raw;
+  return raw + '朝';
+}
+
+/** 把帝王卡激活并展开帝王详情（朝代首页会同时隐藏）。 */
+function openEmperorFromHome(empId) {
+  const emps = (DATA && DATA.emperors) || [];
+  const idx = emps.findIndex((x) => x.id === empId);
+  if (idx < 0) return;
+  const cards = document.querySelectorAll('#timeline-scroll .emp-card');
+  const card = cards[idx];
+  if (card) {
+    card.click();
+    // 从首页「本朝核心帝王」或事件卡进入时，用户可能已经滚到页面下部；
+    // 详情替换首页后，把详情开头滚回视野，避免落在半截生平里找不到返回按钮。
+    const detail = $('#emperor-detail');
+    if (detail && typeof detail.scrollIntoView === 'function') {
+      detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+}
+
+function homeEventPicks(list, max = 6) {
+  const sorted = [...(list || [])].sort((a, b) => {
+    const ya = yearNum(a.date), yb = yearNum(b.date);
+    return (Number.isFinite(ya) ? ya : Infinity) - (Number.isFinite(yb) ? yb : Infinity);
+  });
+  if (sorted.length <= max) return sorted;
+  const picks = [];
+  const seen = new Set();
+  const step = (sorted.length - 1) / (max - 1);
+  for (let i = 0; i < max; i += 1) {
+    const ev = sorted[Math.round(i * step)];
+    if (ev && !seen.has(ev)) { seen.add(ev); picks.push(ev); }
+  }
+  return picks;
+}
+
+function homeEmperorPicks(list, max = 5) {
+  const arr = list || [];
+  if (arr.length <= max) return arr;
+  const picks = [];
+  const seen = new Set();
+  const step = (arr.length - 1) / (max - 1);
+  for (let i = 0; i < max; i += 1) {
+    const emp = arr[Math.round(i * step)];
+    if (emp && !seen.has(emp.id)) { seen.add(emp.id); picks.push(emp); }
+  }
+  return picks;
+}
+
+function renderDynastyHome() {
+  const host = $('#dynasty-home');
+  if (!host || !DATA) return;
+  const d = currentDynasty;
+  const item = homeDynastyData(d);
+  const title = homeDynastyFullTitle(d);
+  const emps = DATA.emperors || [];
+  host.classList.remove('hidden');
+
+  // 总览：列十五个朝代卡片，点卡片进入该朝首页（顶上的 15 张朝代汇总卡也可进入；总览里保留各朝定位语与收录帝数）。
+  if (d === 'all') {
+    const order = (DYNASTY_HOMES && DYNASTY_HOMES.dynastyOrder) || [];
+    const cards = order.map((id) => {
+      const it = homeDynastyData(id);
+      const count = emps.filter((e) => (e._dynasty || '') === id).length;
+      return `<button type="button" class="dh-dyn-card" data-home-goto="${escapeHtml(id)}">
+        <span class="dh-dyn-head"><b>${escapeHtml(homeDynastyFullTitle(id))}</b><em>${escapeHtml(it.period)}</em></span>
+        <span class="dh-dyn-tag">${escapeHtml(it.tagline)}</span>
+        ${count ? `<span class="dh-dyn-count">本站收录 ${count} 位帝王</span>` : ''}
+      </button>`;
+    }).join('');
+    host.innerHTML = `<article class="dh-card dh-card-all">
+      <header class="dh-head">
+        <div class="dh-head-main">
+          <div class="dh-title-row">
+            <h2 class="dh-title">${escapeHtml(item.title)} <span class="dh-period">${escapeHtml(item.period)}</span></h2>
+            <div class="dh-stats">
+              <span class="dh-stat"><b>${order.length || 15}</b><em>个朝代节点</em></span>
+              <span class="dh-stat"><b>${emps.length}</b><em>位收录帝王</em></span>
+            </div>
+          </div>
+          <p class="dh-tagline">${escapeHtml(item.tagline)}</p>
+        </div>
+      </header>
+      ${item.intro ? `<p class="dh-intro">${escapeHtml(item.intro)}</p>` : ''}
+      <section class="dh-block"><h3>按朝代进入</h3><div class="dh-all-grid">${cards}</div></section>
+      ${item.questions.length ? `<section class="dh-block"><h3>读之前想一想</h3><ul class="dh-questions">${item.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}</ul></section>` : ''}
+    </article>`;
+    host.querySelectorAll('[data-home-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => switchDynasty(btn.dataset.homeGoto));
+    });
+    return;
+  }
+
+  const events = homeEventPicks(DATA.events || [], 6);
+  const eventHtml = events.map((ev) => `
+    <li class="dh-event">
+      <span class="dh-event-date">${escapeHtml(fmtYear(ev.date))}</span>
+      <div class="dh-event-body">
+        <b>${escapeHtml(ev.name || '')}</b>
+        ${ev.summary ? `<p>${escapeHtml(ev.summary)}</p>` : ''}
+      </div>
+    </li>`).join('');
+
+  const questionsHtml = item.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join('');
+  const backgroundHtml = item.background.map((b) => `
+    <div class="dh-note">
+      <b>${escapeHtml(b.title || '')}</b>
+      <p>${escapeHtml(b.text || '')}</p>
+    </div>`).join('');
+
+  const empPicks = homeEmperorPicks(emps, 5);
+  const empHtml = empPicks.map((e) => `
+    <button type="button" class="dh-emp-chip" data-home-emperor="${escapeHtml(e.id)}">
+      ${escapeHtml(e.name)}<span>${escapeHtml(e.eraName && e.eraName[0] || '')}</span>
+    </button>`).join('');
+
+  const stats = [{ n: emps.length, l: '位收录帝王' }];
+  if ((DATA.events || []).length) stats.push({ n: DATA.events.length, l: '件大事' });
+  if ((DATA.mapEvents || []).length) stats.push({ n: DATA.mapEvents.length, l: '条舆图事件' });
+  if ((DATA.cases || []).length) stats.push({ n: DATA.cases.length, l: '件悬案' });
+  const statsHtml = stats.map((s) => `<span class="dh-stat"><b>${s.n}</b><em>${s.l}</em></span>`).join('');
+
+  const order = (DYNASTY_HOMES && DYNASTY_HOMES.dynastyOrder) || [];
+  const idx = order.indexOf(d);
+  const prev = idx > 0 ? order[idx - 1] : null;
+  const next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+  const navHtml = (prev || next)
+    ? `<footer class="dh-foot">
+        ${prev ? `<button type="button" class="dh-nav-btn" data-home-goto="${escapeHtml(prev)}">← ${escapeHtml(homeDynastyFullTitle(prev))}</button>` : '<span></span>'}
+        <span class="dh-foot-hint">点击上方帝王卡片可展开帝王详情，再点“返回朝代首页”回到这里</span>
+        ${next ? `<button type="button" class="dh-nav-btn" data-home-goto="${escapeHtml(next)}">${escapeHtml(homeDynastyFullTitle(next))} →</button>` : '<span></span>'}
+      </footer>`
+    : '';
+
+  host.innerHTML = `<article class="dh-card">
+    <header class="dh-head">
+      <div class="dh-head-main">
+        <div class="dh-title-row">
+          <h2 class="dh-title">${escapeHtml(title)} <span class="dh-period">${escapeHtml(item.period)}</span></h2>
+          <div class="dh-stats">${statsHtml}</div>
+        </div>
+        <p class="dh-tagline">${escapeHtml(item.tagline)}</p>
+      </div>
+    </header>
+    ${item.intro ? `<p class="dh-intro">${escapeHtml(item.intro)}</p>` : ''}
+    <div class="dh-grid">
+      <div class="dh-main">
+        ${item.howto ? `<section class="dh-block"><h3>怎么读这个朝代</h3><p>${escapeHtml(item.howto)}</p></section>` : ''}
+        ${events.length ? `<section class="dh-block"><h3>关键转折 <span class="dh-hint">按时间顺序</span></h3><ol class="dh-events">${eventHtml}</ol></section>` : ''}
+      </div>
+      <aside class="dh-side">
+        ${questionsHtml ? `<section class="dh-block"><h3>先弄懂的问题</h3><ul class="dh-questions">${questionsHtml}</ul></section>` : ''}
+        ${backgroundHtml ? `<section class="dh-block"><h3>读之前先知道</h3>${backgroundHtml}</section>` : ''}
+        ${empHtml ? `<section class="dh-block"><h3>本朝核心帝王 <span class="dh-hint">选读</span></h3><div class="dh-emp-chips">${empHtml}</div></section>` : ''}
+      </aside>
+    </div>
+    ${navHtml}
+  </article>`;
+
+  host.querySelectorAll('[data-home-goto]').forEach((btn) => {
+    btn.addEventListener('click', () => switchDynasty(btn.dataset.homeGoto));
+  });
+  host.querySelectorAll('[data-home-emperor]').forEach((btn) => {
+    btn.addEventListener('click', () => openEmperorFromHome(btn.dataset.homeEmperor));
+  });
+}
+
+/** 回到当前朝代首页：取消所有帝王卡片选中，隐藏帝王详情。 */
+function showDynastyHome(opts = {}) {
+  stopGuideIfAny();
+  activeEraId = null;
+  currentEmperorKey = '';
+  document.querySelectorAll('.emp-card').forEach((c) => c.classList.remove('active'));
+  const detail = $('#emperor-detail');
+  if (detail) { detail.classList.add('hidden'); detail.innerHTML = ''; }
+  renderDynastyHome();
+  if (opts.scrollTop) {
+    const home = $('#dynasty-home');
+    if (home && home.scrollIntoView) home.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+}
+
 /* ---------- 纵向滚轮 → 横向滚动 ----------
    不要依赖轨道 CSS 的 scroll-snap / scroll-behavior:smooth：两者叠加会把逐格推进吞掉，
    实测连滚 12 格只推进 40px 后就彻底卡住（2026-11-25 用户报障）。
@@ -1130,8 +1412,8 @@ function bindWheelToHorizontal(el) {
 }
 
 /* ---------- 首屏「自动慢速左移」 ----------
-   只在页面刚打开、停在「全部」帝王世系时启动一次：卡片轨道以 32px/s 向左匀移。
-   任何人为操作（滚轮、按下、触摸、按键、页面纵向滚动）立即并永久停止，本次页面生命周期内不再重启；
+   只在页面刚打开、停在「全部」朝代首页时启动一次：卡片轨道（现在是 15 张朝代汇总卡）以 32px/s 向左匀移。
+   任何人为操作（滚轮、按下、触摸、按键、点击，以及页面纵向滚动）立即并永久停止，本次页面生命周期内不再重启；
    刷新页面即重新判断（状态只存在内存里，不落 localStorage）。
    自然滑到轨道末端也会收手，且不会因为切换朝代而重新启动。 */
 let _autoDriftState = 'idle';   // idle → running → stopped（单向，不回头）
@@ -1187,10 +1469,10 @@ function startTimelineAutoDrift() {
   };
   raf = requestAnimationFrame(tick);
 
-  // 只要出现任何「人在动」的信号就收手；用 once 让监听自己退场，不留垃圾
+  // 只要出现任何「人在动」的信号就收手（含任意点击）；用 once 让监听自己退场，不留垃圾
   // 注意：不要监听 window 的 scroll —— 轨道自身的横向滚动也会冒到 document，
   // 动画第一帧就会把自己杀掉（实测 2px 即停）。页面纵向滚动已由 wheel/touchstart/keydown 覆盖。
-  const KILL_EVENTS = ['wheel', 'pointerdown', 'mousedown', 'touchstart', 'keydown'];
+  const KILL_EVENTS = ['wheel', 'pointerdown', 'mousedown', 'touchstart', 'keydown', 'click'];
   const onUser = () => {
     if (_autoDriftState !== 'running') return;
     _autoDriftState = 'stopped';
@@ -1377,7 +1659,7 @@ async function renderGantt(dyn) {
    给"所属政权 / 族属 / 君主 / 在位 / 身份 / 一句事迹"，点击有帝卡的仍跳全文。 */
 let _ganttTipEl = null, _ganttTipTimer = 0;
 // 色块用的是 CSS 类名（xiongnu / song …），弹窗小色标要真实颜色，这里给一份类名→底色对照（两处弹窗共用）
-const GANTT_HEX = { jinwest: '#7b3f2f', jineast: '#2f5f6b', xiongnu: '#8a5a3a', jie: '#5f5a48', xianbei: '#3f6b8a', di: '#6b4a7a', qiang: '#8a6a2a', han: '#4a6b4a', lu: '#7a5a6a', wei: '#33506b', shu: '#a8352a', wu: '#2f6b57', song: '#c8553d', 'tang-internal': '#6b8e6b' };
+const GANTT_HEX = { jinwest: '#7b3f2f', jineast: '#2f5f6b', xiongnu: '#8a5a3a', jie: '#5f5a48', xianbei: '#3f6b8a', di: '#6b4a7a', qiang: '#8a6a2a', han: '#4a6b4a', lu: '#7a5a6a', wei: '#33506b', shu: '#a8352a', wu: '#2f6b57', song: '#c8553d', 'tang-internal': '#6b8e6b', nanchao: '#2f5f6b', beichao: '#7b3f2f', tangmain: '#b07d3a', tufan: '#6b4a7a', nanzhao: '#2f6b57', bohai: '#3f6b8a', liao: '#8a6a2a', xixia: '#6b4a7a', jurchen: '#5f5a48', dali: '#4a6b4a' };
 function ensureGanttTip() {
   if (_ganttTipEl && document.body.contains(_ganttTipEl)) return _ganttTipEl;
   _ganttTipEl = document.createElement('div');
@@ -1739,6 +2021,13 @@ const PERSON_PORTRAITS = {
   '司马越': 'simayue.jpg', '王衍': 'wangyan.jpg', '刘聪': 'liucong.jpg', '刘曜': 'liuyao.jpg',
   '石勒': 'shile.jpg', '苟晞': 'guxi.jpg', '褚裒': 'chupou.jpg', '殷浩': 'yinhao.jpg',
   '桓温': 'huanwen.jpg', '谢尚': 'xieshang.jpg', '王猛': 'wangmeng.jpg', '刘裕': 'liuyu.jpg',
+  // 南北朝人物像（people/ 目录）
+  '祖冲之': 'zuchongzhi.jpg', '贾思勰': 'jiasixie.jpg', '郦道元': 'lidaoyuan.jpg',
+  '范缜': 'fanzhen.jpg', '刘勰': 'liuxie.jpg', '谢灵运': 'xielingyun.jpg',
+  '高欢': 'gaohuan.jpg', '宇文泰': 'yuwentai.jpg', '侯景': 'houjing.jpg',
+  '陈庆之': 'chenqingzhi.jpg', '冼夫人': 'xianfuren.jpg', '颜之推': 'yanzhitui.jpg',
+  // 南北朝帝王在人物关系图中的像（portraits/ 根目录）
+  '萧赜': 'nanbeichao-xiaozhe.jpg', '陈霸先': 'nanbeichao-chenbaxian.jpg', '高洋': 'nanbeichao-gaoyang.jpg',
   '傅亮': 'fuliang.jpg', '谢晦': 'xiehui.jpg', '褚灵媛': 'chulingyuan.jpg',
   '司马道子': 'simadaozi.jpg', '司马元显': 'simayuanxian.jpg', '桓玄': 'huanxuan.jpg',
   '孙恩': 'sunen.jpg', '司马昱': 'jin-simayu.jpg', '褚蒜子': 'chusuanzi.jpg',
@@ -2045,7 +2334,7 @@ function personPortrait(name) {
   const f = PERSON_PORTRAITS[name];
   if (!f) return null;
   // 皇帝互相关联的像在 portraits/ 根目录，其他人在 portraits/people/
-  if (['英宗（朱祁镇）','朱瞻基','李世民','武曌','郭威','柴荣','李渊','爱育黎拔力八达','赵匡胤','和世㻋','曹操','曹植','诸葛亮','司马炎','司马昱','李克用','王莽','刘邦','刘秀','禹','启','太康','仲康','相','少康','杼','槐','孔甲','桀','孔子','老子','孙武','墨子','孟子','庄子','列子','荀子','韩非','苏秦','屈原','公孙龙','姬发','武王','周武王','姬诵','成王','周成王','姬钊','康王','周康王','姬瑕','昭王','周昭王','姬满','穆王','周穆王','姬繄扈','共王','周共王','姬囏','懿王','周懿王','姬辟方','孝王','周孝王','姬燮','夷王','周夷王','姬胡','厉王','周厉王','姬静','宣王','周宣王','姬宫湦','幽王','周幽王','姬宜臼','平王','周平王','姬林','桓王','周桓王','姬佗','庄王','周庄王','姬阆','惠王','周惠王','姬郑','襄王','周襄王','姬瑜','定王','周定王','姬匄','敬王','周敬王','姬午','威烈王','周威烈王','姬扁','显王','周显王','姬延','赧王','周赧王','成汤','大乙','外丙','卜丙','太甲','大甲','太戊','中宗','仲丁','中丁','盘庚','武丁','高宗','祖甲','帝祖甲','廪辛','且辛','武乙','帝乙','帝辛'].includes(name)) {
+  if (['英宗（朱祁镇）','朱瞻基','李世民','武曌','郭威','柴荣','李渊','爱育黎拔力八达','赵匡胤','和世㻋','曹操','曹植','诸葛亮','司马炎','司马昱','李克用','王莽','刘邦','刘秀','禹','启','太康','仲康','相','少康','杼','槐','孔甲','桀','孔子','老子','孙武','墨子','孟子','庄子','列子','荀子','韩非','苏秦','屈原','公孙龙','姬发','武王','周武王','姬诵','成王','周成王','姬钊','康王','周康王','姬瑕','昭王','周昭王','姬满','穆王','周穆王','姬繄扈','共王','周共王','姬囏','懿王','周懿王','姬辟方','孝王','周孝王','姬燮','夷王','周夷王','姬胡','厉王','周厉王','姬静','宣王','周宣王','姬宫湦','幽王','周幽王','姬宜臼','平王','周平王','姬林','桓王','周桓王','姬佗','庄王','周庄王','姬阆','惠王','周惠王','姬郑','襄王','周襄王','姬瑜','定王','周定王','姬匄','敬王','周敬王','姬午','威烈王','周威烈王','姬扁','显王','周显王','姬延','赧王','周赧王','成汤','大乙','外丙','卜丙','太甲','大甲','太戊','中宗','仲丁','中丁','盘庚','武丁','高宗','祖甲','帝祖甲','廪辛','且辛','武乙','帝乙','帝辛','萧赜','陈霸先','高洋'].includes(name)) {
     return portraitThumb(`../data/portraits/${f}`);
   }
   return portraitThumb(`../data/portraits/people/${f}`);
@@ -2189,6 +2478,8 @@ function showEmperor(e) {
   stopGuideIfAny();                 // 换皇帝即停：朗读/推进不得跨人物继续
   const d = $('#emperor-detail');
   d.classList.remove('hidden');
+  const home = $('#dynasty-home');
+  if (home) home.classList.add('hidden');
   currentEmperorKey = e.id || e.name;
   // 关键人物只列人名（官位在下方人物关系图中展示）
   const people = (e.people || []).map((p) => p.name).join('、');
@@ -2205,7 +2496,10 @@ function showEmperor(e) {
         ? `<img class="detail-portrait" src="../data/portraits/${e.portrait}" alt="${e.name}" fetchpriority="high" decoding="async" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded')" />`
         : `<div class="detail-portrait">帝</div>`}
       <div class="meta">
-        <h3 style="color:#c0392b;font-size:26px">${e.name} <small style="color:#8a7a5c;font-size:16px;font-weight:normal">${e.templeName}</small></h3>
+        <div class="detail-title-row">
+          <h3 style="color:#c0392b;font-size:26px">${e.name} <small style="color:#8a7a5c;font-size:16px;font-weight:normal">${e.templeName}</small></h3>
+          <button type="button" class="dh-back-btn" data-home-back>← 返回${escapeHtml(currentDynasty === 'all' ? '总览' : homeDynastyFullTitle(currentDynasty) + '首页')}</button>
+        </div>
         <div class="intro">${intro}</div>
         <div class="tags"><b style="color:#333">${eraWord(e)}</b> <span class="tag-val" title="${e.eraName.join('、')}">${e.eraName.join('、')}</span> · <b style="color:#333">在位</b> <span class="tag-val">${fmtYear(e.reign.start)}-${fmtYear(e.reign.end)}</span> · <b style="color:#333">关键人物</b>：<span class="tag-val">${people || '—'}</span></div>
       </div>
@@ -2240,6 +2534,10 @@ function showEmperor(e) {
     </div>
     <div class="detail-panel entry-panel">${chips[0].panel}</div>`;
   d.appendChild(block);
+  const backBtn = d.querySelector('[data-home-back]');
+  if (backBtn && typeof backBtn.addEventListener === 'function') {
+    backBtn.addEventListener('click', () => showDynastyHome());
+  }
   block.addEventListener('click', (ev) => {
     const btn = ev.target.closest('.entry-chip');
     if (!btn) return;
@@ -2778,6 +3076,10 @@ const FALLBACK_SHAPES = {
   ],
 };
 
+// 南北朝（420-589）：南北长期对峙，疆域分界随战事变动；此处沿用两晋以来的南北大势作示意轮廓，
+// 只作方位参照，不是精确边界（北朝曾据河南、淮南，南朝也曾北伐至黄河一线）。
+FALLBACK_SHAPES.nanbeichao = FALLBACK_SHAPES.jin;
+
 // 唐的「实控核心」：十道 + 安西/北庭军镇 + 安东都护府，北界压到 41–45°N。
 // 它和外圈（FALLBACK_SHAPES.tang）的关系是「核心 ⊂ 名义范围」：
 // 漠北的安北、东北的室韦·黑水靺鞨只在名义上臣属，画在核心之外，用虚线表示。
@@ -2969,6 +3271,12 @@ const NEIGHBORS_BY = {
     { name: "日本", lng: 133, lat: 35.0, sub: "隔海" },
     { name: "南海", lng: 113, lat: 16.0, sub: "" },
   ],
+  nanbeichao: [
+    { name: "柔然", lng: 103, lat: 47.0, sub: "漠北草原" },
+    { name: "吐谷浑", lng: 98, lat: 36.0, sub: "青海" },
+    { name: "高句丽", lng: 126.5, lat: 41.0, sub: "辽东以东" },
+    { name: "南海", lng: 113, lat: 16.0, sub: "" },
+  ],
   // 五代只画了后周的中原，南方十国是同时并立的政权，必须标出来，
   // 否则图上就是华北一块色、南边一片空。
   wudai: [
@@ -2999,6 +3307,7 @@ const MAP_VIEW = {
   wudai: { center: [34, 106], zoom: 4 },
   sanguo: { center: [33, 95], zoom: 4 },
   jin: { center: [34, 106], zoom: 4 },
+  nanbeichao: { center: [34, 108], zoom: 4 },
   qin: { center: [32.5, 108], zoom: 5 },
   han: { center: [34, 95.5], zoom: 4 },
   xihan: { center: [35, 105], zoom: 4 },
@@ -5371,7 +5680,7 @@ window.__guideFlyTo = function (lat, lng) {
   leafletMap.panTo([lat, lng], { animate: true, duration: 1.0 });
 };
 
-const DYN_SHORT = { xia: '夏', shang: '商', zhou: '周', qin: '秦', han: '汉', xihan: '西汉', xin: '新莽', donghan: '东汉', sanguo: '三国', jin: '晋', sui: '隋', tang: '唐', wudai: '五代', song: '宋', yuan: '元', ming: '明', qing: '清' };
+const DYN_SHORT = { xia: '夏', shang: '商', zhou: '周', qin: '秦', han: '汉', xihan: '西汉', xin: '新莽', donghan: '东汉', sanguo: '三国', jin: '晋', nanbeichao: '南北朝', sui: '隋', tang: '唐', wudai: '五代', song: '宋', yuan: '元', ming: '明', qing: '清' };
 const PLACE_KIND = { capital: '都城', regime: '诸国都城', city: '重镇', site: '战场·名胜', overseas: '海外' };
 
 /** 地名弹窗：一城一卡。
@@ -5898,11 +6207,40 @@ const DETECTIVE_TASKS_BY_DYNASTY = {
       create: '结合线索，说出秦军退阵后发生了什么，再想想：如果你是苻坚，会怎么打这一仗。',
     },
   ],
+  nanbeichao: [
+    {
+      title: '侦探档案 · 南北朝 1', quest: '刘裕北伐收复了洛阳、长安，为什么转眼又把长安丢了？',
+      queries: ['刘裕北伐·收复两京', '刘穆之', '王镇恶'],
+      open: {
+        question: '刘裕急于东归，是顾全大局还是错失良机？',
+        viewpoints: ['有人说顾全大局：谋臣刘穆之病逝，建康朝局不稳，不回去就可能失去根本。', '有人说错失良机：长安新复，留守将领不和，只要多留数月安排妥当，未必会得而复失。'],
+      },
+      create: '结合线索，梳理刘裕北伐的进军路线，再分析：长安得而复失的关键原因有哪些？',
+    },
+    {
+      title: '侦探档案 · 南北朝 2', quest: '鲜卑旧贵族反对迁都，孝文帝为什么还能把都城从平城搬到洛阳？',
+      queries: ['孝文帝迁都洛阳', '孝文帝改革', '元澄'],
+      open: {
+        question: '孝文帝用「南征」名义促成迁都，是权谋还是无奈？',
+        viewpoints: ['有人说权谋：旧贵族恋土，直接提出迁都必然遭到激烈反对，借南征之势才能压服众议。', '有人说无奈：北魏要经略中原、推进汉化，迁都是必然选择，只是旧势力阻力太大，只能用策略化解。'],
+      },
+      create: '结合线索，说说孝文帝迁都前后做了哪些准备，再判断：迁都为什么是北魏改革的关键一步？',
+    },
+    {
+      title: '侦探档案 · 南北朝 3', quest: '侯景只有数千兵马，为什么能攻破建康、把梁武帝困死在台城？',
+      queries: ['侯景之乱', '萧衍', '陈霸先'],
+      open: {
+        question: '侯景之乱，梁武帝和宗室诸王谁的责任更大？',
+        viewpoints: ['有人说梁武帝：晚年崇佛怠政、错信朱异、错误接纳侯景，是祸乱之源。', '有人说宗室诸王：各拥兵自重、坐视建康陷落，才让侯景坐大。'],
+      },
+      create: '结合线索，按时间顺序梳理侯景从起兵到败亡的关键步骤，再分析梁朝迅速崩溃的原因。',
+    },
+  ],
 };
 
-const DYNASTY_LABEL = { xia: '夏朝', shang: '商朝', zhou: '周朝', qin: '秦朝', han: '汉朝', xihan: '西汉', xin: '新莽', donghan: '东汉', sanguo: '三国', jin: '晋朝', sui: '隋朝', tang: '唐朝', wudai: '五代十国', song: '宋朝', yuan: '元朝', ming: '明朝', qing: '清朝' };
+const DYNASTY_LABEL = { xia: '夏朝', shang: '商朝', zhou: '周朝', qin: '秦朝', han: '汉朝', xihan: '西汉', xin: '新莽', donghan: '东汉', sanguo: '三国', jin: '晋朝', nanbeichao: '南北朝', sui: '隋朝', tang: '唐朝', wudai: '五代十国', song: '宋朝', yuan: '元朝', ming: '明朝', qing: '清朝' };
 // 时间线朝代立牌用两字内简称（竖排书脊签高度固定 64px，四字会撑破）
-const DYNASTY_SHORT = { xia: '夏', shang: '商', zhou: '周', qin: '秦', han: '汉', xihan: '西汉', xin: '新莽', donghan: '东汉', sanguo: '三国', jin: '晋', sui: '隋', tang: '唐', wudai: '五代', song: '宋', yuan: '元', ming: '明', qing: '清' };
+const DYNASTY_SHORT = { xia: '夏', shang: '商', zhou: '周', qin: '秦', han: '汉', xihan: '西汉', xin: '新莽', donghan: '东汉', sanguo: '三国', jin: '晋', nanbeichao: '南北', sui: '隋', tang: '唐', wudai: '五代', song: '宋', yuan: '元', ming: '明', qing: '清' };
 
 // 切朝代令牌：并发切换时只渲染最后一次
 let _dynastyToken = 0;
@@ -5913,7 +6251,7 @@ function detectiveTasks() {
   // 此前 all 落到 ming 的回退分支，首屏（默认就是全部）只能看到明代 3 题。
   if (currentDynasty === 'all') {
     const all = [];
-    for (const key of ['sanguo', 'jin', 'sui', 'tang', 'wudai', 'song', 'yuan', 'ming', 'qing']) {
+    for (const key of ['sanguo', 'jin', 'nanbeichao', 'sui', 'tang', 'wudai', 'song', 'yuan', 'ming', 'qing']) {
       const list = DETECTIVE_TASKS_BY_DYNASTY[key];
       if (list) list.forEach((t) => all.push(t));
     }
@@ -6401,22 +6739,18 @@ async function switchDynasty(d) {
   applyDynastyText(d);
   // 重新加载数据并渲染
   try {
-    await Promise.all([loadAll(), loadBoundaries()]);
+    await Promise.all([loadAll(), loadBoundaries(), loadDynastyHomes()]);
     if (token !== _dynastyToken) return;   // 期间又切了朝代，丢弃这次结果
     renderTimeline();
     // 探案问史只在当前就停在该页时才渲染：分批加载下首屏不为了一个隐藏页签去补数据
     if (pageVisible('detective')) renderDetective();
-    // 切换朝代后自动展开第一位皇帝，卡片回到最左
-    if (DATA.emperors && DATA.emperors[0]) {
-      document.querySelectorAll('.emp-card').forEach((c) => c.classList.remove('active'));
-      const wrap = $('#timeline-scroll');
-      const first = wrap.querySelector('.emp-card');
-      if (first) {
-        first.classList.add('active');
-        wrap.scrollTo({ left: 0, behavior: 'instant' });
-      }
-      showEmperor(DATA.emperors[0]);
-    }
+    // 切换朝代默认停在朝代首页，不再自动展开第一位皇帝
+    currentEmperorKey = '';
+    const detail = $('#emperor-detail');
+    if (detail) { detail.classList.add('hidden'); detail.innerHTML = ''; }
+    const tl = $('#timeline-scroll');
+    if (tl && typeof tl.scrollTo === 'function') tl.scrollTo({ left: 0, behavior: 'instant' });
+    renderDynastyHome();
     // 地图页如有打开，重渲染
     if (!$('#page-map').classList.contains('hidden')) {
       renderEraStrip(); renderEraInfo();
@@ -6638,6 +6972,7 @@ const DYNASTY_FILL = {
   wudai: { fill: '#e0b8a0', stroke: '#8a5a3a', title: '五 代 十 国（中原五代与南方十国并立，据《中国历史地图集》简化示意）' },
   sanguo: { fill: '#e6cfa8', stroke: '#7a5a30', title: '三 国 疆 域（魏·蜀汉·吴三方分界，据《中国历史地图集·三国时期》示意）' },
   jin: { fill: '#cfc6e0', stroke: '#57457f', title: '两 晋 疆 域（西晋太康年间极盛范围，据《中国历史地图集》示意）' },
+nanbeichao: { fill: '#cbd8cc', stroke: '#4f6b52', title: '南 北 朝 形 势 示 意（南北对峙，非精确边界）' },
   // 夏商周为示意轮廓：夏尚黑、商尚白、周尚赤（《礼记·檀弓》），尚色只作点缀，可读性优先。
   xia: { fill: '#a9b4bf', stroke: '#43515e', title: '夏 朝 疆 域（豫西·晋南为核，据《中国历史地图集》与二里头遗址分布示意）' },
   shang: { fill: '#ddd6c6', stroke: '#8a7a5c', title: '商 朝 疆 域（内服王畿·外服方国，据《中国历史地图集》与郑州商城、殷墟示意）' },
@@ -6948,13 +7283,14 @@ function emptyNoteHtml(note) {
   const spanTxt = `${fmtYear(String(note.f))}—${fmtYear(String(note.t))}`;
   const jump = (y, label) => `<a class="en-jump" data-jump="${y}">${label}</a>`;
   if (note.k === 'gap') {
-    const a = note.gf != null ? note.gf - 1 : 420;
-    const b = note.gt != null ? note.gt : 581;
-    const rangeTxt = note.gf != null ? `${fmtYear(String(note.gf))}—${fmtYear(String(note.gt))}` : '公元 421—581';
+    const a = note.gf != null ? note.gf - 1 : -256;
+    const b = note.gt != null ? note.gt : -221;
+    const rangeTxt = note.gf != null ? `${fmtYear(String(note.gf))}—${fmtYear(String(note.gt))}` : '这段';
+    const gapName = note.gl || '过渡期';
     return `<div class="en-note en-gap">
       <p><b>${spanTxt} 这一段，本站还没有独立的朝代节点。</b></p>
-      <p>${rangeTxt} 是南北朝对峙最紧的一段（元嘉北伐、魏太武帝南征、侯景之乱都在此间），本站没有为南北朝单独立节点，疆域切不到图上，事件也就没有落点。这不是「无大事」，是缺一个朝代节点。</p>
-      <p class="en-actions">${jump(a, `跳到 ${fmtYear(String(a))} 年（晋末）`)}${jump(b, `跳到 ${fmtYear(String(b))} 年（隋初）`)}</p>
+      <p>${rangeTxt} 是站点尚未覆盖的断档（${gapName}），事件暂时没有落点；可先跳转到相邻朝代阅读。</p>
+      <p class="en-actions">${jump(a, `跳到 ${fmtYear(String(a))} 年`)}${jump(b, `跳到 ${fmtYear(String(b))} 年`)}</p>
     </div>`;
   }
   let near = null;
@@ -7224,12 +7560,17 @@ async function applyDeepLink() {
       setBodyData('era', dynasty !== 'all' ? dynasty : null);
     }
   }
-  // 皇帝：展开指定皇帝
+  // 皇帝：展开指定皇帝（「全部」首页只剩朝代汇总卡，先切到该帝所属朝代再定位帝王卡）
   const emperorId = params.get('emperor');
   if (emperorId && (!page || page === 'timeline')) {
-    const idx = (DATA.emperors || []).findIndex((e) => e.id === emperorId);
+    let idx = (DATA.emperors || []).findIndex((e) => e.id === emperorId);
     if (idx >= 0) {
-      const ok = await waitForEmp(() => document.querySelectorAll('#timeline-scroll .emp-card')[idx]);
+      const emp = DATA.emperors[idx];
+      if (currentDynasty === 'all' && emp._dynasty) {
+        await switchDynasty(emp._dynasty);
+        idx = (DATA.emperors || []).findIndex((e) => e.id === emperorId);
+      }
+      const ok = idx >= 0 && await waitForEmp(() => document.querySelectorAll('#timeline-scroll .emp-card')[idx]);
       if (ok) document.querySelectorAll('#timeline-scroll .emp-card')[idx].click();
     }
   }
@@ -7275,7 +7616,7 @@ async function applyDeepLink() {
   try {
     // 只拉时间线必需的帝纪数据；边界 GeoJSON 是地图专用，延迟到首次开地图再取，
     // 避免首屏多等一个 JSON 往返，让帝纪文字先渲染出来。
-    await loadAll();
+    await Promise.all([loadAll(), loadDynastyHomes()]);
     // LLM 配置（侦探页卡片内加载）
     loadLLMConfig();
     // 初始默认朝代的页头/图例/页脚文案
@@ -7301,16 +7642,9 @@ async function applyDeepLink() {
     bindWheelToHorizontal($('#timeline-scroll'));
     // 地图年号条也支持滚轮横滚
     bindWheelToHorizontal($('#era-strip'));
-    // 默认展开第一位皇帝（隋朝即杨坚）的生平时间线，并让卡片呈现选中红底
+    // 默认停在朝代首页，不自动展开第一位皇帝；点击帝王卡后才进入帝王详情
     if (DATA.emperors && DATA.emperors[0]) {
-      document.querySelectorAll('.emp-card').forEach((c) => c.classList.remove('active'));
-      const wrap = $('#timeline-scroll');
-      const first = wrap.querySelector('.emp-card');
-      if (first) {
-        first.classList.add('active');
-        wrap.scrollTo({ left: 0, behavior: 'instant' });
-      }
-      showEmperor(DATA.emperors[0]);
+      renderDynastyHome();
     }
     // 地图在首次进入时渲染：按钮区 + 路线详情作为一个整体，插到图例前
     $('#map-route-btns') || (() => {
@@ -7823,7 +8157,7 @@ async function initModules() {
     modules = [
       { id: 'history', name: '帝王谱系', sub: '历代皇帝', kind: 'inline', enabled: true, icon: 'crown' },
       { id: 'guoxue', name: '思想源流', sub: '圣贤书林', kind: 'iframe', entry: 'guoxue/index.html', enabled: true, icon: 'scroll' },
-      { id: 'shici', name: '诗词鉴赏', sub: '诗心词韵', kind: 'iframe', entry: 'guoxue/shici.html', enabled: true, icon: 'seal' },
+      { id: 'shici', name: '诗文鉴赏', sub: '诗心词韵', kind: 'iframe', entry: 'guoxue/shici.html', enabled: true, icon: 'seal' },
       { id: 'gewu', name: '格物致知', sub: '百工格物', kind: 'iframe', entry: 'guoxue/gewu.html', enabled: true, icon: 'gear' },
     ];
   }

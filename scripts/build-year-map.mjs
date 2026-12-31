@@ -2,9 +2,9 @@
 // 输出 data/index/year-map.json —— 前端 ?year= 深链与 MCP inspect_year 都读它。
 //
 // 口径（与 docs/地图展示优化方案.md L1-4 一致）：
-//   · nodes 为 14 个网站节点（汉拆西漢/新/東漢三段，合并为 han 展示）；节点区间按朝代纪年。
-//   · gaps 为节点之间的真实空档（秦亡汉兴、新汉之际、以及 420—581 南北朝无节点），前端画断档带。
-//   · emperors 收 177 位（15 朝 bundle + 明朝根目录），带 reign 与年号，供气泡与"某年在位者"。
+//   · nodes 为 15 个网站节点（汉拆西漢/新/東漢三段，合并为 han 展示）；节点区间按朝代纪年。
+//   · gaps 为节点之间的真实空档（秦亡汉兴、新汉之际等），前端画断档带。
+//   · emperors 收各朝 bundle + 明朝根目录，带 reign 与年号，供气泡与"某年在位者"。
 //   · events 收帝王舆图 244 条 + 诗词 72 件 + 六学派 38 件，按年份索引。
 //   · holes 为 50 年空桶（22 个），前端空段文案读它。
 //
@@ -26,7 +26,7 @@ function yearNum(s) {
   return m[1] ? -Math.abs(n) : n;
 }
 
-// 14 个网站节点与纪年区间（与前端 dynOrder 一致）
+// 15 个网站节点与纪年区间（与前端 dynOrder 一致）
 const NODES = [
   { n: "xia", label: "夏", f: -2070, t: -1600, dirs: ["xia"] },
   { n: "shang", label: "商", f: -1600, t: -1046, dirs: ["shang"] },
@@ -35,6 +35,7 @@ const NODES = [
   { n: "han", label: "汉", f: -202, t: 220, dirs: ["xihan", "xin", "donghan"] },
   { n: "sanguo", label: "三国", f: 220, t: 280, dirs: ["sanguo"] },
   { n: "jin", label: "晋", f: 265, t: 420, dirs: ["jin"] },
+  { n: "nanbeichao", label: "南北朝", f: 420, t: 581, dirs: ["nanbeichao"] },
   { n: "sui", label: "隋", f: 581, t: 618, dirs: ["sui"] },
   { n: "tang", label: "唐", f: 618, t: 907, dirs: ["tang"] },
   { n: "wudai", label: "五代", f: 907, t: 960, dirs: ["wudai"] },
@@ -50,7 +51,6 @@ const GAP_LABEL = {
   "-207:-202": "秦亡汉兴",
   "8:9": "西汉新莽之际",
   "23:25": "新汉之际",
-  "420:581": "南北朝（本站暂无独立节点）",
   "618:618": null,
 };
 const gaps = [];
@@ -64,7 +64,7 @@ for (let i = 0; i < NODES.length - 1; i++) {
   }
 }
 
-// 帝王：15 朝 bundle + 明朝根目录
+// 帝王：各朝 bundle + 明朝根目录
 const emperors = [];
 for (const node of NODES) {
   for (const d of node.dirs) {

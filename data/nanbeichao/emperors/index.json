@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "title": "南北朝帝王索引",
+    "note": "南北朝（420-589）共收 17 位代表性帝王：南朝宋、齐、梁、陈 8 位，北朝北魏、东魏、西魏、北齐、北周 9 位。按「南朝」「北朝」两条线分组展示，并立政权另有时间线图。",
+    "updated": "2026-12-31",
+    "lineages": {
+      "nanchao": "南朝",
+      "beichao": "北朝"
+    }
+  },
+  "emperors": [
+    {
+      "id": "nanbeichao-emp-liuyu",
+      "lineage": "nanchao",
+      "name": "刘裕",
+      "templeName": "宋武帝",
+      "era": "永初",
+      "reign": {
+        "start": "420",
+        "end": "422"
+      },
+      "portrait": "nanbeichao-liuyu.jpg",
+      "file": "liuyu.json"
+    },
+    {
+      "id": "nanbeichao-emp-liuyilong",
+      "lineage": "nanchao",
+      "name": "刘义隆",
+      "templeName": "宋文帝",
+      "era": "元嘉",
+      "reign": {
+        "start": "424",
+        "end": "453"
+      },
+      "portrait": "nanbeichao-liuyilong.jpg",
+      "file": "liuyilong.json"
+    },
+    {
+      "id": "nanbeichao-emp-xiaodaocheng",
+      "lineage": "nanchao",
+      "name": "萧道成",
+      "templeName": "齐高帝",
+      "era": "建元",
+      "reign": {
+        "start": "479",
+        "end": "482"
+      },
+      "portrait": "nanbeichao-xiaodaocheng.jpg",
+      "file": "xiaodaocheng.json"
+    },
+    {
+      "id": "nanbeichao-emp-xiaozhe",
+      "lineage": "nanchao",
+      "name": "萧赜",
+      "templeName": "齐武帝",
+      "era": "永明",
+      "reign": {
+        "start": "482",
+        "end": "493"
+      },
+      "portrait": "nanbeichao-xiaozhe.jpg",
+      "file": "xiaozhe.json"
+    },
+    {
+      "id": "nanbeichao-emp-xiaoyan",
+      "lineage": "nanchao",
+      "name": "萧衍",
+      "templeName": "梁武帝",
+      "era": "天监/普通/大通/中大通/大同/中大同/太清",
+      "reign": {
+        "start": "502",
+        "end": "549"
+      },
+      "portrait": "nanbeichao-xiaoyan.jpg",
+      "file": "xiaoyan.json"
+    },
+    {
+      "id": "nanbeichao-emp-xiaoyi",
+      "lineage": "nanchao",
+      "name": "萧绎",
+      "templeName": "梁元帝",
+      "era": "承圣",
+      "reign": {
+        "start": "552",
+        "end": "555"
+      },
+      "portrait": "nanbeichao-xiaoyi.jpg",
+      "file": "xiaoyi.json"
+    },
+    {
+      "id": "nanbeichao-emp-chenbaxian",
+      "lineage": "nanchao",
+      "name": "陈霸先",
+      "templeName": "陈武帝",
+      "era": "永定",
+      "reign": {
+        "start": "557",
+        "end": "559"
+      },
+      "portrait": "nanbeichao-chenbaxian.jpg",
+      "file": "chenbaxian.json"
+    },
+    {
+      "id": "nanbeichao-emp-chenshubao",
+      "lineage": "nanchao",
+      "name": "陈叔宝",
+      "templeName": "陈后主",
+      "era": "至德/祯明",
+      "reign": {
+        "start": "582",
+        "end": "589"
+      },
+      "portrait": "nanbeichao-chenshubao.jpg",
+      "file": "chenshubao.json"
+    },
+    {
+      "id": "nanbeichao-emp-tuobagui",
+      "lineage": "beichao",
+      "name": "拓跋珪",
+      "templeName": "道武帝",
+      "era": "登国/皇始/天兴/天赐",
+      "reign": {
+        "start": "386",
+        "end": "409"
+      },
+      "portrait": "nanbeichao-tuobagui.jpg",
+      "file": "tuobagui.json"
+    },
+    {
+      "id": "nanbeichao-emp-tuobatao",
+      "lineage": "beichao",
+      "name": "拓跋焘",
+      "templeName": "太武帝",
+      "era": "始光/神䴥/延和/太延/太平真君/正平",
+      "reign": {
+        "start": "423",
+        "end": "452"
+      },
+      "portrait": "nanbeichao-tuobatao.jpg",
+      "file": "tuobatao.json"
+    },
+    {
+      "id": "nanbeichao-emp-yuanhong",
+      "lineage": "beichao",
+      "name": "元宏",
+      "templeName": "孝文帝",
+      "era": "延兴/承明/太和",
+      "reign": {
+        "start": "471",
+        "end": "499"
+      },
+      "portrait": "nanbeichao-yuanhong.jpg",
+      "file": "yuanhong.json"
+    },
+    {
+      "id": "nanbeichao-emp-yuanxiu",
+      "lineage": "beichao",
+      "name": "元修",
+      "templeName": "孝武帝",
+      "era": "太昌/永兴/永熙",
+      "reign": {
+        "start": "532",
+        "end": "534"
+      },
+      "portrait": "nanbeichao-yuanxiu.jpg",
+      "file": "yuanxiu.json"
+    },
+    {
+      "id": "nanbeichao-emp-yuanshanjian",
+      "lineage": "beichao",
+      "name": "元善见",
+      "templeName": "孝静帝",
+      "era": "天平/元象/兴和/武定",
+      "reign": {
+        "start": "534",
+        "end": "550"
+      },
+      "portrait": "nanbeichao-yuanshanjian.jpg",
+      "file": "yuanshanjian.json"
+    },
+    {
+      "id": "nanbeichao-emp-yuanbaoju",
+      "lineage": "beichao",
+      "name": "元宝炬",
+      "templeName": "西魏文帝",
+      "era": "大统",
+      "reign": {
+        "start": "535",
+        "end": "551"
+      },
+      "portrait": "nanbeichao-yuanbaoju.jpg",
+      "file": "yuanbaoju.json"
+    },
+    {
+      "id": "nanbeichao-emp-gaoyang",
+      "lineage": "beichao",
+      "name": "高洋",
+      "templeName": "文宣帝",
+      "era": "天保",
+      "reign": {
+        "start": "550",
+        "end": "559"
+      },
+      "portrait": "nanbeichao-gaoyang.jpg",
+      "file": "gaoyang.json"
+    },
+    {
+      "id": "nanbeichao-emp-yuwenyong",
+      "lineage": "beichao",
+      "name": "宇文邕",
+      "templeName": "周武帝",
+      "era": "保定/天和/建德/宣政",
+      "reign": {
+        "start": "560",
+        "end": "578"
+      },
+      "portrait": "nanbeichao-yuwenyong.jpg",
+      "file": "yuwenyong.json"
+    },
+    {
+      "id": "nanbeichao-emp-yuwenchan",
+      "lineage": "beichao",
+      "name": "宇文阐",
+      "templeName": "周静帝",
+      "era": "大象/大定",
+      "reign": {
+        "start": "579",
+        "end": "581"
+      },
+      "portrait": "nanbeichao-yuwenchan.jpg",
+      "file": "yuwenchan.json"
+    }
+  ]
+}

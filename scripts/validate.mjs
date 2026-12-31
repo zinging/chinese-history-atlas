@@ -71,6 +71,7 @@ const DYNASTIES = [
   { key: 'qing', dir: 'qing', empDir: 'emperors', events: 'events.json',       people: 'people.json',       cases: 'cases.json',       map: false },
   { key: 'sanguo', dir: 'sanguo', empDir: 'emperors', events: 'events.json',   people: 'people.json',       cases: 'cases.json',       map: false },
   { key: 'jin', dir: 'jin', empDir: 'emperors', events: 'events.json',   people: 'people.json',       cases: 'cases.json',       map: false },
+  { key: 'nanbeichao', dir: 'nanbeichao', empDir: 'emperors', events: 'events.json', people: 'people.json', cases: 'cases.json', map: true },
   { key: 'qin', dir: 'qin', empDir: 'emperors', events: 'events.json',   people: 'people.json',       cases: 'cases.json',       map: false },
   { key: 'xihan', dir: 'xihan', empDir: 'emperors', events: 'events.json',   people: 'people.json',       cases: 'cases.json',       map: false },
   { key: 'xin', dir: 'xin', empDir: 'emperors', events: 'events.json',   people: 'people.json',       cases: 'cases.json',       map: false },
@@ -340,7 +341,7 @@ if (mapEventsDoc && Array.isArray(mapEventsDoc.events)) {
 
 // 并立政权甘特图（data/<朝>/gantt.json）：行=政权、块=君主在位区间，前端按真实年份比例绘制。
 // 这里只校验能导致图错位或误导的硬错误：轴范围、行内君主区间、块与行首尾是否自相矛盾。
-for (const ganttRel of ['data/wudai/gantt.json', 'data/sanguo/gantt.json', 'data/jin/gantt.json']) {
+for (const ganttRel of ['data/wudai/gantt.json', 'data/sanguo/gantt.json', 'data/jin/gantt.json', 'data/nanbeichao/gantt.json', 'data/tang/gantt.json', 'data/song/gantt.json']) {
   const g = readJson(ganttRel);
   if (!g) continue;
   if (typeof g.t0 !== 'number' || typeof g.t1 !== 'number' || g.t0 >= g.t1) {
@@ -368,8 +369,7 @@ for (const ganttRel of ['data/wudai/gantt.json', 'data/sanguo/gantt.json', 'data
     }
     // 小传覆盖：没有同名帝卡的政权行（十六国、十国）必须为每位列主备一条 bios，
     // 前端悬停弹窗直接读它；缺了就会弹「未单列帝卡」的空壳，等于没介绍。
-    const needsBio = /jin|wudai/.test(ganttRel) && !['西晋', '东晋'].includes(row.name);
-    if (needsBio) {
+    const needsBio = /jin|wudai|nanbeichao|tang\/gantt|song\/gantt/.test(ganttRel) && !['西晋', '东晋'].includes(row.name);    if (needsBio) {
       const bios = row.bios || {};
       for (const k of row.kings) {
         if (!bios[k[0]] || !String(bios[k[0]]).trim()) errors.push(`${ganttRel}: ${row.name}·${k[0]} 缺君主小传 bios`);
