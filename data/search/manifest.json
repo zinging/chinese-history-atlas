@@ -1,15 +1,15 @@
 {
  "v": "1.6.1",
- "sig": "d7913e0d442d72ce38cb8708e77bd5c47090b0c4",
- "builtAt": "2026-12-21T12:01:16.648Z",
- "docs": 1416,
- "title": 332337,
+ "sig": "515febbf03e892eaa4ef42ba81a08dc3b94b18a4",
+ "builtAt": "2026-12-31T16:27:46.192Z",
+ "docs": 1468,
+ "title": 344736,
  "shards": [
   {
    "m": "emperors",
    "f": "body-emperors.json",
-   "n": 490,
-   "bytes": 666259
+   "n": 516,
+   "bytes": 708971
   },
   {
    "m": "shiwen",
@@ -26,14 +26,14 @@
   {
    "m": "thought",
    "f": "body-thought.json",
-   "n": 211,
-   "bytes": 278546
+   "n": 231,
+   "bytes": 316945
   },
   {
    "m": "gewu",
    "f": "body-gewu.json",
-   "n": 188,
-   "bytes": 199154
+   "n": 194,
+   "bytes": 206127
   }
  ]
 }
