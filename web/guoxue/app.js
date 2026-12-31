@@ -251,6 +251,17 @@ const MYTH_STAGE_COLORS = {
   wenren: "#3f6b7d",
 };
 
+/* 思想源流 / 诗文鉴赏「全部」总览首页：与格物、神话同一套首页形态（顶部分类条下的头像汇总卡 + 总览卡 + 各自源流），
+   只并入原有默认态，不新增页签。导读数据分放 data/index/thought-home.json 与 data/shiwen/home.json。 */
+const THOUGHT_HOME_VER = "v2";
+let thoughtHomeData = null;
+let thoughtHomeLoadP = null;
+let thoughtHomeLoadFailed = false;
+const SHIWEN_HOME_VER = "v2";
+let shiwenHomeData = null;
+let shiwenHomeLoadP = null;
+let shiwenHomeLoadFailed = false;
+
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
 let _leafletLoading = null;
@@ -828,6 +839,9 @@ function syncBookView() {
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
   });
+  // 思想首页只在「按学派 + 全部」出现；切到按问题 / 按概念时同步收起首页，
+  // 不能等下一次 renderSect，否则首页会与问题线 / 概念视图上下同时显示。
+  syncThoughtHomeView();
 }
 
 async function setBookView(view) {
@@ -1400,6 +1414,10 @@ function renderSect() {
   renderGewuHome();    // 格物典籍总览首页：规模统计与「按门类进入」入口卡（同帝王首页总览）
   syncMythHomeView();  // 神话异志「志怪典籍」：文类选「全部」显示六段文类、母题索引与条目流变首页
   renderMythHome();
+  syncThoughtHomeView(); // 思想源流「按学派」且选「全部」：显示思想源流首页（头像汇总卡 + 总览 + 学派源流）
+  renderThoughtHome();
+  syncShiwenHomeView();  // 诗文鉴赏「作者长廊」且体裁选「全部」：显示诗文首页（六卷头像卡 + 总览 + 六卷脉络）
+  renderShiwenHome();
   renderEraSwitch();   // 顶部主分类条：诗词鉴赏按体裁、格物按类别、典籍长廊按流派
   renderShelfSwitch(); // 二级条：人物 / 作品集（只在诗词鉴赏、且当前体裁下有总集时展开）
   renderLineages();    // 格物·门类源流（六条专史线，懒加载）
@@ -1644,7 +1662,7 @@ function renderEraSwitch() {
       }
       currentBook = "all";
       renderSect();
-      if (currentPage === "books" && !isGewuHome() && !isMythHome()) scrollBooksToTop();
+      if (currentPage === "books" && !isGewuHome() && !isMythHome() && !isThoughtHome() && !isShiwenHome()) scrollBooksToTop();
       // 神话舆图：顶部分类胶囊联动下方事件路线胶囊
       // 上古神话→山海经、志怪→搜神记、唐小说→太平广记、神魔长篇→西游记（封神可再点路线胶囊）、狐鬼笔记→聊斋、文人小说→镜花缘
       if (currentPage === "map" && initialSect === "myth") {
@@ -1675,6 +1693,8 @@ function renderShelfSwitch() {
   if (!bar) return;
   const all = bookData.books || [];
   if (currentPage !== "books" || !usesGenreAxis(all)) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+  // 诗文鉴赏首页（体裁「全部」）只保留顶部的体裁条与下方六卷头像卡，人物/作品集二级条不进首页
+  if (isShiwenHome()) { bar.classList.add("hidden"); bar.innerHTML = ""; return; }
   const inGenre = currentGenre === "all"
     ? all
     : all.filter((b) => bookMainGenre(b) === currentGenre);
@@ -1789,6 +1809,22 @@ function renderBooks() {
   }
   // 神话异志「志怪典籍」的首页：文类选「全部」时显示文类演进、母题索引与条目流变，不渲染典籍卡与详情
   if (currentSect === "myth" && currentPage === "books" && currentEra === "all") {
+    if (wrap) wrap.classList.add("hidden");
+    const detail = $("#book-detail");
+    if (detail) detail.classList.add("hidden");
+    _booksDriftState = "stopped";
+    return;
+  }
+  // 思想源流首页：按学派且学派选「全部」时显示六类书架头像卡 + 总览 + 学派源流，不渲染典籍卡与默认展开首本详情
+  if (isThoughtHome()) {
+    if (wrap) wrap.classList.add("hidden");
+    const detail = $("#book-detail");
+    if (detail) detail.classList.add("hidden");
+    _booksDriftState = "stopped";
+    return;
+  }
+  // 诗文鉴赏首页：作者长廊的体裁选「全部」时显示六卷头像卡 + 总览 + 六卷脉络，不渲染人物卡与默认展开首位文人详情
+  if (isShiwenHome()) {
     if (wrap) wrap.classList.add("hidden");
     const detail = $("#book-detail");
     if (detail) detail.classList.add("hidden");
@@ -2058,7 +2094,14 @@ function renderBookDetail(b) {
   const mythHomeBtn = currentSect === "myth"
     ? `<button type="button" class="dh-back-btn" data-myth-home-back>← 返回神话首页</button>`
     : "";
-  const homeBackBtn = gewuHomeBtn || mythHomeBtn;
+  const shiwenHomeBtn = currentSect === "shiwen"
+    ? `<button type="button" class="dh-back-btn" data-shiwen-home-back>← 返回诗文首页</button>`
+    : "";
+  // 思想源流：按学派各书架、专题、按问题节点打开的书都带「返回思想首页」，回到学派「全部」总览
+  const thoughtHomeBtn = !["shiwen", "gewu", "myth"].includes(currentSect)
+    ? `<button type="button" class="dh-back-btn" data-thought-home-back>← 返回思想首页</button>`
+    : "";
+  const homeBackBtn = gewuHomeBtn || mythHomeBtn || shiwenHomeBtn || thoughtHomeBtn;
 
   let html;
   if (people.length > 1) {
@@ -2194,6 +2237,12 @@ function renderBookDetail(b) {
   // 神话典籍详情：标题行右侧「返回神话首页」按钮
   const mythHomeBtnEl = el.querySelector("[data-myth-home-back]");
   if (mythHomeBtnEl) mythHomeBtnEl.addEventListener("click", returnToMythHome);
+  // 诗文鉴赏详情：标题行右侧「返回诗文首页」按钮
+  const shiwenHomeBtnEl = el.querySelector("[data-shiwen-home-back]");
+  if (shiwenHomeBtnEl) shiwenHomeBtnEl.addEventListener("click", returnToShiwenHome);
+  // 思想源流详情：标题行右侧「返回思想首页」按钮
+  const thoughtHomeBtnEl = el.querySelector("[data-thought-home-back]");
+  if (thoughtHomeBtnEl) thoughtHomeBtnEl.addEventListener("click", returnToThoughtHome);
   // 绑定胶囊切换
   el.querySelectorAll(".entry-chip").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2962,6 +3011,282 @@ async function openMythBookFromHome(bookId) {
       mythMotifSelected = motifBtn.dataset.motifId || "";
       renderMythHomeMotifs();
     }
+  });
+})();
+
+/* ---------- 思想源流 · 总览首页（按学派且选「全部」时并入典籍长廊默认态） ---------- */
+
+function isThoughtHome() {
+  return currentSect === "all" && currentPage === "books" && currentView === "school";
+}
+
+/** 切换思想源流首页 / 学派典籍列表：首页时收起典籍卡与详情，防止在途详情回填。 */
+function syncThoughtHomeView() {
+  const home = $("#thought-home");
+  if (!home) return;
+  const on = isThoughtHome();
+  home.classList.toggle("hidden", !on);
+  const wrap = $("#books-scroll");
+  if (wrap) {
+    if (on) wrap.classList.add("hidden");
+    else if (currentView === "school") wrap.classList.remove("hidden");
+  }
+  if (on) {
+    bookOpenSeq++;
+    stopBooksAutoDrift();
+    const detail = $("#book-detail");
+    if (detail) { detail.classList.add("hidden"); detail.innerHTML = ""; }
+  }
+}
+
+/** 从思想典籍详情返回「思想源流首页」：清空学派/读法，回到「全部」的头像汇总卡 + 总览 + 学派源流。 */
+function returnToThoughtHome() {
+  if (!$("#thought-home") || currentPage !== "books") return;
+  currentView = "school";
+  currentBook = "all";
+  if (currentSect !== "all") {
+    loadSect("all");
+  } else {
+    renderSect();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function ensureThoughtHomeData() {
+  if (thoughtHomeData) return Promise.resolve(thoughtHomeData);
+  if (thoughtHomeLoadP) return thoughtHomeLoadP;
+  thoughtHomeLoadP = fetch(`../../data/index/thought-home.json?v=${THOUGHT_HOME_VER}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`加载思想首页失败 (${r.status})`);
+      return r.json();
+    })
+    .then((d) => { thoughtHomeData = d; return d; })
+    .catch((err) => { thoughtHomeLoadP = null; throw err; });
+  return thoughtHomeLoadP;
+}
+
+/** 思想源流首页：六类书架头像卡（取代表典籍画像）+ 总览卡统计 + 学派源流导读。 */
+function renderThoughtHome() {
+  const home = $("#thought-home");
+  if (!home || !isThoughtHome()) return;
+  const listBox = $("#thought-school-list");
+  const strip = $("#thought-home-strip");
+  if (thoughtHomeLoadFailed) {
+    if (listBox && !listBox.querySelector(".lazy-error")) {
+      listBox.innerHTML = `<div class="lazy-error">思想首页加载失败，请稍后重试。</div>`;
+    }
+    return;
+  }
+  if (!thoughtHomeData) {
+    if (listBox && listBox.dataset.loading !== "1" && !listBox.querySelector(".lazy-loading")) {
+      listBox.dataset.loading = "1";
+      listBox.innerHTML = `<div class="lazy-loading">思想首页加载中…</div>`;
+    }
+    ensureThoughtHomeData()
+      .then(() => {
+        if (listBox) delete listBox.dataset.loading;
+        if (isThoughtHome()) renderThoughtHome();
+      })
+      .catch(() => {
+        if (listBox) delete listBox.dataset.loading;
+        thoughtHomeLoadFailed = true;
+        if (isThoughtHome() && listBox) listBox.innerHTML = `<div class="lazy-error">思想首页加载失败，请稍后重试。</div>`;
+      });
+    return;
+  }
+  const books = bookData.books || [];
+  const booksById = new Map(books.map((b) => [b.id, b]));
+  const schools = thoughtHomeData.schools || [];
+  const setStat = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = String(n); };
+  setStat("thought-home-stat-books", books.length);
+  setStat("thought-home-stat-schools", schools.filter((s) => s.id !== "thread").length || 5);
+  setStat("thought-home-stat-concepts", conceptData && Array.isArray(conceptData.concepts) ? conceptData.concepts.length : 20);
+  setStat("thought-home-stat-threads", threadData && Array.isArray(threadData.threads) ? threadData.threads.length : 6);
+  const countFor = (id) => books.filter((b) => b._sect === id).length;
+  if (strip) {
+    strip.innerHTML = schools.map((s) => {
+      const rep = booksById.get(s.repBookId || "");
+      const portrait = rep && rep.portrait
+        ? `<span class="gw-home-cat-portrait"><img src="../../data/portraits/${esc(rep.portrait)}" alt="" loading="lazy" decoding="async" width="84" height="84"></span>`
+        : `<span class="gw-home-cat-portrait gw-home-cat-icon">${esc(s.seal || s.name.slice(0, 1))}</span>`;
+      return `<button type="button" class="gw-home-cat" data-thought-home-cat="${esc(s.id)}" style="--lc:${esc(s.color || "#8a5b2b")}">`
+        + `${portrait}`
+        + `<span class="gw-home-cat-name">${esc(s.name)}</span>`
+        + `<span class="gw-home-cat-rep">${esc(s.rep || "")}</span>`
+        + `<span class="gw-home-cat-count">收录 ${countFor(s.id)} 部</span></button>`;
+    }).join("");
+    bindHorizontalWheel(strip);
+  }
+  if (listBox) {
+    listBox.innerHTML = schools.map((s) => {
+      const color = s.color || "#8a5b2b";
+      const steps = (s.steps || []).map((step, j) =>
+        `<li class="thought-school-step"><b>${String(j + 1).padStart(2, "0")}</b>${esc(step)}</li>`).join("");
+      return `<section class="thought-school-card" style="--lc:${esc(color)}">`
+        + `<header class="thought-school-head">`
+        + `<span class="thought-school-seal" aria-hidden="true">${esc(s.seal || s.name.slice(0, 1))}</span>`
+        + `<div class="thought-school-title-wrap"><h4 class="thought-school-title">${esc(s.name)}`
+        + `<span class="thought-school-period">${esc(s.period || "")}</span></h4>`
+        + `<p class="thought-school-tagline">${esc(s.tagline || "")}</p></div>`
+        + `<span class="thought-school-count">${countFor(s.id)} 部典籍</span></header>`
+        + `<p class="thought-school-desc">${esc(s.desc || "")}</p>`
+        + `<ul class="thought-school-steps">${steps}</ul>`
+        + `<button type="button" class="thought-school-go" data-thought-home-cat="${esc(s.id)}">读${esc(s.name)} →</button>`
+        + `</section>`;
+    }).join("");
+  }
+}
+
+(function initThoughtHome() {
+  const home = $("#thought-home");
+  if (!home) return;
+  home.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-thought-home-cat]");
+    if (!btn || !isThoughtHome()) return;
+    const cat = btn.dataset.thoughtHomeCat || "";
+    if (!cat || !SECT_META[cat]) return;
+    currentView = "school";
+    currentBook = "all";
+    loadSect(cat);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+
+/* ---------- 诗文鉴赏 · 总览首页（体裁选「全部」且停在人物主线时并入作者长廊默认态） ---------- */
+
+function isShiwenHome() {
+  return currentSect === "shiwen" && currentPage === "books" && currentGenre === "all" && currentShelf === "person";
+}
+
+/** 切换诗文首页 / 体裁作者列表：首页时收起典籍卡、详情与页头口径条，防止在途详情回填。 */
+function syncShiwenHomeView() {
+  const home = $("#shiwen-home");
+  if (!home) return;
+  const on = isShiwenHome();
+  home.classList.toggle("hidden", !on);
+  const wrap = $("#books-scroll");
+  if (wrap) wrap.classList.toggle("hidden", on);
+  const scope = $("#shiwen-scope");
+  if (scope) scope.classList.toggle("hidden", on);
+  if (on) {
+    bookOpenSeq++;
+    stopBooksAutoDrift();
+    const detail = $("#book-detail");
+    if (detail) { detail.classList.add("hidden"); detail.innerHTML = ""; }
+  }
+}
+
+/** 从诗文详情返回「诗文鉴赏首页」：清空体裁/书架筛选，回到「全部」的六卷头像卡 + 总览 + 六卷脉络。 */
+function returnToShiwenHome() {
+  if (!$("#shiwen-home") || currentPage !== "books") return;
+  currentGenre = "all";
+  currentShelf = "person";
+  currentEra = "all";
+  currentBook = "all";
+  renderSect();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function ensureShiwenHomeData() {
+  if (shiwenHomeData) return Promise.resolve(shiwenHomeData);
+  if (shiwenHomeLoadP) return shiwenHomeLoadP;
+  shiwenHomeLoadP = fetch(`../../data/shiwen/home.json?v=${SHIWEN_HOME_VER}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`加载诗文首页失败 (${r.status})`);
+      return r.json();
+    })
+    .then((d) => { shiwenHomeData = d; return d; })
+    .catch((err) => { shiwenHomeLoadP = null; throw err; });
+  return shiwenHomeLoadP;
+}
+
+/** 诗文首页：六卷头像卡（取代表文人画像）+ 总览卡统计 + 六卷脉络导读。 */
+function renderShiwenHome() {
+  const home = $("#shiwen-home");
+  if (!home || !isShiwenHome()) return;
+  const listBox = $("#shiwen-genre-list");
+  const strip = $("#shiwen-home-strip");
+  if (shiwenHomeLoadFailed) {
+    if (listBox && !listBox.querySelector(".lazy-error")) {
+      listBox.innerHTML = `<div class="lazy-error">诗文首页加载失败，请稍后重试。</div>`;
+    }
+    return;
+  }
+  if (!shiwenHomeData) {
+    if (listBox && listBox.dataset.loading !== "1" && !listBox.querySelector(".lazy-loading")) {
+      listBox.dataset.loading = "1";
+      listBox.innerHTML = `<div class="lazy-loading">诗文首页加载中…</div>`;
+    }
+    ensureShiwenHomeData()
+      .then(() => {
+        if (listBox) delete listBox.dataset.loading;
+        if (isShiwenHome()) renderShiwenHome();
+      })
+      .catch(() => {
+        if (listBox) delete listBox.dataset.loading;
+        shiwenHomeLoadFailed = true;
+        if (isShiwenHome() && listBox) listBox.innerHTML = `<div class="lazy-error">诗文首页加载失败，请稍后重试。</div>`;
+      });
+    return;
+  }
+  const books = bookData.books || [];
+  const booksById = new Map(books.map((b) => [b.id, b]));
+  const genres = shiwenHomeData.genres || [];
+  const setStat = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = String(n); };
+  const collections = books.filter(isCollection).length;
+  setStat("shiwen-home-stat-books", books.length);
+  setStat("shiwen-home-stat-genres", genres.length);
+  setStat("shiwen-home-stat-persons", books.length - collections);
+  setStat("shiwen-home-stat-collections", collections);
+  const countFor = (id) => books.filter((b) => bookMainGenre(b) === id).length;
+  if (strip) {
+    strip.innerHTML = genres.map((g) => {
+      const rep = booksById.get(g.repBookId || "");
+      const portrait = rep && rep.portrait
+        ? `<span class="gw-home-cat-portrait"><img src="../../data/portraits/${esc(rep.portrait)}" alt="" loading="lazy" decoding="async" width="84" height="84"></span>`
+        : `<span class="gw-home-cat-portrait gw-home-cat-icon">${esc(g.seal || g.name.slice(0, 1))}</span>`;
+      return `<button type="button" class="gw-home-cat" data-shiwen-home-genre="${esc(g.id)}" style="--lc:${esc(g.color || "#8a5b2b")}">`
+        + `${portrait}`
+        + `<span class="gw-home-cat-name">${esc(g.name)}</span>`
+        + `<span class="gw-home-cat-rep">${esc(g.rep || "")}</span>`
+        + `<span class="gw-home-cat-count">收录 ${countFor(g.id)} 部</span></button>`;
+    }).join("");
+    bindHorizontalWheel(strip);
+  }
+  if (listBox) {
+    listBox.innerHTML = genres.map((g) => {
+      const color = g.color || "#8a5b2b";
+      const steps = (g.steps || []).map((step, j) =>
+        `<li class="shiwen-genre-step"><b>${String(j + 1).padStart(2, "0")}</b>${esc(step)}</li>`).join("");
+      return `<section class="shiwen-genre-card" style="--lc:${esc(color)}">`
+        + `<header class="shiwen-genre-head">`
+        + `<span class="shiwen-genre-seal" aria-hidden="true">${esc(g.seal || g.name.slice(0, 1))}</span>`
+        + `<div class="shiwen-genre-title-wrap"><h4 class="shiwen-genre-title">${esc(g.name)}`
+        + `<span class="shiwen-genre-period">${esc(g.period || "")}</span></h4>`
+        + `<p class="shiwen-genre-tagline">${esc(g.tagline || "")}</p></div>`
+        + `<span class="shiwen-genre-count">${countFor(g.id)} 部选本</span></header>`
+        + `<p class="shiwen-genre-desc">${esc(g.desc || "")}</p>`
+        + `<ul class="shiwen-genre-steps">${steps}</ul>`
+        + `<button type="button" class="shiwen-genre-go" data-shiwen-home-genre="${esc(g.id)}">读${esc(g.name)} →</button>`
+        + `</section>`;
+    }).join("");
+  }
+}
+
+(function initShiwenHome() {
+  const home = $("#shiwen-home");
+  if (!home) return;
+  home.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-shiwen-home-genre]");
+    if (!btn || !isShiwenHome()) return;
+    const genre = btn.dataset.shiwenHomeGenre || "";
+    if (!genre) return;
+    currentGenre = genre;
+    currentShelf = "person";
+    currentEra = "all";
+    currentBook = "all";
+    renderSect();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();
 
@@ -5106,6 +5431,25 @@ async function applyDeepLink() {
   if (tab === "books" && bookId) {
     // 深链指向的是总集/选集时，先把二级条切到「作品集」，否则卡片不在当前轨道里
     const target = (bookData.books || []).find((b) => b.id === bookId);
+    // 思想源流：典籍深链从「全部」首页切到目标书所属书架，否则典籍卡不在当前视图里
+    if (currentSect === "all" && target && isThoughtHome()) {
+      const targetSect = target._sect || "rujia";
+      if (SECT_META[targetSect]) {
+        currentView = "school";
+        await loadSect(targetSect);
+      }
+    }
+    // 诗文鉴赏：典籍深链从首页切到目标书所属体裁；作品集同时切到「作品集」二级条
+    if (currentSect === "shiwen" && target && isShiwenHome()) {
+      const targetGenre = bookMainGenre(target);
+      if (targetGenre && currentGenre !== targetGenre) {
+        currentGenre = targetGenre;
+        currentShelf = isCollection(target) ? "collection" : "person";
+        currentBook = "all";
+        renderSect();
+      }
+    }
+    // 深链指向的是总集/选集时，先把二级条切到「作品集」，否则卡片不在当前轨道里
     if (target && isCollection(target) && currentShelf !== "collection") {
       currentShelf = "collection";
       renderSect();

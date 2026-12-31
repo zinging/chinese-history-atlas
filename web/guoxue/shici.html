@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>诗文鉴赏 · Poetry Appreciation</title>
-<link rel="stylesheet" href="style.css?v=v172">
+<link rel="stylesheet" href="style.css?v=v173">
 </head>
 <body data-sect="shiwen">
 <div id="global-loader">
@@ -32,8 +32,35 @@
     <button class="tab" data-page="quiz">品诗问典</button>
   </nav>
 
-  <!-- 模块一：作者长廊（人物 + 作品集） -->
+  <!-- 模块一：作者长廊（人物 + 作品集）。体裁选「全部」且停在人物主线时显示诗文鉴赏首页（六卷头像卡 + 总览卡 + 六卷脉络）。 -->
   <main id="page-books" class="page">
+    <section id="shiwen-home" class="shiwen-home" aria-label="诗文鉴赏首页">
+      <div class="gw-home-strip" id="shiwen-home-strip" aria-label="按体裁浏览"></div>
+      <article class="gw-home-card">
+        <header class="gw-home-head">
+          <div class="gw-home-main">
+            <div class="gw-home-title-row">
+              <h2 class="gw-home-title">中华诗文总览 <span class="gw-home-period">先秦 — 清</span></h2>
+              <div class="gw-home-stats" aria-label="收录规模">
+                <span class="gw-home-stat"><b id="shiwen-home-stat-books">60</b><em>部选本</em></span>
+                <span class="gw-home-stat"><b id="shiwen-home-stat-genres">6</b><em>卷</em></span>
+                <span class="gw-home-stat"><b id="shiwen-home-stat-persons">54</b><em>位文人</em></span>
+                <span class="gw-home-stat"><b id="shiwen-home-stat-collections">6</b><em>部作品集</em></span>
+              </div>
+            </div>
+            <p class="gw-home-tagline">从《诗经》到《红楼梦》，读中国人如何以诗文写处境</p>
+          </div>
+        </header>
+        <p class="gw-home-intro">诗文鉴赏是<b>精选读本，非全量总集</b>：分诗歌、曲子词、散曲、辞赋、文章、小说六卷，收录 54 位文人与 6 部作品集，每篇标注引文性质（原文／节引／译述）与出处。六卷可按体裁查作者与名篇，也可沿诗路、公案与问典继续阅读。</p>
+        <section class="gw-home-block gw-home-lineage-section shiwen-genre-section" aria-labelledby="shiwen-home-genres-title">
+          <div class="gw-home-section-head">
+            <h3 id="shiwen-home-genres-title">六卷脉络</h3>
+            <span class="gw-home-section-sub">六种体式，各有自己的源流与代表作</span>
+          </div>
+          <div id="shiwen-genre-list" class="shiwen-genre-list"></div>
+        </section>
+      </article>
+    </section>
     <p class="scope-note" id="shiwen-scope"><b>精选读本</b>，非全量总集 · 分诗歌、曲子词、散曲、辞赋、文章、小说六卷，每篇标注引文性质（原文／节引／译述）与出处</p>
     <div class="books-scroll" id="books-scroll"></div>
     <div id="book-detail" class="book-detail hidden"></div>
@@ -80,7 +107,7 @@
   <footer class="footer" id="footer">内容以《诗经》《楚辞》及唐宋元明清诗文集为依据 · 地图为示意 · 人物画像 AI 生成古风</footer>
 </div>
 
-<script src="app.js?v=v380"></script>
+<script src="app.js?v=v381"></script>
 <script src="../split.js?v=gapp45"></script>
 <script src="../guide-highlight.js?v=gh9"></script>
 <script src="../atlas-jump.js?v=gapp45"></script>

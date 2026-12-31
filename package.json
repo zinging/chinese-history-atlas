@@ -32,6 +32,7 @@
     "verify:thought": "node scripts/verify-thought.mjs",
     "verify:concepts": "node scripts/verify-concepts.mjs",
     "verify:gewu": "node scripts/verify-gewu.mjs",
+    "verify:homes": "node scripts/verify-homepages.mjs",
     "mcp": "node web/tools/history-mcp-server.mjs",
     "mcp:selftest": "node web/tools/history-mcp-server.mjs --selftest",
     "mcp:install": "powershell -ExecutionPolicy Bypass -File web/tools/install-mcp.ps1",

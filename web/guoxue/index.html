@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>国学图谱 · Chinese Classics Atlas</title>
-<link rel="stylesheet" href="style.css?v=v172">
+<link rel="stylesheet" href="style.css?v=v173">
 </head>
 <body class="mod-sixiang">
 <div id="global-loader">
@@ -39,8 +39,35 @@
     <button class="tab" data-page="quiz">探问问典</button>
   </nav>
 
-  <!-- 模块一：典籍长廊（含按学派 / 按问题 / 按概念三种读法） -->
+  <!-- 模块一：典籍长廊（含按学派 / 按问题 / 按概念三种读法）。按学派且学派选「全部」时显示思想源流首页（六类书架头像卡 + 总览卡 + 学派源流）。 -->
   <main id="page-books" class="page">
+    <section id="thought-home" class="thought-home" aria-label="思想源流首页">
+      <div class="gw-home-strip" id="thought-home-strip" aria-label="按学派浏览"></div>
+      <article class="gw-home-card">
+        <header class="gw-home-head">
+          <div class="gw-home-main">
+            <div class="gw-home-title-row">
+              <h2 class="gw-home-title">中华思想源流总览 <span class="gw-home-period">先秦 — 近代</span></h2>
+              <div class="gw-home-stats" aria-label="收录规模">
+                <span class="gw-home-stat"><b id="thought-home-stat-books">39</b><em>部典籍</em></span>
+                <span class="gw-home-stat"><b id="thought-home-stat-schools">5</b><em>大学派</em></span>
+                <span class="gw-home-stat"><b id="thought-home-stat-concepts">20</b><em>个核心概念</em></span>
+                <span class="gw-home-stat"><b id="thought-home-stat-threads">6</b><em>条问题线</em></span>
+              </div>
+            </div>
+            <p class="gw-home-tagline">从孔孟老庄到宋明理学，看中国思想如何接续与争辩</p>
+          </div>
+        </header>
+        <p class="gw-home-intro">思想源流以儒、道、佛、诸子、理学心学五大学派与专题书架为经，收录 39 部典籍；以 6 条跨学派问题线和 20 个核心概念为纬，串起同一问题在不同时代、不同学派间的回答。这里是<b>精选专题型内容库，非全量总集</b>：可按学派读典籍，也可按问题看论争，或按概念追一观念的后世演变。</p>
+        <section class="gw-home-block gw-home-lineage-section thought-school-section" aria-labelledby="thought-home-schools-title">
+          <div class="gw-home-section-head">
+            <h3 id="thought-home-schools-title">学派源流</h3>
+            <span class="gw-home-section-sub">五大学派与专题书架，看思想如何接续与争辩</span>
+          </div>
+          <div id="thought-school-list" class="thought-school-list"></div>
+        </section>
+      </article>
+    </section>
     <div class="books-scroll" id="books-scroll"></div>
     <div class="thread-scroll hidden" id="thread-scroll"></div>
     <div id="book-detail" class="book-detail hidden"></div>
@@ -88,7 +115,7 @@
   <footer class="footer" id="footer">内容以《史记》《汉书》《道德经》《庄子》等原典为依据 · 地图为示意 · 人物画像 AI 生成古风</footer>
 </div>
 
-<script src="app.js?v=v380"></script>
+<script src="app.js?v=v381"></script>
 <script src="../split.js?v=gapp45"></script>
 <script src="../guide-highlight.js?v=gh9"></script>
 <script src="../atlas-jump.js?v=gapp45"></script>
