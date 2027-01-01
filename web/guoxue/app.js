@@ -317,7 +317,7 @@ function mountThoughtGuide(el, key) {
 /* 思想源流「典籍长廊」的读法：按学派 / 按问题 / 按概念。
    三种读法共用同一批内容：按学派看宗派源流，按问题看跨学派的长期追问，
    按概念看一概念一原典及其后世演变。 */
-const THREAD_VER = "v8";
+const THREAD_VER = "v9";
 let currentView = "school";        // school | thread | concept
 let currentThread = "";            // 问题线 id
 let threadData = null;             // data/index/thought-threads.json
@@ -1040,7 +1040,7 @@ function renderThreadSwitch() {
       scrollThreadToTop();
     });
   });
-  // 选中项居中：手机端六条问题线放不下时，点了「古今」不能让它停在屏幕外。
+  // 选中项居中：手机端六条问题线放不下时，点了「晚清」不能让它停在屏幕外。
   requestAnimationFrame(() => {
     let tries = 0;
     const settle = () => {
