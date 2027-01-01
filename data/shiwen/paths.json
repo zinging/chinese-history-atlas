@@ -1,7 +1,7 @@
 {
   "version": "v1",
   "note": "诗文鉴赏二版 3.3.5「诗体线 + 主题线」：只编选站内已有章节，不复制原文。works[].book 对应 data/shiwen/index.json 的书籍 id，works[].chapter 为 chapters 数组的 0 起始下标；改书稿篇序时须同步本文件并运行 npm run verify:shiwen-paths。",
-  "coverageNote": "以上只从本站已收的 60 部选本、206 个章节中编选；未收篇目不补目、不硬凑，读到感兴趣的线索可再按作者或体裁回到六卷。",
+  "coverageNote": "以上只从本站已收的 63 部选本、215 个章节中编选；未收篇目不补目、不硬凑，读到感兴趣的线索可再按作者或体裁回到六卷。",
   "formLine": {
     "id": "form",
     "title": "诗体线",
@@ -79,6 +79,18 @@
           { "book": "taoyuanming", "chapter": 0, "label": "《饮酒·其五》", "note": "东篱采菊，写归隐后的自在心境" },
           { "book": "taoyuanming", "chapter": 1, "label": "《归去来兮辞》", "note": "辞官回乡时写，表达对田园生活的向往" },
           { "book": "taoyuanming", "chapter": 2, "label": "《桃花源记》", "note": "借渔人误入桃花源，写一个没有战乱的理想世界" }
+        ]
+      },
+      {
+        "id": "nanbeichao",
+        "name": "南北朝",
+        "period": "南朝宋至北周 · 山水与乡关",
+        "color": "#5a7c8c",
+        "summary": "南北朝时局分裂、政权更替频繁，诗人把目光更多投向山水与个人身世：谢灵运写山水，鲍照写寒门不平，庾信写亡国与乡愁。他们承接汉魏，又为唐诗准备了声律与题材。",
+        "works": [
+          { "book": "xielingyun", "chapter": 0, "label": "《登池上楼》", "note": "久病登楼，看见池塘春草与园柳鸣禽" },
+          { "book": "baozhao", "chapter": 0, "label": "《拟行路难·其四》", "note": "借水各有流向，写人生际遇的无奈与不平" },
+          { "book": "yuxin", "chapter": 1, "label": "《重别周尚书》", "note": "秋雁南飞，反衬自己不能南归" }
         ]
       },
       {

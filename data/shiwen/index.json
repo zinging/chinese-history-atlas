@@ -300,6 +300,80 @@
       "sortYear": 365
     },
     {
+      "id": "xielingyun",
+      "icon": "⛰️",
+      "name": "谢灵运",
+      "meta": "385-433 · 谢灵运 · 山水诗开创",
+      "person": "谢灵运",
+      "collectionName": "谢康乐集",
+      "era": "南北朝",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "385-433·山水诗开创",
+      "src": "books/xielingyun.json",
+      "forms": [
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体"
+        ]
+      },
+      "sortYear": 385
+    },
+    {
+      "id": "baozhao",
+      "icon": "🪶",
+      "name": "鲍照",
+      "meta": "约414-466 · 鲍照 · 乐府歌行",
+      "person": "鲍照",
+      "collectionName": "鲍参军集",
+      "era": "南北朝",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "约414-466·乐府歌行",
+      "src": "books/baozhao.json",
+      "forms": [
+        "古体",
+        "乐府"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "乐府"
+        ]
+      },
+      "sortYear": 414
+    },
+    {
+      "id": "yuxin",
+      "icon": "🕊️",
+      "name": "庾信",
+      "meta": "513-581 · 庾信 · 六朝诗文集大成",
+      "person": "庾信",
+      "collectionName": "庾子山集",
+      "era": "南北朝",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "513-581·乡关之思",
+      "src": "books/yuxin.json",
+      "forms": [
+        "古体"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体"
+        ]
+      },
+      "sortYear": 513
+    },
+    {
       "id": "wangbo",
       "icon": "🏯",
       "name": "王勃",

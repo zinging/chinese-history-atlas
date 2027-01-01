@@ -74,7 +74,7 @@
 |---|---|
 | 帝王谱系 | 15 个朝代节点 · 194 位帝王 · 1264 条生平时间线 · 565 条重大事件 · 258 个舆图事件 · 258 位人物 · 64 件悬案 · 97 道史论题 · 63 条路线 |
 | 思想源流 | 5 流派 39 部经典（20 部含「典籍导读」） · 20 个核心概念 · 15 件公案 · 13 道问典 · 24 条行迹路线（82 个途经点）· 51 处古今地名 · 38 件百家纪事 |
-| 诗文鉴赏 | 54 位文人 + 6 部作品集（精选读本）· 206 篇名篇精读 · 13 场公案 · 41 道问典 · 13 条诗路 · 72 件生平事件 |
+| 诗文鉴赏 | 57 位文人 + 6 部作品集（精选读本）· 215 篇名篇精读 · 13 场公案 · 41 道问典 · 13 条诗路 · 72 件生平事件 |
 | 格物致知 | 30 部典籍 · 94 件器物（36 件含「原理与工艺」完整档案） · 25 件公案 · 27 道问典 · 6 条门类源流（八时段：先秦/秦汉/魏晋南北朝/隋唐/两宋/元/明/清） |
 | 神话异志 | 10 部经典 · 6 段文类 · 116 条神话图鉴 · 14 个母题 · 20 条重点条目流变 · 6 条古舆图路线（77 个热点）· 11 道探问 |
 | 共用 | 29 处古今地名 · 20 条史料出处 |
@@ -110,7 +110,7 @@
 
 思想源流典籍页「典籍导读」（二版 3.2.4）：`data/index/thought-reading-guides.json` 的 `entries` 按 `<学派>:<典籍 id>` 存 `{ composition, structure, editions, entry, dialogue }` 五栏，首批 20 部核心原典（儒家 5 / 道家 4 / 佛学 5 / 诸子 3 / 理学 3），其余 19 部保持原页。`web/guoxue/app.js` 的 `THOUGHT_GUIDE_FIELDS` / `renderThoughtGuideBlock` / `mountThoughtGuide` 在典籍详情「核心思想」之后、时间线之前渲染固定内容块（柔和黄色系），不新增页签；MCP `get_book` 透传 `readingGuide`，检索索引把五栏并入典籍正文；校验 `npm run verify:thought-guides`。
 
-诗文鉴赏「作者长廊 → 体裁全部 → 人物主线」的默认态是「中华诗文总览」首页（不新增页签）：六张六卷头像卡（头像与收录数取自 `data/shiwen/index.json`）→ 总览卡（60 部选本 / 6 卷 / 54 位文人 / 6 部作品集）→ 六卷脉络六张导读卡；导读数据在 `data/shiwen/home.json`，由 `isShiwenHome` / `syncShiwenHomeView` / `renderShiwenHome` 驱动，详情标题行提供「← 返回诗文首页」。
+诗文鉴赏「作者长廊 → 体裁全部 → 人物主线」的默认态是「中华诗文总览」首页（不新增页签）：六张六卷头像卡（头像与收录数取自 `data/shiwen/index.json`）→ 总览卡（63 部选本 / 6 卷 / 57 位文人 / 6 部作品集）→ 六卷脉络六张导读卡；导读数据在 `data/shiwen/home.json`，由 `isShiwenHome` / `syncShiwenHomeView` / `renderShiwenHome` 驱动，详情标题行提供「← 返回诗文首页」。
 
 跨板块「延伸阅读」（二版 4.2）：内容详情底部读取 `data/index/related-reading.json` 的 `entries`（键为 `<栏目>:<条目 id>`，`href` 为落到主壳的查询串，`mod` 为 `history` / `thought` / `shiwen` / `gewu` / `myth`）。`web/guoxue/app.js` 的 `renderRelatedReadingBlock` / `mountRelatedReading` 覆盖思想、诗文、格物、神话详情，`web/app.js` 同名函数覆盖帝王详情；iframe 内链接带 `target="_top"` 跳回主壳。首批 56 个内容页、165 条人工校对深链，校验 `npm run verify:related`（含无死链、无自链、示例覆盖）。
 

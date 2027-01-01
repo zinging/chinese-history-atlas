@@ -158,7 +158,7 @@ const SECT_META = {
   daotong: { name: "道统", intro: "中唐以儒家传承谱系回应佛老的思想路线。", data: "thread" },
   xinxue:  { name: "心学", intro: "南宋以后强调本心即理、向内用功的儒学传统。", data: "thread" },
   banruo:  { name: "般若", intro: "东晋以中观解释缘起性空的佛教传统。", data: "thread" },
-  shiwen:  { name: "诗文", intro: "从先秦到明清的精选读本：54 位文人与 6 部作品集，每本选 3–7 篇代表作。诗词不是用来背的，是一个人在某个处境下写的一句话。", data: "shiwen" },
+  shiwen:  { name: "诗文", intro: "从先秦到明清的精选读本：57 位文人与 6 部作品集，每本选 3–7 篇代表作。诗词不是用来背的，是一个人在某个处境下写的一句话。", data: "shiwen" },
   gewu:    { name: "格物", intro: "中国人怎么理解和改造物质世界：从《考工记》到《天工开物》，工艺、医药、农算、地理、博物。", data: "gewu" },
   myth:    { name: "神话", intro: "古人怎么想象天地山川和幽冥世界：从《山海经》的九尾狐、精卫、刑天，看中国想象力的源头。", data: "myth" },
 };
@@ -1555,7 +1555,8 @@ function renderSect() {
  *  与帝王谱系「朝代 · 年份 / 数量」同一套读法。 */
 const ERA_META = {
   "先秦":     { years: "?-前221", sub: "n" },
-  "汉魏":     { years: "前206-580", sub: "n" },
+  "汉魏":     { years: "前206-420", sub: "n" },
+  "南北朝":   { years: "420-589", sub: "n" },
   "唐":       { years: "618-907", sub: "n" },
   "五代两宋": { years: "907-1279", sub: "n" },
   "元":       { years: "1271-1368", sub: "n" },

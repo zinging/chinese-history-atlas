@@ -3,7 +3,7 @@
  * 诗文鉴赏「诗体线 + 主题线」数据与接入自检（二版 3.3.5）
  * 运行：node scripts/verify-shiwen-paths.mjs
  *
- * 覆盖：9 段诗体线、10 个主题线的条目完整、导读可读、全部作品深链落到
+ * 覆盖：10 段诗体线、10 个主题线的条目完整、导读可读、全部作品深链落到
  * data/shiwen/books/*.json 的真实章节且标题匹配；不复制原文、不新增页签/模块；
  * 章节深度链接与首页接入、样式、四入口资源版本号、package.json 脚本同步。
  */
@@ -23,7 +23,7 @@ const ok = (cond, msg) => {
 };
 const chars = (s) => Array.from(String(s || '')).length;
 
-const EXPECTED_FORM_IDS = ['shijing', 'chuci', 'yuefu', 'gushi19', 'jianan', 'taoyuanming', 'tangshi', 'ci', 'yuanqu'];
+const EXPECTED_FORM_IDS = ['shijing', 'chuci', 'yuefu', 'gushi19', 'jianan', 'taoyuanming', 'nanbeichao', 'tangshi', 'ci', 'yuanqu'];
 const EXPECTED_THEME_IDS = ['songbie', 'biansai', 'denggao', 'huaigu', 'tianyuan', 'yongwu', 'aiqing', 'jiaguo', 'jieling', 'xinglv'];
 
 const paths = read('data/shiwen/paths.json');
@@ -54,9 +54,9 @@ ok(typeof paths.coverageNote === 'string' && paths.coverageNote.includes('本站
 
 const formNodes = paths.formLine?.nodes || [];
 const themes = paths.themes?.items || [];
-ok(formNodes.length === 9, `诗体线 9 段（当前 ${formNodes.length}）`);
+ok(formNodes.length === 10, `诗体线 10 段（当前 ${formNodes.length}）`);
 ok(themes.length === 10, `主题线 10 类（当前 ${themes.length}）`);
-ok(JSON.stringify(formNodes.map((n) => n.id)) === JSON.stringify(EXPECTED_FORM_IDS), '诗体线顺序为 诗经→楚辞→汉乐府→古诗十九首→建安→陶渊明→唐诗→词→元曲');
+ok(JSON.stringify(formNodes.map((n) => n.id)) === JSON.stringify(EXPECTED_FORM_IDS), '诗体线顺序为 诗经→楚辞→汉乐府→古诗十九首→建安→陶渊明→南北朝→唐诗→词→元曲');
 ok(JSON.stringify(themes.map((t) => t.id)) === JSON.stringify(EXPECTED_THEME_IDS), '主题线为 送别、边塞、登高、怀古、田园、咏物、爱情、家国、节令、行旅');
 
 const seenFormIds = new Set();
@@ -98,8 +98,8 @@ function checkEntry(entry, kind, idxNo) {
 
 formNodes.forEach((n, i) => { ok(!seenFormIds.has(n.id), `诗体线 id 不重复（${n.id}）`); seenFormIds.add(n.id); checkEntry(n, 'form', i); });
 themes.forEach((t, i) => { ok(!seenThemeIds.has(t.id), `主题线 id 不重复（${t.id}）`); seenThemeIds.add(t.id); checkEntry(t, 'theme', i); });
-ok(totalWorks >= 90, `两条线合计至少 90 个站内篇目入口（当前 ${totalWorks}）`);
-ok(new Set(formNodes.map((n) => n.name)).size === 9, '诗体线 9 段名称各不相同');
+ok(totalWorks >= 93, `两条线合计至少 93 个站内篇目入口（当前 ${totalWorks}）`);
+ok(new Set(formNodes.map((n) => n.name)).size === 10, '诗体线 10 段名称各不相同');
 ok(new Set(themes.map((t) => t.name)).size === 10, '主题线 10 类名称各不相同');
 
 // 前端接入：首页内嵌目录层，不新增页签/模块，点击落到具体章节
@@ -152,4 +152,4 @@ if (errors) {
   console.error(`\n诗文诗体线 / 主题线校验失败：${errors} 项（共 ${checks} 项检查）`);
   process.exit(1);
 }
-console.log(`诗文诗体线 / 主题线校验通过：9 段诗体线 + 10 个主题线、${totalWorks} 个站内章节深链全部落书落篇；首页内嵌目录层、章节定位与资源版本号均正常（共 ${checks} 项检查）。`);
+console.log(`诗文诗体线 / 主题线校验通过：10 段诗体线 + 10 个主题线、${totalWorks} 个站内章节深链全部落书落篇；首页内嵌目录层、章节定位与资源版本号均正常（共 ${checks} 项检查）。`);
