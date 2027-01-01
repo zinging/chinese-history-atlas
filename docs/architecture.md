@@ -64,6 +64,8 @@
 
 格物 30 部书的章节均带 `quoteStatus`（`exact` / `excerpt` / `paraphrase`）与 `sourceRef`（书、篇目、版本、备注），前端按状态显示「原文 / 节引 / 译述」徽标和出处。2026-12-10 起试点版本闸门：`data/gewu/editions.json` 登记整理本，试点章再带 `sourceRef.status`（`text-checked` / `metadata-only`），试点书中未按整理本核对的章节不得升为节引或原文；字段定义与当前覆盖见 `docs/格物原文分级说明.md`，闸门为 `npm run verify:provenance`。
 
+格物图鉴 94 件器物中，首批 36 件核心器物（六大门类各 6 件）带可选 `profile` 档案：`{ principle, making, usage, evolution, relics, source }`，对应结构与原理、材料与工序、使用场景、前后代变化、今日可见、对应典籍章节；其余条目保持原卡面。`web/guoxue/app.js` 的 `ARTIFACT_PROFILE_FIELDS` / `artifactProfileModalHtml()` / `openArtifactProfile()` 在格物图鉴卡片上渲染「原理与工艺」入口并打开详情层，校验脚本为 `npm run verify:gewu-profiles`；MCP 的 `list_artifacts` / `get_artifact` 也原样透传 `profile`。
+
 迁移脚本：`tools/split-gewu.mjs`、`tools/split-sect.mjs`（一次性，已执行）。校验脚本：`tools/validate-data.mjs`。
 
 ## 数据规模（2026-12 实测）
@@ -73,7 +75,7 @@
 | 帝王谱系 | 15 个朝代节点 · 194 位帝王 · 1264 条生平时间线 · 565 条重大事件 · 258 个舆图事件 · 258 位人物 · 64 件悬案 · 97 道史论题 · 63 条路线 |
 | 思想源流 | 5 流派 39 部经典 · 20 个核心概念 · 15 件公案 · 13 道问典 · 24 条行迹路线（82 个途经点）· 51 处古今地名 · 38 件百家纪事 |
 | 诗文鉴赏 | 54 位文人 + 6 部作品集（精选读本）· 206 篇名篇精读 · 13 场公案 · 41 道问典 · 13 条诗路 · 72 件生平事件 |
-| 格物致知 | 30 部典籍 · 94 件器物 · 25 件公案 · 27 道问典 · 6 条门类源流（八时段：先秦/秦汉/魏晋南北朝/隋唐/两宋/元/明/清） |
+| 格物致知 | 30 部典籍 · 94 件器物（36 件含「原理与工艺」完整档案） · 25 件公案 · 27 道问典 · 6 条门类源流（八时段：先秦/秦汉/魏晋南北朝/隋唐/两宋/元/明/清） |
 | 神话异志 | 10 部经典 · 6 段文类 · 116 条神话图鉴 · 14 个母题 · 20 条重点条目流变 · 6 条古舆图路线（77 个热点）· 11 道探问 |
 | 共用 | 29 处古今地名 · 20 条史料出处 |
 
