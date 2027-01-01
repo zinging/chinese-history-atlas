@@ -106,7 +106,7 @@
 
 神话异志「志怪典籍」的「全部」默认态是「中华神话异志总览」首页（不新增页签，仍为志怪典籍 / 神话图鉴 / 神话舆图 / 探问异闻）：顶部为六段文类头像卡，其下是总览卡、六段文类演进、14 个母题索引（默认展开「狐鬼」）与 20 条重点条目五层流变；三段内容集中在 `data/myth/home.json`，10 部典籍、116 条图鉴与 11 条探问的 `category` / `cat` 同步为六段文类（上古神话 / 志怪 / 唐小说 / 神魔长篇 / 狐鬼笔记 / 文人小说）。
 
-思想源流「典籍长廊 → 按学派 → 全部」的默认态是「中华思想源流总览」首页（不新增页签，三种读法不变）：六张书架头像卡（头像与收录数取自各书架数据）→ 总览卡（39 部典籍 / 5 大学派 / 20 个核心概念 / 6 条问题线）→ 学派源流六张导读卡；导读数据在 `data/index/thought-home.json`，由 `web/guoxue/app.js` 的 `isThoughtHome` / `syncThoughtHomeView` / `renderThoughtHome` 驱动，详情标题行提供「← 返回思想首页」。
+思想源流「典籍长廊 → 按学派 → 全部」的默认态是「中华思想源流总览」首页（不新增页签，三种读法不变）：六张书架头像卡（头像与收录数取自各书架数据）→ 总览卡（39 部典籍 / 5 大学派 / 20 个核心概念 / 6 条问题线）→ 学派源流六张导读卡 → 「师承与论争」六组关系图 + 短文（`data/index/thought-debates.json`，21 个回应节点关联 21 部典籍，支持 `?tab=books&debate=<id>` 深链）；导读数据在 `data/index/thought-home.json`，由 `web/guoxue/app.js` 的 `isThoughtHome` / `syncThoughtHomeView` / `renderThoughtHome` / `renderThoughtDebates` 驱动，详情标题行提供「← 返回思想首页」。
 
 思想源流典籍页「典籍导读」（二版 3.2.4）：`data/index/thought-reading-guides.json` 的 `entries` 按 `<学派>:<典籍 id>` 存 `{ composition, structure, editions, entry, dialogue }` 五栏，首批 20 部核心原典（儒家 5 / 道家 4 / 佛学 5 / 诸子 3 / 理学 3），其余 19 部保持原页。`web/guoxue/app.js` 的 `THOUGHT_GUIDE_FIELDS` / `renderThoughtGuideBlock` / `mountThoughtGuide` 在典籍详情「核心思想」之后、时间线之前渲染固定内容块（柔和黄色系），不新增页签；MCP `get_book` 透传 `readingGuide`，检索索引把五栏并入典籍正文；校验 `npm run verify:thought-guides`。
 

@@ -678,6 +678,18 @@ function loadThoughtReadingGuides() {
   } catch { thoughtReadingGuidesCache = {}; }
   return thoughtReadingGuidesCache;
 }
+/** 思想源流「师承与论争」：与前端同一份 data/index/thought-debates.json。 */
+let thoughtDebatesCache = null;
+function loadThoughtDebates() {
+  if (thoughtDebatesCache) return thoughtDebatesCache;
+  try {
+    const file = path.join(ROOT, 'data', 'index', 'thought-debates.json');
+    if (!fs.existsSync(file)) { thoughtDebatesCache = []; return thoughtDebatesCache; }
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    thoughtDebatesCache = Array.isArray(j.debates) ? j.debates : [];
+  } catch { thoughtDebatesCache = []; }
+  return thoughtDebatesCache;
+}
 /** 格物致知「门类源流」：与前端同一份 data/gewu/lineages.json。 */
 function loadGewuLineages() {
   try {
@@ -1472,7 +1484,7 @@ function tGetQuiz({ dynasty }) {
 // ---------- 全文检索（进程内预构建文档表 + 单字/双字倒排索引，只建一次） ----------
 const TYPE_BOOST = {
   '地图事件': 6, '皇帝': 5, '悬案': 4, '典籍': 4, '公案': 4, '热点': 4,
-  '百家纪事': 5, '生平事件': 5,
+  '百家纪事': 5, '生平事件': 5, '师承与论争': 4,
   '神兽': 3, '器物': 3, '问典': 3, '路线': 2,
 };
 
@@ -1668,6 +1680,14 @@ function buildSearchDocs() {
       .filter(Boolean).join(' ');
     const conceptLink = deepLink(`index.html?module=${shellModule('thought')}&tab=books&view=concept&concept=${enc(c.id)}`).url;
     add('thought', '核心概念', c.name, JSON.stringify(c), summary, conceptLink);
+  }
+  // 思想源流「师承与论争」：六组关系图 + 短文，按话题、共同问题、回应节点与分歧点建索引，深链定位到思想首页对应话题。
+  for (const d of loadThoughtDebates()) {
+    const names = (d.nodes || []).map((n) => n.name).filter(Boolean).join(' / ');
+    const summary = [d.question, names ? `回应：${names}` : '', (d.points || []).map((p) => `${p.label}：${p.text}`).join('；')]
+      .filter(Boolean).join(' ');
+    const debateLink = deepLink(`index.html?module=${shellModule('thought')}&tab=books&debate=${enc(d.id)}`).url;
+    add('thought', '师承与论争', d.title, JSON.stringify(d), summary, debateLink);
   }
   // 格物致知「门类源流」：六条门类源流，与六大门类一一对应，按专史名与节点典籍建索引，深链定位对应专史线。
   const gewuBooks = (loadGuoxue('gewu', 'gewu').books || []);
@@ -2405,6 +2425,11 @@ async function selftest() {
   const rgSearch = await call({ jsonrpc: '2.0', id: 250, method: 'tools/call', params: { name: 'search', arguments: { q: '王弼 帛书', limit: 8 } } });
   const rgData = JSON.parse(lastText(rgSearch));
   assert(rgData.items.some((x) => x.title === '道德经' && x.type === '典籍'), 'search 命中典籍导读内容（王弼/帛书 → 道德经）');
+  // 思想源流 3.2.2「师承与论争」：首页六组话题进入检索，深链落到 debate=<id>
+  const dbSearch = await call({ jsonrpc: '2.0', id: 251, method: 'tools/call', params: { name: 'search', arguments: { q: '程朱 陆王 心即理', limit: 8 } } });
+  const dbData = JSON.parse(lastText(dbSearch));
+  assert(dbData.items.some((x) => x.type === '师承与论争' && /程朱与陆王/.test(x.title || '') && /debate=chengzhu-luwang/.test(x.url || '')),
+    'search 命中「师承与论争」程朱陆王话题并带 debate 深链');
   // 神话图鉴：同一套证据链字段，但定位只到 chapter / book，版本先标 unlocked。
   const mythTextArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 246, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'myth', name: '狌狌' } } })));
   assert(mythTextArt.sourceRef?.status === 'text-checked'

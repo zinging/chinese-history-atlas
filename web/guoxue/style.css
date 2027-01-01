@@ -3774,6 +3774,126 @@ button.myth-motif-book:hover { background: #a8352a; color: #fff; border-color: #
   .thought-school-step, .shiwen-genre-step { font-size: 11.5px; padding: 2px 7px; }
 }
 
+/* ---- 思想源流 3.2.2：师承与论争（六组「共同问题 → 各家回应」关系图 + 短文，并入首页不新增页签） ---- */
+.thought-debate-section { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #e6d7ba; }
+/* 同一张总览卡里的分区标题带：用两种柔和底色把「学派源流」与「师承与论争」一眼分开 */
+.thought-school-section > .gw-home-section-head,
+.thought-debate-section > .gw-home-section-head {
+  margin: 0 0 12px; padding: 8px 12px 8px 14px; align-items: center;
+  border-radius: 10px;
+}
+.thought-school-section > .gw-home-section-head {
+  background: linear-gradient(90deg, #f7ead0 0%, #fcf5e5 100%);
+  border-left: 3px solid #bd8a42;
+  box-shadow: inset 0 0 0 1px rgba(189, 138, 66, .14);
+}
+.thought-school-section > .gw-home-section-head h3 { color: #6b3b22; }
+.thought-school-section > .gw-home-section-head .gw-home-section-sub { color: #87683f; }
+.thought-debate-section > .gw-home-section-head {
+  background: linear-gradient(90deg, #f6e2d4 0%, #fcf2e9 100%);
+  border-left: 3px solid #b35f3f;
+  box-shadow: inset 0 0 0 1px rgba(179, 95, 63, .12);
+}
+.thought-debate-section > .gw-home-section-head h3 { color: #7a3824; }
+.thought-debate-section > .gw-home-section-head .gw-home-section-sub { color: #8b6350; }
+.thought-debate-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.thought-debate-chip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px;
+  min-width: 0; padding: 9px 12px; text-align: left; font-family: inherit; cursor: pointer;
+  color: #5b4630; border: 1px solid #e2cfae; border-left: 3px solid var(--lc, #a0762c);
+  border-radius: 10px; background: #fffaf2;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.thought-debate-chip b {
+  min-width: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 14.5px; line-height: 1.45; letter-spacing: .3px; color: #4d3b28;
+}
+.thought-debate-chip span { flex: 0 0 auto; font-size: 11px; line-height: 1.5; color: #9a7b4f; white-space: nowrap; }
+.thought-debate-chip:hover { border-color: #c98a58; background: #fffdf8; transform: translateY(-1px); }
+.thought-debate-chip.active {
+  border-color: var(--lc, #a0762c); background: #fff8eb;
+  box-shadow: inset 0 0 0 1px rgba(160, 118, 44, .12), 0 3px 8px rgba(90, 66, 30, .08);
+}
+.thought-debate-chip.active b { color: var(--lc, #8a5b2b); }
+.thought-debate-chip:focus-visible { outline: 2px solid #b03a2e; outline-offset: 2px; }
+
+.thought-debate-detail {
+  padding: 15px 18px 14px; border: 1px solid #e6d5b4; border-top: 4px solid var(--lc, #a0762c);
+  border-radius: 14px; background: #fffdf8; box-shadow: 0 2px 10px rgba(90, 66, 30, .05);
+}
+.thought-debate-detail-kicker { margin-bottom: 2px; font-size: 11.5px; line-height: 1.5; letter-spacing: .5px; color: var(--lc, #a0762c); }
+.thought-debate-detail-title h4 {
+  margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 21px; line-height: 1.35; color: var(--ink);
+}
+.thought-debate-summary { margin: 10px 0 14px; font-size: 14.5px; line-height: 1.85; color: #594b38; }
+
+.thought-debate-graph { margin: 0 0 12px; padding: 12px 12px 13px; border: 1px dashed #e2cfae; border-radius: 12px; background: #fffaf2; }
+.thought-debate-hub { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #e0cba6; border-radius: 10px; background: #fff3de; }
+.thought-debate-hub-label {
+  flex: 0 0 auto; padding: 1px 8px; border: 1px solid #e0cba6; border-radius: 999px;
+  background: #fffdf8; color: var(--lc, #8a5b2b); font-size: 11.5px; font-weight: 700; line-height: 1.7; white-space: nowrap;
+}
+.thought-debate-hub-q {
+  margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 16px; font-weight: 700; line-height: 1.55; color: #5a3a22;
+}
+.thought-debate-down { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 0 5px; font-size: 11.5px; line-height: 1.5; color: #9a7b4f; }
+.thought-debate-down::before, .thought-debate-down::after { content: ""; flex: 1 1 auto; height: 1px; }
+.thought-debate-down::before { background: linear-gradient(90deg, transparent, #dfcaa4); }
+.thought-debate-down::after { background: linear-gradient(90deg, #dfcaa4, transparent); }
+.thought-debate-down span { flex: 0 0 auto; }
+.thought-debate-down span::before { content: "↓ "; }
+.thought-debate-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 10px; }
+.thought-debate-branch {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  padding: 10px 11px 9px; border: 1px solid #eadcc2; border-top: 2px solid var(--lc, #a0762c);
+  border-radius: 10px; background: #fffdf8;
+}
+.thought-debate-branch-head { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; }
+.thought-debate-branch-no { font-size: 10.5px; font-weight: 700; line-height: 1.5; letter-spacing: .5px; color: var(--lc, #a0762c); }
+.thought-debate-branch-head b {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 15.5px; line-height: 1.45; color: #5a2f1e;
+}
+.thought-debate-branch-head em {
+  flex: 0 1 auto; min-width: 0; max-width: 100%; align-self: center; font-style: normal;
+  font-size: 11px; line-height: 1.6; padding: 1px 6px; border-radius: 999px;
+  background: #f5ebd8; color: #7a5a36; white-space: nowrap;
+}
+.thought-debate-branch p { flex: 1 1 auto; margin: 0; font-size: 13px; line-height: 1.7; color: #5c4d3a; }
+.thought-debate-branch-link {
+  align-self: flex-start; margin-top: 2px; font-size: 12px; font-weight: 700; line-height: 1.6;
+  color: var(--lc, #a8352a); text-decoration: none; border-bottom: 1px dotted currentColor;
+}
+.thought-debate-branch-link:hover { color: #a8352a; }
+.thought-debate-branch-link:focus-visible { outline: 2px solid #b03a2e; outline-offset: 2px; border-radius: 3px; }
+.thought-debate-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.thought-debate-point { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid #ecdcc0; border-radius: 10px; background: #fbf4e6; }
+.thought-debate-point-label {
+  flex: 0 0 auto; padding: 1px 7px; border: 1px solid #e2cfae; border-radius: 999px; background: #fffdf8;
+  color: var(--lc, #8a5b2b); font-size: 11.5px; font-weight: 700; line-height: 1.6; white-space: nowrap;
+}
+.thought-debate-point p { margin: 0; font-size: 13px; line-height: 1.7; color: #5c4d3a; }
+@media (max-width: 760px) {
+  .thought-debate-section { margin-top: 16px; padding-top: 13px; }
+  .thought-school-section > .gw-home-section-head,
+  .thought-debate-section > .gw-home-section-head { margin-bottom: 9px; padding: 7px 10px 7px 11px; border-radius: 9px; gap: 2px 10px; }
+  .thought-debate-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .thought-debate-chip { padding: 8px 9px; }
+  .thought-debate-chip b { font-size: 13.5px; }
+  .thought-debate-chip span { font-size: 10.5px; }
+  .thought-debate-detail { padding: 13px 12px 11px; border-radius: 12px; }
+  .thought-debate-detail-title h4 { font-size: 19px; }
+  .thought-debate-summary { font-size: 13.5px; line-height: 1.8; }
+  .thought-debate-graph { padding: 10px 9px 11px; }
+  .thought-debate-hub { flex-direction: column; align-items: flex-start; gap: 5px; padding: 9px 10px; }
+  .thought-debate-hub-q { font-size: 14.5px; line-height: 1.6; }
+  .thought-debate-branches { grid-template-columns: 1fr; gap: 8px; }
+  .thought-debate-branch { padding: 9px 10px 8px; }
+  .thought-debate-points { grid-template-columns: 1fr; gap: 6px; }
+}
+
 /* ---- 诗文鉴赏 3.3.5：诗体线 + 主题线（并入诗文首页的精选目录层，不新增模块/页签） ---- */
 .shiwen-paths-section { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #e6d7ba; }
 .shiwen-path-tabs {

@@ -363,6 +363,12 @@ const THOUGHT_HOME_VER = "v2";
 let thoughtHomeData = null;
 let thoughtHomeLoadP = null;
 let thoughtHomeLoadFailed = false;
+/* 思想源流二版 3.2.2「师承与论争」：六组关系图 + 短文，并入思想首页「学派源流」之后，不新增页签。 */
+const THOUGHT_DEBATE_VER = "v1";
+let thoughtDebateData = null;
+let thoughtDebateLoadP = null;
+let thoughtDebateLoadFailed = false;
+let thoughtDebateSel = "";
 const SHIWEN_HOME_VER = "v2";
 let shiwenHomeData = null;
 let shiwenHomeLoadP = null;
@@ -3243,7 +3249,94 @@ function ensureThoughtHomeData() {
   return thoughtHomeLoadP;
 }
 
-/** 思想源流首页：六类书架头像卡（取代表典籍画像）+ 总览卡统计 + 学派源流导读。 */
+function ensureThoughtDebateData() {
+  if (thoughtDebateData) return Promise.resolve(thoughtDebateData);
+  if (thoughtDebateLoadP) return thoughtDebateLoadP;
+  thoughtDebateLoadP = fetch(`../../data/index/thought-debates.json?v=${THOUGHT_DEBATE_VER}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`加载师承与论争失败 (${r.status})`);
+      return r.json();
+    })
+    .then((d) => { thoughtDebateData = d; return d; })
+    .catch((err) => { thoughtDebateLoadP = null; throw err; });
+  return thoughtDebateLoadP;
+}
+
+/** 思想典籍深链地址：壳层内跳到顶层壳页带 module=guoxue，独立页直接落到本页 query。 */
+function thoughtBookHref(bookId) {
+  const qs = new URLSearchParams();
+  const inFrame = !!(window.top && window.top !== window.self);
+  if (inFrame) qs.set("module", "guoxue");
+  qs.set("tab", "books");
+  qs.set("book", bookId);
+  return (inFrame ? "../index.html?" : "?") + qs.toString();
+}
+
+function renderThoughtDebateDetail(debate, idx, total, booksById) {
+  const nodes = Array.isArray(debate.nodes) ? debate.nodes : [];
+  const points = Array.isArray(debate.points) ? debate.points : [];
+  const top = (window.top && window.top !== window.self) ? ' target="_top"' : "";
+  const branchHtml = nodes.map((n, i) => {
+    const book = booksById.get(n.book || "");
+    const bookName = book && book.name ? `《${book.name}》` : "原典";
+    const link = n.book
+      ? `<a class="thought-debate-branch-link" href="${esc(thoughtBookHref(n.book))}"${top} data-book="${esc(n.book)}">读${esc(bookName)} →</a>`
+      : "";
+    return `<div class="thought-debate-branch">`
+      + `<div class="thought-debate-branch-head"><span class="thought-debate-branch-no">${String(i + 1).padStart(2, "0")}</span>`
+      + `<b>${esc(n.name || "")}</b><em>${esc(n.role || "")}</em></div>`
+      + `<p>${esc(n.text || "")}</p>${link}</div>`;
+  }).join("");
+  const pointHtml = points.map((p) =>
+    `<div class="thought-debate-point"><span class="thought-debate-point-label">${esc(p.label || "")}</span>`
+    + `<p>${esc(p.text || "")}</p></div>`).join("");
+  return `<article class="thought-debate-detail" style="--lc:${esc(debate.color || "#8a5b2b")}">`
+    + `<header class="thought-debate-detail-head"><div class="thought-debate-detail-title">`
+    + `<div class="thought-debate-detail-kicker">师承与论争 · 第 ${idx + 1} / ${total} 组 · ${esc(debate.period || "")}</div>`
+    + `<h4>${esc(debate.title || "")}</h4></div></header>`
+    + `<p class="thought-debate-summary">${esc(debate.summary || "")}</p>`
+    + `<div class="thought-debate-graph">`
+    + `<div class="thought-debate-hub"><span class="thought-debate-hub-label">共同问题</span>`
+    + `<p class="thought-debate-hub-q">${esc(debate.question || "")}</p></div>`
+    + `<div class="thought-debate-down" aria-hidden="true"><span>各家回应</span></div>`
+    + `<div class="thought-debate-branches" style="--cols:${Math.max(1, nodes.length)}">${branchHtml}</div>`
+    + `</div>`
+    + (pointHtml ? `<div class="thought-debate-points">${pointHtml}</div>` : "")
+    + `</article>`;
+}
+
+/** 渲染思想首页「师承与论争」：顶部 6 个话题胶囊 + 当前话题的问题—回应关系图与短文。 */
+function renderThoughtDebates() {
+  const chips = $("#thought-debate-chips");
+  const panel = $("#thought-debate-panel");
+  if (!chips || !panel) return;
+  if (thoughtDebateLoadFailed) {
+    chips.innerHTML = "";
+    panel.innerHTML = `<div class="lazy-error">师承与论争内容加载失败，请稍后刷新重试。</div>`;
+    return;
+  }
+  if (!thoughtDebateData) {
+    if (!panel.querySelector(".lazy-loading")) panel.innerHTML = `<div class="lazy-loading">师承与论争加载中…</div>`;
+    ensureThoughtDebateData()
+      .then(() => { if (thoughtDebateData) renderThoughtDebates(); })
+      .catch(() => { thoughtDebateLoadFailed = true; if ($("#thought-debate-panel")) renderThoughtDebates(); });
+    return;
+  }
+  const debates = Array.isArray(thoughtDebateData.debates) ? thoughtDebateData.debates : [];
+  if (!debates.length) { chips.innerHTML = ""; panel.innerHTML = ""; return; }
+  if (!debates.some((d) => d.id === thoughtDebateSel)) thoughtDebateSel = debates[0].id;
+  const idx = Math.max(0, debates.findIndex((d) => d.id === thoughtDebateSel));
+  const active = debates[idx];
+  chips.innerHTML = debates.map((d) => {
+    const shortName = String(d.title || "").split("：")[0] || d.title || "";
+    return `<button type="button" class="thought-debate-chip${d.id === active.id ? " active" : ""}" role="tab" aria-selected="${d.id === active.id ? "true" : "false"}" data-thought-debate="${esc(d.id)}" style="--lc:${esc(d.color || "#8a5b2b")}">`
+      + `<b>${esc(shortName)}</b><span>${esc(String(d.period || "").split(" · ")[0])}</span></button>`;
+  }).join("");
+  const booksById = new Map((bookData.books || []).map((b) => [b.id, b]));
+  panel.innerHTML = renderThoughtDebateDetail(active, idx, debates.length, booksById);
+}
+
+/** 思想源流首页：六类书架头像卡（取代表典籍画像）+ 总览卡统计 + 学派源流导读 + 师承与论争。 */
 function renderThoughtHome() {
   const home = $("#thought-home");
   if (!home || !isThoughtHome()) return;
@@ -3313,12 +3406,19 @@ function renderThoughtHome() {
         + `</section>`;
     }).join("");
   }
+  renderThoughtDebates();
 }
 
 (function initThoughtHome() {
   const home = $("#thought-home");
   if (!home) return;
   home.addEventListener("click", (e) => {
+    const dbtn = e.target.closest("[data-thought-debate]");
+    if (dbtn && isThoughtHome()) {
+      thoughtDebateSel = dbtn.dataset.thoughtDebate || "";
+      renderThoughtDebates();
+      return;
+    }
     const btn = e.target.closest("[data-thought-home-cat]");
     if (!btn || !isThoughtHome()) return;
     const cat = btn.dataset.thoughtHomeCat || "";
@@ -5769,7 +5869,7 @@ document.addEventListener("click", (e) => {
 //   &tab=books|cases|artifacts|map|quiz|lineages
 //   &view=school|thread|concept（思想源流「典籍长廊」读法）
 //   &cat=<分类胶囊 id>   &book=<书 id>   &chapter=<0 起章节下标>   &name=<器物/神兽名>
-//   &case=<案件 id>      &concept=<核心概念 id>   &lineage=<门类源流 id>
+//   &case=<案件 id>      &concept=<核心概念 id>   &lineage=<门类源流 id>   &debate=<师承与论争话题 id>
 //   &path=form|theme &node=<诗体线节点 id> &theme=<主题线 id>（诗文鉴赏 3.3.5 两条通读线索）
 //   &route=<路线序号>    &hotspot=<神话热点名>
 //   兼容旧概念深链：&tab=concepts[&concept=<id>] 等价于 tab=books&view=concept。
@@ -5839,6 +5939,17 @@ async function applyDeepLink() {
       const ok = await waitFor(() => document.querySelector("#shiwen-paths-panel .shiwen-path-detail"));
       if (ok) document.querySelector("#shiwen-paths")?.scrollIntoView({ block: "start", behavior: "instant" });
     } catch (e) { /* 数据加载失败时首页的阅读线索区会自行显示重试提示 */ }
+  }
+  // 2.4 思想源流「师承与论争」：?tab=books&debate=kongmengxun
+  const debateId = params.get("debate");
+  if (debateId && currentPage === "books" && currentSect === "all") {
+    try {
+      const dd = await ensureThoughtDebateData();
+      if (((dd && dd.debates) || []).some((d) => d.id === debateId)) thoughtDebateSel = debateId;
+      renderThoughtDebates();
+      const ok = await waitFor(() => document.querySelector("#thought-debate-panel .thought-debate-detail"));
+      if (ok) document.querySelector("#thought-debates")?.scrollIntoView({ block: "start", behavior: "instant" });
+    } catch (e) { /* 数据加载失败时首页的师承与论争区会自行显示重试提示 */ }
   }
   // 2.5 读法：?view=thread&thread=order 直接落到某条问题线
   const thread = params.get("thread");
