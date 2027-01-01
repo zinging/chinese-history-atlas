@@ -2137,6 +2137,50 @@ function renderChapterBox(kind, inner, raw, quoteStatus) {
   </div>`;
 }
 
+const READING_AID_FIELDS = [
+  { key: "words", label: "字词注音" },
+  { key: "references", label: "典故·人物·地名" },
+  { key: "form", label: "诗体·格律" },
+  { key: "edition", label: "异文·版本" }
+];
+
+function renderReadingAidItems(items) {
+  if (!Array.isArray(items)) return "";
+  return items
+    .filter(it => it && String(it.w || "").trim())
+    .map(it => {
+      const term = esc(String(it.w).trim());
+      const pinyin = String(it.p || "").trim()
+        ? `<span class="reading-aid-pinyin">（${esc(String(it.p).trim())}）</span>`
+        : "";
+      const note = String(it.note || "").trim();
+      return `<div class="reading-aid-item"><span class="reading-aid-term">${term}${pinyin}</span>${note ? `<span class="reading-aid-note">：${esc(note)}</span>` : ""}</div>`;
+    })
+    .join("");
+}
+
+/** 诗文单篇阅读辅助（二版 3.3.4）：直接嵌入章节，不另设模块或页签。 */
+function renderReadingAids(c) {
+  const aids = c && c.readingAids;
+  if (!aids || typeof aids !== "object") return "";
+  const cards = READING_AID_FIELDS.map(field => {
+    const value = aids[field.key];
+    let body = "";
+    if (Array.isArray(value)) body = renderReadingAidItems(value);
+    else if (typeof value === "string" && value.trim()) body = `<p class="reading-aid-text">${esc(value.trim())}</p>`;
+    if (!body) return "";
+    return `<section class="reading-aid-card"><div class="reading-aid-label">${field.label}</div>${body}</section>`;
+  }).filter(Boolean);
+  if (!cards.length) return "";
+  return `<div class="reading-aids">
+    <div class="reading-aids-head">
+      <span class="reading-aids-title">阅读辅助</span>
+      <span class="reading-aids-hint">字词、典故、格律与版本</span>
+    </div>
+    <div class="reading-aids-grid">${cards.join("")}</div>
+  </div>`;
+}
+
 function renderChapterNotes(c) {
   const hs = chapterHighlights(c).filter(h => h.note);
   if (!hs.length) return "";
@@ -2322,6 +2366,7 @@ function renderBookDetail(b) {
           ${c.context ? `<div class="context">${c.context}</div>` : ""}
           ${renderChapterBox("original", renderChapterOriginal(c), c.original, c.quoteStatus)}
           ${renderChapterBox("gloss", esc(c.gloss || ""), c.gloss)}
+          ${renderReadingAids(c)}
           ${renderChapterNotes(c)}
           ${c.afterword ? `<div class="afterword"><span class="afterword-tag">点评</span>${c.afterword}</div>` : ""}
         </div>`;

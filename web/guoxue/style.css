@@ -967,6 +967,47 @@ html.explanations-off body[data-sect="shiwen"] .chapter-source { display: none; 
   white-space: pre-wrap;
 }
 
+/* 诗文单篇阅读辅助（二版 3.3.4）：直接嵌在章节内，柔和青灰色不抢正文 */
+.chapter .reading-aids {
+  margin: 10px 0 12px;
+  padding: 11px 13px;
+  background: #f7faf9;
+  border: 1px solid #d9e6e2;
+  border-radius: 10px;
+}
+.chapter .reading-aids-head {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.chapter .reading-aids-title {
+  color: #2f665c; font-size: 13px; font-weight: 700; letter-spacing: .08em;
+}
+.chapter .reading-aids-title::before {
+  content: ""; display: inline-block; width: 3px; height: 11px;
+  margin-right: 6px; vertical-align: -1px; border-radius: 2px; background: #6d9b8f;
+}
+.chapter .reading-aids-hint { color: #8a9a95; font-size: 12px; }
+.chapter .reading-aids-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  align-items: start;
+}
+.chapter .reading-aid-card {
+  min-width: 0; padding: 9px 11px;
+  background: #fff; border: 1px solid #e2ece8; border-radius: 8px;
+}
+.chapter .reading-aid-label {
+  margin-bottom: 5px; color: #3f6f65; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+}
+.chapter .reading-aid-item { color: #4f5c57; font-size: 13px; line-height: 1.8; }
+.chapter .reading-aid-item + .reading-aid-item { margin-top: 3px; }
+.chapter .reading-aid-term { color: #2f4f47; font-weight: 700; }
+.chapter .reading-aid-pinyin { margin-left: 2px; color: #7b918b; font-size: 12px; font-weight: 400; }
+.chapter .reading-aid-note { color: #55645f; }
+.chapter .reading-aid-text { margin: 0; color: #4f5c57; font-size: 13px; line-height: 1.8; }
+@media (max-width: 760px) {
+  .chapter .reading-aids-grid { grid-template-columns: 1fr; }
+}
+
 /* 长章原文/译文：限高滚动，避免《滕王阁序》《出师表》这类全篇把页面拉得过长。
    只给超过阈值的章节加 .chapter-scroll，短诗仍是自然高度。 */
 .chapter .scroll-frame {
