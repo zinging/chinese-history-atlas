@@ -666,6 +666,18 @@ function loadThoughtConcepts() {
     return Array.isArray(j.concepts) ? j.concepts : [];
   } catch { return []; }
 }
+/** 思想源流「典籍导读」：与前端同一份 data/index/thought-reading-guides.json。 */
+let thoughtReadingGuidesCache = null;
+function loadThoughtReadingGuides() {
+  if (thoughtReadingGuidesCache) return thoughtReadingGuidesCache;
+  try {
+    const file = path.join(ROOT, 'data', 'index', 'thought-reading-guides.json');
+    if (!fs.existsSync(file)) { thoughtReadingGuidesCache = {}; return thoughtReadingGuidesCache; }
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    thoughtReadingGuidesCache = (j && j.entries) || {};
+  } catch { thoughtReadingGuidesCache = {}; }
+  return thoughtReadingGuidesCache;
+}
 /** 格物致知「门类源流」：与前端同一份 data/gewu/lineages.json。 */
 function loadGewuLineages() {
   try {
@@ -1104,9 +1116,16 @@ function tGetBook({ module, sect, id, name }) {
       // 否则 AI 拿到的是字符串、不是可访问的链接——表现为"之前能返回图片，现在不会"。
       const { src: _src, portrait: _rawPortrait, ...rest } = b;
       const portrait = _rawPortrait ? portraitHref('data/portraits/' + _rawPortrait) : null;
+      const rgRaw = module === 'thought' ? loadThoughtReadingGuides()[`${p.sect}:${b.id}`] : null;
+      let readingGuide;
+      if (rgRaw) {
+        const { name: _rgName, ...rgRest } = rgRaw;
+        readingGuide = rgRest;
+      }
       return {
         ...rest,
         portrait,
+        ...(readingGuide ? { readingGuide } : {}),
         ...gxDeepLink(module, p.sect, `tab=books&book=${enc(b.id)}`),
         ...(guideBlocks.length ? { guide: guidePack(rel, guideBlocks, 'book') } : {}),
       };
@@ -1596,7 +1615,9 @@ function buildSearchDocs() {
     for (const s of sects) {
       const b = loadGuoxue(m, s);
       for (const x of b.books) {
-        add(m, '典籍', x.name, JSON.stringify(x), x.intro || x.meta, bookSummary(m, s, x).url);
+        const rg = m === 'thought' ? loadThoughtReadingGuides()[`${s}:${x.id}`] : null;
+        const rawBook = JSON.stringify(x) + (rg ? ' 典籍导读 成书与作者 篇章结构 版本与注本 入门读法 后世对话 ' + JSON.stringify(rg) : '');
+        add(m, '典籍', x.name, rawBook, x.intro || x.meta, bookSummary(m, s, x).url);
         // 只登记回目/篇名、站内尚未收正文的索引条目也要能被搜到；
         // 深链带 idx，书页会展开「待补篇目」并定位到对应小签。
         for (const c of (x.chapterIndex || [])) {
@@ -1934,7 +1955,7 @@ const TOOLS = [
       sect: { type: 'string', enum: Object.keys(THOUGHT_SECTS) },
     } },
     run: (a) => tListBooks(a) },
-  { name: 'get_book', description: '按 id 或书名获取一部典籍/一位诗人的完整内容：名篇精读、章内名句高亮与旁批、篇外名句、章节导读、冷知识、时间线等。',
+  { name: 'get_book', description: '按 id 或书名获取一部典籍/一位诗人的完整内容：名篇精读、章内名句高亮与旁批、篇外名句、章节导读、冷知识、时间线等；思想典籍首批 20 部另带 readingGuide 典籍导读五栏（成书与作者、篇章结构、版本与注本、入门读法、后世对话）。',
     inputSchema: { type: 'object', required: ['module'], properties: {
       module: { type: 'string', enum: ['thought', 'shiwen', 'gewu', 'myth'] },
       sect: { type: 'string', enum: Object.keys(THOUGHT_SECTS) },
@@ -2373,6 +2394,17 @@ async function selftest() {
     && !!textArt.profile?.principle && !!textArt.profile?.making && !!textArt.profile?.relics
     && bookArt.profile === undefined,
     'get_artifact 透传核心器物 profile 原理与工艺档案，未入首批条目不伪造');
+  // 思想源流 3.2.4：首批 20 部典籍带 readingGuide 五栏；未入首批的不伪造
+  const lzBook = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 248, method: 'tools/call', params: { name: 'get_book', arguments: { module: 'thought', sect: 'daojia', name: '道德经' } } })));
+  assert(lzBook.readingGuide?.editions?.includes('王弼') && lzBook.readingGuide?.structure?.includes('八十一章')
+    && !!lzBook.readingGuide?.composition && !!lzBook.readingGuide?.entry && !!lzBook.readingGuide?.dialogue
+    && lzBook.readingGuide?.name === undefined,
+    'get_book 思想典籍透传 readingGuide 典籍导读五栏');
+  const lvBook = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 249, method: 'tools/call', params: { name: 'get_book', arguments: { module: 'thought', sect: 'zhuzi', name: '吕氏春秋' } } })));
+  assert(lvBook.readingGuide === undefined, 'get_book 未入首批的思想典籍不带 readingGuide');
+  const rgSearch = await call({ jsonrpc: '2.0', id: 250, method: 'tools/call', params: { name: 'search', arguments: { q: '王弼 帛书', limit: 8 } } });
+  const rgData = JSON.parse(lastText(rgSearch));
+  assert(rgData.items.some((x) => x.title === '道德经' && x.type === '典籍'), 'search 命中典籍导读内容（王弼/帛书 → 道德经）');
   // 神话图鉴：同一套证据链字段，但定位只到 chapter / book，版本先标 unlocked。
   const mythTextArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 246, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'myth', name: '狌狌' } } })));
   assert(mythTextArt.sourceRef?.status === 'text-checked'

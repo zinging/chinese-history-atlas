@@ -263,6 +263,57 @@ function mountRelatedReading(el, key) {
   RELATED_READING_READY.then(paint);
 }
 
+/* 思想源流「典籍导读」（二版 3.2.4）：只挂在思想典籍详情页，不新增页签。
+   数据放 data/index/thought-reading-guides.json，键为 <学派>:<典籍 id>；首批 20 部。 */
+const THOUGHT_GUIDE_VER = "v2";
+const THOUGHT_GUIDE_FIELDS = [
+  ["composition", "成书与作者"],
+  ["structure", "篇章结构"],
+  ["editions", "版本与注本"],
+  ["entry", "入门读法"],
+  ["dialogue", "后世对话"],
+];
+let THOUGHT_GUIDES = null;
+const THOUGHT_GUIDES_READY = fetch(`../../data/index/thought-reading-guides.json?v=${THOUGHT_GUIDE_VER}`)
+  .then((r) => (r.ok ? r.json() : null))
+  .then((j) => {
+    THOUGHT_GUIDES = (j && j.entries) || null;
+    return THOUGHT_GUIDES;
+  })
+  .catch(() => null);
+
+function thoughtGuideKeyFor(b) {
+  const sect = (b && b._sect) || currentSect;
+  if (!b || !b.id || !sect || sect === "all") return "";
+  return `${sect}:${b.id}`;
+}
+
+function renderThoughtGuideBlock(key) {
+  const g = THOUGHT_GUIDES && THOUGHT_GUIDES[key];
+  if (!g) return "";
+  const items = THOUGHT_GUIDE_FIELDS
+    .map(([field, label]) => g[field]
+      ? `<div class="rg-item"><dt class="rg-label">${esc(label)}</dt><dd class="rg-text">${esc(g[field])}</dd></div>`
+      : "")
+    .join("");
+  if (!items) return "";
+  return `<section class="reading-guide" id="reading-guide" aria-label="典籍导读">
+    <div class="rg-head"><h4>典籍导读</h4></div>
+    <dl class="rg-grid">${items}</dl>
+  </section>`;
+}
+
+function mountThoughtGuide(el, key) {
+  const slot = el.querySelector("#thought-guide-slot");
+  if (!slot || !key) return;
+  const paint = () => {
+    const html = renderThoughtGuideBlock(key);
+    if (html && el.contains(slot)) slot.outerHTML = html;
+  };
+  if (THOUGHT_GUIDES) { paint(); return; }
+  THOUGHT_GUIDES_READY.then(paint);
+}
+
 /* 思想源流「典籍长廊」的读法：按学派 / 按问题 / 按概念。
    三种读法共用同一批内容：按学派看宗派源流，按问题看跨学派的长期追问，
    按概念看一概念一原典及其后世演变。 */
@@ -2202,6 +2253,8 @@ function renderBookDetail(b) {
     if (b.kernel) html += `<p class="core-kernel"><span class="core-kernel-tag">思想内核</span>${b.kernel}</p>`;
     html += `</div>`;
   }
+  // 思想源流「典籍导读」：典籍详情固定块（二版 3.2.4），首批 20 部；未入首批页不占位
+  html += `<div id="thought-guide-slot"></div>`;
   // 书籍结构：格物致知、神话异志，以及诗词板块里的作品集，都按篇目先后列「章节介绍」
   if ((currentSect === "gewu" || currentSect === "myth" || currentSect === "shiwen") && b.outline && b.outline.length) {
     // 以章节顺序介绍全书结构（不按时间，按篇目/卷次先后）
@@ -2288,7 +2341,9 @@ function renderBookDetail(b) {
   // 跨板块「延伸阅读」：内容页底部（二版 4.2），没有校对条目的页不占位
   html += `<div id="related-reading-slot"></div>`;
   el.innerHTML = html;
-  mountRelatedReading(el, relatedReadingKeyFor(b));
+  const contentKey = relatedReadingKeyFor(b);
+  mountThoughtGuide(el, contentKey);
+  mountRelatedReading(el, contentKey);
   // 格物典藏详情：标题行右侧「返回格物首页」按钮
   const gewuHomeBtnEl = el.querySelector("[data-gewu-home-back]");
   if (gewuHomeBtnEl) gewuHomeBtnEl.addEventListener("click", returnToGewuHome);

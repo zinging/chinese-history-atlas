@@ -31,6 +31,7 @@
     "verify:myth-artifacts:negative": "node scripts/tests/myth-provenance-negative.mjs",
     "verify:thought": "node scripts/verify-thought.mjs",
     "verify:concepts": "node scripts/verify-concepts.mjs",
+    "verify:thought-guides": "node scripts/verify-thought-guides.mjs",
     "verify:gewu": "node scripts/verify-gewu.mjs",
     "verify:gewu-profiles": "node scripts/verify-gewu-profiles.mjs",
     "verify:homes": "node scripts/verify-homepages.mjs",

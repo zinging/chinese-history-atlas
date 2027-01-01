@@ -3767,3 +3767,33 @@ button.myth-motif-book:hover { background: #a8352a; color: #fff; border-color: #
   .rr-title { font-size: 15.5px; }
   .rr-note { font-size: 13px; }
 }
+
+/* 思想源流「典籍导读」：典籍详情固定块（二版 3.2.4）。
+   五栏：成书与作者、篇章结构、版本与注本、入门读法、后世对话；桌面两列、末栏通栏，窄屏单列。 */
+.reading-guide {
+  margin: 18px 0 16px; padding: 16px 18px;
+  border: 1px solid #ecdcb6; border-left: 5px solid #d2aa55;
+  border-radius: 12px; background: #fffbf1;
+}
+.rg-head { margin-bottom: 12px; }
+.rg-head h4 {
+  margin: 0; padding: 0; border: 0;
+  font-size: 18px; line-height: 1.3; color: #7b591f; letter-spacing: .04em;
+}
+.rg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin: 0; }
+.rg-item { padding: 11px 13px 12px; border: 1px solid #eddfbe; border-radius: 10px; background: #fffef9; }
+.rg-item:last-child { grid-column: 1 / -1; }
+.rg-label {
+  display: inline-block; margin: 0 0 5px; padding: 2px 8px;
+  border-radius: 999px; background: #f7e8c4; color: #78561a;
+  font-size: 12px; font-weight: 600; line-height: 1.55; letter-spacing: .04em;
+}
+.rg-text { margin: 0; font-size: 14.5px; line-height: 1.85; color: #4a3d2b; }
+@media (max-width: 720px) {
+  .reading-guide { margin: 14px 0 12px; padding: 13px 13px 11px; }
+  .rg-head { margin-bottom: 10px; }
+  .rg-head h4 { font-size: 17px; }
+  .rg-grid { grid-template-columns: 1fr; gap: 9px; }
+  .rg-item:last-child { grid-column: auto; }
+  .rg-text { font-size: 14px; }
+}
