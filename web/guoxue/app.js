@@ -2213,8 +2213,19 @@ function renderBookExtras(b) {
       <span class="extras-count">${extras.length} 条</span>
     </div>
     <ul class="quote-list">${extras.map(g => {
-      const src = g.source ? `<span class="g-source">—— ${esc(g.source)}</span>` : "";
-      return `<li><div class="g-text">${esc(g.text)} ${src}</div>${g.explain ? `<div class="g-explain">${esc(g.explain)}</div>` : ""}</li>`;
+      const status = String(g.sourceType || "");
+      const author = String(g.author || "").trim();
+      const source = String(g.source || "").trim();
+      const typeLabel = status === "excerpt" ? "节引" : status === "proverb" ? "引谚" : status === "record" ? "记载" : "";
+      let attr = source;
+      if (author && source) attr = status === "record" ? `${author}语，见${source}` : `${author}${source}`;
+      else if (author) attr = author;
+      const tipParts = [author, source, g.edition, g.sourceNote].filter((x) => String(x || "").trim());
+      const tip = tipParts.length ? ` title="${esc("出处校核：" + tipParts.join(" · "))}"` : "";
+      const badge = typeLabel ? `<span class="g-extra-badge">${typeLabel}</span>` : "";
+      const src = attr ? `<span class="g-source"${tip}>—— ${esc(attr)}${badge}</span>` : "";
+      const note = g.sourceNote ? `<div class="g-extra-note">校核说明：${esc(g.sourceNote)}</div>` : "";
+      return `<li><div class="g-text">${esc(g.text)} ${src}</div>${g.explain ? `<div class="g-explain">${esc(g.explain)}</div>` : ""}${note}</li>`;
     }).join("")}</ul>
   </div>`;
 }

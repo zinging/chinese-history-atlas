@@ -182,17 +182,26 @@
   "extras": [
     {
       "text": "人生天地间，忽如远行客。",
+      "author": "佚名",
       "source": "《青青陵上柏》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "人活在天地间，快得像一趟远行的过客。"
     },
     {
       "text": "生年不满百，常怀千岁忧。",
+      "author": "佚名",
       "source": "《生年不满百》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "活不到一百岁，却总操着千年的心。"
     },
     {
       "text": "人生忽如寄，寿无金石固。",
+      "author": "佚名",
       "source": "《驱车上东门》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "人生像暂时寄住，寿命没有金石那样牢固。十九首里最直白的一句生死观。"
     }
   ]

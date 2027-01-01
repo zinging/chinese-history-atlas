@@ -181,7 +181,10 @@
   "extras": [
     {
       "text": "换我心，为你心，始知相忆深。",
-      "source": "顾夐《诉衷情》",
+      "author": "顾夐",
+      "source": "《诉衷情》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "把我的心想成你的心，才知道这份思念有多深。"
     }
   ]

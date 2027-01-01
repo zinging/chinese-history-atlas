@@ -254,27 +254,42 @@
   "extras": [
     {
       "text": "他山之石，可以攻玉。",
+      "author": "佚名",
       "source": "《小雅·鹤鸣》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "别的山上的石头，也能用来琢磨玉器——借外力修正自己。"
     },
     {
       "text": "战战兢兢，如临深渊，如履薄冰。",
+      "author": "佚名",
       "source": "《小雅·小旻》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "小心谨慎，像站在深渊边上、踩在薄冰上。"
     },
     {
       "text": "投我以木桃，报之以琼瑶。",
+      "author": "佚名",
       "source": "《卫风·木瓜》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "你送我木桃，我回赠琼瑶——不是还债，是「永以为好」。"
     },
     {
       "text": "如切如磋，如琢如磨。",
+      "author": "佚名",
       "source": "《卫风·淇奥》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "像加工骨角那样切磋，像雕琢玉石那样打磨——原来说的是君子的修养功夫。"
     },
     {
       "text": "高山仰止，景行行止。",
+      "author": "佚名",
       "source": "《小雅·车舝》",
+      "sourceType": "exact",
+      "edition": "通行整理本",
       "explain": "仰望高山，循着大路走——后来专用来形容对品格的敬慕。司马迁在《史记》里引它来赞孔子。"
     }
   ]

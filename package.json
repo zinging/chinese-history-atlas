@@ -19,6 +19,7 @@
     "verify:shiwen": "node scripts/verify-shiwen.mjs",
     "verify:shiwen-reading-aids": "node scripts/verify-shiwen-reading-aids.mjs",
     "verify:shiwen-paths": "node scripts/verify-shiwen-paths.mjs",
+    "verify:shiwen-quotes": "node scripts/verify-shiwen-quotes.mjs",
     "verify:gloss": "node scripts/verify-gloss.mjs",
     "verify:quotes": "node scripts/verify-book-quotes.mjs",
     "verify:provenance": "node scripts/verify-quote-provenance.mjs",
