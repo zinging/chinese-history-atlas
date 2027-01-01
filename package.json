@@ -18,6 +18,7 @@
     "verify:mobile": "node web/verify-mobile.mjs",
     "verify:shiwen": "node scripts/verify-shiwen.mjs",
     "verify:shiwen-reading-aids": "node scripts/verify-shiwen-reading-aids.mjs",
+    "verify:shiwen-paths": "node scripts/verify-shiwen-paths.mjs",
     "verify:gloss": "node scripts/verify-gloss.mjs",
     "verify:quotes": "node scripts/verify-book-quotes.mjs",
     "verify:provenance": "node scripts/verify-quote-provenance.mjs",

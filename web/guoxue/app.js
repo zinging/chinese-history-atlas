@@ -367,6 +367,14 @@ const SHIWEN_HOME_VER = "v2";
 let shiwenHomeData = null;
 let shiwenHomeLoadP = null;
 let shiwenHomeLoadFailed = false;
+/* 诗文鉴赏 3.3.5「诗体线 + 主题线」：独立数据文件，避免动到 home.json 的六卷头像/导读口径。 */
+const SHIWEN_PATHS_VER = "v1";
+let shiwenPathsData = null;
+let shiwenPathsLoadP = null;
+let shiwenPathsLoadFailed = false;
+let shiwenPathMode = "form";
+let shiwenFormSel = "";
+let shiwenThemeSel = "";
 
 // Leaflet 按需加载：默认页是典籍长廊，不需要 144KB 地图库；
 // 只有用户第一次切到「智慧舆图/诗路舆图」标签时才注入 leaflet.css + leaflet.js。
@@ -2349,7 +2357,7 @@ function renderBookDetail(b) {
       html += `<div class="entry-panel" data-panel="chapters" style="${defaultTab === "chapters" ? "" : "display:none;"}">`;
       if (b.quotePolicy) html += `<div class="quote-policy">${esc(b.quotePolicy)}</div>`;
       html += renderChapterIndex(b);
-      html += b.chapters.map(c => {
+      html += b.chapters.map((c, i) => {
         // 标题格式：典籍类加书名号前缀（《道德经》—— 第一章 · 道可道）；
         // 诗文类 c.title 已自带书名号（《将进酒》 · 约752年），不再加书名号但加诗人名前缀
         let titleHtml;
@@ -2361,7 +2369,7 @@ function renderBookDetail(b) {
           titleHtml = `<div class="title">《${b.name}》—— ${compactVolumeLabel(c.title)}</div>`;
         }
         return `
-        <div class="chapter">
+        <div class="chapter" data-ch-i="${i}">
           <div class="chapter-title-row">${titleHtml}${quoteBadge(c.quoteStatus)}${chapterSourceHtml(c)}</div>
           ${c.context ? `<div class="context">${c.context}</div>` : ""}
           ${renderChapterBox("original", renderChapterOriginal(c), c.original, c.quoteStatus)}
@@ -3429,12 +3437,142 @@ function renderShiwenHome() {
         + `</section>`;
     }).join("");
   }
+  renderShiwenPaths();
+}
+
+/* ---------- 诗文鉴赏 3.3.5：诗体线 + 主题线（只做站内精选目录，不加页签/模块） ---------- */
+
+function ensureShiwenPathsData() {
+  if (shiwenPathsData) return Promise.resolve(shiwenPathsData);
+  if (shiwenPathsLoadP) return shiwenPathsLoadP;
+  shiwenPathsLoadP = fetch(`../../data/shiwen/paths.json?v=${SHIWEN_PATHS_VER}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`加载诗文阅读线索失败 (${r.status})`);
+      return r.json();
+    })
+    .then((d) => { shiwenPathsData = d; return d; })
+    .catch((err) => { shiwenPathsLoadP = null; throw err; });
+  return shiwenPathsLoadP;
+}
+
+function shiwenPathHref(bookId, chapterIdx) {
+  const qs = new URLSearchParams();
+  const inFrame = !!(window.top && window.top !== window.self);
+  if (inFrame) qs.set("module", "shici");
+  qs.set("tab", "books");
+  qs.set("book", bookId);
+  qs.set("chapter", String(chapterIdx));
+  return (inFrame ? "../index.html?" : "?") + qs.toString();
+}
+
+function shiwenPathBookLabel(book) {
+  if (!book) return "";
+  return book.cardType === "collection" ? `《${book.name}》` : (book.name || "");
+}
+
+function renderShiwenPathWorks(works, booksById) {
+  const top = (window.top && window.top !== window.self) ? ' target="_top"' : "";
+  return `<div class="shiwen-path-works">${(Array.isArray(works) ? works : []).map((w) => {
+    const book = booksById.get(w.book);
+    const srcLabel = shiwenPathBookLabel(book);
+    return `<a class="shiwen-path-work" href="${esc(shiwenPathHref(w.book, w.chapter))}"${top} data-book="${esc(w.book)}" data-chapter="${esc(String(w.chapter))}">`
+      + `<span class="shiwen-path-work-main"><b>${esc(w.label || "")}</b>`
+      + `<span class="shiwen-path-work-note">${esc(w.note || "")}</span></span>`
+      + `<span class="shiwen-path-work-src">${esc(srcLabel)} →</span></a>`;
+  }).join("")}</div>`;
+}
+
+function renderShiwenPathDetail(entry, mode, idx, total, booksById) {
+  const kicker = mode === "form" ? `诗体线 · 第 ${idx + 1} 段` : `主题线 · ${idx + 1} / ${total}`;
+  const period = mode === "form" && entry.period ? `<span class="shiwen-path-detail-period">${esc(entry.period)}</span>` : "";
+  const works = Array.isArray(entry.works) ? entry.works : [];
+  return `<article class="shiwen-path-detail" style="--lc:${esc(entry.color || "#a0762c")}">`
+    + `<header class="shiwen-path-detail-head">`
+    + `<div class="shiwen-path-detail-title"><div class="shiwen-path-detail-kicker">${esc(kicker)}</div>`
+    + `<h4>${esc(entry.name || "")}${period}</h4></div>`
+    + `<span class="shiwen-path-detail-count">选 ${works.length} 篇</span></header>`
+    + `<p class="shiwen-path-detail-summary">${esc(entry.summary || "")}</p>`
+    + renderShiwenPathWorks(works, booksById)
+    + `</article>`;
+}
+
+function renderShiwenPaths() {
+  const box = $("#shiwen-paths-panel");
+  if (!box) return;
+  if (shiwenPathsLoadFailed) {
+    box.innerHTML = `<div class="lazy-error">诗体线与主题线加载失败，请稍后刷新重试。</div>`;
+    return;
+  }
+  if (!shiwenPathsData) {
+    if (!box.querySelector(".lazy-loading")) box.innerHTML = `<div class="lazy-loading">两条阅读线索加载中…</div>`;
+    ensureShiwenPathsData()
+      .then(() => { if (shiwenPathsData) renderShiwenPaths(); })
+      .catch(() => { shiwenPathsLoadFailed = true; if ($("#shiwen-paths-panel")) renderShiwenPaths(); });
+    return;
+  }
+  const booksById = new Map((bookData.books || []).map((b) => [b.id, b]));
+  const paths = shiwenPathsData;
+  const formNodes = (paths.formLine && Array.isArray(paths.formLine.nodes)) ? paths.formLine.nodes : [];
+  const themes = (paths.themes && Array.isArray(paths.themes.items)) ? paths.themes.items : [];
+  if (!formNodes.length && !themes.length) { box.innerHTML = ""; return; }
+  if (shiwenPathMode === "theme" && !themes.length) shiwenPathMode = "form";
+  if (shiwenPathMode === "form" && !formNodes.length) shiwenPathMode = "theme";
+  const tabsHtml = `<div class="shiwen-path-tabs" role="tablist" aria-label="诗文阅读线索">`
+    + `<button type="button" class="shiwen-path-tab${shiwenPathMode === "form" ? " active" : ""}" role="tab" aria-selected="${shiwenPathMode === "form" ? "true" : "false"}" data-shiwen-path-mode="form">诗体线 <span>${formNodes.length} 段</span></button>`
+    + `<button type="button" class="shiwen-path-tab${shiwenPathMode === "theme" ? " active" : ""}" role="tab" aria-selected="${shiwenPathMode === "theme" ? "true" : "false"}" data-shiwen-path-mode="theme">主题线 <span>${themes.length} 类</span></button>`
+    + `</div>`;
+  let bodyHtml = "";
+  if (shiwenPathMode === "form") {
+    if (!formNodes.some((n) => n.id === shiwenFormSel)) shiwenFormSel = formNodes[0].id;
+    const idx = Math.max(0, formNodes.findIndex((n) => n.id === shiwenFormSel));
+    const active = formNodes[idx];
+    const trackHtml = `<div class="shiwen-form-track" role="group" aria-label="诗体演变顺序">`
+      + formNodes.map((n, i) => `<button type="button" class="shiwen-form-node${n.id === active.id ? " active" : ""}" data-shiwen-form="${esc(n.id)}" aria-pressed="${n.id === active.id ? "true" : "false"}" style="--lc:${esc(n.color || "#a0762c")}">`
+        + `<span class="shiwen-form-no">${String(i + 1).padStart(2, "0")}</span><b>${esc(n.name || "")}</b><em>${esc(String(n.period || "").split(" · ")[0])}</em></button>`).join("")
+      + `</div>`;
+    bodyHtml = trackHtml + renderShiwenPathDetail(active, "form", idx, formNodes.length, booksById);
+  } else {
+    if (!themes.some((t) => t.id === shiwenThemeSel)) shiwenThemeSel = themes[0].id;
+    const idx = Math.max(0, themes.findIndex((t) => t.id === shiwenThemeSel));
+    const active = themes[idx];
+    const chipsHtml = `<div class="shiwen-theme-chips" role="group" aria-label="主题分类">`
+      + themes.map((t) => {
+        const count = Array.isArray(t.works) ? t.works.length : 0;
+        const on = t.id === active.id;
+        return `<button type="button" class="shiwen-theme-chip${on ? " active" : ""}" data-shiwen-theme="${esc(t.id)}" aria-pressed="${on ? "true" : "false"}"><b>${esc(t.name || "")}</b><span>${count} 篇</span></button>`;
+      }).join("")
+      + `</div>`;
+    bodyHtml = chipsHtml + renderShiwenPathDetail(active, "theme", idx, themes.length, booksById);
+  }
+  const noteHtml = paths.coverageNote ? `<p class="shiwen-paths-note">${esc(paths.coverageNote)}</p>` : "";
+  box.innerHTML = tabsHtml + `<div class="shiwen-path-body">` + bodyHtml + noteHtml + `</div>`;
 }
 
 (function initShiwenHome() {
   const home = $("#shiwen-home");
   if (!home) return;
   home.addEventListener("click", (e) => {
+    const modeBtn = e.target.closest("[data-shiwen-path-mode]");
+    if (modeBtn && isShiwenHome()) {
+      const mode = modeBtn.dataset.shiwenPathMode || "form";
+      if (mode === "form" || mode === "theme") {
+        shiwenPathMode = mode;
+        renderShiwenPaths();
+      }
+      return;
+    }
+    const formBtn = e.target.closest("[data-shiwen-form]");
+    if (formBtn && isShiwenHome()) {
+      shiwenFormSel = formBtn.dataset.shiwenForm || "";
+      renderShiwenPaths();
+      return;
+    }
+    const themeBtn = e.target.closest("[data-shiwen-theme]");
+    if (themeBtn && isShiwenHome()) {
+      shiwenThemeSel = themeBtn.dataset.shiwenTheme || "";
+      renderShiwenPaths();
+      return;
+    }
     const btn = e.target.closest("[data-shiwen-home-genre]");
     if (!btn || !isShiwenHome()) return;
     const genre = btn.dataset.shiwenHomeGenre || "";
@@ -5618,8 +5756,9 @@ document.addEventListener("click", (e) => {
 //   ?sect=rujia|daojia|...（仅思想页）
 //   &tab=books|cases|artifacts|map|quiz|lineages
 //   &view=school|thread|concept（思想源流「典籍长廊」读法）
-//   &cat=<分类胶囊 id>   &book=<书 id>   &name=<器物/神兽名>
+//   &cat=<分类胶囊 id>   &book=<书 id>   &chapter=<0 起章节下标>   &name=<器物/神兽名>
 //   &case=<案件 id>      &concept=<核心概念 id>   &lineage=<门类源流 id>
+//   &path=form|theme &node=<诗体线节点 id> &theme=<主题线 id>（诗文鉴赏 3.3.5 两条通读线索）
 //   &route=<路线序号>    &hotspot=<神话热点名>
 //   兼容旧概念深链：&tab=concepts[&concept=<id>] 等价于 tab=books&view=concept。
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -5669,6 +5808,25 @@ async function applyDeepLink() {
       const el = document.querySelector(sel);
       if (el) el.scrollIntoView({ block: "start", behavior: "instant" });
     }
+  }
+  // 2.3 诗文鉴赏「诗体线 / 主题线」：?tab=books&path=form&node=shijing 或 ?tab=books&path=theme&theme=songbie
+  const pathMode = params.get("path");
+  if (currentSect === "shiwen" && (pathMode === "form" || pathMode === "theme")) {
+    try {
+      const pd = await ensureShiwenPathsData();
+      if (pathMode === "form") {
+        const nodeId = params.get("node");
+        if (nodeId && ((pd.formLine && pd.formLine.nodes) || []).some((n) => n.id === nodeId)) shiwenFormSel = nodeId;
+        shiwenPathMode = "form";
+      } else {
+        const themeId = params.get("theme");
+        if (themeId && ((pd.themes && pd.themes.items) || []).some((t) => t.id === themeId)) shiwenThemeSel = themeId;
+        shiwenPathMode = "theme";
+      }
+      renderShiwenPaths();
+      const ok = await waitFor(() => document.querySelector("#shiwen-paths-panel .shiwen-path-detail"));
+      if (ok) document.querySelector("#shiwen-paths")?.scrollIntoView({ block: "start", behavior: "instant" });
+    } catch (e) { /* 数据加载失败时首页的阅读线索区会自行显示重试提示 */ }
   }
   // 2.5 读法：?view=thread&thread=order 直接落到某条问题线
   const thread = params.get("thread");
@@ -5737,6 +5895,22 @@ async function applyDeepLink() {
         chip.scrollIntoView({ block: "center", behavior: "instant" });
         chip.classList.add("is-target");
         setTimeout(() => chip.classList.remove("is-target"), 3000);
+      }
+    }
+    // 章内深链：?tab=books&book=libai&chapter=0 打开详情后滚到指定名篇（0 为 chapters 下标）。
+    const chapterRaw = params.get("chapter");
+    if (/^\d+$/.test(chapterRaw || "")) {
+      const chapterIdx = Number(chapterRaw);
+      const hasChapter = await waitFor(() => document.querySelectorAll("#book-detail .chapter").length > chapterIdx, 80, 80);
+      if (hasChapter) {
+        const chaptersChip = document.querySelector('#book-detail .entry-chip[data-tab="chapters"]');
+        if (chaptersChip && !chaptersChip.classList.contains("active")) chaptersChip.click();
+        const targetChapter = document.querySelectorAll("#book-detail .chapter")[chapterIdx];
+        if (targetChapter) {
+          targetChapter.scrollIntoView({ block: "center", behavior: "instant" });
+          targetChapter.classList.add("is-target-chapter");
+          setTimeout(() => targetChapter.classList.remove("is-target-chapter"), 3200);
+        }
       }
     }
   }
