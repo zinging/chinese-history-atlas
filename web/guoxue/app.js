@@ -206,7 +206,7 @@ const SECT_CACHE = {};
  * 数据版本号：数据文件改动时统一递增，避免浏览器缓存旧分片。
  * 清单 index.json 与 books/*.json、artifacts/discourses/cases 分片共用同一个版本号。
  */
-const DATA_VER = "v198";
+const DATA_VER = "v199";
 
 /* 跨板块「延伸阅读」（二版 4.2）：内容详情底部读取人工校对的深链表。
    全站只加载一份；若首屏详情打开时尚未返回，挂载槽会等它到达后补画。 */
@@ -3497,6 +3497,101 @@ const ARTIFACT_KIND_LABEL = {
   book: "书影",
   method: "技法"
 };
+
+// 格物图鉴「原理与工艺」：只对已补齐 36 件核心器物的 profile 字段显示。
+// 其余条目保持现有卡面，不显示空入口。
+const ARTIFACT_PROFILE_FIELDS = [
+  ["principle", "结构与原理"],
+  ["making", "材料与工序"],
+  ["usage", "使用场景"],
+  ["evolution", "前后代变化"],
+  ["relics", "今日可见"],
+  ["source", "对应典籍章节"]
+];
+
+function artifactProfileFields(a) {
+  const p = a && a.profile;
+  if (!p) return [];
+  return ARTIFACT_PROFILE_FIELDS
+    .map(([key, label]) => [key, label, String(p[key] || "").trim()])
+    .filter((row) => row[2]);
+}
+
+function artifactProfileModalHtml(a) {
+  const fields = artifactProfileFields(a);
+  if (!fields.length) return "";
+  const meta = [a.era, a.cat, a.book ? `《${a.book}》` : ""].filter(Boolean)
+    .map((x) => `<span>${esc(x)}</span>`).join('<span class="ap-dot" aria-hidden="true">·</span>');
+  const thumb = a.image
+    ? `<div class="ap-thumb"><img src="${esc(thumbUrl(a.image))}" data-fallback="${esc(a.image)}" alt="" width="120" height="80" loading="lazy" decoding="async"/></div>`
+    : "";
+  const sections = fields.map(([key, label, text]) => `
+    <section class="ap-sec ap-sec-${esc(key)}">
+      <h4>${esc(label)}</h4>
+      <p>${esc(text)}</p>
+    </section>`).join("");
+  return `<div class="artifact-profile-modal" role="dialog" aria-modal="true" aria-labelledby="ap-title">
+    <div class="ap-backdrop" data-artifact-profile-close></div>
+    <article class="ap-panel">
+      <button type="button" class="ap-close" data-artifact-profile-close aria-label="关闭">×</button>
+      <header class="ap-head">
+        ${thumb}
+        <div class="ap-head-main">
+          <div class="ap-kicker">原理与工艺</div>
+          <h3 id="ap-title">${esc(a.name)}</h3>
+          <div class="ap-meta">${meta}</div>
+        </div>
+      </header>
+      <p class="ap-lead">${esc(compactVolumeLabel(a.note || ""))}</p>
+      <div class="ap-grid">${sections}</div>
+    </article>
+  </div>`;
+}
+
+let artifactProfileTrigger = null;
+function closeArtifactProfile() {
+  const modal = document.querySelector(".artifact-profile-modal");
+  if (!modal) return;
+  modal.remove();
+  document.body.classList.remove("ap-modal-open");
+  if (artifactProfileTrigger && document.contains(artifactProfileTrigger)) artifactProfileTrigger.focus();
+  artifactProfileTrigger = null;
+}
+
+function openArtifactProfile(name) {
+  const all = Array.isArray(bookData.artifacts) ? bookData.artifacts : [];
+  const a = all.find((x) => x.name === name);
+  if (!a || !a.profile) return;
+  const trigger = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains("artifact-profile-open")
+    ? document.activeElement
+    : null;
+  closeArtifactProfile();
+  artifactProfileTrigger = trigger;
+  const wrap = document.createElement("div");
+  wrap.innerHTML = artifactProfileModalHtml(a);
+  const modal = wrap.firstElementChild;
+  document.body.appendChild(modal);
+  document.body.classList.add("ap-modal-open");
+  const closeBtn = modal.querySelector(".ap-close");
+  if (closeBtn) closeBtn.focus();
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const openBtn = t.closest(".artifact-profile-open");
+  if (openBtn) {
+    e.preventDefault();
+    openArtifactProfile(openBtn.dataset.artifactProfile || "");
+    return;
+  }
+  if (t.closest("[data-artifact-profile-close]")) {
+    closeArtifactProfile();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e && e.key === "Escape") closeArtifactProfile();
+});
 // 缩略图加载失败时回退到原图。error 事件不冒泡，故用捕获阶段。
 document.addEventListener("error", (e) => {
   const img = e.target;
@@ -3581,11 +3676,15 @@ async function renderArtifacts() {
       const chip = basis
         ? `<button type="button" class="artifact-pending artifact-basis-toggle${pending ? "" : " is-muted"}" aria-expanded="false" title="${esc(pendingTitle || "展开这一条的图像依据与篇卷定位")}">${esc(pending || "依据")}</button>`
         : "";
+      const profileOpen = isGewu && a.profile
+        ? `<button type="button" class="artifact-profile-open" data-artifact-profile="${esc(a.name)}" aria-label="查看${esc(a.name)}的原理与工艺">原理与工艺 <span aria-hidden="true">→</span></button>`
+        : "";
       return `
-      <div class="artifact-card">
+      <div class="artifact-card${profileOpen ? " has-profile" : ""}">
         ${a.image ? artifactImgHtml(a) : ""}
         <div class="artifact-name">${esc(a.name)}${a.kind ? `<span class="artifact-kind kind-${esc(a.kind)}">${esc(ARTIFACT_KIND_LABEL[a.kind] || a.kind)}</span>` : ""}${isGewu && a.era ? `<span class="artifact-era" title="${esc(GEWU_ERA_YEARS[a.era] || a.era)}">${esc(a.era)}</span>` : ""}${locus ? `<span class="artifact-from"> · ${esc(locus)}</span>` : ""}${chip}</div>
         <div class="artifact-intro">${esc(compactVolumeLabel(a.note))}</div>
+        ${profileOpen}
         ${basis}
       </div>`;
     }).join("");

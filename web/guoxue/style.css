@@ -1923,6 +1923,102 @@ html.explanations-off body[data-sect="shiwen"] .chapter-source { display: none; 
 }
 .artifact-card:hover .artifact-img img { transform: scale(1.03); cursor: zoom-in; }
 
+/* 核心器物「原理与工艺」入口与详情层（二版 3.4.3） */
+.artifact-card.has-profile { border-left-color: #b57a2b; }
+.artifact-profile-open {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 4px 11px;
+  border: 1px solid #c79a55;
+  border-radius: 999px;
+  background: #fff8e8;
+  color: #7a4e20;
+  font: 600 12px/1.5 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+.artifact-profile-open:hover { background: #f5e6c8; border-color: #a87a3c; transform: translateY(-1px); }
+.artifact-profile-open:focus-visible { outline: 2px solid #8b5a2b; outline-offset: 2px; }
+body.ap-modal-open { overflow: hidden; }
+.artifact-profile-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.ap-backdrop { position: absolute; inset: 0; background: rgba(20, 15, 8, .62); }
+.ap-panel {
+  position: relative;
+  z-index: 1;
+  width: min(860px, 100%);
+  max-height: min(86vh, 900px);
+  overflow: auto;
+  padding: 24px 26px 26px;
+  background: #fdf8ec;
+  border: 1px solid #d9bd86;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(30, 20, 8, .35);
+  color: #3f3427;
+}
+.ap-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #7a5a38;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ap-close:hover { background: rgba(139, 90, 43, .1); color: #4f3216; }
+.ap-head { display: flex; align-items: center; gap: 16px; padding-right: 30px; }
+.ap-thumb { flex: 0 0 150px; overflow: hidden; border: 1px solid #e6d5b3; border-radius: 8px; background: #f7edda; }
+.ap-thumb img { display: block; width: 150px; height: 100px; object-fit: cover; }
+.ap-head-main { min-width: 0; }
+.ap-kicker { margin-bottom: 4px; color: #8b5a2b; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.ap-head h3 { margin: 0 0 6px; color: #4f3216; font-size: 24px; line-height: 1.25; }
+.ap-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #7a6a55; font-size: 12.5px; }
+.ap-dot { color: #b99b6b; }
+.ap-lead {
+  margin: 14px 0 16px;
+  padding: 10px 12px;
+  background: #fff;
+  border-left: 3px solid #c79a55;
+  border-radius: 0 6px 6px 0;
+  color: #4d4234;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.ap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ap-sec { padding: 12px 14px; background: #fff; border: 1px solid #eadcc2; border-radius: 8px; }
+.ap-sec h4 { margin: 0 0 6px; color: #7a4e20; font-size: 13.5px; letter-spacing: .02em; }
+.ap-sec p { margin: 0; color: #473b2d; font-size: 14px; line-height: 1.75; }
+.ap-sec-source, .ap-sec-relics { grid-column: 1 / -1; }
+.ap-sec-relics { background: #fffdf7; }
+.ap-sec-source { background: #faf2e2; border-style: dashed; }
+.ap-sec-source p { color: #6e583e; font-size: 13.5px; }
+@media (max-width: 720px) {
+  .artifact-profile-modal { align-items: flex-end; padding: 10px; }
+  .ap-panel { width: 100%; max-height: 88vh; padding: 20px 16px 18px; border-radius: 12px 12px 10px 10px; }
+  .ap-head { gap: 12px; }
+  .ap-thumb { flex-basis: 96px; }
+  .ap-thumb img { width: 96px; height: 64px; }
+  .ap-head h3 { font-size: 20px; }
+  .ap-grid { grid-template-columns: 1fr; }
+}
+
 /* lightbox */
 .artifact-lightbox {
   position: fixed; inset: 0; z-index: 9999;

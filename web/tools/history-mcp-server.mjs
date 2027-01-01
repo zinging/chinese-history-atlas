@@ -1122,6 +1122,7 @@ function artifactLike(module, a) {
     ...(a.kind ? { kind: a.kind } : {}),
     ...(a.sourceRef ? { sourceRef: a.sourceRef } : {}),
     ...(a.imageBasis ? { imageBasis: a.imageBasis } : {}),
+    ...(a.profile ? { profile: a.profile } : {}),
   };
   if (module === 'myth') {
     return { ...base, image: portraitHref(a.image, { thumb: true, thumbDir: 'artifacts-thumb' }),
@@ -1946,13 +1947,13 @@ const TOOLS = [
       category: { type: 'string' }, book: { type: 'string' },
     } },
     run: (a) => tListCreatures(a) },
-  { name: 'list_artifacts', description: '列出格物图鉴（默认格物致知 94 件；module=myth 时等同神兽），可按分类/典籍筛选，带缩略图与已接入的篇卷/版本证据。',
+  { name: 'list_artifacts', description: '列出格物图鉴（默认格物致知 94 件；其中 36 件核心器物带 profile 原理与工艺档案；module=myth 时等同神兽），可按分类/典籍筛选，带缩略图与已接入的篇卷/版本证据。',
     inputSchema: { type: 'object', properties: {
       module: { type: 'string', enum: ['gewu', 'myth'], description: '默认 gewu' },
       category: { type: 'string' }, book: { type: 'string' },
     } },
     run: (a) => tListArtifacts(a) },
-  { name: 'get_artifact', description: '按名称获取一件器物或神兽的详情（出处、篇卷/版本依据、图像依据、缩略图与原图）。',
+  { name: 'get_artifact', description: '按名称获取一件器物或神兽的详情（出处、篇卷/版本依据、图像依据、缩略图与原图；核心器物另带 profile 原理与工艺六项档案）。',
     inputSchema: { type: 'object', required: ['name'], properties: {
       module: { type: 'string', enum: ['gewu', 'myth'], description: '默认 gewu' },
       name: { type: 'string', description: '如“九尾狐”“商代后母戊鼎”' },
@@ -2368,6 +2369,10 @@ async function selftest() {
   assert(textArt.sourceRef?.status === 'text-checked' && /胶泥刻字/.test(textArt.sourceRef.quote || '')
     && textArt.imageBasis?.type === 'text-reconstruction',
     'get_artifact 返回 text-checked quote 与节引复原');
+  assert(textArt.profile?.source === '《梦溪笔谈·技艺·毕昇活字》'
+    && !!textArt.profile?.principle && !!textArt.profile?.making && !!textArt.profile?.relics
+    && bookArt.profile === undefined,
+    'get_artifact 透传核心器物 profile 原理与工艺档案，未入首批条目不伪造');
   // 神话图鉴：同一套证据链字段，但定位只到 chapter / book，版本先标 unlocked。
   const mythTextArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 246, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'myth', name: '狌狌' } } })));
   assert(mythTextArt.sourceRef?.status === 'text-checked'
