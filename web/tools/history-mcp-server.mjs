@@ -1975,7 +1975,7 @@ const TOOLS = [
       sect: { type: 'string', enum: Object.keys(THOUGHT_SECTS) },
     } },
     run: (a) => tListBooks(a) },
-  { name: 'get_book', description: '按 id 或书名获取一部典籍/一位诗人的完整内容：名篇精读、章内名句高亮与旁批、篇外名句、章节导读、冷知识、时间线等；思想典籍首批 20 部另带 readingGuide 典籍导读五栏（成书与作者、篇章结构、版本与注本、入门读法、后世对话）。',
+  { name: 'get_book', description: '按 id 或书名获取一部典籍/一位诗人的完整内容：名篇精读、章内名句高亮与旁批、篇外名句、章节导读、冷知识、时间线等；思想源流全部 39 部人物/专题档另带 readingGuide 典籍导读五栏（成书与作者、篇章结构、版本与注本、入门读法、后世对话）。',
     inputSchema: { type: 'object', required: ['module'], properties: {
       module: { type: 'string', enum: ['thought', 'shiwen', 'gewu', 'myth'] },
       sect: { type: 'string', enum: Object.keys(THOUGHT_SECTS) },
@@ -2414,14 +2414,20 @@ async function selftest() {
     && !!textArt.profile?.principle && !!textArt.profile?.making && !!textArt.profile?.relics
     && bookArt.profile === undefined,
     'get_artifact 透传核心器物 profile 原理与工艺档案，未入首批条目不伪造');
-  // 思想源流 3.2.4：首批 20 部典籍带 readingGuide 五栏；未入首批的不伪造
+  // 思想源流 3.2.4：全部 39 部人物/专题档带 readingGuide 五栏（专题键 thread:<id>）
   const lzBook = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 248, method: 'tools/call', params: { name: 'get_book', arguments: { module: 'thought', sect: 'daojia', name: '道德经' } } })));
   assert(lzBook.readingGuide?.editions?.includes('王弼') && lzBook.readingGuide?.structure?.includes('八十一章')
     && !!lzBook.readingGuide?.composition && !!lzBook.readingGuide?.entry && !!lzBook.readingGuide?.dialogue
     && lzBook.readingGuide?.name === undefined,
     'get_book 思想典籍透传 readingGuide 典籍导读五栏');
   const lvBook = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 249, method: 'tools/call', params: { name: 'get_book', arguments: { module: 'thought', sect: 'zhuzi', name: '吕氏春秋' } } })));
-  assert(lvBook.readingGuide === undefined, 'get_book 未入首批的思想典籍不带 readingGuide');
+  assert(lvBook.readingGuide?.composition?.includes('吕不韦') && lvBook.readingGuide?.editions?.includes('高诱')
+    && !!lvBook.readingGuide?.structure && !!lvBook.readingGuide?.entry && !!lvBook.readingGuide?.dialogue,
+    'get_book 第二批补齐的《吕氏春秋》也带 readingGuide 五栏');
+  const xuanBook = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 252, method: 'tools/call', params: { name: 'get_book', arguments: { module: 'thought', sect: 'thread', name: '魏晋玄学·有无之辨' } } })));
+  assert(xuanBook.readingGuide?.composition?.includes('王弼') && xuanBook.readingGuide?.composition?.includes('郭象')
+    && xuanBook.readingGuide?.editions?.includes('王弼集校释') && xuanBook.readingGuide?.name === undefined,
+    'get_book 专题档（thread:<id>）同样透传 readingGuide 五栏');
   const rgSearch = await call({ jsonrpc: '2.0', id: 250, method: 'tools/call', params: { name: 'search', arguments: { q: '王弼 帛书', limit: 8 } } });
   const rgData = JSON.parse(lastText(rgSearch));
   assert(rgData.items.some((x) => x.title === '道德经' && x.type === '典籍'), 'search 命中典籍导读内容（王弼/帛书 → 道德经）');

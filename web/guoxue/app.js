@@ -264,8 +264,8 @@ function mountRelatedReading(el, key) {
 }
 
 /* 思想源流「典籍导读」（二版 3.2.4）：只挂在思想典籍详情页，不新增页签。
-   数据放 data/index/thought-reading-guides.json，键为 <学派>:<典籍 id>；首批 20 部。 */
-const THOUGHT_GUIDE_VER = "v2";
+   数据放 data/index/thought-reading-guides.json，键为 <学派>:<典籍 id>（专题统一为 thread:<id>）；覆盖全部 39 部人物/专题档。 */
+const THOUGHT_GUIDE_VER = "v3";
 const THOUGHT_GUIDE_FIELDS = [
   ["composition", "成书与作者"],
   ["structure", "篇章结构"],
@@ -285,7 +285,9 @@ const THOUGHT_GUIDES_READY = fetch(`../../data/index/thought-reading-guides.json
 function thoughtGuideKeyFor(b) {
   const sect = (b && b._sect) || currentSect;
   if (!b || !b.id || !sect || sect === "all") return "";
-  return `${sect}:${b.id}`;
+  const meta = SECT_META[sect];
+  const keySect = sect === "thread" || (meta && meta.data === "thread") ? "thread" : sect;
+  return `${keySect}:${b.id}`;
 }
 
 function renderThoughtGuideBlock(key) {
@@ -2323,7 +2325,7 @@ function renderBookDetail(b) {
     if (b.kernel) html += `<p class="core-kernel"><span class="core-kernel-tag">思想内核</span>${b.kernel}</p>`;
     html += `</div>`;
   }
-  // 思想源流「典籍导读」：典籍详情固定块（二版 3.2.4），首批 20 部；未入首批页不占位
+  // 思想源流「典籍导读」：典籍详情固定块（二版 3.2.4），全部 39 部；无导读数据时不占位
   html += `<div id="thought-guide-slot"></div>`;
   // 书籍结构：格物致知、神话异志，以及诗词板块里的作品集，都按篇目先后列「章节介绍」
   if ((currentSect === "gewu" || currentSect === "myth" || currentSect === "shiwen") && b.outline && b.outline.length) {
@@ -2413,7 +2415,7 @@ function renderBookDetail(b) {
   html += `<div id="related-reading-slot"></div>`;
   el.innerHTML = html;
   const contentKey = relatedReadingKeyFor(b);
-  mountThoughtGuide(el, contentKey);
+  mountThoughtGuide(el, thoughtGuideKeyFor(b));
   mountRelatedReading(el, contentKey);
   // 格物典藏详情：标题行右侧「返回格物首页」按钮
   const gewuHomeBtnEl = el.querySelector("[data-gewu-home-back]");
