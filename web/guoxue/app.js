@@ -2182,6 +2182,36 @@ function renderReadingAidItems(items) {
     .join("");
 }
 
+function renderReadingAidExtras(aids) {
+  const comparisons = Array.isArray(aids.comparisons)
+    ? aids.comparisons.filter(it => it && String(it.book || "").trim() && String(it.label || "").trim())
+    : [];
+  const reception = typeof aids.reception === "string" ? aids.reception.trim() : "";
+  if (!comparisons.length && !reception) return "";
+  const inFrame = !!(window.top && window.top !== window.self);
+  const top = inFrame ? ' target="_top"' : "";
+  const compareHtml = comparisons.length
+    ? `<section class="reading-aid-card reading-aid-compare">
+        <div class="reading-aid-label">同题对照</div>
+        <div class="reading-aid-compare-list">${comparisons.map(it => {
+          const book = String(it.book).trim();
+          const chapter = Number(it.chapter) || 0;
+          return `<a class="reading-aid-compare-item" href="${esc(shiwenPathHref(book, chapter))}"${top} data-book="${esc(book)}" data-chapter="${esc(String(chapter))}">
+            <span class="reading-aid-compare-main"><b>${esc(String(it.label).trim())}</b><span class="reading-aid-compare-note">${esc(String(it.note || "").trim())}</span></span>
+            <span class="reading-aid-compare-arrow">对照 →</span>
+          </a>`;
+        }).join("")}</div>
+      </section>`
+    : "";
+  const receptionHtml = reception
+    ? `<section class="reading-aid-card reading-aid-reception">
+        <div class="reading-aid-label">后世回响</div>
+        <p class="reading-aid-text">${esc(reception)}</p>
+      </section>`
+    : "";
+  return `<div class="reading-aid-extras">${compareHtml}${receptionHtml}</div>`;
+}
+
 /** 诗文单篇阅读辅助（二版 3.3.4）：直接嵌入章节，不另设模块或页签。 */
 function renderReadingAids(c) {
   const aids = c && c.readingAids;
@@ -2198,9 +2228,10 @@ function renderReadingAids(c) {
   return `<div class="reading-aids">
     <div class="reading-aids-head">
       <span class="reading-aids-title">阅读辅助</span>
-      <span class="reading-aids-hint">字词、典故、格律与版本</span>
+      <span class="reading-aids-hint">字词、典故、格律、版本与同题对照</span>
     </div>
     <div class="reading-aids-grid">${cards.join("")}</div>
+    ${renderReadingAidExtras(aids)}
   </div>`;
 }
 

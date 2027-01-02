@@ -1010,8 +1010,23 @@ html.explanations-off body[data-sect="shiwen"] .chapter-source { display: none; 
 .chapter .reading-aid-pinyin { margin-left: 2px; color: #7b918b; font-size: 12px; font-weight: 400; }
 .chapter .reading-aid-note { color: #55645f; }
 .chapter .reading-aid-text { margin: 0; color: #4f5c57; font-size: 13px; line-height: 1.8; }
+.chapter .reading-aid-extras { display: grid; gap: 8px; margin-top: 8px; }
+.chapter .reading-aid-compare-list { display: grid; gap: 6px; }
+.chapter .reading-aid-compare-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 7px 9px; border: 1px solid #e2ece8; border-radius: 7px;
+  background: #fbfdfc; text-decoration: none; color: #4f5c57;
+  transition: background .16s ease, border-color .16s ease;
+}
+.chapter .reading-aid-compare-item:hover { background: #f3f9f7; border-color: #b9d3cb; }
+.chapter .reading-aid-compare-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.chapter .reading-aid-compare-main b { color: #2f4f47; font-size: 13px; }
+.chapter .reading-aid-compare-note { color: #55645f; font-size: 12px; line-height: 1.65; }
+.chapter .reading-aid-compare-arrow { flex: none; color: #3f6f65; font-size: 12px; white-space: nowrap; }
 @media (max-width: 760px) {
   .chapter .reading-aids-grid { grid-template-columns: 1fr; }
+  .chapter .reading-aid-compare-item { align-items: flex-start; }
+  .chapter .reading-aid-compare-arrow { display: none; }
 }
 
 /* 长章原文/译文：限高滚动，避免《滕王阁序》《出师表》这类全篇把页面拉得过长。
