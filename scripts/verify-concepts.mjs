@@ -31,7 +31,7 @@ const groupIds = new Set(groups.map((g) => g.id));
 
 console.log(`\n核心概念：${concepts.length} 个 · ${groups.length} 个分组`);
 
-ok(concepts.length >= 20, `至少 20 个核心概念（当前 ${concepts.length}）`);
+ok(concepts.length >= 30, `至少 30 个核心概念（当前 ${concepts.length}）`);
 ok(data.meta && data.meta.title, 'meta.title 存在');
 ok(data.meta && data.meta.note, 'meta.note 存在');
 ok(groups.length >= 5, '至少 5 个内容分组');

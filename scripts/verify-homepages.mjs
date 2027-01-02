@@ -52,7 +52,7 @@ for (const s of schools) {
 }
 ok(Object.values(thoughtCounts).join('|') === '5|4|5|7|6|12', `思想六类书架收录数为 5/4/5/7/6/12（当前 ${Object.values(thoughtCounts).join('/')}）`);
 const concepts = read('data/index/thought-concepts.json');
-ok((concepts.concepts || []).length === 20, '核心概念数仍为 20');
+ok((concepts.concepts || []).length === 30, '核心概念数为 30');
 const threads = read('data/index/thought-threads.json');
 ok((threads.threads || []).length === 6, '问题线仍为 6 条');
 

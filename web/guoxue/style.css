@@ -3894,6 +3894,124 @@ button.myth-motif-book:hover { background: #a8352a; color: #fff; border-color: #
   .thought-debate-points { grid-template-columns: 1fr; gap: 6px; }
 }
 
+/* ---- 思想源流 3.2.5：诸子内部派别（七家同处一场乱世的处境、主张与交锋，并入首页不新增页签） ---- */
+.thought-zhuzi-section { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #e6d7ba; }
+.thought-zhuzi-section > .gw-home-section-head {
+  margin: 0 0 12px; padding: 8px 12px 8px 14px; align-items: center;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #e9eddf 0%, #f6f8ef 100%);
+  border-left: 3px solid #7c8a63;
+  box-shadow: inset 0 0 0 1px rgba(124, 138, 99, .16);
+}
+.thought-zhuzi-section > .gw-home-section-head h3 { color: #4c5a3d; }
+.thought-zhuzi-section > .gw-home-section-head .gw-home-section-sub { color: #6f7b5e; }
+.thought-zhuzi-overview {
+  margin: 0 0 12px; padding: 13px 16px 12px;
+  border: 1px solid #e3e0d2; border-radius: 12px; background: #fbfaf4;
+}
+.thought-zhuzi-hub { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.thought-zhuzi-hub-label {
+  flex: 0 0 auto; padding: 1px 8px; border: 1px solid #cdd6bf; border-radius: 999px;
+  background: #fffdf8; color: #4f6040; font-size: 11.5px; font-weight: 700; line-height: 1.7; white-space: nowrap;
+}
+.thought-zhuzi-hub-q {
+  margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 16px; font-weight: 700; line-height: 1.55; color: #3f4d35;
+}
+.thought-zhuzi-summary { margin: 0; font-size: 13.5px; line-height: 1.8; color: #5c5a4e; }
+.thought-zhuzi-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.thought-zhuzi-chip {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  padding: 8px 11px; text-align: left; font-family: inherit; cursor: pointer;
+  color: #4a4a3f; border: 1px solid #e0dac9; border-left: 3px solid var(--lc, #7c8a63);
+  border-radius: 10px; background: #fffdf8;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.thought-zhuzi-chip b {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 14.5px; line-height: 1.45; letter-spacing: .3px; color: #3f4b37;
+}
+.thought-zhuzi-chip span {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11px; line-height: 1.5; color: #8a806b;
+}
+.thought-zhuzi-chip:hover { border-color: #9aa784; background: #fffdf8; transform: translateY(-1px); }
+.thought-zhuzi-chip.active {
+  border-color: var(--lc, #7c8a63); background: #f4f6ec;
+  box-shadow: inset 0 0 0 1px rgba(96, 110, 75, .10), 0 3px 8px rgba(90, 66, 30, .07);
+}
+.thought-zhuzi-chip.active b { color: var(--lc, #4c5a3d); }
+.thought-zhuzi-chip:focus-visible { outline: 2px solid #7c8a63; outline-offset: 2px; }
+.thought-zhuzi-detail {
+  padding: 15px 18px 14px; border: 1px solid #e3dccb; border-top: 4px solid var(--lc, #7c8a63);
+  border-radius: 14px; background: #fffdf8; box-shadow: 0 2px 10px rgba(90, 66, 30, .05);
+}
+.thought-zhuzi-detail-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.thought-zhuzi-detail-seal {
+  flex: 0 0 40px; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #fff8ec; background: var(--lc, #7c8a63);
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 20px; font-weight: 800; line-height: 1; user-select: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22);
+}
+.thought-zhuzi-detail-title { flex: 1 1 220px; min-width: 0; }
+.thought-zhuzi-detail-kicker { margin-bottom: 1px; font-size: 11.5px; line-height: 1.5; letter-spacing: .4px; color: var(--lc, #7c8a63); }
+.thought-zhuzi-detail-title h4 {
+  margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 21px; line-height: 1.35; color: var(--ink);
+}
+.thought-zhuzi-detail-title h4 span { margin-left: 8px; font-size: 12.5px; font-weight: 400; color: #7a6a54; }
+.thought-zhuzi-book-link {
+  flex: 0 0 auto; padding: 4px 11px; border: 1px solid var(--lc, #7c8a63); border-radius: 999px;
+  color: var(--lc, #7c8a63); font-size: 12.5px; font-weight: 700; line-height: 1.6; text-decoration: none;
+  transition: background .15s ease, color .15s ease;
+}
+.thought-zhuzi-book-link:hover { background: var(--lc, #7c8a63); color: #fff; }
+.thought-zhuzi-book-link:focus-visible { outline: 2px solid #7c8a63; outline-offset: 2px; }
+.thought-zhuzi-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.thought-zhuzi-fact {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px;
+  border: 1px solid #e5dfd4; border-radius: 10px; background: #faf8f3;
+}
+.thought-zhuzi-fact-label {
+  flex: 0 0 auto; padding: 1px 7px; border: 1px solid #cdd6bf; border-radius: 999px; background: #fffdf8;
+  color: #4f6040; font-size: 11.5px; font-weight: 700; line-height: 1.6; white-space: nowrap;
+}
+.thought-zhuzi-fact p { margin: 0; font-size: 13px; line-height: 1.7; color: #564a3b; }
+.thought-zhuzi-points {
+  margin-top: 12px; padding: 12px 14px 13px;
+  border: 1px dashed #d9dccd; border-radius: 12px; background: #f9f8f2;
+}
+.thought-zhuzi-points h4 {
+  margin: 0 0 8px; font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  font-size: 15px; line-height: 1.5; color: #4c5a3d;
+}
+.thought-zhuzi-point-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.thought-zhuzi-point { display: flex; align-items: flex-start; gap: 8px; }
+.thought-zhuzi-point-label {
+  flex: 0 0 auto; padding: 1px 7px; border: 1px solid #cdd6bf; border-radius: 999px; background: #fffdf8;
+  color: #4f6040; font-size: 11.5px; font-weight: 700; line-height: 1.6; white-space: nowrap;
+}
+.thought-zhuzi-point p { margin: 0; font-size: 13px; line-height: 1.7; color: #5a564a; }
+@media (max-width: 760px) {
+  .thought-zhuzi-section { margin-top: 16px; padding-top: 13px; }
+  .thought-zhuzi-section > .gw-home-section-head { margin-bottom: 9px; padding: 7px 10px 7px 11px; border-radius: 9px; gap: 2px 10px; }
+  .thought-zhuzi-overview { padding: 11px 12px 10px; border-radius: 11px; }
+  .thought-zhuzi-hub { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .thought-zhuzi-hub-q { font-size: 14.5px; line-height: 1.6; }
+  .thought-zhuzi-summary { font-size: 13px; line-height: 1.8; }
+  .thought-zhuzi-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .thought-zhuzi-chip { padding: 8px 9px; }
+  .thought-zhuzi-chip b { font-size: 13.5px; }
+  .thought-zhuzi-chip span { font-size: 10.5px; }
+  .thought-zhuzi-detail { padding: 13px 12px 11px; border-radius: 12px; }
+  .thought-zhuzi-detail-title h4 { font-size: 19px; }
+  .thought-zhuzi-facts { grid-template-columns: 1fr; gap: 6px; }
+  .thought-zhuzi-points { padding: 11px 12px 12px; border-radius: 11px; }
+  .thought-zhuzi-point-grid { grid-template-columns: 1fr; gap: 7px; }
+}
+
 /* ---- 诗文鉴赏 3.3.5：诗体线 + 主题线（并入诗文首页的精选目录层，不新增模块/页签） ---- */
 .shiwen-paths-section { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #e6d7ba; }
 .shiwen-path-tabs {

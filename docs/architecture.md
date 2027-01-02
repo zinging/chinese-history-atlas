@@ -24,6 +24,8 @@
 
 帝王谱系的数据分布与其余四板块不同：夏商周秦汉晋、南北朝、隋唐五代宋元清及三国等各占一个顶层目录，汉拆为 `xihan/`、`xin/`、`donghan/` 三个原始目录；明朝因是最初的数据原型，散落在 `data/emperors/`、`data/cases/`、`data/events/`、`data/people/`、`data/quiz/`、`data/routes/` 等顶层目录。这是历史遗留，不是设计选择。
 
+帝王谱系「全部」总览首页另挂「读帝王之前必知」13 个读史术语卡（`data/index/emperor-primer.json`，分称谓与纪年 / 皇位继承 / 宫廷权力 / 地方与军权四组），由 `web/app.js` 的 `loadEmperorPrimer` / `renderEmperorPrimer` 渲染：四组按钮 + 组内术语按钮逐张切换（同一时间只显示一张卡），`setEmperorPrimerSelection` 控制显隐与 `aria-selected`，`bindEmperorPrimerControls` 绑定点击与方向键；各朝首页「读之前先知道」旁的「术语速查」调用 `openEmperorPrimer` 跳回总览位置，深链支持 `?dynasty=all&primer=<id>`（自动切到所属分组和高亮术语卡），MCP 检索类型为「读史术语」，校验 `npm run verify:emperor-primer`。
+
 四个 iframe 板块共用 `web/guoxue/app.js` 一份代码，通过 `<body data-sect="myth">` 与 `SECT_META` 里的 `data` 字段切换数据源。诗词、格物、神话三个页面本质上是同一套渲染逻辑锁定到不同数据集，页面上少了流派切换条。
 
 ## 模块化机制
@@ -73,7 +75,7 @@
 | 板块 | 规模 |
 |---|---|
 | 帝王谱系 | 15 个朝代节点 · 194 位帝王 · 1264 条生平时间线 · 565 条重大事件 · 258 个舆图事件 · 258 位人物 · 64 件悬案 · 97 道史论题 · 63 条路线 |
-| 思想源流 | 5 流派 39 部经典（全部含「典籍导读」） · 20 个核心概念 · 15 件公案 · 13 道问典 · 24 条行迹路线（82 个途经点）· 51 处古今地名 · 38 件百家纪事 |
+| 思想源流 | 5 流派 39 部经典（全部含「典籍导读」） · 30 个核心概念 · 15 件公案 · 13 道问典 · 24 条行迹路线（82 个途经点）· 51 处古今地名 · 38 件百家纪事 |
 | 诗文鉴赏 | 63 位文人 + 6 部作品集（精选读本）· 233 篇名篇精读 · 13 场公案 · 41 道问典 · 13 条诗路 · 72 件生平事件 |
 | 格物致知 | 30 部典籍 · 94 件器物（36 件含「原理与工艺」完整档案） · 25 件公案 · 27 道问典 · 6 条门类源流（八时段：先秦/秦汉/魏晋南北朝/隋唐/两宋/元/明/清） |
 | 神话异志 | 10 部经典 · 6 段文类 · 116 条神话图鉴 · 14 个母题 · 20 条重点条目流变 · 6 条古舆图路线（77 个热点）· 11 道探问 |
@@ -106,7 +108,9 @@
 
 神话异志「志怪典籍」的「全部」默认态是「中华神话异志总览」首页（不新增页签，仍为志怪典籍 / 神话图鉴 / 神话舆图 / 探问异闻）：顶部为六段文类头像卡，其下是总览卡、六段文类演进、14 个母题索引（默认展开「狐鬼」）与 20 条重点条目五层流变；三段内容集中在 `data/myth/home.json`，10 部典籍、116 条图鉴与 11 条探问的 `category` / `cat` 同步为六段文类（上古神话 / 志怪 / 唐小说 / 神魔长篇 / 狐鬼笔记 / 文人小说）。
 
-思想源流「典籍长廊 → 按学派 → 全部」的默认态是「中华思想源流总览」首页（不新增页签，三种读法不变）：六张书架头像卡（头像与收录数取自各书架数据）→ 总览卡（39 部典籍 / 5 大学派 / 20 个核心概念 / 6 条问题线）→ 学派源流六张导读卡 → 「师承与论争」六组关系图 + 短文（`data/index/thought-debates.json`，21 个回应节点关联 21 部典籍，支持 `?tab=books&debate=<id>` 深链）；导读数据在 `data/index/thought-home.json`，由 `web/guoxue/app.js` 的 `isThoughtHome` / `syncThoughtHomeView` / `renderThoughtHome` / `renderThoughtDebates` 驱动，详情标题行提供「← 返回思想首页」。
+思想源流「典籍长廊 → 按学派 → 全部」的默认态是「中华思想源流总览」首页（不新增页签，三种读法不变）：六张书架头像卡（头像与收录数取自各书架数据）→ 总览卡（39 部典籍 / 5 大学派 / 30 个核心概念 / 6 条问题线）→ 学派源流六张导读卡 → 「诸子内部派别」（`data/index/thought-zhuzi-schools.json`，兵、墨、法、名、阴阳、纵横、杂七家，固定写局势/主张/交锋/后世并附四条争点对照，支持 `?tab=books&zhuzi=<id>` 深链）→ 「师承与论争」六组关系图 + 短文（`data/index/thought-debates.json`，21 个回应节点关联 21 部典籍，支持 `?tab=books&debate=<id>` 深链）；导读数据在 `data/index/thought-home.json`，由 `web/guoxue/app.js` 的 `isThoughtHome` / `syncThoughtHomeView` / `renderThoughtHome` / `renderThoughtZhuzi` / `renderThoughtDebates` 驱动，详情标题行提供「← 返回思想首页」。
+
+思想源流「核心概念」（二版 3.2.1）：`data/index/thought-concepts.json`（`v2`，30 个概念 / 6 个分组）为「按概念」第三种读法的数据源，每张卡含一句话定义、原典引文与白话、出处语境、四段后世演变、常见误解、相关人物典籍、问题线与相邻概念；`web/guoxue/app.js` 的 `ensureConceptData` / `renderConceptCats` / `renderConceptGrid` / `renderConceptDetail` / `openConcept` 驱动概念卡横轨与单概念详情，深链 `?module=guoxue&tab=books&view=concept&concept=<id>`（旧 `tab=concepts` 兼容），MCP 检索同步收录，校验 `npm run verify:concepts`。
 
 思想源流典籍页「典籍导读」（二版 3.2.4）：`data/index/thought-reading-guides.json` 的 `entries` 按 `<学派>:<典籍 id>` 存 `{ composition, structure, editions, entry, dialogue }` 五栏，覆盖全部 39 部人物/专题档（儒家 5 / 道家 4 / 佛学 5 / 诸子 7 / 理学心学 6 / 专题 12，专题统一用 `thread:<id>`）。`web/guoxue/app.js` 的 `THOUGHT_GUIDE_FIELDS` / `renderThoughtGuideBlock` / `mountThoughtGuide` 在典籍详情「核心思想」之后、时间线之前渲染固定内容块（柔和黄色系），不新增页签，隐藏专题学派的详情页会先归一为 `thread:<id>` 取数；MCP `get_book` 透传 `readingGuide`，检索索引把五栏并入典籍正文；校验 `npm run verify:thought-guides`。
 

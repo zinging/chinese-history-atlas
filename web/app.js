@@ -67,6 +67,32 @@ async function loadDynastyHomes() {
 
 let DATA = null; // { emperors:[], people:[], events:[], places:[], routes:[] }
 
+/* 帝王谱系 3.1.3「读帝王之前必知」：13 个读史常见术语卡（data/index/emperor-primer.json）。
+   全部总览首页展示，四组按钮 + 组内术语按钮逐张切换，节省纵向篇幅；
+   各朝首页「读之前先知道」旁的「术语速查」可跳回总览对应区块。 */
+let EMPEROR_PRIMER = null;
+let EMPEROR_PRIMER_PENDING = null;
+let emperorPrimerGroup = '';
+let emperorPrimerTerm = '';
+const emperorPrimerLastTerm = {};
+async function loadEmperorPrimer() {
+  if (EMPEROR_PRIMER) return EMPEROR_PRIMER;
+  if (!EMPEROR_PRIMER_PENDING) {
+    EMPEROR_PRIMER_PENDING = loadJSON('../data/index/emperor-primer.json')
+      .then((doc) => {
+        EMPEROR_PRIMER = doc && typeof doc === 'object' ? doc : { groups: [], terms: [] };
+        return EMPEROR_PRIMER;
+      })
+      .catch((e) => {
+        console.warn('读帝王之前必知数据加载失败：', e);
+        EMPEROR_PRIMER = { groups: [], terms: [] };
+        return EMPEROR_PRIMER;
+      })
+      .finally(() => { EMPEROR_PRIMER_PENDING = null; });
+  }
+  return EMPEROR_PRIMER_PENDING;
+}
+
 /* 跨板块「延伸阅读」（二版 4.2）：帝王详情底部读取人工校对的深链表。
    全站只加载一份；详情打开时若数据还没返回，挂载槽会等它到达后补画。 */
 const RELATED_MOD_LABEL = {
@@ -1309,6 +1335,167 @@ function homeEmperorPicks(list, max = 5) {
   return picks;
 }
 
+function renderEmperorPrimer() {
+  const data = EMPEROR_PRIMER;
+  if (!data || !Array.isArray(data.terms) || !data.terms.length) return '';
+  const terms = data.terms;
+  const groupList = (Array.isArray(data.groups) ? data.groups : [])
+    .filter((g) => terms.some((t) => t.group === g.id));
+  if (!groupList.length) return '';
+  const accentOf = (g) => (/^#[0-9a-fA-F]{6}$/.test(String(g.color || '')) ? g.color : '#9a4128');
+  const curGroup = groupList.find((g) => g.id === emperorPrimerGroup) || groupList[0];
+  const curTerms = terms.map((t, i) => ({ t, i })).filter(({ t }) => t.group === curGroup.id);
+  if (!curTerms.length) return '';
+  const curTerm = curTerms.find(({ t }) => t.id === emperorPrimerTerm) || curTerms[0];
+  emperorPrimerGroup = curGroup.id;
+  emperorPrimerTerm = curTerm.t.id;
+  emperorPrimerLastTerm[curGroup.id] = curTerm.t.id;
+
+  const tabsHtml = groupList.map((g) => {
+    const on = g.id === curGroup.id;
+    const count = terms.filter((t) => t.group === g.id).length;
+    return `<button type="button" class="dh-primer-tab${on ? ' is-active' : ''}" role="tab" id="primer-tab-${escapeHtml(g.id)}" data-primer-tab="${escapeHtml(g.id)}" aria-controls="primer-panel-${escapeHtml(g.id)}" aria-selected="${on ? 'true' : 'false'}" tabindex="${on ? '0' : '-1'}" style="--primer-accent:${accentOf(g)}">
+      <span>${escapeHtml(g.name || '')}</span><span class="dh-primer-tab-count">${count}</span>
+    </button>`;
+  }).join('');
+
+  const groupsHtml = groupList.map((g) => {
+    const items = terms.map((t, i) => ({ t, i })).filter(({ t }) => t.group === g.id);
+    const isOnGroup = g.id === curGroup.id;
+    const remembered = emperorPrimerLastTerm[g.id];
+    const activeTermId = isOnGroup
+      ? curTerm.t.id
+      : (items.some(({ t }) => t.id === remembered) ? remembered : items[0].t.id);
+    const accent = accentOf(g);
+    const termButtons = items.map(({ t }) => {
+      const on = isOnGroup && t.id === activeTermId;
+      return `<button type="button" class="dh-primer-term${on ? ' is-active' : ''}" role="tab" id="primer-term-${escapeHtml(t.id)}" data-primer-term="${escapeHtml(t.id)}" aria-controls="primer-card-${escapeHtml(t.id)}" aria-selected="${on ? 'true' : 'false'}" tabindex="${on ? '0' : '-1'}">${escapeHtml(t.name)}</button>`;
+    }).join('');
+    const cards = items.map(({ t, i }) => {
+      const seq = String(i + 1).padStart(2, '0');
+      const on = isOnGroup && t.id === activeTermId;
+      return `<article class="dh-primer-card${on ? ' is-active' : ''}" id="primer-card-${escapeHtml(t.id)}" role="tabpanel" aria-labelledby="primer-term-${escapeHtml(t.id)}" data-primer-card="${escapeHtml(t.id)}"${on ? '' : ' hidden'}>
+        <div class="dh-primer-card-head"><span class="dh-primer-seq" aria-hidden="true">${seq}</span><h4>${escapeHtml(t.name)}</h4></div>
+        <p class="dh-primer-def">${escapeHtml(t.oneLine || '')}</p>
+        <dl class="dh-primer-rows">
+          <div><dt>读史时</dt><dd>${escapeHtml(t.usage || '')}</dd></div>
+          <div><dt>提醒</dt><dd>${escapeHtml(t.misread || '')}</dd></div>
+        </dl>
+      </article>`;
+    }).join('');
+    return `<div class="dh-primer-panel" id="primer-panel-${escapeHtml(g.id)}" role="tabpanel" aria-labelledby="primer-tab-${escapeHtml(g.id)}" data-primer-group="${escapeHtml(g.id)}" style="--primer-accent:${accent}"${isOnGroup ? '' : ' hidden'}>
+      <div class="dh-primer-group-head">
+        <h4>${escapeHtml(g.name || '')}</h4>
+        ${g.note ? `<span>${escapeHtml(g.note)}</span>` : ''}
+      </div>
+      <div class="dh-primer-terms" role="tablist" aria-label="${escapeHtml(g.name || '')}术语">${termButtons}</div>
+      <div class="dh-primer-card-wrap">${cards}</div>
+    </div>`;
+  }).join('');
+
+  return `<section class="dh-primer" id="emperor-primer" aria-labelledby="dh-primer-title">
+    <div class="dh-primer-head">
+      <div class="dh-primer-head-main">
+        <h3 id="dh-primer-title">${escapeHtml(data.title || '读帝王之前必知')}</h3>
+        ${data.subtitle ? `<p class="dh-primer-sub">${escapeHtml(data.subtitle)}</p>` : ''}
+      </div>
+      <div class="dh-primer-tabs" role="tablist" aria-label="读史术语分组">${tabsHtml}</div>
+    </div>
+    <div class="dh-primer-panels">${groupsHtml}</div>
+  </section>`;
+}
+
+/** 切换读史术语的分组与卡片：不重绘整块，只切 hidden / aria-selected 与 tab 焦点。 */
+function setEmperorPrimerSelection(groupId, termId) {
+  const host = document.querySelector('#emperor-primer');
+  const data = EMPEROR_PRIMER;
+  if (!host || !data || !Array.isArray(data.terms) || !data.terms.length) return null;
+  const groupList = (Array.isArray(data.groups) ? data.groups : [])
+    .filter((g) => data.terms.some((t) => t.group === g.id));
+  if (!groupList.length) return null;
+  const wantedTerm = termId ? data.terms.find((t) => t.id === termId) : null;
+  const wantGroupId = wantedTerm ? wantedTerm.group : groupId;
+  const g = groupList.find((x) => x.id === wantGroupId)
+    || groupList.find((x) => x.id === emperorPrimerGroup)
+    || groupList[0];
+  const items = data.terms.filter((t) => t.group === g.id);
+  const t = (wantedTerm && wantedTerm.group === g.id)
+    ? wantedTerm
+    : (items.find((x) => x.id === emperorPrimerLastTerm[g.id])
+      || items.find((x) => x.id === emperorPrimerTerm)
+      || items[0]);
+  emperorPrimerGroup = g.id;
+  emperorPrimerTerm = t.id;
+  emperorPrimerLastTerm[g.id] = t.id;
+  host.querySelectorAll('[data-primer-tab]').forEach((btn) => {
+    const on = btn.dataset.primerTab === g.id;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    btn.tabIndex = on ? 0 : -1;
+  });
+  host.querySelectorAll('[data-primer-group]').forEach((panel) => {
+    panel.hidden = panel.dataset.primerGroup !== g.id;
+  });
+  host.querySelectorAll('[data-primer-term]').forEach((btn) => {
+    const on = btn.dataset.primerTerm === t.id;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    btn.tabIndex = on ? 0 : -1;
+  });
+  host.querySelectorAll('[data-primer-card]').forEach((card) => {
+    const on = card.dataset.primerCard === t.id;
+    card.hidden = !on;
+    card.classList.toggle('is-active', on);
+  });
+  return t;
+}
+
+/** 绑定「读帝王之前必知」的分组/术语按钮与方向键切换。 */
+function bindEmperorPrimerControls(host) {
+  if (!host) return;
+  host.querySelectorAll('[data-primer-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => setEmperorPrimerSelection(btn.dataset.primerTab, ''));
+  });
+  host.querySelectorAll('[data-primer-term]').forEach((btn) => {
+    btn.addEventListener('click', () => setEmperorPrimerSelection('', btn.dataset.primerTerm));
+  });
+  host.querySelectorAll('.dh-primer-tabs, .dh-primer-terms').forEach((list) => {
+    list.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+      const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+      e.preventDefault();
+      let next = idx;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      tabs[next].click();
+      tabs[next].focus();
+    });
+  });
+}
+
+async function openEmperorPrimer(termId) {
+  if (currentDynasty !== 'all') {
+    await switchDynasty('all');
+  } else if ($('#emperor-detail') && !$('#emperor-detail').classList.contains('hidden')) {
+    showDynastyHome();
+  }
+  const host = document.querySelector('#emperor-primer');
+  if (!host) return;
+  if (termId) setEmperorPrimerSelection('', termId);
+  host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (termId) {
+    const card = Array.from(host.querySelectorAll('[data-primer-card]')).find((x) => x.dataset.primerCard === termId);
+    if (card) {
+      card.classList.add('is-focus');
+      setTimeout(() => card.classList.remove('is-focus'), 3200);
+    }
+  }
+}
+
 function renderDynastyHome() {
   const host = $('#dynasty-home');
   if (!host || !DATA) return;
@@ -1316,6 +1503,7 @@ function renderDynastyHome() {
   const item = homeDynastyData(d);
   const title = homeDynastyFullTitle(d);
   const emps = DATA.emperors || [];
+  const hasPrimer = !!(EMPEROR_PRIMER && Array.isArray(EMPEROR_PRIMER.terms) && EMPEROR_PRIMER.terms.length);
   host.classList.remove('hidden');
 
   // 总览：列十五个朝代卡片，点卡片进入该朝首页（顶上的 15 张朝代汇总卡也可进入；总览里保留各朝定位语与收录帝数）。
@@ -1345,11 +1533,13 @@ function renderDynastyHome() {
       </header>
       ${item.intro ? `<p class="dh-intro">${escapeHtml(item.intro)}</p>` : ''}
       <section class="dh-block"><h3>按朝代进入</h3><div class="dh-all-grid">${cards}</div></section>
+      ${renderEmperorPrimer()}
       ${item.questions.length ? `<section class="dh-block"><h3>读之前想一想</h3><ul class="dh-questions">${item.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}</ul></section>` : ''}
     </article>`;
     host.querySelectorAll('[data-home-goto]').forEach((btn) => {
       btn.addEventListener('click', () => switchDynasty(btn.dataset.homeGoto));
     });
+    bindEmperorPrimerControls(host);
     return;
   }
 
@@ -1369,6 +1559,9 @@ function renderDynastyHome() {
       <b>${escapeHtml(b.title || '')}</b>
       <p>${escapeHtml(b.text || '')}</p>
     </div>`).join('');
+  const primerJumpHtml = hasPrimer
+    ? `<button type="button" class="dh-primer-jump" data-open-primer title="到朝代总览查看 13 个读史常见词">术语速查</button>`
+    : '';
 
   const empPicks = homeEmperorPicks(emps, 5);
   const empHtml = empPicks.map((e) => `
@@ -1412,7 +1605,7 @@ function renderDynastyHome() {
       </div>
       <aside class="dh-side">
         ${questionsHtml ? `<section class="dh-block"><h3>先弄懂的问题</h3><ul class="dh-questions">${questionsHtml}</ul></section>` : ''}
-        ${backgroundHtml ? `<section class="dh-block"><h3>读之前先知道</h3>${backgroundHtml}</section>` : ''}
+        ${(backgroundHtml || primerJumpHtml) ? `<section class="dh-block"><div class="dh-block-head"><h3>读之前先知道</h3>${primerJumpHtml}</div>${backgroundHtml}</section>` : ''}
         ${empHtml ? `<section class="dh-block"><h3>本朝核心帝王 <span class="dh-hint">选读</span></h3><div class="dh-emp-chips">${empHtml}</div></section>` : ''}
       </aside>
     </div>
@@ -1424,6 +1617,9 @@ function renderDynastyHome() {
   });
   host.querySelectorAll('[data-home-emperor]').forEach((btn) => {
     btn.addEventListener('click', () => openEmperorFromHome(btn.dataset.homeEmperor));
+  });
+  host.querySelectorAll('[data-open-primer]').forEach((btn) => {
+    btn.addEventListener('click', () => openEmperorPrimer());
   });
 }
 
@@ -6790,7 +6986,7 @@ async function switchDynasty(d) {
   applyDynastyText(d);
   // 重新加载数据并渲染
   try {
-    await Promise.all([loadAll(), loadBoundaries(), loadDynastyHomes()]);
+    await Promise.all([loadAll(), loadBoundaries(), loadDynastyHomes(), loadEmperorPrimer()]);
     if (token !== _dynastyToken) return;   // 期间又切了朝代，丢弃这次结果
     renderTimeline();
     // 探案问史只在当前就停在该页时才渲染：分批加载下首屏不为了一个隐藏页签去补数据
@@ -7575,7 +7771,7 @@ async function applyDeepLink() {
   }
   // 历史板块深链（dynasty / page / emperor）：从其他 iframe 板块跨进来时，先切回帝王谱系面板。
   // initModules() 会按 sessionStorage 恢复上一次停留的 iframe；若不先切回，朝代/皇帝虽已切换，用户仍停在旧模块。
-  const wantsHistory = (!moduleId || moduleId === 'history') && (dynasty || page || params.get('emperor'));
+  const wantsHistory = (!moduleId || moduleId === 'history') && (dynasty || page || params.get('emperor') || params.get('primer'));
   if (wantsHistory && typeof activateModule === 'function') {
     await waitForEmp(() => document.querySelector('.mega-btn[data-mega="history"]'));
     activateModule('history');
@@ -7632,6 +7828,29 @@ async function applyDeepLink() {
       if (ok) document.querySelectorAll('#timeline-scroll .emp-card')[idx].click();
     }
   }
+  // 读帝王之前必知：?dynasty=all&primer=<id> 自动切到所属分组/术语并高亮对应卡片
+  const primerId = params.get('primer');
+  if (primerId) {
+    if (currentDynasty !== 'all') await switchDynasty('all');
+    const ok = await waitForEmp(() => document.querySelector('#emperor-primer'), 60, 80);
+    if (ok) {
+      const section = document.querySelector('#emperor-primer');
+      const primerTerms = (EMPEROR_PRIMER && Array.isArray(EMPEROR_PRIMER.terms)) ? EMPEROR_PRIMER.terms : [];
+      const primerGroups = (EMPEROR_PRIMER && Array.isArray(EMPEROR_PRIMER.groups)) ? EMPEROR_PRIMER.groups : [];
+      const term = primerTerms.find((t) => t.id === primerId);
+      const group = !term ? primerGroups.find((g) => g.id === primerId) : null;
+      if (term) setEmperorPrimerSelection('', term.id);
+      else if (group) setEmperorPrimerSelection(group.id, '');
+      const card = term
+        ? Array.from(section.querySelectorAll('[data-primer-card]')).find((x) => x.dataset.primerCard === primerId)
+        : null;
+      (card || section).scrollIntoView({ block: card ? 'center' : 'start', behavior: 'smooth' });
+      if (card) {
+        card.classList.add('is-focus');
+        setTimeout(() => card.classList.remove('is-focus'), 3200);
+      }
+    }
+  }
   // 悬案：切到对应分类并高亮
   const caseId = params.get('case');
   if (page === 'cases' && caseId) {
@@ -7674,7 +7893,7 @@ async function applyDeepLink() {
   try {
     // 只拉时间线必需的帝纪数据；边界 GeoJSON 是地图专用，延迟到首次开地图再取，
     // 避免首屏多等一个 JSON 往返，让帝纪文字先渲染出来。
-    await Promise.all([loadAll(), loadDynastyHomes()]);
+    await Promise.all([loadAll(), loadDynastyHomes(), loadEmperorPrimer()]);
     // LLM 配置（侦探页卡片内加载）
     loadLLMConfig();
     // 初始默认朝代的页头/图例/页脚文案

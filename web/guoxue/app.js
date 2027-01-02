@@ -327,9 +327,9 @@ const THREAD_SECT_CACHE = {};      // 问题线节点按需取书：sect -> inde
 let bookOpenSeq = 0;               // 打开详情的序号：切读法时作废尚未返回的首次加载
 let threadOpenSeq = 0;             // 问题线默认首卡：切线程/切读法时作废尚未返回的自动打开
 
-/* 思想源流「按概念」读法：20 个核心概念，一概念一原典、后世演变与站内互链。
+/* 思想源流「按概念」读法：30 个核心概念，一概念一原典、后世演变与站内互链。
    数据为 data/index/thought-concepts.json；与按学派、按问题并列，不单独占页签。 */
-const CONCEPT_VER = "v1";
+const CONCEPT_VER = "v2";
 let conceptData = null;            // { meta, concepts }
 let conceptLoadP = null;           // 并发去重
 let conceptLoadFailed = false;
@@ -371,6 +371,12 @@ let thoughtDebateData = null;
 let thoughtDebateLoadP = null;
 let thoughtDebateLoadFailed = false;
 let thoughtDebateSel = "";
+/* 思想源流二版 3.2.5「诸子内部派别」：七家同处一场乱世的处境、主张与交锋，并入思想首页「学派源流」之后，不新增页签。 */
+const THOUGHT_ZHUZI_VER = "v1";
+let thoughtZhuziData = null;
+let thoughtZhuziLoadP = null;
+let thoughtZhuziLoadFailed = false;
+let thoughtZhuziSel = "";
 const SHIWEN_HOME_VER = "v3";
 let shiwenHomeData = null;
 let shiwenHomeLoadP = null;
@@ -3264,6 +3270,19 @@ function ensureThoughtDebateData() {
   return thoughtDebateLoadP;
 }
 
+function ensureThoughtZhuziData() {
+  if (thoughtZhuziData) return Promise.resolve(thoughtZhuziData);
+  if (thoughtZhuziLoadP) return thoughtZhuziLoadP;
+  thoughtZhuziLoadP = fetch(`../../data/index/thought-zhuzi-schools.json?v=${THOUGHT_ZHUZI_VER}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`加载诸子内部派别失败 (${r.status})`);
+      return r.json();
+    })
+    .then((d) => { thoughtZhuziData = d; return d; })
+    .catch((err) => { thoughtZhuziLoadP = null; throw err; });
+  return thoughtZhuziLoadP;
+}
+
 /** 思想典籍深链地址：壳层内跳到顶层壳页带 module=guoxue，独立页直接落到本页 query。 */
 function thoughtBookHref(bookId) {
   const qs = new URLSearchParams();
@@ -3338,7 +3357,64 @@ function renderThoughtDebates() {
   panel.innerHTML = renderThoughtDebateDetail(active, idx, debates.length, booksById);
 }
 
-/** 思想源流首页：六类书架头像卡（取代表典籍画像）+ 总览卡统计 + 学派源流导读 + 师承与论争。 */
+/** 渲染思想首页「诸子内部派别」：共同问题 + 七家切换 + 当前一家的局势/主张/交锋/后世 + 七家争点对照。 */
+function renderThoughtZhuzi() {
+  const body = $("#thought-zhuzi-body");
+  if (!body) return;
+  if (thoughtZhuziLoadFailed) {
+    body.innerHTML = `<div class="lazy-error">诸子内部派别加载失败，请稍后刷新重试。</div>`;
+    return;
+  }
+  if (!thoughtZhuziData) {
+    if (!body.querySelector(".lazy-loading")) body.innerHTML = `<div class="lazy-loading">诸子内部派别加载中…</div>`;
+    ensureThoughtZhuziData()
+      .then(() => { if (thoughtZhuziData) renderThoughtZhuzi(); })
+      .catch(() => { thoughtZhuziLoadFailed = true; renderThoughtZhuzi(); });
+    return;
+  }
+  const schools = Array.isArray(thoughtZhuziData.schools) ? thoughtZhuziData.schools : [];
+  if (!schools.length) { body.innerHTML = ""; return; }
+  if (!schools.some((s) => s.id === thoughtZhuziSel)) thoughtZhuziSel = schools[0].id;
+  const idx = Math.max(0, schools.findIndex((s) => s.id === thoughtZhuziSel));
+  const active = schools[idx];
+  const booksById = new Map((bookData.books || []).map((b) => [b.id, b]));
+  const activeBook = booksById.get(active.book || "");
+  const activeBookName = activeBook && activeBook.name ? `《${activeBook.name}》` : "原典";
+  const top = (window.top && window.top !== window.self) ? ' target="_top"' : "";
+  const overview = `<div class="thought-zhuzi-overview">`
+    + `<div class="thought-zhuzi-hub"><span class="thought-zhuzi-hub-label">共同问题</span>`
+    + `<p class="thought-zhuzi-hub-q">${esc(thoughtZhuziData.question || "")}</p></div>`
+    + `<p class="thought-zhuzi-summary">${esc(thoughtZhuziData.summary || "")}</p></div>`;
+  const chips = schools.map((s) =>
+    `<button type="button" class="thought-zhuzi-chip${s.id === active.id ? " active" : ""}" role="tab" aria-selected="${s.id === active.id ? "true" : "false"}" data-thought-zhuzi="${esc(s.id)}" style="--lc:${esc(s.color || "#4b5f73")}">`
+    + `<b>${esc(s.name || "")}</b><span>${esc(s.rep || "")} · ${esc(s.period || "")}</span></button>`).join("");
+  const factRows = [
+    ["时代局势", active.context || ""],
+    ["核心主张", active.claim || ""],
+    ["与谁交锋", active.debate || ""],
+    ["后世去向", active.legacy || ""],
+  ].map(([label, text]) =>
+    `<div class="thought-zhuzi-fact"><span class="thought-zhuzi-fact-label">${esc(label)}</span><p>${esc(text)}</p></div>`).join("");
+  const bookLink = active.book
+    ? `<a class="thought-zhuzi-book-link" href="${esc(thoughtBookHref(active.book))}"${top} data-book="${esc(active.book)}">读${esc(activeBookName)} →</a>`
+    : "";
+  const detail = `<article class="thought-zhuzi-detail" style="--lc:${esc(active.color || "#4b5f73")}">`
+    + `<header class="thought-zhuzi-detail-head">`
+    + `<span class="thought-zhuzi-detail-seal" aria-hidden="true">${esc(active.seal || active.name.slice(0, 1))}</span>`
+    + `<div class="thought-zhuzi-detail-title">`
+    + `<div class="thought-zhuzi-detail-kicker">诸子内部派别 · 第 ${idx + 1} / ${schools.length} 家 · ${esc(active.period || "")}</div>`
+    + `<h4>${esc(active.name || "")}<span>代表 ${esc(active.rep || "")}</span></h4></div>${bookLink}</header>`
+    + `<div class="thought-zhuzi-facts">${factRows}</div></article>`;
+  const points = Array.isArray(thoughtZhuziData.points) ? thoughtZhuziData.points : [];
+  const pointsHtml = points.length
+    ? `<div class="thought-zhuzi-points"><h4>同一乱世，七家争什么</h4><div class="thought-zhuzi-point-grid">`
+      + points.map((p) => `<div class="thought-zhuzi-point"><span class="thought-zhuzi-point-label">${esc(p.label || "")}</span><p>${esc(p.text || "")}</p></div>`).join("")
+      + `</div></div>`
+    : "";
+  body.innerHTML = overview + `<div class="thought-zhuzi-chips" role="tablist" aria-label="诸子内部派别">${chips}</div>` + detail + pointsHtml;
+}
+
+/** 思想源流首页：六类书架头像卡（取代表典籍画像）+ 总览卡统计 + 学派源流导读 + 诸子内部派别 + 师承与论争。 */
 function renderThoughtHome() {
   const home = $("#thought-home");
   if (!home || !isThoughtHome()) return;
@@ -3373,7 +3449,7 @@ function renderThoughtHome() {
   const setStat = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = String(n); };
   setStat("thought-home-stat-books", books.length);
   setStat("thought-home-stat-schools", schools.filter((s) => s.id !== "thread").length || 5);
-  setStat("thought-home-stat-concepts", conceptData && Array.isArray(conceptData.concepts) ? conceptData.concepts.length : 20);
+  setStat("thought-home-stat-concepts", conceptData && Array.isArray(conceptData.concepts) ? conceptData.concepts.length : 30);
   setStat("thought-home-stat-threads", threadData && Array.isArray(threadData.threads) ? threadData.threads.length : 6);
   const countFor = (id) => books.filter((b) => b._sect === id).length;
   if (strip) {
@@ -3408,6 +3484,7 @@ function renderThoughtHome() {
         + `</section>`;
     }).join("");
   }
+  renderThoughtZhuzi();
   renderThoughtDebates();
 }
 
@@ -3415,6 +3492,12 @@ function renderThoughtHome() {
   const home = $("#thought-home");
   if (!home) return;
   home.addEventListener("click", (e) => {
+    const zbtn = e.target.closest("[data-thought-zhuzi]");
+    if (zbtn && isThoughtHome()) {
+      thoughtZhuziSel = zbtn.dataset.thoughtZhuzi || "";
+      renderThoughtZhuzi();
+      return;
+    }
     const dbtn = e.target.closest("[data-thought-debate]");
     if (dbtn && isThoughtHome()) {
       thoughtDebateSel = dbtn.dataset.thoughtDebate || "";
@@ -5928,7 +6011,7 @@ document.addEventListener("click", (e) => {
 //   &tab=books|cases|artifacts|map|quiz|lineages
 //   &view=school|thread|concept（思想源流「典籍长廊」读法）
 //   &cat=<分类胶囊 id>   &book=<书 id>   &chapter=<0 起章节下标>   &name=<器物/神兽名>
-//   &case=<案件 id>      &concept=<核心概念 id>   &lineage=<门类源流 id>   &debate=<师承与论争话题 id>
+//   &case=<案件 id>      &concept=<核心概念 id>   &lineage=<门类源流 id>   &debate=<师承与论争话题 id>   &zhuzi=<诸子内部派别 id>
 //   &path=form|theme &node=<诗体线节点 id> &theme=<主题线 id>（诗文鉴赏 3.3.5 两条通读线索）
 //   &route=<路线序号>    &hotspot=<神话热点名>
 //   兼容旧概念深链：&tab=concepts[&concept=<id>] 等价于 tab=books&view=concept。
@@ -6009,6 +6092,17 @@ async function applyDeepLink() {
       const ok = await waitFor(() => document.querySelector("#thought-debate-panel .thought-debate-detail"));
       if (ok) document.querySelector("#thought-debates")?.scrollIntoView({ block: "start", behavior: "instant" });
     } catch (e) { /* 数据加载失败时首页的师承与论争区会自行显示重试提示 */ }
+  }
+  // 2.4b 思想源流「诸子内部派别」：?tab=books&zhuzi=fajia
+  const zhuziId = params.get("zhuzi");
+  if (zhuziId && currentPage === "books" && currentSect === "all") {
+    try {
+      const zd = await ensureThoughtZhuziData();
+      if (((zd && zd.schools) || []).some((s) => s.id === zhuziId)) thoughtZhuziSel = zhuziId;
+      renderThoughtZhuzi();
+      const ok = await waitFor(() => document.querySelector("#thought-zhuzi-body .thought-zhuzi-detail"));
+      if (ok) document.querySelector("#thought-zhuzi")?.scrollIntoView({ block: "start", behavior: "instant" });
+    } catch (e) { /* 数据加载失败时首页的诸子内部派别区会自行显示重试提示 */ }
   }
   // 2.5 读法：?view=thread&thread=order 直接落到某条问题线
   const thread = params.get("thread");

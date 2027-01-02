@@ -690,6 +690,33 @@ function loadThoughtDebates() {
   } catch { thoughtDebatesCache = []; }
   return thoughtDebatesCache;
 }
+/** 思想源流「诸子内部派别」：与前端同一份 data/index/thought-zhuzi-schools.json。 */
+let thoughtZhuziCache = null;
+function loadThoughtZhuziSchools() {
+  if (thoughtZhuziCache) return thoughtZhuziCache;
+  try {
+    const file = path.join(ROOT, 'data', 'index', 'thought-zhuzi-schools.json');
+    if (!fs.existsSync(file)) { thoughtZhuziCache = []; return thoughtZhuziCache; }
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    thoughtZhuziCache = Array.isArray(j.schools) ? j.schools : [];
+  } catch { thoughtZhuziCache = []; }
+  return thoughtZhuziCache;
+}
+/** 帝王谱系「读帝王之前必知」：与前端同一份 data/index/emperor-primer.json。 */
+let emperorPrimerCache = null;
+function loadEmperorPrimer() {
+  if (emperorPrimerCache) return emperorPrimerCache;
+  try {
+    const file = path.join(ROOT, 'data', 'index', 'emperor-primer.json');
+    if (!fs.existsSync(file)) { emperorPrimerCache = { groups: [], terms: [] }; return emperorPrimerCache; }
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    emperorPrimerCache = {
+      groups: Array.isArray(j.groups) ? j.groups : [],
+      terms: Array.isArray(j.terms) ? j.terms : [],
+    };
+  } catch { emperorPrimerCache = { groups: [], terms: [] }; }
+  return emperorPrimerCache;
+}
 /** 格物致知「门类源流」：与前端同一份 data/gewu/lineages.json。 */
 function loadGewuLineages() {
   try {
@@ -1484,7 +1511,7 @@ function tGetQuiz({ dynasty }) {
 // ---------- 全文检索（进程内预构建文档表 + 单字/双字倒排索引，只建一次） ----------
 const TYPE_BOOST = {
   '地图事件': 6, '皇帝': 5, '悬案': 4, '典籍': 4, '公案': 4, '热点': 4,
-  '百家纪事': 5, '生平事件': 5, '师承与论争': 4,
+  '百家纪事': 5, '生平事件': 5, '师承与论争': 4, '诸子内部派别': 4,
   '神兽': 3, '器物': 3, '问典': 3, '路线': 2,
 };
 
@@ -1616,6 +1643,16 @@ function buildSearchDocs() {
         deepLink(`index.html?page=map&dynasty=${d}&event=${enc(ev.eventId || ev.id)}`).url);
     }
   }
+  // 帝王谱系 3.1.3「读帝王之前必知」：13 个读史术语进入检索，深链落到总览首页术语卡
+  const primerDoc = loadEmperorPrimer();
+  const primerGroupName = new Map((primerDoc.groups || []).map((g) => [g.id, g.name || '']));
+  for (const t of primerDoc.terms) {
+    const groupName = primerGroupName.get(t.group) || '';
+    const summary = [groupName, t.oneLine, t.usage ? `读史时：${t.usage}` : '', t.misread ? `提醒：${t.misread}` : '']
+      .filter(Boolean).join(' ');
+    const primerLink = deepLink(`index.html?dynasty=all&primer=${enc(t.id)}`).url;
+    add('emperors', '读史术语', t.name, JSON.stringify(t) + ' ' + groupName, summary, primerLink);
+  }
   // 国学板块：典籍 / 公案 / 神兽器物 / 路线 / 问典
   const gxGroups = [
     ['thought', Object.keys(THOUGHT_SECTS)],
@@ -1688,6 +1725,13 @@ function buildSearchDocs() {
       .filter(Boolean).join(' ');
     const debateLink = deepLink(`index.html?module=${shellModule('thought')}&tab=books&debate=${enc(d.id)}`).url;
     add('thought', '师承与论争', d.title, JSON.stringify(d), summary, debateLink);
+  }
+  // 思想源流「诸子内部派别」：七家各自的时局、主张、交锋与后世去向，深链定位到思想首页对应派别。
+  for (const s of loadThoughtZhuziSchools()) {
+    const summary = [s.period ? `${s.rep || ''}（${s.period}）` : s.rep, s.context, s.claim, s.debate, s.legacy]
+      .filter(Boolean).join(' ');
+    const zhuziLink = deepLink(`index.html?module=${shellModule('thought')}&tab=books&zhuzi=${enc(s.id)}`).url;
+    add('thought', '诸子内部派别', `${s.name} · ${s.rep || ''}`, JSON.stringify(s), summary, zhuziLink);
   }
   // 格物致知「门类源流」：六条门类源流，与六大门类一一对应，按专史名与节点典籍建索引，深链定位对应专史线。
   const gewuBooks = (loadGuoxue('gewu', 'gewu').books || []);
@@ -2436,6 +2480,25 @@ async function selftest() {
   const dbData = JSON.parse(lastText(dbSearch));
   assert(dbData.items.some((x) => x.type === '师承与论争' && /程朱与陆王/.test(x.title || '') && /debate=chengzhu-luwang/.test(x.url || '')),
     'search 命中「师承与论争」程朱陆王话题并带 debate 深链');
+  // 思想源流 3.2.5「诸子内部派别」：七家进入检索，深链落到 zhuzi=<id>
+  const zzSearch = await call({ jsonrpc: '2.0', id: 253, method: 'tools/call', params: { name: 'search', arguments: { q: '兵家 孙武 慎战', limit: 20 } } });
+  const zzData = JSON.parse(lastText(zzSearch));
+  assert(zzData.items.some((x) => x.type === '诸子内部派别' && /兵家/.test(x.title || '') && /zhuzi=bingjia/.test(x.url || '')),
+    'search 命中「诸子内部派别」兵家并带 zhuzi 深链');
+  // 帝王谱系 3.1.3「读帝王之前必知」：13 个术语进入检索，深链落到 primer=<id>
+  const primerSearch = await call({ jsonrpc: '2.0', id: 254, method: 'tools/call', params: { name: 'search', arguments: { q: '嫡长子继承 废长立幼', limit: 20 } } });
+  const primerData = JSON.parse(lastText(primerSearch));
+  assert(primerData.items.some((x) => x.type === '读史术语' && /嫡长子继承/.test(x.title || '') && /dynasty=all.*primer=dizhangzi/.test(x.url || '')),
+    'search 命中读史术语「嫡长子继承」并带 primer 深链');
+  // 思想源流 3.2.1 第二批核心概念（扩至 30 个）：心即理 / 今文经学进入检索，深链落到按概念读法
+  const xjSearch = await call({ jsonrpc: '2.0', id: 255, method: 'tools/call', params: { name: 'search', arguments: { q: '心即理 心外无理 良知', limit: 20 } } });
+  const xjData = JSON.parse(lastText(xjSearch));
+  assert(xjData.items.some((x) => x.type === '核心概念' && x.title === '心即理' && /view=concept.*concept=xinjili/.test(x.url || '')),
+    'search 命中核心概念「心即理」并带 concept 深链');
+  const jwSearch = await call({ jsonrpc: '2.0', id: 256, method: 'tools/call', params: { name: 'search', arguments: { q: '今文经学 大一统 董仲舒', limit: 20 } } });
+  const jwData = JSON.parse(lastText(jwSearch));
+  assert(jwData.items.some((x) => x.type === '核心概念' && x.title === '今文经学' && /view=concept.*concept=jinwen-jingxue/.test(x.url || '')),
+    'search 命中核心概念「今文经学」并带 concept 深链');
   // 神话图鉴：同一套证据链字段，但定位只到 chapter / book，版本先标 unlocked。
   const mythTextArt = JSON.parse(lastText(await call({ jsonrpc: '2.0', id: 246, method: 'tools/call', params: { name: 'get_artifact', arguments: { module: 'myth', name: '狌狌' } } })));
   assert(mythTextArt.sourceRef?.status === 'text-checked'
