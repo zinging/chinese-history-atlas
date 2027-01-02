@@ -4,7 +4,8 @@
  * 运行：node scripts/verify-shiwen-paths.mjs
  *
  * 覆盖：10 段诗体线、10 个主题线的条目完整、导读可读、全部作品深链落到
- * data/shiwen/books/*.json 的真实章节且标题匹配；不复制原文、不新增页签/模块；
+ * data/shiwen/books/*.json 的真实章节且标题匹配；二版 3.3.3 诗史时间线（8 个时段、
+ * 六卷已收 / 未收边界、元明清新增作者）；不复制原文、不新增页签/模块；
  * 章节深度链接与首页接入、样式、四入口资源版本号、package.json 脚本同步。
  */
 import fs from 'node:fs';
@@ -47,10 +48,10 @@ const getChapter = (bookId, chapterIdx) => {
   return chapterCache.get(key);
 };
 
-ok(paths.version === 'v1', 'paths.json 版本为 v1');
+ok(paths.version === 'v2', 'paths.json 版本为 v2（含诗史时间线与新增主题线索）');
 ok(paths.formLine && paths.formLine.id === 'form' && paths.formLine.title === '诗体线', '诗体线元信息完整');
 ok(paths.themes && paths.themes.id === 'theme' && paths.themes.title === '主题线', '主题线元信息完整');
-ok(typeof paths.coverageNote === 'string' && paths.coverageNote.includes('本站已收'), '含“只编选本站已收章节”的边界说明');
+ok(typeof paths.coverageNote === 'string' && paths.coverageNote.includes('本站已收') && paths.coverageNote.includes('69 部选本') && paths.coverageNote.includes('233 个章节'), '含“只编选本站已收章节”的边界说明并同步 69 部 / 233 章统计');
 
 const formNodes = paths.formLine?.nodes || [];
 const themes = paths.themes?.items || [];
@@ -98,9 +99,60 @@ function checkEntry(entry, kind, idxNo) {
 
 formNodes.forEach((n, i) => { ok(!seenFormIds.has(n.id), `诗体线 id 不重复（${n.id}）`); seenFormIds.add(n.id); checkEntry(n, 'form', i); });
 themes.forEach((t, i) => { ok(!seenThemeIds.has(t.id), `主题线 id 不重复（${t.id}）`); seenThemeIds.add(t.id); checkEntry(t, 'theme', i); });
-ok(totalWorks >= 93, `两条线合计至少 93 个站内篇目入口（当前 ${totalWorks}）`);
+ok(totalWorks >= 98, `两条线合计至少 98 个站内篇目入口（当前 ${totalWorks}）`);
 ok(new Set(formNodes.map((n) => n.name)).size === 10, '诗体线 10 段名称各不相同');
 ok(new Set(themes.map((t) => t.name)).size === 10, '主题线 10 类名称各不相同');
+
+// ---------- 二版 3.3.3：诗史时间线（本站已收 / 未收）与元明清新增作者 ----------
+const CHRONO_IDS = ['preqin', 'hanwei', 'nanbeichao', 'tang', 'song', 'yuan', 'ming', 'qing'];
+const CHRONO_COUNTS = { preqin: 2, hanwei: 10, nanbeichao: 3, tang: 19, song: 18, yuan: 6, ming: 5, qing: 6 };
+const chrono = paths.chronology;
+ok(chrono && chrono.id === 'chronology' && chrono.title === '诗史时间线', 'paths.json 含「诗史时间线」元信息');
+ok(typeof chrono?.subtitle === 'string' && chars(chrono.subtitle) >= 12, '诗史时间线含说明副题');
+const periods = chrono?.periods || [];
+ok(periods.length === 8, `诗史时间线 8 个时段（当前 ${periods.length}）`);
+ok(JSON.stringify(periods.map((p) => p.id)) === JSON.stringify(CHRONO_IDS), '诗史时间线顺序为先秦→汉魏→南北朝→唐→五代两宋→元→明→清');
+const eraSet = new Set((idx.books || []).map((b) => b.era));
+const matchPeriodBooks = (p) => (idx.books || []).filter((b) => b.era === p.matchEra && (!p.matchCard || String(b.cardMeta || '').includes(p.matchCard)));
+const coverCount = new Map();
+let matchedTotal = 0;
+for (const p of periods) {
+  const tag = `诗史时间线「${p.name}」`;
+  ok(typeof p.name === 'string' && chars(p.name) >= 1 && chars(p.name) <= 6, `${tag}名称可读`);
+  ok(typeof p.span === 'string' && chars(p.span) >= 4, `${tag}标注起止时段`);
+  ok(/^#[0-9a-fA-F]{6}$/.test(p.color || ''), `${tag}有合法强调色`);
+  ok(eraSet.has(p.matchEra), `${tag}匹配的 era 存在（${p.matchEra}）`);
+  ok(typeof p.summary === 'string' && chars(p.summary) >= 25 && chars(p.summary) <= 80, `${tag}边界说明 25–80 字`);
+  ok(typeof p.summary === 'string' && p.summary.includes('已收') && p.summary.includes('未收'), `${tag}同时交代本站已收与未收`);
+  const list = matchPeriodBooks(p);
+  ok(list.length === CHRONO_COUNTS[p.id], `${tag}${CHRONO_COUNTS[p.id]} 部选本（当前 ${list.length}）`);
+  matchedTotal += list.length;
+  for (const b of list) coverCount.set(b.id, (coverCount.get(b.id) || 0) + 1);
+}
+ok(matchedTotal === (idx.books || []).length, `诗史时间线覆盖全部 ${idx.books?.length} 部选本（当前匹配 ${matchedTotal}）`);
+ok((idx.books || []).every((b) => coverCount.get(b.id) === 1), '诗史时间线各时段互不重复覆盖每部选本');
+const periodById = new Map(periods.map((p) => [p.id, p]));
+const periodGenreCount = (pid, g) => matchPeriodBooks(periodById.get(pid)).filter((b) => b.mainGenre === g).length;
+ok(periodGenreCount('yuan', '诗') === 2 && periodGenreCount('yuan', '曲') === 4, '元时段：2 部诗（元好问、王冕）+ 4 部曲');
+ok(periodGenreCount('ming', '诗') === 3 && periodGenreCount('ming', '小说') === 2, '明时段：3 部诗（于谦、高启、唐寅）+ 2 部小说');
+ok(periodGenreCount('qing', '诗') === 4 && periodGenreCount('qing', '词') === 1 && periodGenreCount('qing', '小说') === 1, '清时段：4 部诗 + 纳兰词 + 红楼梦');
+for (const [id, label, periodId] of [
+  ['yuanhaowen', '元好问', 'yuan'], ['wangmian', '王冕', 'yuan'],
+  ['gaoqi', '高启', 'ming'], ['tangyin', '唐寅', 'ming'],
+  ['zhengxie', '郑燮', 'qing'], ['huangjingren', '黄景仁', 'qing'],
+]) {
+  const entry = bookById.get(id);
+  ok(!!entry, `新增作者 ${label}（${id}）已登记 index.json`);
+  ok(!!entry && entry.mainGenre === '诗', `新增作者 ${label} 归入诗卷`);
+  ok(!!entry && matchPeriodBooks(periodById.get(periodId)).some((b) => b.id === id), `新增作者 ${label} 落在诗史时间线「${periodById.get(periodId)?.name}」段`);
+  const bk = loadBook(id);
+  ok(!!bk && Array.isArray(bk.chapters) && bk.chapters.length >= 3, `新增作者 ${label} 至少 3 篇代表作（当前 ${bk?.chapters?.length || 0}）`);
+}
+const themeNewLinks = [['yongwu', 'wangmian', 0], ['yongwu', 'zhengxie', 0], ['jiaguo', 'yuanhaowen', 0], ['jieling', 'tangyin', 1]];
+for (const [tid, bid, ci] of themeNewLinks) {
+  const t = themes.find((x) => x.id === tid);
+  ok(!!t && t.works.some((w) => w.book === bid && w.chapter === ci), `主题线「${t?.name || tid}」已纳入新增篇目 ${bid}#${ci}`);
+}
 
 // 前端接入：首页内嵌目录层，不新增页签/模块，点击落到具体章节
 const appJs = text('web/guoxue/app.js');
@@ -111,6 +163,12 @@ ok(appJs.includes('renderShiwenPaths();'), '首页渲染调用 renderShiwenPaths
 ok(appJs.includes('data-shiwen-path-mode'), 'app.js 含诗体线/主题线切换');
 ok(appJs.includes('data-shiwen-form'), 'app.js 含诗体节点切换');
 ok(appJs.includes('data-shiwen-theme'), 'app.js 含主题切换');
+ok(appJs.includes('function shiwenChronoBooks('), 'app.js 含诗史时间线分时段取书逻辑 shiwenChronoBooks()');
+ok(appJs.includes('function renderShiwenChronologyHtml('), 'app.js 含诗史时间线渲染函数 renderShiwenChronologyHtml()');
+ok(appJs.includes('function renderShiwenChronology('), 'app.js 含诗史时间线挂载函数 renderShiwenChronology()');
+ok(appJs.includes('已收 ${total} 部') && appJs.includes('"未收"'), 'app.js 显示各时段「已收 / 未收」状态');
+ok(appJs.includes('renderShiwenChronology();'), '首页渲染流程调用诗史时间线');
+ok(appJs.includes('data-shiwen-form'), 'app.js 含诗体节点切换');
 ok(appJs.includes('qs.set("chapter", String(chapterIdx))'), '目录深链带 chapter 参数');
 ok(appJs.includes('data-ch-i="${i}"'), '章节节点带 data-ch-i 下标');
 ok(appJs.includes('params.get("chapter")'), 'applyDeepLink 支持 chapter 参数滚动定位');
@@ -119,6 +177,7 @@ ok(!/data-tab=["'](?:paths|forms|themes|shiwenpaths)/.test(appJs), '没有为两
 
 const shiciHtml = text('web/guoxue/shici.html');
 ok(shiciHtml.includes('id="shiwen-paths"'), '诗文首页含 #shiwen-paths 区块');
+ok(shiciHtml.includes('id="shiwen-chronology"'), '诗文脉络导读内嵌 #shiwen-chronology 诗史时间线');
 ok(shiciHtml.includes('id="shiwen-paths-panel"'), '诗文首页含 #shiwen-paths-panel');
 const shiciTabCount = (shiciHtml.match(/class="tab(?:\s|")/g) || []).length;
 ok(shiciTabCount <= 6, `shici.html 顶层页签未新增（当前 ${shiciTabCount} 个）`);
@@ -130,6 +189,9 @@ ok(css.includes('.shiwen-theme-chips'), 'style.css 含主题线分类样式');
 ok(css.includes('.shiwen-path-detail'), 'style.css 含目录详情样式');
 ok(css.includes('.shiwen-path-work'), 'style.css 含篇目卡片样式');
 ok(css.includes('.shiwen-path-works { grid-template-columns: 1fr;'), 'style.css 含移动端单列规则');
+ok(css.includes('.shiwen-chronology'), 'style.css 含诗史时间线容器样式');
+ok(css.includes('.shiwen-chrono-node'), 'style.css 含诗史时间线时段卡样式');
+ok(css.includes('.shiwen-chrono-genre.is-on') && css.includes('.shiwen-chrono-genre.is-off'), 'style.css 区分已收 / 未收体裁格');
 ok(css.includes('.chapter.is-target-chapter'), 'style.css 含章节定位高亮样式');
 
 const htmlFiles = ['index.html', 'gewu.html', 'myth.html', 'shici.html'];

@@ -158,7 +158,7 @@ const SECT_META = {
   daotong: { name: "道统", intro: "中唐以儒家传承谱系回应佛老的思想路线。", data: "thread" },
   xinxue:  { name: "心学", intro: "南宋以后强调本心即理、向内用功的儒学传统。", data: "thread" },
   banruo:  { name: "般若", intro: "东晋以中观解释缘起性空的佛教传统。", data: "thread" },
-  shiwen:  { name: "诗文", intro: "从先秦到明清的精选读本：57 位文人与 6 部作品集，每本选 3–7 篇代表作。诗词不是用来背的，是一个人在某个处境下写的一句话。", data: "shiwen" },
+  shiwen:  { name: "诗文", intro: "从先秦到明清的精选读本：63 位文人与 6 部作品集，每本选 3–7 篇代表作。诗词不是用来背的，是一个人在某个处境下写的一句话。", data: "shiwen" },
   gewu:    { name: "格物", intro: "中国人怎么理解和改造物质世界：从《考工记》到《天工开物》，工艺、医药、农算、地理、博物。", data: "gewu" },
   myth:    { name: "神话", intro: "古人怎么想象天地山川和幽冥世界：从《山海经》的九尾狐、精卫、刑天，看中国想象力的源头。", data: "myth" },
 };
@@ -371,12 +371,12 @@ let thoughtDebateData = null;
 let thoughtDebateLoadP = null;
 let thoughtDebateLoadFailed = false;
 let thoughtDebateSel = "";
-const SHIWEN_HOME_VER = "v2";
+const SHIWEN_HOME_VER = "v3";
 let shiwenHomeData = null;
 let shiwenHomeLoadP = null;
 let shiwenHomeLoadFailed = false;
 /* 诗文鉴赏 3.3.5「诗体线 + 主题线」：独立数据文件，避免动到 home.json 的六卷头像/导读口径。 */
-const SHIWEN_PATHS_VER = "v1";
+const SHIWEN_PATHS_VER = "v2";
 let shiwenPathsData = null;
 let shiwenPathsLoadP = null;
 let shiwenPathsLoadFailed = false;
@@ -3610,14 +3610,70 @@ function renderShiwenPathDetail(entry, mode, idx, total, booksById) {
     + `</article>`;
 }
 
+const SHIWEN_CHRONO_SHORT = { "诗": "诗", "词": "词", "曲": "曲", "赋": "赋", "文": "文", "小说": "小说" };
+
+function shiwenChronoBooks(period, books) {
+  return (Array.isArray(books) ? books : []).filter((b) => {
+    if (!b || b.era !== period.matchEra) return false;
+    if (period.matchCard && !String(b.cardMeta || "").includes(period.matchCard)) return false;
+    return true;
+  });
+}
+
+function renderShiwenChronologyHtml(paths, books) {
+  const chrono = paths && paths.chronology;
+  const periods = chrono && Array.isArray(chrono.periods) ? chrono.periods : [];
+  if (!periods.length) return "";
+  const cards = periods.map((p, i) => {
+    const list = shiwenChronoBooks(p, books);
+    const counts = {};
+    for (const g of GENRE_ORDER) counts[g] = 0;
+    for (const b of list) if (Object.prototype.hasOwnProperty.call(counts, b.mainGenre)) counts[b.mainGenre] += 1;
+    const total = list.length;
+    const on = GENRE_ORDER.filter((g) => counts[g] > 0);
+    const missing = GENRE_ORDER.filter((g) => !counts[g]);
+    const badge = total ? `已收 ${total} 部` : "未收";
+    const chips = GENRE_ORDER.map((g) => {
+      const n = counts[g] || 0;
+      return `<span class="shiwen-chrono-genre ${n ? "is-on" : "is-off"}"><b>${esc(SHIWEN_CHRONO_SHORT[g] || g)}</b><i>${n ? `已收${n}` : "未收"}</i></span>`;
+    }).join("");
+    const aria = `${p.name || ""}（${p.span || ""}）：${badge}${on.length ? "；已收 " + on.map((g) => `${g}${counts[g]}部`).join("、") : ""}${missing.length ? "；未收 " + missing.join("、") : ""}`;
+    return `<article class="shiwen-chrono-node${total ? "" : " is-off"}" role="listitem" style="--cc:${esc(p.color || "#a0762c")}" aria-label="${esc(aria)}">`
+      + `<div class="shiwen-chrono-top"><span class="shiwen-chrono-no">${String(i + 1).padStart(2, "0")}</span><span class="shiwen-chrono-badge${total ? "" : " is-off"}">${esc(badge)}</span></div>`
+      + `<div class="shiwen-chrono-name"><b>${esc(p.name || "")}</b><em>${esc(p.span || "")}</em></div>`
+      + `<p class="shiwen-chrono-sum">${esc(p.summary || "")}</p>`
+      + `<div class="shiwen-chrono-genres">${chips}</div></article>`;
+  }).join("");
+  return `<div class="shiwen-chrono-head"><div class="shiwen-chrono-title"><span class="shiwen-chrono-kicker">${esc(chrono.title || "诗史时间线")}</span><p class="shiwen-chrono-sub">${esc(chrono.subtitle || "")}</p></div><span class="shiwen-chrono-legend" aria-hidden="true"><i class="is-on"></i>已收<i class="is-off"></i>未收</span></div>`
+    + `<div class="shiwen-chrono-track" role="list" aria-label="${esc(chrono.title || "诗史时间线")}：本站已收与未收">${cards}</div>`;
+}
+
+function renderShiwenChronology() {
+  const box = $("#shiwen-chronology");
+  if (!box) return;
+  if (shiwenPathsLoadFailed) { box.innerHTML = ""; return; }
+  if (!shiwenPathsData) {
+    if (!box.innerHTML.trim()) box.innerHTML = `<div class="lazy-loading">诗史时间线加载中…</div>`;
+    return;
+  }
+  const periods = (shiwenPathsData.chronology && Array.isArray(shiwenPathsData.chronology.periods)) ? shiwenPathsData.chronology.periods : [];
+  const sig = `${(bookData.books || []).length}:${periods.length}`;
+  if (box.dataset.chronoSig === sig && box.innerHTML.trim()) return;
+  box.innerHTML = renderShiwenChronologyHtml(shiwenPathsData, bookData.books || []);
+  box.dataset.chronoSig = sig;
+}
+
 function renderShiwenPaths() {
   const box = $("#shiwen-paths-panel");
   if (!box) return;
   if (shiwenPathsLoadFailed) {
+    const chrono = $("#shiwen-chronology");
+    if (chrono) chrono.innerHTML = "";
     box.innerHTML = `<div class="lazy-error">诗体线与主题线加载失败，请稍后刷新重试。</div>`;
     return;
   }
   if (!shiwenPathsData) {
+    renderShiwenChronology();
     if (!box.querySelector(".lazy-loading")) box.innerHTML = `<div class="lazy-loading">两条阅读线索加载中…</div>`;
     ensureShiwenPathsData()
       .then(() => { if (shiwenPathsData) renderShiwenPaths(); })
@@ -3626,6 +3682,7 @@ function renderShiwenPaths() {
   }
   const booksById = new Map((bookData.books || []).map((b) => [b.id, b]));
   const paths = shiwenPathsData;
+  renderShiwenChronology();
   const formNodes = (paths.formLine && Array.isArray(paths.formLine.nodes)) ? paths.formLine.nodes : [];
   const themes = (paths.themes && Array.isArray(paths.themes.items)) ? paths.themes.items : [];
   if (!formNodes.length && !themes.length) { box.innerHTML = ""; return; }

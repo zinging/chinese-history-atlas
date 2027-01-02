@@ -1,7 +1,7 @@
 {
-  "version": "v1",
+  "version": "v2",
   "note": "诗文鉴赏二版 3.3.5「诗体线 + 主题线」：只编选站内已有章节，不复制原文。works[].book 对应 data/shiwen/index.json 的书籍 id，works[].chapter 为 chapters 数组的 0 起始下标；改书稿篇序时须同步本文件并运行 npm run verify:shiwen-paths。",
-  "coverageNote": "以上只从本站已收的 63 部选本、215 个章节中编选；未收篇目不补目、不硬凑，读到感兴趣的线索可再按作者或体裁回到六卷。",
+  "coverageNote": "以上只从本站已收的 69 部选本、233 个章节中编选；未收篇目不补目、不硬凑，读到感兴趣的线索可再按作者或体裁回到六卷。",
   "formLine": {
     "id": "form",
     "title": "诗体线",
@@ -14,9 +14,24 @@
         "color": "#7d5a3c",
         "summary": "《诗经》是中国最早的诗歌总集，多为四言（每句四个字），常用眼前景物起兴（先写别的景物，再引出要说的心事）。后来“诗言志”的传统，多从这里算起。",
         "works": [
-          { "book": "shijing", "chapter": 0, "label": "《关雎》", "note": "写男子对心上人的思慕，从水鸟起兴" },
-          { "book": "shijing", "chapter": 1, "label": "《蒹葭》", "note": "秋水边寻找伊人，反复吟唱，意境朦胧" },
-          { "book": "shijing", "chapter": 2, "label": "《采薇》", "note": "戍边士兵回乡途中，借薇菜写思乡与辛苦" }
+          {
+            "book": "shijing",
+            "chapter": 0,
+            "label": "《关雎》",
+            "note": "写男子对心上人的思慕，从水鸟起兴"
+          },
+          {
+            "book": "shijing",
+            "chapter": 1,
+            "label": "《蒹葭》",
+            "note": "秋水边寻找伊人，反复吟唱，意境朦胧"
+          },
+          {
+            "book": "shijing",
+            "chapter": 2,
+            "label": "《采薇》",
+            "note": "戍边士兵回乡途中，借薇菜写思乡与辛苦"
+          }
         ]
       },
       {
@@ -26,9 +41,24 @@
         "color": "#9b3a2c",
         "summary": "战国时屈原在楚地民歌基础上写出骚体：句子变长，多用“兮”字，想象大胆，感情浓烈。它和《诗经》一起，成为后世诗歌的两大源头。",
         "works": [
-          { "book": "quyuan", "chapter": 0, "label": "《离骚》节选", "note": "以香草美人作比，写理想受挫后的坚持与苦闷" },
-          { "book": "quyuan", "chapter": 1, "label": "《九章·橘颂》", "note": "借橘树写自己不肯随波逐流的品格" },
-          { "book": "quyuan", "chapter": 3, "label": "《九歌·湘夫人》节选", "note": "写湘水神灵之间的等待与相思" }
+          {
+            "book": "quyuan",
+            "chapter": 0,
+            "label": "《离骚》节选",
+            "note": "以香草美人作比，写理想受挫后的坚持与苦闷"
+          },
+          {
+            "book": "quyuan",
+            "chapter": 1,
+            "label": "《九章·橘颂》",
+            "note": "借橘树写自己不肯随波逐流的品格"
+          },
+          {
+            "book": "quyuan",
+            "chapter": 3,
+            "label": "《九歌·湘夫人》节选",
+            "note": "写湘水神灵之间的等待与相思"
+          }
         ]
       },
       {
@@ -38,10 +68,30 @@
         "color": "#a0762c",
         "summary": "乐府原是汉代官府采集民歌、配乐演唱的机构，后人把这一路配乐歌辞也叫“乐府”。它多用口语叙事，写普通人的悲欢，五言诗也在这里慢慢成长。",
         "works": [
-          { "book": "yuefu", "chapter": 0, "label": "《孔雀东南飞》", "note": "长篇叙事诗，写焦仲卿与刘兰芝被拆散的悲剧" },
-          { "book": "yuefu", "chapter": 1, "label": "《木兰诗》", "note": "北朝民歌，写木兰女扮男装替父从军" },
-          { "book": "yuefu", "chapter": 2, "label": "《陌上桑》", "note": "写采桑女罗敷的机敏，对话活泼" },
-          { "book": "yuefu", "chapter": 4, "label": "《十五从军征》", "note": "老兵退伍回乡，只见家园荒芜" }
+          {
+            "book": "yuefu",
+            "chapter": 0,
+            "label": "《孔雀东南飞》",
+            "note": "长篇叙事诗，写焦仲卿与刘兰芝被拆散的悲剧"
+          },
+          {
+            "book": "yuefu",
+            "chapter": 1,
+            "label": "《木兰诗》",
+            "note": "北朝民歌，写木兰女扮男装替父从军"
+          },
+          {
+            "book": "yuefu",
+            "chapter": 2,
+            "label": "《陌上桑》",
+            "note": "写采桑女罗敷的机敏，对话活泼"
+          },
+          {
+            "book": "yuefu",
+            "chapter": 4,
+            "label": "《十五从军征》",
+            "note": "老兵退伍回乡，只见家园荒芜"
+          }
         ]
       },
       {
@@ -51,9 +101,24 @@
         "color": "#6b5b48",
         "summary": "东汉末年一批不知名文人写的五言诗，后来被编进《文选》，合称“古诗十九首”。写的多是离别、相思和人生短促，字句平淡，却开了文人五言诗的路子。",
         "works": [
-          { "book": "gushi19", "chapter": 0, "label": "《行行重行行》", "note": "写离别后的思念，语重情长" },
-          { "book": "gushi19", "chapter": 1, "label": "《迢迢牵牛星》", "note": "借牛郎织女隔河相望写相思" },
-          { "book": "gushi19", "chapter": 3, "label": "《涉江采芙蓉》", "note": "采荷花想送给远方的人，回头只剩长路" }
+          {
+            "book": "gushi19",
+            "chapter": 0,
+            "label": "《行行重行行》",
+            "note": "写离别后的思念，语重情长"
+          },
+          {
+            "book": "gushi19",
+            "chapter": 1,
+            "label": "《迢迢牵牛星》",
+            "note": "借牛郎织女隔河相望写相思"
+          },
+          {
+            "book": "gushi19",
+            "chapter": 3,
+            "label": "《涉江采芙蓉》",
+            "note": "采荷花想送给远方的人，回头只剩长路"
+          }
         ]
       },
       {
@@ -63,10 +128,30 @@
         "color": "#8c4632",
         "summary": "东汉末年到魏初，曹操、曹丕、曹植父子与周围文人写乱世、写功业，也写人生短暂，感情刚健有力，后世称这种风气为“建安风骨”。",
         "works": [
-          { "book": "caocao", "chapter": 0, "label": "《短歌行》", "note": "酒宴上写求贤若渴，也写统一天下的心愿" },
-          { "book": "caocao", "chapter": 1, "label": "《观沧海》", "note": "北征途中看海，写出开阔气魄" },
-          { "book": "caozhi", "chapter": 2, "label": "《白马篇》节选", "note": "借白马少年写建功立业的志向" },
-          { "book": "caozhi", "chapter": 0, "label": "《七步诗》", "note": "相传曹植受兄长逼迫时所作，用豆与萁比喻兄弟" }
+          {
+            "book": "caocao",
+            "chapter": 0,
+            "label": "《短歌行》",
+            "note": "酒宴上写求贤若渴，也写统一天下的心愿"
+          },
+          {
+            "book": "caocao",
+            "chapter": 1,
+            "label": "《观沧海》",
+            "note": "北征途中看海，写出开阔气魄"
+          },
+          {
+            "book": "caozhi",
+            "chapter": 2,
+            "label": "《白马篇》节选",
+            "note": "借白马少年写建功立业的志向"
+          },
+          {
+            "book": "caozhi",
+            "chapter": 0,
+            "label": "《七步诗》",
+            "note": "相传曹植受兄长逼迫时所作，用豆与萁比喻兄弟"
+          }
         ]
       },
       {
@@ -76,9 +161,24 @@
         "color": "#44705c",
         "summary": "东晋的陶渊明几次做官又辞官回家，把种田、饮酒、读书写进作品，语言朴素自然。后世把他看作田园诗的开创者。",
         "works": [
-          { "book": "taoyuanming", "chapter": 0, "label": "《饮酒·其五》", "note": "东篱采菊，写归隐后的自在心境" },
-          { "book": "taoyuanming", "chapter": 1, "label": "《归去来兮辞》", "note": "辞官回乡时写，表达对田园生活的向往" },
-          { "book": "taoyuanming", "chapter": 2, "label": "《桃花源记》", "note": "借渔人误入桃花源，写一个没有战乱的理想世界" }
+          {
+            "book": "taoyuanming",
+            "chapter": 0,
+            "label": "《饮酒·其五》",
+            "note": "东篱采菊，写归隐后的自在心境"
+          },
+          {
+            "book": "taoyuanming",
+            "chapter": 1,
+            "label": "《归去来兮辞》",
+            "note": "辞官回乡时写，表达对田园生活的向往"
+          },
+          {
+            "book": "taoyuanming",
+            "chapter": 2,
+            "label": "《桃花源记》",
+            "note": "借渔人误入桃花源，写一个没有战乱的理想世界"
+          }
         ]
       },
       {
@@ -88,9 +188,24 @@
         "color": "#5a7c8c",
         "summary": "南北朝时局分裂、政权更替频繁，诗人把目光更多投向山水与个人身世：谢灵运写山水，鲍照写寒门不平，庾信写亡国与乡愁。他们承接汉魏，又为唐诗准备了声律与题材。",
         "works": [
-          { "book": "xielingyun", "chapter": 0, "label": "《登池上楼》", "note": "久病登楼，看见池塘春草与园柳鸣禽" },
-          { "book": "baozhao", "chapter": 0, "label": "《拟行路难·其四》", "note": "借水各有流向，写人生际遇的无奈与不平" },
-          { "book": "yuxin", "chapter": 1, "label": "《重别周尚书》", "note": "秋雁南飞，反衬自己不能南归" }
+          {
+            "book": "xielingyun",
+            "chapter": 0,
+            "label": "《登池上楼》",
+            "note": "久病登楼，看见池塘春草与园柳鸣禽"
+          },
+          {
+            "book": "baozhao",
+            "chapter": 0,
+            "label": "《拟行路难·其四》",
+            "note": "借水各有流向，写人生际遇的无奈与不平"
+          },
+          {
+            "book": "yuxin",
+            "chapter": 1,
+            "label": "《重别周尚书》",
+            "note": "秋雁南飞，反衬自己不能南归"
+          }
         ]
       },
       {
@@ -100,11 +215,36 @@
         "color": "#b03a2e",
         "summary": "唐代把五言、七言的古体和近体都推向高峰：绝句、律诗有了严整格律，题材从边塞、山水到市井生活、个人心事，几乎无所不包。",
         "works": [
-          { "book": "tang300", "chapter": 0, "label": "《登鹳雀楼》", "note": "登楼望远，写出“更上一层楼”的进取心" },
-          { "book": "libai", "chapter": 0, "label": "《将进酒》", "note": "乐府歌行名篇，写饮酒与自信，气势奔放" },
-          { "book": "dufu", "chapter": 2, "label": "《登高》", "note": "七律典范，写秋日登高时的漂泊与老病之悲" },
-          { "book": "wangwei", "chapter": 0, "label": "《山居秋暝》", "note": "五律写雨后秋山，景中有人，清幽宁静" },
-          { "book": "baijuyi", "chapter": 1, "label": "《琵琶行》节选", "note": "借琵琶女的遭遇，写“同是天涯沦落人”的感慨" }
+          {
+            "book": "tang300",
+            "chapter": 0,
+            "label": "《登鹳雀楼》",
+            "note": "登楼望远，写出“更上一层楼”的进取心"
+          },
+          {
+            "book": "libai",
+            "chapter": 0,
+            "label": "《将进酒》",
+            "note": "乐府歌行名篇，写饮酒与自信，气势奔放"
+          },
+          {
+            "book": "dufu",
+            "chapter": 2,
+            "label": "《登高》",
+            "note": "七律典范，写秋日登高时的漂泊与老病之悲"
+          },
+          {
+            "book": "wangwei",
+            "chapter": 0,
+            "label": "《山居秋暝》",
+            "note": "五律写雨后秋山，景中有人，清幽宁静"
+          },
+          {
+            "book": "baijuyi",
+            "chapter": 1,
+            "label": "《琵琶行》节选",
+            "note": "借琵琶女的遭遇，写“同是天涯沦落人”的感慨"
+          }
         ]
       },
       {
@@ -114,12 +254,42 @@
         "color": "#5f6f8a",
         "summary": "词是配着乐曲唱的歌词，句子长短随曲调而定，所以又叫“长短句”。它从唐五代的民间小令和文人词起步，到两宋发展出婉约、豪放等不同风格，成为宋代文学的代表。",
         "works": [
-          { "book": "wentingyun", "chapter": 0, "label": "《菩萨蛮·小山重叠金明灭》", "note": "花间词代表，写女子晨起梳妆的情态" },
-          { "book": "liyu", "chapter": 1, "label": "《虞美人》", "note": "李煜亡国后所作，以春水东流写无尽愁绪" },
-          { "book": "liuyong", "chapter": 0, "label": "《雨霖铃》", "note": "柳永慢词名篇，铺写离别时的依依不舍" },
-          { "book": "sushi", "chapter": 0, "label": "《念奴娇·赤壁怀古》", "note": "苏轼豪放词名篇，面对赤壁古迹怀念周瑜" },
-          { "book": "liqingzhao", "chapter": 1, "label": "《声声慢》", "note": "李清照南渡后写，连用叠字写孤独与愁苦" },
-          { "book": "xinqiji", "chapter": 2, "label": "《永遇乐·京口北固亭怀古》", "note": "辛弃疾借历史旧事，抒发报国之志与忧虑" }
+          {
+            "book": "wentingyun",
+            "chapter": 0,
+            "label": "《菩萨蛮·小山重叠金明灭》",
+            "note": "花间词代表，写女子晨起梳妆的情态"
+          },
+          {
+            "book": "liyu",
+            "chapter": 1,
+            "label": "《虞美人》",
+            "note": "李煜亡国后所作，以春水东流写无尽愁绪"
+          },
+          {
+            "book": "liuyong",
+            "chapter": 0,
+            "label": "《雨霖铃》",
+            "note": "柳永慢词名篇，铺写离别时的依依不舍"
+          },
+          {
+            "book": "sushi",
+            "chapter": 0,
+            "label": "《念奴娇·赤壁怀古》",
+            "note": "苏轼豪放词名篇，面对赤壁古迹怀念周瑜"
+          },
+          {
+            "book": "liqingzhao",
+            "chapter": 1,
+            "label": "《声声慢》",
+            "note": "李清照南渡后写，连用叠字写孤独与愁苦"
+          },
+          {
+            "book": "xinqiji",
+            "chapter": 2,
+            "label": "《永遇乐·京口北固亭怀古》",
+            "note": "辛弃疾借历史旧事，抒发报国之志与忧虑"
+          }
         ]
       },
       {
@@ -129,10 +299,30 @@
         "color": "#3f6b5e",
         "summary": "元曲包括散曲和杂剧：散曲是供清唱的曲子，分小令和套数，多用口语，可以加衬字；杂剧则是能在舞台上演出的戏曲，有唱词、对白和动作。",
         "works": [
-          { "book": "mazhiyuan", "chapter": 0, "label": "《天净沙·秋思》", "note": "马致远小令，用几个秋景写旅人思乡" },
-          { "book": "baipu", "chapter": 0, "label": "《越调·天净沙·秋》", "note": "白朴同写秋景，色彩清淡，意境安静" },
-          { "book": "zhangkejiu", "chapter": 1, "label": "《中吕·卖花声·怀古》", "note": "从历史遗迹写朝代兴亡的感叹" },
-          { "book": "guanhanqing", "chapter": 0, "label": "《窦娥冤》第三折【滚绣球】", "note": "窦娥临刑前的唱段，控诉世道不公" }
+          {
+            "book": "mazhiyuan",
+            "chapter": 0,
+            "label": "《天净沙·秋思》",
+            "note": "马致远小令，用几个秋景写旅人思乡"
+          },
+          {
+            "book": "baipu",
+            "chapter": 0,
+            "label": "《越调·天净沙·秋》",
+            "note": "白朴同写秋景，色彩清淡，意境安静"
+          },
+          {
+            "book": "zhangkejiu",
+            "chapter": 1,
+            "label": "《中吕·卖花声·怀古》",
+            "note": "从历史遗迹写朝代兴亡的感叹"
+          },
+          {
+            "book": "guanhanqing",
+            "chapter": 0,
+            "label": "《窦娥冤》第三折【滚绣球】",
+            "note": "窦娥临刑前的唱段，控诉世道不公"
+          }
         ]
       }
     ]
@@ -147,12 +337,42 @@
         "name": "送别",
         "summary": "古人出行不易，送别诗里常见路边柳、渡口帆、离亭酒。有人写不舍，有人写祝愿，也有人借离别说自己当时的处境。",
         "works": [
-          { "book": "wangbo", "chapter": 1, "label": "《送杜少府之任蜀州》", "note": "劝朋友别伤感，四海之内仍有知己" },
-          { "book": "wangchangling", "chapter": 1, "label": "《芙蓉楼送辛渐》", "note": "送别友人时表明自己一片冰心" },
-          { "book": "libai", "chapter": 3, "label": "《黄鹤楼送孟浩然之广陵》", "note": "目送孤帆远去，写不舍与向往" },
-          { "book": "gaoshi", "chapter": 1, "label": "《别董大》其一", "note": "雪天送别，用“谁人不识君”宽慰朋友" },
-          { "book": "censen", "chapter": 0, "label": "《白雪歌送武判官归京》", "note": "塞外雪景中送同僚回京，奇景与离情交织" },
-          { "book": "liuyong", "chapter": 0, "label": "《雨霖铃》", "note": "词中送别名篇，写离别时的难舍难分" }
+          {
+            "book": "wangbo",
+            "chapter": 1,
+            "label": "《送杜少府之任蜀州》",
+            "note": "劝朋友别伤感，四海之内仍有知己"
+          },
+          {
+            "book": "wangchangling",
+            "chapter": 1,
+            "label": "《芙蓉楼送辛渐》",
+            "note": "送别友人时表明自己一片冰心"
+          },
+          {
+            "book": "libai",
+            "chapter": 3,
+            "label": "《黄鹤楼送孟浩然之广陵》",
+            "note": "目送孤帆远去，写不舍与向往"
+          },
+          {
+            "book": "gaoshi",
+            "chapter": 1,
+            "label": "《别董大》其一",
+            "note": "雪天送别，用“谁人不识君”宽慰朋友"
+          },
+          {
+            "book": "censen",
+            "chapter": 0,
+            "label": "《白雪歌送武判官归京》",
+            "note": "塞外雪景中送同僚回京，奇景与离情交织"
+          },
+          {
+            "book": "liuyong",
+            "chapter": 0,
+            "label": "《雨霖铃》",
+            "note": "词中送别名篇，写离别时的难舍难分"
+          }
         ]
       },
       {
@@ -160,12 +380,42 @@
         "name": "边塞",
         "summary": "边塞诗写将士出征、塞外风物和思乡，也写战争的残酷。唐代边境多有战事，盛唐时这类作品尤其多。",
         "works": [
-          { "book": "wangchangling", "chapter": 0, "label": "《出塞》其一", "note": "借汉代飞将军的故事，盼望良将守边" },
-          { "book": "wangchangling", "chapter": 2, "label": "《从军行》其四", "note": "写戍边将士不破敌不还乡的决心" },
-          { "book": "gaoshi", "chapter": 0, "label": "《燕歌行》节选", "note": "把士兵的辛苦与将军的享乐放在一起对照" },
-          { "book": "censen", "chapter": 2, "label": "《碛中作》", "note": "写穿越戈壁时的孤寂与思乡" },
-          { "book": "wangwei", "chapter": 2, "label": "《使至塞上》", "note": "出使边塞途中，写下大漠长河的景色" },
-          { "book": "fanzhongyan", "chapter": 1, "label": "《渔家傲·秋思》", "note": "边塞秋夜，写将士思乡与功业未成" }
+          {
+            "book": "wangchangling",
+            "chapter": 0,
+            "label": "《出塞》其一",
+            "note": "借汉代飞将军的故事，盼望良将守边"
+          },
+          {
+            "book": "wangchangling",
+            "chapter": 2,
+            "label": "《从军行》其四",
+            "note": "写戍边将士不破敌不还乡的决心"
+          },
+          {
+            "book": "gaoshi",
+            "chapter": 0,
+            "label": "《燕歌行》节选",
+            "note": "把士兵的辛苦与将军的享乐放在一起对照"
+          },
+          {
+            "book": "censen",
+            "chapter": 2,
+            "label": "《碛中作》",
+            "note": "写穿越戈壁时的孤寂与思乡"
+          },
+          {
+            "book": "wangwei",
+            "chapter": 2,
+            "label": "《使至塞上》",
+            "note": "出使边塞途中，写下大漠长河的景色"
+          },
+          {
+            "book": "fanzhongyan",
+            "chapter": 1,
+            "label": "《渔家傲·秋思》",
+            "note": "边塞秋夜，写将士思乡与功业未成"
+          }
         ]
       },
       {
@@ -173,10 +423,30 @@
         "name": "登高",
         "summary": "登高望远，视野一开阔，容易想到远方的家乡、过去的人和事，也容易生出志向或感慨，所以“登临”成了古诗里常见的题目。",
         "works": [
-          { "book": "tang300", "chapter": 0, "label": "《登鹳雀楼》", "note": "登楼看落日黄河，写出不断向上的胸襟" },
-          { "book": "dufu", "chapter": 2, "label": "《登高》", "note": "重阳登高，写漂泊、多病与身世之悲" },
-          { "book": "wanganshi", "chapter": 2, "label": "《登飞来峰》", "note": "借登高远望，表达不怕阻碍的自信" },
-          { "book": "wangbo", "chapter": 0, "label": "《滕王阁序》", "note": "登阁赴宴，从眼前景色写到人生与仕途" }
+          {
+            "book": "tang300",
+            "chapter": 0,
+            "label": "《登鹳雀楼》",
+            "note": "登楼看落日黄河，写出不断向上的胸襟"
+          },
+          {
+            "book": "dufu",
+            "chapter": 2,
+            "label": "《登高》",
+            "note": "重阳登高，写漂泊、多病与身世之悲"
+          },
+          {
+            "book": "wanganshi",
+            "chapter": 2,
+            "label": "《登飞来峰》",
+            "note": "借登高远望，表达不怕阻碍的自信"
+          },
+          {
+            "book": "wangbo",
+            "chapter": 0,
+            "label": "《滕王阁序》",
+            "note": "登阁赴宴，从眼前景色写到人生与仕途"
+          }
         ]
       },
       {
@@ -184,12 +454,42 @@
         "name": "怀古",
         "summary": "怀古诗常从一处古迹或一段旧事说起，把眼前的荒草斜阳和当年的繁华相对照，感叹兴亡成败，也常借古人寄托自己的心志。",
         "works": [
-          { "book": "sushi", "chapter": 0, "label": "《念奴娇·赤壁怀古》", "note": "面对赤壁古战场，追想周瑜，感叹自己早生白发" },
-          { "book": "xinqiji", "chapter": 2, "label": "《永遇乐·京口北固亭怀古》", "note": "借孙权、刘裕等旧事，写北伐心愿与担忧" },
-          { "book": "liuyuxi", "chapter": 0, "label": "《乌衣巷》", "note": "用燕子飞入寻常人家，写世家大族的衰落" },
-          { "book": "zhangkejiu", "chapter": 1, "label": "《中吕·卖花声·怀古》", "note": "从几个历史地名写兴亡之感" },
-          { "book": "song300", "chapter": 1, "label": "《桂枝香·金陵怀古》", "note": "王安石登高看金陵，感叹六朝兴亡" },
-          { "book": "song300", "chapter": 4, "label": "《八声甘州·陪庾幕诸公游灵岩》", "note": "吴文英游灵岩，借吴宫旧事写兴亡" }
+          {
+            "book": "sushi",
+            "chapter": 0,
+            "label": "《念奴娇·赤壁怀古》",
+            "note": "面对赤壁古战场，追想周瑜，感叹自己早生白发"
+          },
+          {
+            "book": "xinqiji",
+            "chapter": 2,
+            "label": "《永遇乐·京口北固亭怀古》",
+            "note": "借孙权、刘裕等旧事，写北伐心愿与担忧"
+          },
+          {
+            "book": "liuyuxi",
+            "chapter": 0,
+            "label": "《乌衣巷》",
+            "note": "用燕子飞入寻常人家，写世家大族的衰落"
+          },
+          {
+            "book": "zhangkejiu",
+            "chapter": 1,
+            "label": "《中吕·卖花声·怀古》",
+            "note": "从几个历史地名写兴亡之感"
+          },
+          {
+            "book": "song300",
+            "chapter": 1,
+            "label": "《桂枝香·金陵怀古》",
+            "note": "王安石登高看金陵，感叹六朝兴亡"
+          },
+          {
+            "book": "song300",
+            "chapter": 4,
+            "label": "《八声甘州·陪庾幕诸公游灵岩》",
+            "note": "吴文英游灵岩，借吴宫旧事写兴亡"
+          }
         ]
       },
       {
@@ -197,11 +497,36 @@
         "name": "田园",
         "summary": "田园诗写乡村风景、农事和闲居生活，常把平常的农家日子写得有滋有味，也借田园表达对官场的厌倦或对自然的亲近。",
         "works": [
-          { "book": "taoyuanming", "chapter": 0, "label": "《饮酒·其五》", "note": "采菊东篱下，写归隐后的从容" },
-          { "book": "taoyuanming", "chapter": 1, "label": "《归去来兮辞》", "note": "辞官归乡，写田园生活的自在" },
-          { "book": "menghaoran", "chapter": 0, "label": "《过故人庄》", "note": "到农家做客，写田园风光与人情" },
-          { "book": "wangwei", "chapter": 0, "label": "《山居秋暝》", "note": "秋山雨后，写山居的清净" },
-          { "book": "luyou", "chapter": 2, "label": "《游山西村》", "note": "写山村景色与乡邻待客的热情" }
+          {
+            "book": "taoyuanming",
+            "chapter": 0,
+            "label": "《饮酒·其五》",
+            "note": "采菊东篱下，写归隐后的从容"
+          },
+          {
+            "book": "taoyuanming",
+            "chapter": 1,
+            "label": "《归去来兮辞》",
+            "note": "辞官归乡，写田园生活的自在"
+          },
+          {
+            "book": "menghaoran",
+            "chapter": 0,
+            "label": "《过故人庄》",
+            "note": "到农家做客，写田园风光与人情"
+          },
+          {
+            "book": "wangwei",
+            "chapter": 0,
+            "label": "《山居秋暝》",
+            "note": "秋山雨后，写山居的清净"
+          },
+          {
+            "book": "luyou",
+            "chapter": 2,
+            "label": "《游山西村》",
+            "note": "写山村景色与乡邻待客的热情"
+          }
         ]
       },
       {
@@ -209,11 +534,48 @@
         "name": "咏物",
         "summary": "咏物诗不只描写事物本身，更常借一草一木、一鸟一石寄托人的品格、情志或思考，也就是常说的“托物言志”。",
         "works": [
-          { "book": "quyuan", "chapter": 1, "label": "《九章·橘颂》", "note": "借橘树写独立不迁的品格" },
-          { "book": "wangwei", "chapter": 1, "label": "《相思》", "note": "借红豆表达思念，语浅情深" },
-          { "book": "liuzongyuan", "chapter": 1, "label": "《江雪》", "note": "借寒江独钓的渔翁写孤高" },
-          { "book": "yuqian", "chapter": 0, "label": "《石灰吟》", "note": "借石灰写不怕粉骨碎身的清白气节" },
-          { "book": "yuanmei", "chapter": 0, "label": "《苔》", "note": "借小小的苔花写平凡生命也有尊严" }
+          {
+            "book": "quyuan",
+            "chapter": 1,
+            "label": "《九章·橘颂》",
+            "note": "借橘树写独立不迁的品格"
+          },
+          {
+            "book": "wangwei",
+            "chapter": 1,
+            "label": "《相思》",
+            "note": "借红豆表达思念，语浅情深"
+          },
+          {
+            "book": "liuzongyuan",
+            "chapter": 1,
+            "label": "《江雪》",
+            "note": "借寒江独钓的渔翁写孤高"
+          },
+          {
+            "book": "yuqian",
+            "chapter": 0,
+            "label": "《石灰吟》",
+            "note": "借石灰写不怕粉骨碎身的清白气节"
+          },
+          {
+            "book": "yuanmei",
+            "chapter": 0,
+            "label": "《苔》",
+            "note": "借小小的苔花写平凡生命也有尊严"
+          },
+          {
+            "book": "wangmian",
+            "chapter": 0,
+            "label": "《墨梅》",
+            "note": "借淡墨梅花写不求夸赞的清气"
+          },
+          {
+            "book": "zhengxie",
+            "chapter": 0,
+            "label": "《竹石》",
+            "note": "借岩竹扎根写不畏磨击的坚韧"
+          }
         ]
       },
       {
@@ -221,12 +583,42 @@
         "name": "爱情",
         "summary": "爱情是诗歌的大题目，从《诗经》的相思，到李商隐的无题，再到词里的离别、悼亡，写相遇、相思、相守与失去，各有各的口吻。",
         "works": [
-          { "book": "shijing", "chapter": 0, "label": "《关雎》", "note": "写君子对淑女的思慕与追求" },
-          { "book": "shijing", "chapter": 1, "label": "《蒹葭》", "note": "秋水边追寻心上人，可望而不可即" },
-          { "book": "lishangyin", "chapter": 1, "label": "《无题·相见时难别亦难》", "note": "写离别时的相思与牵挂" },
-          { "book": "sushi", "chapter": 3, "label": "《江城子·乙卯正月二十日夜记梦》", "note": "梦见亡妻，写十年生死相隔的思念" },
-          { "book": "liqingzhao", "chapter": 3, "label": "《一剪梅·红藕香残玉簟秋》", "note": "写新婚离别后的相思" },
-          { "book": "qinguan", "chapter": 0, "label": "《鹊桥仙·纤云弄巧》", "note": "借牛郎织女七夕相会，写爱情的理想" }
+          {
+            "book": "shijing",
+            "chapter": 0,
+            "label": "《关雎》",
+            "note": "写君子对淑女的思慕与追求"
+          },
+          {
+            "book": "shijing",
+            "chapter": 1,
+            "label": "《蒹葭》",
+            "note": "秋水边追寻心上人，可望而不可即"
+          },
+          {
+            "book": "lishangyin",
+            "chapter": 1,
+            "label": "《无题·相见时难别亦难》",
+            "note": "写离别时的相思与牵挂"
+          },
+          {
+            "book": "sushi",
+            "chapter": 3,
+            "label": "《江城子·乙卯正月二十日夜记梦》",
+            "note": "梦见亡妻，写十年生死相隔的思念"
+          },
+          {
+            "book": "liqingzhao",
+            "chapter": 3,
+            "label": "《一剪梅·红藕香残玉簟秋》",
+            "note": "写新婚离别后的相思"
+          },
+          {
+            "book": "qinguan",
+            "chapter": 0,
+            "label": "《鹊桥仙·纤云弄巧》",
+            "note": "借牛郎织女七夕相会，写爱情的理想"
+          }
         ]
       },
       {
@@ -234,12 +626,48 @@
         "name": "家国",
         "summary": "家国情怀在诗文里常写对故土的牵挂、对百姓的同情、对战乱的感伤，也写至死不渝的报国之心。",
         "works": [
-          { "book": "dufu", "chapter": 0, "label": "《春望》", "note": "战乱中困守长安，见国破家离" },
-          { "book": "dufu", "chapter": 3, "label": "《闻官军收河南河北》", "note": "听到收复失地的消息，喜极而泣" },
-          { "book": "luyou", "chapter": 1, "label": "《示儿》", "note": "临终遗嘱，仍盼国家统一" },
-          { "book": "fanzhongyan", "chapter": 0, "label": "《岳阳楼记》", "note": "写“先天下之忧而忧”的士人胸怀" },
-          { "book": "xinqiji", "chapter": 0, "label": "《破阵子·为陈同甫赋壮词》", "note": "梦里上阵杀敌，醒来已是白发" },
-          { "book": "gongzizhen", "chapter": 0, "label": "《己亥杂诗·其五》", "note": "辞官离京，仍盼国家不拘一格用人才" }
+          {
+            "book": "dufu",
+            "chapter": 0,
+            "label": "《春望》",
+            "note": "战乱中困守长安，见国破家离"
+          },
+          {
+            "book": "dufu",
+            "chapter": 3,
+            "label": "《闻官军收河南河北》",
+            "note": "听到收复失地的消息，喜极而泣"
+          },
+          {
+            "book": "luyou",
+            "chapter": 1,
+            "label": "《示儿》",
+            "note": "临终遗嘱，仍盼国家统一"
+          },
+          {
+            "book": "fanzhongyan",
+            "chapter": 0,
+            "label": "《岳阳楼记》",
+            "note": "写“先天下之忧而忧”的士人胸怀"
+          },
+          {
+            "book": "xinqiji",
+            "chapter": 0,
+            "label": "《破阵子·为陈同甫赋壮词》",
+            "note": "梦里上阵杀敌，醒来已是白发"
+          },
+          {
+            "book": "gongzizhen",
+            "chapter": 0,
+            "label": "《己亥杂诗·其五》",
+            "note": "辞官离京，仍盼国家不拘一格用人才"
+          },
+          {
+            "book": "yuanhaowen",
+            "chapter": 0,
+            "label": "《岐阳三首·其二》",
+            "note": "写城破之痛与「何意照空城」的诘问"
+          }
         ]
       },
       {
@@ -247,12 +675,48 @@
         "name": "节令",
         "summary": "节令诗写节日里的风物、习俗和人的心情。清明、七夕、中秋、元宵、春社，都是古人常写的日子。",
         "works": [
-          { "book": "dumu", "chapter": 1, "label": "《清明》", "note": "清明细雨中赶路，问牧童何处有酒家" },
-          { "book": "qinguan", "chapter": 0, "label": "《鹊桥仙·纤云弄巧》", "note": "七夕写牛郎织女相会" },
-          { "book": "sushi", "chapter": 2, "label": "《水调歌头》", "note": "中秋赏月，怀念远方亲人" },
-          { "book": "ouyangxiu", "chapter": 1, "label": "《生查子·元夕》", "note": "元宵灯会依旧，心上人却已不见" },
-          { "book": "xinqiji", "chapter": 1, "label": "《青玉案·元夕》", "note": "元宵夜灯火热闹，回头却见那人独立" },
-          { "book": "yanshu", "chapter": 2, "label": "《破阵子·燕子来时新社》", "note": "春社清明时节，写少女的轻快日常" }
+          {
+            "book": "dumu",
+            "chapter": 1,
+            "label": "《清明》",
+            "note": "清明细雨中赶路，问牧童何处有酒家"
+          },
+          {
+            "book": "qinguan",
+            "chapter": 0,
+            "label": "《鹊桥仙·纤云弄巧》",
+            "note": "七夕写牛郎织女相会"
+          },
+          {
+            "book": "sushi",
+            "chapter": 2,
+            "label": "《水调歌头》",
+            "note": "中秋赏月，怀念远方亲人"
+          },
+          {
+            "book": "ouyangxiu",
+            "chapter": 1,
+            "label": "《生查子·元夕》",
+            "note": "元宵灯会依旧，心上人却已不见"
+          },
+          {
+            "book": "xinqiji",
+            "chapter": 1,
+            "label": "《青玉案·元夕》",
+            "note": "元宵夜灯火热闹，回头却见那人独立"
+          },
+          {
+            "book": "yanshu",
+            "chapter": 2,
+            "label": "《破阵子·燕子来时新社》",
+            "note": "春社清明时节，写少女的轻快日常"
+          },
+          {
+            "book": "tangyin",
+            "chapter": 1,
+            "label": "《元宵》",
+            "note": "写灯月交辉与满街笙歌的节日热闹"
+          }
         ]
       },
       {
@@ -260,13 +724,116 @@
         "name": "行旅",
         "summary": "行旅诗写离家上路、途中见闻和异乡的思念。驿站、江船、山路、月色，常成为寄托羁旅之情的景物。",
         "works": [
-          { "book": "libai", "chapter": 1, "label": "《早发白帝城》", "note": "流放途中遇赦，乘舟东下，心情轻快" },
-          { "book": "tang300", "chapter": 2, "label": "《枫桥夜泊》", "note": "夜泊客船，写旅途中的愁绪" },
-          { "book": "tang300", "chapter": 4, "label": "《次北固山下》", "note": "岁末行舟，借归雁写思乡" },
-          { "book": "mazhiyuan", "chapter": 0, "label": "《天净沙·秋思》", "note": "秋日旅途，写游子的孤独" },
-          { "book": "wentingyun", "chapter": 1, "label": "《商山早行》", "note": "清晨赶路，写早行所见与思乡" },
-          { "book": "wanganshi", "chapter": 0, "label": "《泊船瓜洲》", "note": "船泊瓜洲，写思念江南与归乡之情" }
+          {
+            "book": "libai",
+            "chapter": 1,
+            "label": "《早发白帝城》",
+            "note": "流放途中遇赦，乘舟东下，心情轻快"
+          },
+          {
+            "book": "tang300",
+            "chapter": 2,
+            "label": "《枫桥夜泊》",
+            "note": "夜泊客船，写旅途中的愁绪"
+          },
+          {
+            "book": "tang300",
+            "chapter": 4,
+            "label": "《次北固山下》",
+            "note": "岁末行舟，借归雁写思乡"
+          },
+          {
+            "book": "mazhiyuan",
+            "chapter": 0,
+            "label": "《天净沙·秋思》",
+            "note": "秋日旅途，写游子的孤独"
+          },
+          {
+            "book": "wentingyun",
+            "chapter": 1,
+            "label": "《商山早行》",
+            "note": "清晨赶路，写早行所见与思乡"
+          },
+          {
+            "book": "wanganshi",
+            "chapter": 0,
+            "label": "《泊船瓜洲》",
+            "note": "船泊瓜洲，写思念江南与归乡之情"
+          }
         ]
+      }
+    ]
+  },
+  "chronology": {
+    "id": "chronology",
+    "title": "诗史时间线",
+    "subtitle": "从先秦到清，看本站六卷已收什么、还缺什么",
+    "periods": [
+      {
+        "id": "preqin",
+        "name": "先秦",
+        "span": "前11世纪—前221",
+        "color": "#9b3a2c",
+        "matchEra": "先秦",
+        "summary": "《诗经》四言与屈宋楚辞，是中国诗歌的两大源头；本站已收诗，其余五卷未收。"
+      },
+      {
+        "id": "hanwei",
+        "name": "汉魏",
+        "span": "前202—420",
+        "color": "#8c5a32",
+        "matchEra": "汉魏",
+        "summary": "乐府、古诗十九首、建安诗与汉赋、三国文章并起；本站已收诗、赋、文，词、曲、小说未收。"
+      },
+      {
+        "id": "nanbeichao",
+        "name": "南北朝",
+        "span": "420—589",
+        "color": "#5a7c8c",
+        "matchEra": "南北朝",
+        "summary": "谢灵运、鲍照、庾信写山水、身世与乡关，为唐诗准备声律与题材；本站已收诗，词、曲、赋、文、小说未收。"
+      },
+      {
+        "id": "tang",
+        "name": "唐",
+        "span": "618—907",
+        "color": "#b03a2e",
+        "matchEra": "唐",
+        "summary": "唐诗为高峰，古文与曲子词也在此时展开；本站已收诗、词、文，赋、曲、小说未收。"
+      },
+      {
+        "id": "song",
+        "name": "五代两宋",
+        "span": "907—1279",
+        "color": "#6d7a56",
+        "matchEra": "五代两宋",
+        "summary": "词至两宋极盛，诗以理趣见长，古文名家辈出；本站已收词、诗、文，曲、赋、小说未收。"
+      },
+      {
+        "id": "yuan",
+        "name": "元",
+        "span": "1271—1368",
+        "color": "#3f6b5e",
+        "matchEra": "元",
+        "summary": "元曲大盛，金元之际元好问、元末王冕以诗名家；本站已收曲与诗，词、赋、文、小说未收。"
+      },
+      {
+        "id": "ming",
+        "name": "明",
+        "span": "1368—1644",
+        "color": "#a06a32",
+        "matchEra": "明清",
+        "matchCard": "明",
+        "summary": "明诗有高启、于谦、唐寅，元末明初章回小说《水浒传》《三国演义》入卷；本站已收诗与小说，词、曲、赋、文未收。"
+      },
+      {
+        "id": "qing",
+        "name": "清",
+        "span": "1644—1912",
+        "color": "#4b5f73",
+        "matchEra": "明清",
+        "matchCard": "清",
+        "summary": "清诗有袁枚、郑燮、黄景仁、龚自珍，纳兰性德词与《红楼梦》并收；本站已收诗、词、小说，曲、赋、文未收。"
       }
     ]
   }

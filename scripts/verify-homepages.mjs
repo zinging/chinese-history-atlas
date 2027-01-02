@@ -80,9 +80,9 @@ for (const g of genres) {
   ok(!!rep && !!rep.portrait && exists(`data/portraits/${rep.portrait}`), `${g.id}: 代表文人画像文件存在`);
   genreCounts[g.id] = shiwenBooks.filter((b) => b.mainGenre === g.id).length;
 }
-ok(Object.values(genreCounts).join('|') === '30|15|4|4|7|3', `诗文六卷收录数为 30/15/4/4/7/3（当前 ${Object.values(genreCounts).join('/')}）`);
+ok(Object.values(genreCounts).join('|') === '36|15|4|4|7|3', `诗文六卷收录数为 36/15/4/4/7/3（当前 ${Object.values(genreCounts).join('/')}）`);
 const collections = shiwenBooks.filter((b) => b.cardType === 'collection').length;
-ok(shiwenBooks.length === 63 && shiwenBooks.length - collections === 57 && collections === 6, `诗文总览口径 63 部 = 57 位文人 + 6 部作品集（当前 ${shiwenBooks.length}/${shiwenBooks.length - collections}/${collections}）`);
+ok(shiwenBooks.length === 69 && shiwenBooks.length - collections === 63 && collections === 6, `诗文总览口径 69 部 = 63 位文人 + 6 部作品集（当前 ${shiwenBooks.length}/${shiwenBooks.length - collections}/${collections}）`);
 
 // ---------- 页面并入既有默认态（不新增页签） ----------
 const thoughtHtml = fs.readFileSync(path.join(ROOT, 'web/guoxue/index.html'), 'utf8');

@@ -1327,6 +1327,32 @@
       "portrait": "song300.jpg"
     },
     {
+      "id": "yuanhaowen",
+      "icon": "🏔️",
+      "name": "元好问",
+      "meta": "1190-1257 · 元好问 · 丧乱诗与论诗绝句",
+      "person": "元好问",
+      "collectionName": "遗山集",
+      "era": "元",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1190-1257·金元诗坛",
+      "src": "books/yuanhaowen.json",
+      "forms": [
+        "绝句",
+        "律诗"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "绝句",
+          "律诗"
+        ]
+      },
+      "sortYear": 1190
+    },
+    {
       "id": "baipu",
       "icon": "🌧",
       "name": "白朴",
@@ -1435,6 +1461,32 @@
       "sortYear": 1270
     },
     {
+      "id": "wangmian",
+      "icon": "🌸",
+      "name": "王冕",
+      "meta": "1287-1359 · 王冕 · 墨梅诗与题画诗",
+      "person": "王冕",
+      "collectionName": "竹斋集",
+      "era": "元",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1287-1359·元末画家",
+      "src": "books/wangmian.json",
+      "forms": [
+        "古体",
+        "绝句"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "古体",
+          "绝句"
+        ]
+      },
+      "sortYear": 1287
+    },
+    {
       "id": "shinaian",
       "icon": "🌊",
       "name": "施耐庵",
@@ -1485,6 +1537,34 @@
       "sortYear": 1330
     },
     {
+      "id": "gaoqi",
+      "icon": "🌿",
+      "name": "高启",
+      "meta": "1336-1374 · 高启 · 吴中四杰",
+      "person": "高启",
+      "collectionName": "高太史大全集",
+      "era": "明清",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1336-1374·明初诗坛",
+      "src": "books/gaoqi.json",
+      "forms": [
+        "乐府",
+        "绝句",
+        "律诗"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "乐府",
+          "绝句",
+          "律诗"
+        ]
+      },
+      "sortYear": 1336
+    },
+    {
       "id": "yuqian",
       "icon": "🪨",
       "name": "于谦",
@@ -1511,6 +1591,32 @@
       "sortYear": 1398
     },
     {
+      "id": "tangyin",
+      "icon": "🍑",
+      "name": "唐寅",
+      "meta": "1470-1524 · 唐寅 · 吴中四才子",
+      "person": "唐寅",
+      "collectionName": "唐伯虎集",
+      "era": "明清",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1470-1524·明代才子",
+      "src": "books/tangyin.json",
+      "forms": [
+        "绝句",
+        "律诗"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "绝句",
+          "律诗"
+        ]
+      },
+      "sortYear": 1470
+    },
+    {
       "id": "nalanxingde",
       "icon": "🌙",
       "name": "纳兰性德",
@@ -1534,6 +1640,30 @@
         ]
       },
       "sortYear": 1655
+    },
+    {
+      "id": "zhengxie",
+      "icon": "🎍",
+      "name": "郑燮",
+      "meta": "1693-1766 · 郑燮 · 扬州八怪之一",
+      "person": "郑燮",
+      "collectionName": "板桥全集",
+      "era": "明清",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1693-1766·清代书画",
+      "src": "books/zhengxie.json",
+      "forms": [
+        "绝句"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "绝句"
+        ]
+      },
+      "sortYear": 1693
     },
     {
       "id": "caoxueqin",
@@ -1589,6 +1719,32 @@
         ]
       },
       "sortYear": 1716
+    },
+    {
+      "id": "huangjingren",
+      "icon": "🌙",
+      "name": "黄景仁",
+      "meta": "1749-1783 · 黄景仁 · 常州诗人",
+      "person": "黄景仁",
+      "collectionName": "两当轩集",
+      "era": "明清",
+      "mainGenre": "诗",
+      "genres": [
+        "诗"
+      ],
+      "cardMeta": "1749-1783·清代诗人",
+      "src": "books/huangjingren.json",
+      "forms": [
+        "绝句",
+        "律诗"
+      ],
+      "formsByGenre": {
+        "诗": [
+          "绝句",
+          "律诗"
+        ]
+      },
+      "sortYear": 1749
     },
     {
       "id": "gongzizhen",

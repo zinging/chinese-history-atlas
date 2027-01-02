@@ -3,7 +3,7 @@
  * 诗文鉴赏「篇外名句逐条校核」数据与接入自检（二版 3.3.6）
  * 运行：node scripts/verify-shiwen-quotes.mjs
  *
- * 覆盖：49 部诗文书 97 条篇外名句的作者、篇名、来源类型（exact / excerpt / proverb / record）、
+ * 覆盖：55 部诗文书 109 条篇外名句的作者、篇名、来源类型（exact / excerpt / proverb / record）、
  * 版本依据（通行整理本）与存疑说明齐备；节引不得冒充完整原文，史传/笔记记载与书中引谚
  * 必须写明性质，相传/旧题作者必须保留说明；同书不重复、不互含，且不与章节原文重复；
  * 详情页按作者+篇名展示并标出节引/引谚/记载与校核说明。
@@ -78,12 +78,12 @@ for (const file of bookFiles) {
   }
 }
 
-ok(counts.books === 49, `覆盖 49 部含篇外名句的诗文书（当前 ${counts.books}）`);
-ok(counts.extras === 97, `逐条校核 97 条篇外名句（当前 ${counts.extras}）`);
+ok(counts.books === 55, `覆盖 55 部含篇外名句的诗文书（当前 ${counts.books}）`);
+ok(counts.extras === 109, `逐条校核 109 条篇外名句（当前 ${counts.extras}）`);
 ok(counts.excerpt === 2, `节引 2 条（当前 ${counts.excerpt}）`);
 ok(counts.proverb === 3, `引谚 3 条（当前 ${counts.proverb}）`);
 ok(counts.record === 3, `史传/笔记记载 3 条（当前 ${counts.record}）`);
-ok(counts.exact === 89, `原文 89 条（当前 ${counts.exact}）`);
+ok(counts.exact === 101, `原文 101 条（当前 ${counts.exact}）`);
 
 const appJs = text('web/guoxue/app.js');
 ok(appJs.includes('g-extra-badge'), '详情页渲染节引/引谚/记载角标');

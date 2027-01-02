@@ -3996,8 +3996,54 @@ button.myth-motif-book:hover { background: #a8352a; color: #fff; border-color: #
   margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed #e6d7ba;
   font-size: 12.5px; line-height: 1.7; color: var(--muted);
 }
+/* ---- 二版 3.3.3：诗史时间线（嵌在诗文脉络导读内，按六卷标出已收 / 未收，不新增页签） ---- */
+.shiwen-chronology { margin: 0 0 14px; }
+.shiwen-chrono-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.shiwen-chrono-title { min-width: 0; }
+.shiwen-chrono-kicker { display: inline-block; font-size: 12.5px; font-weight: 700; line-height: 1.4; letter-spacing: .08em; color: #8a5a2b; }
+.shiwen-chrono-sub { margin: 2px 0 0; font-size: 12.5px; line-height: 1.6; color: #7b6a52; }
+.shiwen-chrono-legend { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; line-height: 1.5; color: #7b6a52; white-space: nowrap; }
+.shiwen-chrono-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.shiwen-chrono-legend i.is-on { background: #5f8a68; }
+.shiwen-chrono-legend i.is-off { margin-left: 8px; background: #f0e6d2; border: 1px solid #d6c5a4; }
+.shiwen-chrono-track {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px;
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #c9a45c #f0e6d2;
+}
+.shiwen-chrono-track::-webkit-scrollbar { height: 6px; }
+.shiwen-chrono-track::-webkit-scrollbar-thumb { background: #c9a45c; border-radius: 3px; }
+.shiwen-chrono-track::-webkit-scrollbar-track { background: #f0e6d2; }
+.shiwen-chrono-node {
+  flex: 1 0 178px; min-width: 178px; max-width: 220px; display: flex; flex-direction: column; gap: 5px;
+  padding: 10px 10px 9px; border: 1px solid #e2cfae; border-top: 3px solid var(--cc, #a0762c);
+  border-radius: 11px; background: #fffaf2; scroll-snap-align: start;
+  box-shadow: 0 1px 0 rgba(120, 90, 40, .04);
+}
+.shiwen-chrono-node.is-off { opacity: .72; }
+.shiwen-chrono-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.shiwen-chrono-no { font-size: 10.5px; font-weight: 700; line-height: 1.4; letter-spacing: .5px; color: var(--cc, #a0762c); }
+.shiwen-chrono-badge { padding: 1px 7px; border-radius: 999px; background: #edf4ea; color: #416349; font-size: 10.5px; line-height: 1.55; white-space: nowrap; }
+.shiwen-chrono-badge.is-off { background: #f3ece0; color: #8a7a5c; }
+.shiwen-chrono-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 6px; }
+.shiwen-chrono-name b { font-family: "Noto Serif SC", "Songti SC", "SimSun", "STSong", serif; font-size: 16px; line-height: 1.35; color: var(--ink); }
+.shiwen-chrono-name em { font-style: normal; font-size: 10.5px; line-height: 1.45; color: #95805f; white-space: nowrap; }
+.shiwen-chrono-sum { margin: 0; min-height: 44px; font-size: 11.5px; line-height: 1.6; color: #6b5b46; }
+.shiwen-chrono-genres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 1px; }
+.shiwen-chrono-genre {
+  display: flex; align-items: center; justify-content: space-between; gap: 3px;
+  padding: 2px 6px; border: 1px solid transparent; border-radius: 6px;
+  font-size: 10.5px; line-height: 1.5; white-space: nowrap;
+}
+.shiwen-chrono-genre b { font-weight: 700; }
+.shiwen-chrono-genre i { font-style: normal; font-size: 10px; }
+.shiwen-chrono-genre.is-on { background: #f8f1e1; border-color: #e7d8bb; color: #6b4a2d; }
+.shiwen-chrono-genre.is-on i { color: #4d6b4a; font-weight: 700; }
+.shiwen-chrono-genre.is-off { background: #f5efe4; border-color: #ebe1cf; color: #a29176; }
+.shiwen-chrono-genre.is-off i { color: #a29176; }
 @media (max-width: 760px) {
   .shiwen-paths-section { margin-top: 16px; padding-top: 13px; }
+  .shiwen-chrono-node { flex-basis: 172px; min-width: 172px; }
+  .shiwen-chrono-track { margin-right: -2px; }
   .shiwen-path-tabs { display: flex; width: 100%; }
   .shiwen-path-tab { flex: 1 1 0; justify-content: center; padding: 8px 10px; font-size: 13.5px; }
   .shiwen-form-node { flex-basis: 84px; min-width: 84px; padding: 8px 8px 7px; }
